@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "index_dir": "data/indexes/current",
+  "model": {
+    "name": "BAAI/bge-small-zh-v1.5",
+    "revision": "7999e1d3359715c523056ef9478215996d62a620",
+    "local_path": "models/bge-small-zh-v1.5",
+    "pooling": "cls",
+    "normalize": true,
+    "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+    "max_tokens": 512,
+    "batch_size": 24,
+    "cpu_threads": 4
+  },
+  "chunking": {
+    "version": "layout-line-window-v1",
+    "max_lines": 80,
+    "target_chars": 400,
+    "overlap_lines": 20,
+    "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+    "table_context_lines": 12
+  },
+  "bm25": {
+    "tokenizer": "jieba-precise-v1",
+    "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "retrieval": {
+    "top_k": 5,
+    "candidate_k": 20,
+    "rrf_k": 60,
+    "default_mode": "rrf",
+    "parameter_status": "engineering_defaults_pending_dev_selection"
+  }
+}

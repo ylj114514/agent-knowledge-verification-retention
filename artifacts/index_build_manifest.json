@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "index_version": "7121113f31172d8a8ee5648a",
+  "created_at": "2026-10-05T03:56:03.577951+00:00",
+  "config": {
+    "schema_version": 1,
+    "index_dir": "data/indexes/current",
+    "model": {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "local_path": "models/bge-small-zh-v1.5",
+      "pooling": "cls",
+      "normalize": true,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+      "max_tokens": 512,
+      "batch_size": 24,
+      "cpu_threads": 4
+    },
+    "chunking": {
+      "version": "layout-line-window-v1",
+      "max_lines": 80,
+      "target_chars": 400,
+      "overlap_lines": 20,
+      "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+      "table_context_lines": 12
+    },
+    "bm25": {
+      "tokenizer": "jieba-precise-v1",
+      "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidate_k": 20,
+      "rrf_k": 60,
+      "default_mode": "rrf",
+      "parameter_status": "engineering_defaults_pending_dev_selection"
+    }
+  },
+  "index_settings": {
+    "schema_version": 1,
+    "model": {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "local_path": "models/bge-small-zh-v1.5",
+      "pooling": "cls",
+      "normalize": true,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+      "max_tokens": 512,
+      "batch_size": 24,
+      "cpu_threads": 4
+    },
+    "chunking": {
+      "version": "layout-line-window-v1",
+      "max_lines": 80,
+      "target_chars": 400,
+      "overlap_lines": 20,
+      "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+      "table_context_lines": 12
+    },
+    "bm25": {
+      "tokenizer": "jieba-precise-v1",
+      "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+      "k1": 1.5,
+      "b": 0.75
+    }
+  },
+  "source_inputs": {
+    "data/corpus/pages/midea_2023.json": "1dbcfdbadedc3f111a9ed505a8671c10234880849818bd0bf944edcba8bdb595",
+    "data/corpus/pages/midea_2024.json": "aadeb4b3e3c9122d1654f1b2b7310ae9e0650241742d42f9ca52bb8560aaf8f1",
+    "data/corpus/pages/haier_2023.json": "b66b3f54c97efa1d1b43634a3f1c78120ec2b03a5280862940ab211f523476df",
+    "data/corpus/pages/haier_2024.json": "ba1f3c0199a46c5873696a8da5d9935ed0313b6da625e3b64c424043748c8366",
+    "data/corpus/pages/gree_2023.json": "911baf3eba1179e3c93370b0baa7390a2ce19be2d57bcabdcce6cf33fca5c3fb",
+    "data/corpus/pages/gree_2024.json": "123c1db4293b9a19bffe51ee51f76acf087616fc03cf3a070d7d24e55d56ec51",
+    "data/corpus/pages/syn_yunfan_2023.json": "93c58cb4cd6a8a9a9ecee0c616fa4be98410618c5a24d8014b8613c416b78764",
+    "data/corpus/pages/syn_yunfan_2024.json": "1a9287d0514a8743e6c1a487f6687ca1063acfe2f56b573c85802e7e1ce774c6",
+    "data/corpus/pages/syn_yunfan_2024_correction.json": "422b6d1f4679bd20467cd2fe2397af6e68d7fdfce6eaaafde43a6bcca45ab572",
+    "data/corpus/pages/syn_lumen_2024.json": "1cfd864fa0a4f082d31461e0b16d0f3cabf78e2739fb68507eaed8fdf028612a",
+    "data/corpus/catalog.json": "7518f9bb6fdcaa9013bee6568074d53de75c84a436979b3a9d8ea785dd738bff"
+  },
+  "model_files_sha256": {
+    "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+    "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+    "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+    "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+    "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+  },
+  "bge_available": true,
+  "chunk_count": 5086,
+  "per_document": {
+    "midea_2023": {
+      "pages": 291,
+      "chunks": 968,
+      "source_version": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+      "publication_date": "2024-03-28"
+    },
+    "midea_2024": {
+      "pages": 295,
+      "chunks": 968,
+      "source_version": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455",
+      "publication_date": "2025-03-29"
+    },
+    "haier_2023": {
+      "pages": 243,
+      "chunks": 805,
+      "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+      "publication_date": "2024-03-28"
+    },
+    "haier_2024": {
+      "pages": 247,
+      "chunks": 858,
+      "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+      "publication_date": "2025-03-28"
+    },
+    "gree_2023": {
+      "pages": 249,
+      "chunks": 638,
+      "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+      "publication_date": "2024-04-30"
+    },
+    "gree_2024": {
+      "pages": 248,
+      "chunks": 845,
+      "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+      "publication_date": "2025-04-28"
+    },
+    "syn_yunfan_2023": {
+      "pages": 1,
+      "chunks": 1,
+      "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+      "publication_date": "2024-03-01"
+    },
+    "syn_yunfan_2024": {
+      "pages": 1,
+      "chunks": 1,
+      "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+      "publication_date": "2025-03-01"
+    },
+    "syn_yunfan_2024_correction": {
+      "pages": 1,
+      "chunks": 1,
+      "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+      "publication_date": "2025-04-01"
+    },
+    "syn_lumen_2024": {
+      "pages": 1,
+      "chunks": 1,
+      "source_version": "ba32e51abb822da6a873149000a3c8226701d31b58051eddfcff8172a1e4177c",
+      "publication_date": "2025-03-02"
+    }
+  },
+  "page_parse_status_counts": {
+    "text_extracted_unreviewed": 1573,
+    "synthetic_fixture_checked": 4
+  },
+  "table_status_counts": {
+    "original_layout_heuristic_context": 5086
+  },
+  "embedding_shape": [
+    5086,
+    512
+  ],
+  "embedding_truncated_chunks": 1015,
+  "implementation_sha256": {
+    "chunking.py": "110c7361e34fb9664bcbb805294efd219c104d5631ae4b67f95af6031cb7cf27",
+    "embedding.py": "020f760c9c1b18c89a6a645bc8b73e98febf2cd4b4339f127eaf98603bb45057",
+    "retrieval.py": "ddb42ed1c38ceff9418d1c169ef1f953b6780637f674b95342e0991f94092130"
+  },
+  "library_versions": {
+    "numpy": "2.5.3",
+    "jieba": "0.42.1",
+    "transformers": "4.48.3",
+    "torch": "2.6.0+cpu",
+    "huggingface-hub": "0.28.1"
+  },
+  "notice": "未审核抽取页照实保留状态；布局启发式不保证单元格与跨页表正确。",
+  "indexed_artifacts_sha256": {
+    "chunks.jsonl": "0214cb8575db2620e7c271ca527831147a6b963ac7b1c222b0114a49282b21d5",
+    "tokens.json": "6211597695292b708c79ce7b1ec4d2f5f6d5591e5c7af5f8a24e834d7ce581f4",
+    "embeddings.npy": "7d524f60400d9915cd2751d878fb05c9daf387657a326a3e2780101ffb772a11"
+  },
+  "identity_migration": {
+    "previous_index_version": "30335d54289eea14dcdf8607",
+    "at": "2026-10-05T04:03:05.383332+00:00",
+    "reason": "Add verified implementation/library/payload identity before dev evaluation",
+    "embeddings_reused_without_modification": true
+  },
+  "version_identity": {
+    "source_inputs": {
+      "data/corpus/pages/midea_2023.json": "1dbcfdbadedc3f111a9ed505a8671c10234880849818bd0bf944edcba8bdb595",
+      "data/corpus/pages/midea_2024.json": "aadeb4b3e3c9122d1654f1b2b7310ae9e0650241742d42f9ca52bb8560aaf8f1",
+      "data/corpus/pages/haier_2023.json": "b66b3f54c97efa1d1b43634a3f1c78120ec2b03a5280862940ab211f523476df",
+      "data/corpus/pages/haier_2024.json": "ba1f3c0199a46c5873696a8da5d9935ed0313b6da625e3b64c424043748c8366",
+      "data/corpus/pages/gree_2023.json": "911baf3eba1179e3c93370b0baa7390a2ce19be2d57bcabdcce6cf33fca5c3fb",
+      "data/corpus/pages/gree_2024.json": "123c1db4293b9a19bffe51ee51f76acf087616fc03cf3a070d7d24e55d56ec51",
+      "data/corpus/pages/syn_yunfan_2023.json": "93c58cb4cd6a8a9a9ecee0c616fa4be98410618c5a24d8014b8613c416b78764",
+      "data/corpus/pages/syn_yunfan_2024.json": "1a9287d0514a8743e6c1a487f6687ca1063acfe2f56b573c85802e7e1ce774c6",
+      "data/corpus/pages/syn_yunfan_2024_correction.json": "422b6d1f4679bd20467cd2fe2397af6e68d7fdfce6eaaafde43a6bcca45ab572",
+      "data/corpus/pages/syn_lumen_2024.json": "1cfd864fa0a4f082d31461e0b16d0f3cabf78e2739fb68507eaed8fdf028612a",
+      "data/corpus/catalog.json": "7518f9bb6fdcaa9013bee6568074d53de75c84a436979b3a9d8ea785dd738bff"
+    },
+    "index_settings": {
+      "schema_version": 1,
+      "model": {
+        "name": "BAAI/bge-small-zh-v1.5",
+        "revision": "7999e1d3359715c523056ef9478215996d62a620",
+        "local_path": "models/bge-small-zh-v1.5",
+        "pooling": "cls",
+        "normalize": true,
+        "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+        "max_tokens": 512,
+        "batch_size": 24,
+        "cpu_threads": 4
+      },
+      "chunking": {
+        "version": "layout-line-window-v1",
+        "max_lines": 80,
+        "target_chars": 400,
+        "overlap_lines": 20,
+        "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+        "table_context_lines": 12
+      },
+      "bm25": {
+        "tokenizer": "jieba-precise-v1",
+        "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+        "k1": 1.5,
+        "b": 0.75
+      }
+    },
+    "model_files_sha256": {
+      "config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+      "model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+      "tokenizer_config.json": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+      "vocab.txt": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    "bge_available": true,
+    "implementation_sha256": {
+      "chunking.py": "110c7361e34fb9664bcbb805294efd219c104d5631ae4b67f95af6031cb7cf27",
+      "embedding.py": "020f760c9c1b18c89a6a645bc8b73e98febf2cd4b4339f127eaf98603bb45057",
+      "retrieval.py": "ddb42ed1c38ceff9418d1c169ef1f953b6780637f674b95342e0991f94092130"
+    },
+    "library_versions": {
+      "numpy": "2.5.3",
+      "jieba": "0.42.1",
+      "transformers": "4.48.3",
+      "torch": "2.6.0+cpu",
+      "huggingface-hub": "0.28.1"
+    },
+    "indexed_artifacts_sha256": {
+      "chunks.jsonl": "0214cb8575db2620e7c271ca527831147a6b963ac7b1c222b0114a49282b21d5",
+      "tokens.json": "6211597695292b708c79ce7b1ec4d2f5f6d5591e5c7af5f8a24e834d7ce581f4",
+      "embeddings.npy": "7d524f60400d9915cd2751d878fb05c9daf387657a326a3e2780101ffb772a11"
+    }
+  }
+}

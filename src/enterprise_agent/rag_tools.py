@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import date
 
 from enterprise_agent.tools import ToolService
@@ -66,20 +67,23 @@ class RAGToolService(ToolService):
         if self.mode not in MODES:
             raise ValueError("Retrieval mode must be bm25, bge or rrf")
         self.top_k = options.get("top_k", defaults.get("top_k", 5))
-        if type(self.top_k) is not int or not 1 <= self.top_k <= 50:
-            raise ValueError("top_k must be an integer 1..50")
+        if type(self.top_k) is not int or not 1 <= self.top_k <= 20:
+            raise ValueError("top_k must be an integer 1..20")
         self.rrf_k = options.get("rrf_k", defaults.get("rrf_k", 60))
         self.candidate_k = options.get(
             "candidate_k", defaults.get("candidate_k", 20)
         )
         if type(self.rrf_k) is not int or not 1 <= self.rrf_k <= 1000:
             raise ValueError("rrf_k must be an integer 1..1000")
-        if type(self.candidate_k) is not int or not self.top_k <= self.candidate_k <= 1000:
-            raise ValueError("candidate_k must be at least top_k and at most 1000")
+        if type(self.candidate_k) is not int or not self.top_k <= self.candidate_k <= 100:
+            raise ValueError("candidate_k must be at least top_k and at most 100")
         self.companies = _strings(options.get("companies"), "companies")
         self.report_periods = _strings(options.get("report_periods"), "report_periods")
         self.available_on = _date(options.get("available_on"))
         self.original_allowed_doc_ids = list(allowed_doc_ids)
+        self.excluded_documents = self._date_exclusions(
+            catalog, allowed_doc_ids, self.companies, self.report_periods, self.available_on
+        )
         effective = self._matching_documents(
             catalog, allowed_doc_ids, self.companies, self.report_periods, self.available_on
         )
@@ -91,12 +95,39 @@ class RAGToolService(ToolService):
             "report_periods": self.report_periods, "available_on": self.available_on,
             "selected_doc_ids": self.original_allowed_doc_ids,
             "effective_doc_ids": list(self.allowed_doc_ids),
+            "excluded_documents": self.excluded_documents,
             "index_version": self.index_version, "index_config": self.index_configuration,
         }
         self.store.record_event(
             self.task_id, self.session_id, "configuration", "retrieval_scope",
             result=self.retrieval_configuration,
         )
+
+    @staticmethod
+    def _date_exclusions(catalog, doc_ids, companies, report_periods, available_on):
+        if available_on is None:
+            return []
+        excluded = []
+        for document in catalog.list_documents(doc_ids):
+            if companies is not None and document.get("company") not in companies:
+                continue
+            if report_periods is not None and str(document.get("report_period")) not in report_periods:
+                continue
+            publication_date = document.get("publication_date")
+            try:
+                checked = _date(publication_date)
+                reason = "publication_date_unknown" if checked is None else (
+                    "publication_after_available_on" if checked > available_on else None
+                )
+            except (TypeError, ValueError):
+                reason = "publication_date_invalid"
+            if reason:
+                excluded.append({
+                    "doc_id": document["doc_id"], "company": document.get("company"),
+                    "report_period": document.get("report_period"),
+                    "publication_date": publication_date, "reason": reason,
+                })
+        return excluded
 
     @staticmethod
     def _matching_documents(catalog, doc_ids, companies, report_periods, available_on):
@@ -119,21 +150,55 @@ class RAGToolService(ToolService):
         return matching
 
     def dispatch(self, name, args):
-        if name not in {"search_evidence", "read_evidence"}:
-            # A's list, navigation and page reader use the filtered document set.
+        document_tools = {
+            "list_documents", "find_document_pages", "read_document_fragment",
+            "search_evidence", "read_evidence",
+        }
+        if name not in document_tools:
             return super().dispatch(name, args)
         try:
             if not isinstance(args, dict):
                 raise ValueError("Tool arguments must be an object")
-            if name == "search_evidence":
+            # Also guard legacy readers whose DataCatalog may have cached a page.
+            # A changed corpus must never be mixed with the current index snapshot.
+            self.index.assert_current()
+            if name == "list_documents":
+                if args:
+                    raise ValueError("list_documents takes no arguments")
+                result = {
+                    "ok": True, "documents": self.catalog.list_documents(self.allowed_doc_ids),
+                    "excluded_documents": self.excluded_documents,
+                    "available_on": self.available_on,
+                    "notice": "excluded_documents仅是截止日期排除的目录元信息，不能读取其正文或作为页内数值证据。",
+                }
+            elif name == "find_document_pages":
+                self._check_document(args.get("doc_id"))
+                result = self.catalog.find_pages(**args)
+            elif name == "read_document_fragment":
+                self._check_document(args.get("doc_id"))
+                result = self.catalog.read_fragment(**args)
+                page = next(item for item in self.catalog._pages(result["doc_id"])
+                            if item["pdf_page"] == result["pdf_page"])
+                raw_hash = hashlib.sha256(result["raw_text"].encode("utf-8")).hexdigest()
+                result = {
+                    **result, "original_location_id": result["evidence_id"],
+                    "evidence_id": f"page:{self.index_version}:{result['evidence_id']}:{raw_hash[:20]}",
+                    "index_version": self.index_version, "source_version": result["sha256"],
+                    "page_sha256": hashlib.sha256(page.get("text", "").encode("utf-8")).hexdigest(),
+                    "raw_text_sha256": raw_hash,
+                    "printed_page_status": page.get("printed_page_status", "unknown"),
+                    "correction_ids": page.get("correction_ids", []),
+                }
+                self.evidence[result["evidence_id"]] = result
+            elif name == "search_evidence":
                 if set(args) - {
                     "query", "mode", "top_k", "doc_ids", "companies", "report_periods",
                     "available_on",
                 }:
                     raise ValueError("Unexpected search argument")
                 query = args.get("query")
-                if not isinstance(query, str) or not 1 <= len(query.strip()) <= 2000:
-                    raise ValueError("query must contain 1..2000 characters")
+                if not isinstance(query, str) or not 1 <= len(query.strip()) <= 500:
+                    raise ValueError("query must contain 1..500 characters")
                 mode = args.get("mode") or self.mode
                 if mode not in MODES:
                     raise ValueError("Retrieval mode must be bm25, bge or rrf")
@@ -198,7 +263,8 @@ class RAGToolService(ToolService):
         result["index_version"] = self.index_version
         event_id = self.store.record_event(
             self.task_id, self.session_id, "tool", name, arguments=args, result=result,
-            evidence=result if name == "read_evidence" and result.get("ok") else None,
+            evidence=result if name in {"read_evidence", "read_document_fragment"}
+            and result.get("ok") else None,
             error=result.get("error"),
         )
         result["event_id"] = event_id

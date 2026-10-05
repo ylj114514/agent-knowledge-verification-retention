@@ -1,0 +1,427 @@
+{
+  "created_at": "2026-10-05T04:11:43.275168+00:00",
+  "split": "dev",
+  "index_version": "7121113f31172d8a8ee5648a",
+  "configuration": {
+    "schema_version": 1,
+    "index_dir": "data/indexes/current",
+    "model": {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "local_path": "models/bge-small-zh-v1.5",
+      "pooling": "cls",
+      "normalize": true,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+      "max_tokens": 512,
+      "batch_size": 24,
+      "cpu_threads": 4
+    },
+    "chunking": {
+      "version": "layout-line-window-v1",
+      "max_lines": 80,
+      "target_chars": 400,
+      "overlap_lines": 20,
+      "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+      "table_context_lines": 12
+    },
+    "bm25": {
+      "tokenizer": "jieba-precise-v1",
+      "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidate_k": 20,
+      "rrf_k": 60,
+      "default_mode": "bm25",
+      "parameter_status": "frozen_on_dev"
+    }
+  },
+  "hashes": {
+    "catalog": "7518f9bb6fdcaa9013bee6568074d53de75c84a436979b3a9d8ea785dd738bff",
+    "labels": "6802167a212386d39b41428957384a6b145353a17098511a12361828b187800e",
+    "evaluator": "9c8bd623926db3db6ca3bf11368494718f33ceef30c3a5eacc2c7ca4d6a4dc3a"
+  },
+  "annotation_review_status": "assistant_source_checked; human review pending",
+  "denominator_explanation": "Recall_complete 的分母是可回答题人工标注的支持证据区间总数，分子是前 k 个结果的原文行区间并集完整覆盖的支持区间数。Recall_overlap 仅要求同文档同页至少有一行重叠，不能代表已获得完整表头、单位与上下文。all_evidence_complete 的分母是可回答题数，分子是所有支持区间都完整覆盖的题数。没有正支持证据的不可回答题不计入 Recall 分母，另报返回结果数。macro 按题平均，group_macro 再按改写/事实组平均，减少同组题目数量影响。这些标注只列出支持标准答案的证据，不穷尽全部相关片段；不以未标注片段直接判错误，不报告不可靠的 Precision。检索范围遵守题目已有的 doc_ids；全部测试年报正常入索引，标准答案和支持证据标签只供此评估器读取。",
+  "status": "frozen_on_dev",
+  "selection_rule": "Max mean three-mode group-macro complete recall; tie smaller top-k, RRF=60; default mode tie BM25 then BGE then RRF.",
+  "candidate_grid": {
+    "top_k": [
+      3,
+      5,
+      8
+    ],
+    "rrf_k": [
+      30,
+      60
+    ],
+    "candidate_k": [
+      20
+    ]
+  },
+  "selected": {
+    "top_k": 5,
+    "rrf_k": 60,
+    "candidate_k": 20
+  },
+  "default_mode": "bm25",
+  "candidates": [
+    {
+      "top_k": 3,
+      "rrf_k": 30,
+      "candidate_k": 20,
+      "mean_mode_group_recall": 0.5833333333333334,
+      "metrics": [
+        {
+          "mode": "bm25",
+          "k": 3,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.7142857142857143,
+          "recall_overlap": 0.7142857142857143,
+          "recall_complete_macro": 0.8,
+          "recall_complete_group_macro": 0.8333333333333334,
+          "all_evidence_complete": 0.6,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "bge",
+          "k": 3,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5,
+          "recall_overlap": 0.5,
+          "recall_complete_macro": 0.5,
+          "recall_complete_group_macro": 0.4166666666666667,
+          "all_evidence_complete": 0.3,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "rrf",
+          "k": 3,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5714285714285714,
+          "recall_overlap": 0.5714285714285714,
+          "recall_complete_macro": 0.6,
+          "recall_complete_group_macro": 0.5,
+          "all_evidence_complete": 0.4,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        }
+      ]
+    },
+    {
+      "top_k": 5,
+      "rrf_k": 30,
+      "candidate_k": 20,
+      "mean_mode_group_recall": 0.6666666666666666,
+      "metrics": [
+        {
+          "mode": "bm25",
+          "k": 5,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.7142857142857143,
+          "recall_overlap": 0.7142857142857143,
+          "recall_complete_macro": 0.8,
+          "recall_complete_group_macro": 0.8333333333333334,
+          "all_evidence_complete": 0.6,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "bge",
+          "k": 5,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5714285714285714,
+          "recall_overlap": 0.5714285714285714,
+          "recall_complete_macro": 0.6,
+          "recall_complete_group_macro": 0.5,
+          "all_evidence_complete": 0.4,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "rrf",
+          "k": 5,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.6428571428571429,
+          "recall_overlap": 0.6428571428571429,
+          "recall_complete_macro": 0.7,
+          "recall_complete_group_macro": 0.6666666666666666,
+          "all_evidence_complete": 0.5,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        }
+      ]
+    },
+    {
+      "top_k": 8,
+      "rrf_k": 30,
+      "candidate_k": 20,
+      "mean_mode_group_recall": 0.6666666666666666,
+      "metrics": [
+        {
+          "mode": "bm25",
+          "k": 8,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.7142857142857143,
+          "recall_overlap": 0.7142857142857143,
+          "recall_complete_macro": 0.8,
+          "recall_complete_group_macro": 0.8333333333333334,
+          "all_evidence_complete": 0.6,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "bge",
+          "k": 8,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5714285714285714,
+          "recall_overlap": 0.5714285714285714,
+          "recall_complete_macro": 0.6,
+          "recall_complete_group_macro": 0.5,
+          "all_evidence_complete": 0.4,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "rrf",
+          "k": 8,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.6428571428571429,
+          "recall_overlap": 0.6428571428571429,
+          "recall_complete_macro": 0.7,
+          "recall_complete_group_macro": 0.6666666666666666,
+          "all_evidence_complete": 0.5,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        }
+      ]
+    },
+    {
+      "top_k": 3,
+      "rrf_k": 60,
+      "candidate_k": 20,
+      "mean_mode_group_recall": 0.5833333333333334,
+      "metrics": [
+        {
+          "mode": "bm25",
+          "k": 3,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.7142857142857143,
+          "recall_overlap": 0.7142857142857143,
+          "recall_complete_macro": 0.8,
+          "recall_complete_group_macro": 0.8333333333333334,
+          "all_evidence_complete": 0.6,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "bge",
+          "k": 3,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5,
+          "recall_overlap": 0.5,
+          "recall_complete_macro": 0.5,
+          "recall_complete_group_macro": 0.4166666666666667,
+          "all_evidence_complete": 0.3,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "rrf",
+          "k": 3,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5714285714285714,
+          "recall_overlap": 0.5714285714285714,
+          "recall_complete_macro": 0.6,
+          "recall_complete_group_macro": 0.5,
+          "all_evidence_complete": 0.4,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        }
+      ]
+    },
+    {
+      "top_k": 5,
+      "rrf_k": 60,
+      "candidate_k": 20,
+      "mean_mode_group_recall": 0.6666666666666666,
+      "metrics": [
+        {
+          "mode": "bm25",
+          "k": 5,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.7142857142857143,
+          "recall_overlap": 0.7142857142857143,
+          "recall_complete_macro": 0.8,
+          "recall_complete_group_macro": 0.8333333333333334,
+          "all_evidence_complete": 0.6,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "bge",
+          "k": 5,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5714285714285714,
+          "recall_overlap": 0.5714285714285714,
+          "recall_complete_macro": 0.6,
+          "recall_complete_group_macro": 0.5,
+          "all_evidence_complete": 0.4,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "rrf",
+          "k": 5,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.6428571428571429,
+          "recall_overlap": 0.6428571428571429,
+          "recall_complete_macro": 0.7,
+          "recall_complete_group_macro": 0.6666666666666666,
+          "all_evidence_complete": 0.5,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        }
+      ]
+    },
+    {
+      "top_k": 8,
+      "rrf_k": 60,
+      "candidate_k": 20,
+      "mean_mode_group_recall": 0.6666666666666666,
+      "metrics": [
+        {
+          "mode": "bm25",
+          "k": 8,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.7142857142857143,
+          "recall_overlap": 0.7142857142857143,
+          "recall_complete_macro": 0.8,
+          "recall_complete_group_macro": 0.8333333333333334,
+          "all_evidence_complete": 0.6,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "bge",
+          "k": 8,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.5714285714285714,
+          "recall_overlap": 0.5714285714285714,
+          "recall_complete_macro": 0.6,
+          "recall_complete_group_macro": 0.5,
+          "all_evidence_complete": 0.4,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        },
+        {
+          "mode": "rrf",
+          "k": 8,
+          "queries": 10,
+          "answerable_queries": 10,
+          "evidence_denominator": 14,
+          "independent_groups": 3,
+          "recall_complete": 0.6428571428571429,
+          "recall_overlap": 0.6428571428571429,
+          "recall_complete_macro": 0.7,
+          "recall_complete_group_macro": 0.6666666666666666,
+          "all_evidence_complete": 0.5,
+          "unanswerable_queries": 0,
+          "unanswerable_returned_any": 0
+        }
+      ]
+    }
+  ],
+  "warning": "Only ten dev questions in three groups; these choices are not broad enterprise benchmarks.",
+  "frozen_configuration": {
+    "schema_version": 1,
+    "index_dir": "data/indexes/current",
+    "model": {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "local_path": "models/bge-small-zh-v1.5",
+      "pooling": "cls",
+      "normalize": true,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+      "max_tokens": 512,
+      "batch_size": 24,
+      "cpu_threads": 4
+    },
+    "chunking": {
+      "version": "layout-line-window-v1",
+      "max_lines": 80,
+      "target_chars": 400,
+      "overlap_lines": 20,
+      "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+      "table_context_lines": 12
+    },
+    "bm25": {
+      "tokenizer": "jieba-precise-v1",
+      "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidate_k": 20,
+      "rrf_k": 60,
+      "default_mode": "bm25",
+      "parameter_status": "frozen_on_dev"
+    }
+  }
+}

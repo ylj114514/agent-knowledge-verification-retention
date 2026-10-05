@@ -38,19 +38,25 @@ def main():
     target = root / "artifacts" / f"live_{args.variant}_demos.json"
     missing = missing_configuration(settings)
     if missing:
+        target = target.with_name(f"live_{args.variant}_configuration_missing.json")
         target.write_text(json.dumps({"status": "not_run", "real_agent_verified": False,
                                      "missing": missing, "runs": []}, ensure_ascii=False, indent=2),
                           encoding="utf-8")
         print("No model configuration; no model result was generated.")
         return 2
     selected = [item for item in CASES if args.case is None or item["id"] == args.case]
-    outputs = []
+    # Preserve previous actual attempts, including failed reports, across retries.
+    previous = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+    outputs = list(previous.get("runs", []))
     for case in selected:
         options = dict(case.get("retrieval_options", {})) if args.variant == "B" else None
         result = run_agent(case["question"], case["doc_ids"], config=settings, root=root,
                            variant=args.variant, retrieval_options=options)
         exported = AuditStore(root / "runtime/audit.sqlite3").export_run(result["task_id"])
         outputs.append({"id": case["id"], "case": case["case"], **exported})
+        outputs[-1]["prompt_sha256"] = hashlib.sha256(
+            (root / "prompts" / ("system.txt" if args.variant == "A" else "system_rag.txt")).read_bytes()
+        ).hexdigest()
         print(case["id"], result["mode"], result["status"], result["termination_reason"],
               "model calls:", result["model_calls"], "tool calls:", result["tool_calls"])
         # Persist after every task, so an interrupted request does not lose earlier results.

@@ -7,9 +7,9 @@ from pathlib import Path
 from types import ModuleType
 
 import pytest
-from langchain_core.messages import AIMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from enterprise_agent.agent import run_agent
+from enterprise_agent.agent import _report_diagnostics, run_agent
 from enterprise_agent.audit import AuditStore
 from enterprise_agent.catalog import DataCatalog
 from enterprise_agent.config import ModelConfig
@@ -25,6 +25,9 @@ class FixtureIndex:
     def __init__(self, root, config=None):
         self.catalog = DataCatalog(root)
         self.calls = []
+
+    def assert_current(self):
+        """The fake's inputs never change; real snapshot tests below use EvidenceIndex."""
 
     def search(self, query, **kwargs):
         self.calls.append({"query": query, **kwargs})
@@ -121,7 +124,14 @@ def test_publication_date_is_not_report_coverage_year(rag_root):
     assert tools.allowed_doc_ids == []
     result = tools.dispatch("search_evidence", {"query": "2024研发投入"})
     assert result["ok"] and result["results"] == []
-    assert tools.dispatch("list_documents", {})["documents"] == []
+    listed = tools.dispatch("list_documents", {})
+    assert listed["documents"] == []
+    assert {item["doc_id"] for item in listed["excluded_documents"]} == {"alpha_2024", "beta_2024"}
+    assert all(set(item) == {"doc_id", "company", "report_period", "publication_date", "reason"}
+               for item in listed["excluded_documents"])
+    assert all(item["reason"] == "publication_after_available_on"
+               for item in listed["excluded_documents"])
+    assert not tools.dispatch("read_document_fragment", {"doc_id": "alpha_2024", "pdf_page": 1})["ok"]
 
 
 def test_search_is_navigation_read_registers_current_task_evidence(rag_root):
@@ -159,6 +169,54 @@ def test_tool_schemas_retain_baseline_and_add_two_tools(rag_root):
         "calculate", "search_evidence", "read_evidence",
     }
     assert schemas["search_evidence"].invoke({"query": "研发投入"})["ok"]
+
+
+def test_b_legacy_page_read_records_versioned_citation_before_audit(rag_root):
+    tools, store, run = service(rag_root)
+    result = tools.dispatch("read_document_fragment", {"doc_id": "alpha_2024", "pdf_page": 1})
+    assert result["ok"] and result["evidence_id"].startswith("page:contract-index-001:")
+    assert result["source_version"] == "0" * 64
+    assert len(result["page_sha256"]) == len(result["raw_text_sha256"]) == 64
+    assert tools.evidence[result["evidence_id"]]["index_version"] == "contract-index-001"
+    event = [item for item in store.events(run["task_id"])
+             if item["name"] == "read_document_fragment"][-1]
+    assert event["result"]["evidence_id"] == result["evidence_id"]
+    assert event["evidence"]["page_sha256"] == result["page_sha256"]
+
+
+@pytest.mark.parametrize("cached", [False, True])
+def test_changed_real_page_refuses_b_read_navigation_and_search(rag_root, cached):
+    from enterprise_agent.retrieval import EvidenceIndex, build_index, load_retrieval_config
+
+    config = load_retrieval_config(Path(__file__).resolve().parents[1])
+    config["index_dir"] = "data/indexes/contract-snapshot"
+    build_index(rag_root, config=config, include_bge=False)
+    index = EvidenceIndex(rag_root, config=config)
+    catalog = DataCatalog(rag_root)
+    if cached:
+        assert "研发投入 5000" in catalog.read_fragment("alpha_2024", 1)["raw_text"]
+    store = AuditStore(rag_root / "runtime" / "audit.sqlite3")
+    run = store.start_run("真实索引快照合约", ["alpha_2024"], mode="contract_test")
+    tools = RAGToolService(catalog, ["alpha_2024"], store, run["task_id"], run["session_id"], index,
+                           {"mode": "bm25"})
+    search = tools.dispatch("search_evidence", {"query": "研发投入", "mode": "bm25"})
+    assert search["ok"] and search["results"]
+    identifier = search["results"][0]["evidence_id"]
+    path = rag_root / "data" / "corpus" / "alpha_2024.json"
+    pages = json.loads(path.read_text(encoding="utf-8"))
+    pages[0]["text"] = pages[0]["text"].replace("研发投入 5000", "研发投入 9999")
+    path.write_text(json.dumps(pages, ensure_ascii=False), encoding="utf-8")
+    for name, arguments in [
+        ("list_documents", {}),
+        ("read_document_fragment", {"doc_id": "alpha_2024", "pdf_page": 1}),
+        ("find_document_pages", {"doc_id": "alpha_2024", "keyword": "研发投入"}),
+        ("search_evidence", {"query": "研发投入", "mode": "bm25"}),
+        ("read_evidence", {"evidence_id": identifier}),
+    ]:
+        result = tools.dispatch(name, arguments)
+        assert result["ok"] is False, (name, result)
+        assert "rebuild" in result["error"]["message"].lower()
+    assert tools.evidence == {}
 
 
 class ReactiveContractModel:
@@ -262,3 +320,151 @@ def test_bom_model_config_and_optional_thinking_mode(tmp_path):
     assert config.model_name == "contract" and config.thinking_mode == "disabled"
     with pytest.raises(ValueError):
         ModelConfig(thinking_mode="secret")
+
+
+class RepairContractModel(ReactiveContractModel):
+    """React to schema feedback using this fixture's actual tool-derived candidate."""
+
+    def __init__(self, always_invalid=False, request_tool_on_repair=False):
+        self.always_invalid = always_invalid
+        self.request_tool_on_repair = request_tool_on_repair
+        self.feedback = []
+
+    def invoke(self, messages, **kwargs):
+        if isinstance(messages[-1], HumanMessage):
+            request = json.loads(messages[-1].content)
+            if request.get("type") == "report_validation_feedback":
+                self.feedback.append(request)
+                if self.request_tool_on_repair:
+                    return AIMessage(content="", tool_calls=[{
+                        "name": "list_documents", "args": {}, "id": "repair-tool",
+                        "type": "tool_call",
+                    }])
+                return AIMessage(content=json.dumps(
+                    self.invalid_report if self.always_invalid else self.valid_report,
+                    ensure_ascii=False,
+                ))
+        response = super().invoke(messages, **kwargs)
+        if isinstance(messages[-1], ToolMessage) and messages[-1].name == "calculate":
+            self.valid_report = json.loads(response.content)
+            self.invalid_report = {
+                **self.valid_report, "unsupported_extra_field": "invalid field",
+            }
+            return AIMessage(content=json.dumps(self.invalid_report, ensure_ascii=False))
+        return response
+
+
+def _fixture_index_module(monkeypatch):
+    fixture_module = ModuleType("enterprise_agent.retrieval")
+    fixture_module.EvidenceIndex = FixtureIndex
+    monkeypatch.setitem(sys.modules, "enterprise_agent.retrieval", fixture_module)
+
+
+def test_b_rejected_report_gets_safe_schema_feedback_and_model_repairs(rag_root, monkeypatch):
+    _fixture_index_module(monkeypatch)
+    model = RepairContractModel()
+    result = run_agent("计算虚构甲企业研发强度", ["alpha_2024"], ModelConfig(),
+                       root=rag_root, model=model, variant="B")
+    assert result["status"] == "completed" and result["report_repair_attempts"] == 1
+    assert result["model_calls"] == 5 and result["tool_calls"] == 3
+    feedback = model.feedback[0]
+    assert feedback["error"]["validation_code"] == "invalid_report_schema"
+    assert feedback["report_schema"]["additionalProperties"] is False
+    assert "company" not in feedback["report_schema"]["$defs"]["Calculation"]["properties"]
+    assert feedback["diagnostics"] == {
+        "code": "schema_validation_failed_without_echo",
+        "errors": [{"loc": ["unsupported_extra_field"], "type": "extra_forbidden"}],
+    }
+    assert "standard_answer" not in feedback and "facts" not in feedback
+    events = AuditStore(rag_root / "runtime" / "audit.sqlite3").events(result["task_id"])
+    rejected = [item for item in events if item["name"] == "rejected_report"]
+    assert len(rejected) == 1 and "unsupported_extra_field" in rejected[0]["result"]["candidate_text"]
+    assert any(item["name"] == "final_report" for item in events)
+
+
+def test_b_repair_has_two_attempt_limit_and_never_expands_model_budget(rag_root, monkeypatch):
+    _fixture_index_module(monkeypatch)
+    endless = RepairContractModel(always_invalid=True)
+    result = run_agent("计算虚构甲企业研发强度", ["alpha_2024"], ModelConfig(),
+                       root=rag_root, model=endless, variant="B")
+    assert result["status"] == "invalid_report" and result["report"] is None
+    assert result["report_repair_attempts"] == 2 and result["model_calls"] == 6
+    assert len(endless.feedback) == 2
+    exhausted = RepairContractModel(request_tool_on_repair=True)
+    limited = run_agent("计算虚构甲企业研发强度", ["alpha_2024"], ModelConfig(max_model_calls=5),
+                        root=rag_root, model=exhausted, variant="B")
+    assert limited["status"] == "budget_exhausted" and limited["report"] is None
+    assert limited["model_calls"] == 5 and limited["tool_calls"] == 4
+    assert limited["termination_reason"] == "model_call_budget_exhausted"
+    assert limited["report_repair_attempts"] == 1
+
+
+def test_b_rejected_candidate_is_redacted_and_provider_reasoning_not_saved(rag_root, monkeypatch):
+    _fixture_index_module(monkeypatch)
+    credential = "known-credential-for-contract-only"
+    monkeypatch.setenv("CUSTOM_CONNECTION", credential)
+
+    class SecretCandidateModel(ReactiveContractModel):
+        def invoke(self, messages, **kwargs):
+            if isinstance(messages[-1], HumanMessage):
+                return AIMessage(content="", tool_calls=[{
+                    "name": "list_documents", "args": {}, "id": "catalog-only",
+                    "type": "tool_call",
+                }])
+            return AIMessage(content=f"Invalid public report {credential}",
+                             additional_kwargs={"reasoning_content": "private-reasoning-sentinel"})
+
+    result = run_agent("查询研发投入", ["alpha_2024"],
+                       ModelConfig(api_key_env="CUSTOM_CONNECTION", max_model_calls=2),
+                       root=rag_root, model=SecretCandidateModel(), variant="B")
+    assert result["status"] == "invalid_report"
+    export = AuditStore(rag_root / "runtime" / "audit.sqlite3").export_run(result["task_id"])
+    serialized = json.dumps(export, ensure_ascii=False)
+    assert credential not in serialized and "private-reasoning-sentinel" not in serialized
+    rejected = [item for item in export["events"] if item["name"] == "rejected_report"]
+    assert "[REDACTED]" in rejected[0]["result"]["candidate_text"]
+
+
+def test_b_json_parse_feedback_has_no_candidate_echo_and_model_removes_fence(rag_root, monkeypatch):
+    _fixture_index_module(monkeypatch)
+
+    class FenceRepairModel(ReactiveContractModel):
+        def invoke(self, messages, **kwargs):
+            if isinstance(messages[-1], HumanMessage):
+                request = json.loads(messages[-1].content)
+                if request.get("type") == "report_validation_feedback":
+                    self.feedback = request
+                    return AIMessage(content=json.dumps(self.report, ensure_ascii=False))
+                return AIMessage(content="", tool_calls=[{
+                    "name": "list_documents", "args": {}, "id": "catalog-only",
+                    "type": "tool_call",
+                }])
+            self.report = {
+                "answerable": False, "facts": [], "calculations": [], "judgments": [],
+                "missing_evidence": ["截至日期前没有可用资料，不能查询研发投入。"],
+                "missing_evidence_ids": [],
+            }
+            return AIMessage(content="Here is the candidate-echo-sentinel:\n```json\n"
+                             + json.dumps(self.report, ensure_ascii=False) + "\n```")
+
+    model = FenceRepairModel()
+    result = run_agent("查询截至日期的资料", ["alpha_2024"], ModelConfig(), root=rag_root,
+                       model=model, variant="B", retrieval_options={"available_on": "2024-12-31"})
+    assert result["status"] == "completed" and result["model_calls"] == 3
+    assert model.feedback["diagnostics"] == {"code": "json_parse_failed_without_echo"}
+    serialized = json.dumps(model.feedback, ensure_ascii=False)
+    assert "candidate-echo-sentinel" not in serialized
+    assert "首字符必须是{" in model.feedback["instruction"]
+    assert "末字符必须是}" in model.feedback["instruction"]
+    assert "禁止Markdown围栏" in model.feedback["instruction"]
+
+
+def test_pydantic_report_diagnostic_records_location_type_not_input_values():
+    secret_input = "input-value-must-not-echo"
+    diagnostics = _report_diagnostics(json.dumps({
+        "answerable": "invalid-bool", "facts": [], "calculations": [], "judgments": [],
+        "missing_evidence": [], "unexpected_field": secret_input,
+    }))
+    assert diagnostics["code"] == "schema_validation_failed_without_echo"
+    assert all(set(error) == {"loc", "type"} for error in diagnostics["errors"])
+    assert secret_input not in json.dumps(diagnostics)

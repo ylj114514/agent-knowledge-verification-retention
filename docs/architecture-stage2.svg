@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+  <defs>
+    <style>
+      text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#17324d}
+      .title{font-size:30px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:17px}.small{font-size:15px}
+      .box{fill:white;stroke:#7b9bb8;stroke-width:2}.arrow{stroke:#356681;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#356681"/></marker>
+  </defs>
+  <rect width="1280" height="860" fill="#edf4f8"/>
+  <text x="50" y="54" class="title">企业情报分析：A 保留，B 增加 RAG，无长期记忆</text>
+  <text x="50" y="84" class="body">报告期与公告日期分别过滤；引用先读原文；财务计算使用限定工具</text>
+
+  <rect x="45" y="118" width="340" height="112" rx="12" class="box"/>
+  <text x="65" y="150" class="label">已登记企业资料</text>
+  <text x="65" y="182" class="body">年报 / 公告 / 明确标记的模拟资料</text>
+  <text x="65" y="210" class="small">公司、报告期、公布日期、URL、文件哈希</text>
+
+  <rect x="45" y="275" width="340" height="140" rx="12" class="box"/>
+  <text x="65" y="308" class="label">可追溯片段与索引</text>
+  <text x="65" y="340" class="body">PDF 页 / 印刷页 / 行区间 / 来源版本</text>
+  <text x="65" y="371" class="body">保留表头、单位、年份列与原文空白</text>
+  <text x="65" y="398" class="small">模型权重、切分规则与索引哈希登记</text>
+  <path d="M215 230 V273" class="arrow"/>
+
+  <rect x="425" y="275" width="345" height="140" rx="12" fill="#e3f5ee" stroke="#55937a" stroke-width="2"/>
+  <text x="445" y="308" class="label">B：三种检索模式</text>
+  <text x="445" y="340" class="body">BM25 关键词 / BGE 语义 / RRF 融合</text>
+  <text x="445" y="371" class="body">公司、报告期、截至公布日期过滤</text>
+  <text x="445" y="398" class="small">检索 ID 先定位；read_evidence 再读原文</text>
+  <path d="M385 345 H423" class="arrow"/>
+
+  <rect x="425" y="118" width="345" height="112" rx="12" fill="#eaf0fb" stroke="#6e87ad" stroke-width="2"/>
+  <text x="445" y="150" class="label">A：原有读取与计算工具</text>
+  <text x="445" y="182" class="body">列出资料 / 查页 / 读取页内原文</text>
+  <text x="445" y="210" class="body">单位转换 / 限定操作的确定性计算</text>
+  <path d="M385 174 H423" class="arrow"/>
+
+  <rect x="810" y="168" width="420" height="200" rx="12" class="box"/>
+  <text x="830" y="205" class="label">同一个 LangGraph 单 Agent</text>
+  <text x="830" y="240" class="body">模型按工具结果选择继续查询、读取或计算</text>
+  <text x="830" y="273" class="body">核对公司 / 年份列 / 指标口径 / 单位</text>
+  <text x="830" y="306" class="body">有调用预算与终止条件，资料不足就说明</text>
+  <text x="830" y="339" class="small">A / B 分别使用提示词；不读取前次会话作为记忆</text>
+  <path d="M770 174 H790 V214 H808" class="arrow"/>
+  <path d="M770 345 H790 V320 H808" class="arrow"/>
+
+  <rect x="810" y="420" width="420" height="126" rx="12" class="box"/>
+  <text x="830" y="455" class="label">报告检查与 Streamlit 展示</text>
+  <text x="830" y="486" class="body">事实 / 计算结果 / 解释判断 / 缺少的证据</text>
+  <text x="830" y="518" class="body">引用只接受本任务实际读取的原文位置</text>
+  <path d="M1020 368 V418" class="arrow"/>
+
+  <rect x="425" y="458" width="345" height="112" rx="12" class="box"/>
+  <text x="445" y="491" class="label">SQLite 可复核运行记录</text>
+  <text x="445" y="523" class="body">任务 / 会话 / 参数 / 返回 / 证据 / 错误</text>
+  <text x="445" y="551" class="small">只存可观察过程；不编造模型内部思考</text>
+  <path d="M810 485 H772" class="arrow"/>
+
+  <rect x="45" y="624" width="340" height="140" rx="12" fill="#fff2df" stroke="#ba9462" stroke-width="2"/>
+  <text x="65" y="658" class="label">独立评估器读取标注</text>
+  <text x="65" y="692" class="body">标准答案 / 支持证据 / 计算标签</text>
+  <text x="65" y="723" class="body">开发集选参数 → 冻结 → 测试集评估</text>
+  <text x="65" y="751" class="small">这些标签不进入片段索引与 Agent 工具</text>
+
+  <rect x="425" y="624" width="805" height="140" rx="12" fill="#fff2df" stroke="#ba9462" stroke-width="2"/>
+  <text x="445" y="658" class="label">实际对照结果与错误分类</text>
+  <text x="445" y="692" class="body">Recall@k：完整覆盖 / 至少重叠 / 多证据是否齐全；说明分母</text>
+  <text x="445" y="723" class="body">区分未找到、未读全、口径或读取错误、计算错误与引用错误</text>
+  <text x="445" y="751" class="small">页面只展示聚合汇总；不预设 RRF 一定更好，不编造提升幅度</text>
+  <path d="M385 694 H423" class="arrow"/>
+  <path d="M600 570 V622" class="arrow"/>
+  <text x="50" y="803" class="body">冻结索引 7121113f31172d8a8ee5648a · 5086 片段 · 默认 BM25 / top-k 5 / 候选 20 / RRF 60</text>
+  <text x="50" y="835" class="small">长表编码可能截断；原文仍保留。标注待人工复核。蓝：A 功能；绿：B 检索；橙：独立评估。</text>
+</svg>

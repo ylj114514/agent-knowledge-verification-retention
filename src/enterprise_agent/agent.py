@@ -12,9 +12,10 @@ from typing import Any, TypedDict
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
+from pydantic import ValidationError
 
 from enterprise_agent.config import PROJECT_ROOT, ModelConfig, load_config, missing_configuration
-from enterprise_agent.report import ReportValidationError, validate_report
+from enterprise_agent.report import AnalysisReport, ReportValidationError, validate_report
 
 
 class AgentState(TypedDict):
@@ -37,6 +38,24 @@ def _final_text(message: AIMessage) -> str:
             if isinstance(part, dict) and part.get("type") == "text"
         )
     return ""
+
+
+def _report_diagnostics(content: str) -> dict:
+    """Return parser/schema locations and types, never echo candidate input values."""
+    try:
+        payload = json.loads(content)
+    except (ValueError, TypeError):
+        return {"code": "json_parse_failed_without_echo"}
+    try:
+        AnalysisReport.model_validate(payload)
+    except ValidationError as exc:
+        return {
+            "code": "schema_validation_failed_without_echo",
+            "errors": [{"loc": list(item["loc"]), "type": item["type"]}
+                       for item in exc.errors(include_input=False, include_url=False,
+                                              include_context=False)],
+        }
+    return {"code": "schema_valid_check_evidence_or_report_rules"}
 
 
 def run_agent(
@@ -92,6 +111,8 @@ def run_agent(
         "error": None,
         "retrieval_configuration": None,
         "index_version": None,
+        "report_repairs": 0,
+        "needs_report_repair": False,
         "start_time": time.monotonic(),
     }
 
@@ -120,6 +141,7 @@ def run_agent(
             "variant": variant,
             "retrieval_configuration": context["retrieval_configuration"],
             "index_version": context["index_version"],
+            "report_repair_attempts": context["report_repairs"],
             **{key: context[key] for key in (
                 "status", "report", "model_calls", "tool_calls", "termination_reason", "error"
             )},
@@ -166,6 +188,14 @@ def run_agent(
         tools = service.as_langchain_tools()
         prompt_name = "system_rag.txt" if variant == "B" else "system.txt"
         prompt = (root / "prompts" / prompt_name).read_text(encoding="utf-8-sig")
+        report_schema = AnalysisReport.model_json_schema() if variant == "B" else None
+        if report_schema is not None:
+            prompt += (
+                "\n\n最终公开报告必须严格满足以下机器校验 JSON Schema，所有 additionalProperties=false 的对象禁止额外字段。"
+                "数值 value 必须是数字字符串，不能是 JSON 数字；calculations 不能增加 company、report_period、"
+                "formula、operands 等 schema 未定义字段。需要说明公司或年份时写 statement。"
+                "\n" + json.dumps(report_schema, ensure_ascii=False, separators=(",", ":"))
+            )
         event("configuration", "system_prompt", result={
             "sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
             "mode": mode,
@@ -241,9 +271,48 @@ def run_agent(
             event("model_response", "final_report", result=report)
             stop("completed", "model_final_report")
         except ReportValidationError as exc:
-            stop("invalid_report", "report_validation_failed", {
-                "code": "report_validation_failed", "validation_code": str(exc)
-            })
+            error = {"code": "report_validation_failed", "validation_code": str(exc)}
+            if variant == "B":
+                # Save only the candidate's public text, not provider reasoning fields.
+                # AuditStore redacts configured credentials before persistence.
+                event("model_response", "rejected_report", result={
+                    "candidate_text": _final_text(response), "validation_code": str(exc),
+                    "repair_attempt": context["report_repairs"],
+                })
+                diagnostics = _report_diagnostics(_final_text(response))
+                if (context["report_repairs"] < 2
+                        and context["model_calls"] < settings.max_model_calls
+                        and remaining_time() > 0):
+                    context["report_repairs"] += 1
+                    context["needs_report_repair"] = True
+                    repair_request = {
+                        "type": "report_validation_feedback",
+                        "error": error,
+                        "diagnostics": diagnostics,
+                        "repair_attempt": context["report_repairs"],
+                        "max_report_repairs": 2,
+                        "report_schema": report_schema,
+                        "instruction": (
+                            "整个响应必须只有一个JSON对象，首字符必须是{，末字符必须是}。"
+                            "禁止Markdown围栏```、英文前言、道歉、标题或JSON对象前后的任何说明。"
+                            "修正你上一份公开报告，使其严格满足schema与已读证据校验。禁止额外字段；"
+                            "value为数字字符串，calculations不能加company/report_period。"
+                            "仅引用本任务实际读取的证据和实际运算；缺证据时补充调用工具或具体拒答。"
+                            "不要新增猜测事实，不输出内部思考。只提交JSON对象。"
+                        ),
+                    }
+                    event("report_repair", "request", result={
+                        "error": error, "repair_attempt": context["report_repairs"],
+                        "diagnostics": diagnostics,
+                        "remaining_model_calls": settings.max_model_calls - context["model_calls"],
+                    })
+                    messages.append(HumanMessage(content=json.dumps(
+                        repair_request, ensure_ascii=False
+                    )))
+                else:
+                    stop("invalid_report", "report_validation_failed", error)
+            else:
+                stop("invalid_report", "report_validation_failed", error)
         return {"messages": messages}
 
     def tools_node(state: AgentState) -> AgentState:
@@ -286,6 +355,9 @@ def run_agent(
         return {"messages": messages}
 
     def after_model(state: AgentState) -> str:
+        if context["status"] == "running" and context["needs_report_repair"]:
+            context["needs_report_repair"] = False
+            return "repair"
         if context["status"] == "running" and state["messages"][-1].tool_calls:
             return "tools"
         return END
@@ -297,7 +369,9 @@ def run_agent(
     graph.add_node("model", model_node)
     graph.add_node("tools", tools_node)
     graph.add_edge(START, "model")
-    graph.add_conditional_edges("model", after_model, {"tools": "tools", END: END})
+    graph.add_conditional_edges("model", after_model, {
+        "tools": "tools", "repair": "model", END: END,
+    })
     graph.add_conditional_edges("tools", after_tools, {"model": "model", END: END})
     compiled = graph.compile()  # No checkpointer: histories never cross sessions.
     try:

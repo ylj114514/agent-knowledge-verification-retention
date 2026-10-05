@@ -1,0 +1,169 @@
+{
+  "created_at": "2026-10-05T04:20:25.750084+00:00",
+  "release": "B: RAG Agent, no long-term memory",
+  "package_version": "0.2.0",
+  "project_root": "D:\\大四上实验课",
+  "local_acceptance_passed": true,
+  "checks": {
+    "tests": {
+      "exit_code": 0,
+      "log": "artifacts/test_results_stage2.txt",
+      "passed": 115
+    },
+    "static": {
+      "exit_code": 0,
+      "log": "artifacts/lint_results_stage2.txt",
+      "passed": null
+    },
+    "dependencies": {
+      "exit_code": 0,
+      "log": "artifacts/dependency_results_stage2.txt",
+      "passed": null
+    }
+  },
+  "baseline": {
+    "tag": "A-stage1",
+    "prompt_byte_preserved": true,
+    "data_hash_mismatches": [],
+    "first_stage_records": "artifacts/verification.json"
+  },
+  "local_model_config_excluded_from_git": true,
+  "index": {
+    "version": "7121113f31172d8a8ee5648a",
+    "chunks": 5086,
+    "embedding_shape": [
+      5086,
+      512
+    ],
+    "embedding_truncated_chunks": 1015,
+    "model": {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "local_path": "models/bge-small-zh-v1.5",
+      "pooling": "cls",
+      "normalize": true,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+      "max_tokens": 512,
+      "batch_size": 24,
+      "cpu_threads": 4
+    },
+    "chunking": {
+      "version": "layout-line-window-v1",
+      "max_lines": 80,
+      "target_chars": 400,
+      "overlap_lines": 20,
+      "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+      "table_context_lines": 12
+    },
+    "manifest": "artifacts/index_build_manifest.json"
+  },
+  "dev_freeze_consistent": true,
+  "selected_query_parameters": {
+    "top_k": 5,
+    "rrf_k": 60,
+    "candidate_k": 20
+  },
+  "default_mode": "bm25",
+  "retrieval_test_metrics": [
+    {
+      "mode": "bm25",
+      "k": 5,
+      "queries": 22,
+      "answerable_queries": 18,
+      "evidence_denominator": 32,
+      "independent_groups": 6,
+      "recall_complete": 0.6875,
+      "recall_overlap": 0.75,
+      "recall_complete_macro": 0.7222222222222222,
+      "recall_complete_group_macro": 0.6666666666666666,
+      "all_evidence_complete": 0.6111111111111112,
+      "unanswerable_queries": 4,
+      "unanswerable_returned_any": 4
+    },
+    {
+      "mode": "bge",
+      "k": 5,
+      "queries": 22,
+      "answerable_queries": 18,
+      "evidence_denominator": 32,
+      "independent_groups": 6,
+      "recall_complete": 0.375,
+      "recall_overlap": 0.375,
+      "recall_complete_macro": 0.3333333333333333,
+      "recall_complete_group_macro": 0.3333333333333333,
+      "all_evidence_complete": 0.3333333333333333,
+      "unanswerable_queries": 4,
+      "unanswerable_returned_any": 4
+    },
+    {
+      "mode": "rrf",
+      "k": 5,
+      "queries": 22,
+      "answerable_queries": 18,
+      "evidence_denominator": 32,
+      "independent_groups": 6,
+      "recall_complete": 0.53125,
+      "recall_overlap": 0.6875,
+      "recall_complete_macro": 0.5277777777777778,
+      "recall_complete_group_macro": 0.4791666666666667,
+      "all_evidence_complete": 0.4444444444444444,
+      "unanswerable_queries": 4,
+      "unanswerable_returned_any": 4
+    }
+  ],
+  "denominator_explanation": "Recall_complete 的分母是可回答题人工标注的支持证据区间总数，分子是前 k 个结果的原文行区间并集完整覆盖的支持区间数。Recall_overlap 仅要求同文档同页至少有一行重叠，不能代表已获得完整表头、单位与上下文。all_evidence_complete 的分母是可回答题数，分子是所有支持区间都完整覆盖的题数。没有正支持证据的不可回答题不计入 Recall 分母，另报返回结果数。macro 按题平均，group_macro 再按改写/事实组平均，减少同组题目数量影响。这些标注只列出支持标准答案的证据，不穷尽全部相关片段；不以未标注片段直接判错误，不报告不可靠的 Precision。检索范围遵守题目已有的 doc_ids；全部测试年报正常入索引，标准答案和支持证据标签只供此评估器读取。",
+  "actual_B_runs": {
+    "attempts": 12,
+    "statuses": {
+      "invalid_report": 4,
+      "completed": 8
+    },
+    "model_calls": 70,
+    "tool_calls": 95,
+    "successful_model_response_events": 67,
+    "real_model_execution_observed": true,
+    "completed_live_reports": 8,
+    "full_test_set_agent_accuracy": null,
+    "record": "artifacts/live_B_demos.json",
+    "export_sha256": "dd33d08f7a62d8f06958210d009d6d3be43c26b0d687fbd95defc45029682106",
+    "latest_cases": [
+      {
+        "task_id": "task_c5ec664a2dbd4109a75e2d92448400f1",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "case": "haier_2024_rd_fact"
+      },
+      {
+        "task_id": "task_fab42aacc5e44433be5480ee292bf8d0",
+        "status": "completed",
+        "model_calls": 8,
+        "tool_calls": 13,
+        "case": "midea_haier_2024_compare"
+      },
+      {
+        "task_id": "task_df537db4067d4c9d9993c21fb2f8fc83",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "case": "unprovided_future_period"
+      },
+      {
+        "task_id": "task_82efd65b50604c37a89fd02e2a721632",
+        "status": "completed",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "case": "historical_publication_cutoff"
+      }
+    ]
+  },
+  "limitations": [
+    "Source/answer labels still require independent human review.",
+    "BGE truncates some long input chunks; actual evidence reads preserve complete text.",
+    "Retrieval recall does not measure Agent reading/calculation accuracy.",
+    "Ad hoc model demonstrations do not establish independent test-set Agent accuracy.",
+    "No cross-session long-term memory or remote upload.",
+    "Report structure/citations can pass while semantic metric labels and accounting-scope explanations still require review; see docs/live-agent-review.md."
+  ],
+  "actual_runs_refreshed_at": "2026-10-05T04:24:54.420303+00:00"
+}

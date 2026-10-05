@@ -46,6 +46,12 @@ def test_failure_classification_rejects_contract_scores_and_preserves_runtime_fa
         "category"] == "not_live_agent"
     failure = {"run": {"mode": "live_agent", "status": "invalid_report"}, "events": []}
     assert classify_agent_failure({}, failure)["category"] == "runtime_invalid_report"
+    support = {"doc_id": "a", "pdf_page": 2, "line_start": 10, "line_end": 20}
+    failure["events"] = [{"name": "read_evidence", "result": {"ok": True, **support}}]
+    result = classify_agent_failure({"answerable": True, "supporting_evidence": [support]}, failure)
+    assert result["category"] == "runtime_invalid_report"
+    assert result["read_support_complete"] is True
+    assert result["retrieval_support_complete"] is False
 
 
 def test_failure_classification_distinguishes_retrieval_read_and_numeric_error(monkeypatch):

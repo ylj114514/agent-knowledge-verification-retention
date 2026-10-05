@@ -224,10 +224,7 @@ def classify_agent_failure(annotation, exported_run):
     events = exported_run["events"]
     if run["mode"] != "live_agent":
         return {"category": "not_live_agent", "answer_score": None}
-    if run["status"] != "completed":
-        return {"category": f"runtime_{run['status']}", "answer_score": None}
-    score = score_rag_prediction(annotation, exported_run)
-    supports = annotation.get("supporting_evidence", []) if annotation["answerable"] else []
+    supports = annotation.get("supporting_evidence", []) if annotation.get("answerable") else []
     searched, read = [], []
     for event in events:
         output = event.get("result") or {}
@@ -237,8 +234,12 @@ def classify_agent_failure(annotation, exported_run):
             read.append(output)
     retrieval_complete = all(span_coverage(s, searched)["complete"] for s in supports) if supports else None
     read_complete = all(span_coverage(s, read)["complete"] for s in supports) if supports else None
+    if run["status"] != "completed":
+        return {"category": f"runtime_{run['status']}", "answer_score": None,
+                "retrieval_support_complete": retrieval_complete, "read_support_complete": read_complete}
+    score = score_rag_prediction(annotation, exported_run)
     if score.get("automated_checks_pass"):
-        category = "correct"
+        category = "automated_checks_pass"
     elif supports and read_complete:
         category = "read_but_answer_or_calculation_incorrect"
     elif supports and retrieval_complete:

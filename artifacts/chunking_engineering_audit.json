@@ -1,0 +1,38 @@
+{
+  "purpose": "Unlabelled engineering token audit before dev selection; no split labels or questions read",
+  "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "max_tokens": 512,
+  "catalog_sha256": "7518f9bb6fdcaa9013bee6568074d53de75c84a436979b3a9d8ea785dd738bff",
+  "observations": [
+    {
+      "target_chars": 900,
+      "overlap": "fixed20",
+      "chunks": 2827,
+      "over512tokens": 2144,
+      "actual_full_bge_encoding_completed": true
+    },
+    {
+      "target_chars": 400,
+      "overlap": "fixed20",
+      "chunks": 12285,
+      "over512tokens": 1294,
+      "tokenizer_only": true
+    },
+    {
+      "target_chars": 480,
+      "overlap": "fixed20",
+      "chunks": 8959,
+      "over512tokens": 1785,
+      "tokenizer_only": true
+    },
+    {
+      "target_chars": 400,
+      "overlap": "min(20,max(1,floor(window_lines/3)))",
+      "chunks": 5086,
+      "over512tokens": 1015,
+      "tokenizer_only": true
+    }
+  ],
+  "fixed_engineering_rule": "target400 to limit truncation within512 tokens; retain short tables even when embedding must truncate; bound overlap to avoid one-line sliding duplicates; no evaluation performance used",
+  "created_at": "2026-10-05T03:55:20.075300+00:00"
+}
