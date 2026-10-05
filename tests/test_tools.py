@@ -4,7 +4,8 @@ import pytest
 
 from enterprise_agent.audit import AuditStore
 from enterprise_agent.tools import ToolService, convert_amount, deterministic_calculate
-from test_catalog import corpus  # noqa: F401
+
+pytest_plugins = ["test_catalog"]
 
 
 def test_amounts_and_financial_formulas():
@@ -12,6 +13,17 @@ def test_amounts_and_financial_formulas():
     assert deterministic_calculate("percentage", ["120", "1000"], "万元")["result"] == "12"
     assert deterministic_calculate("growth_rate", ["110", "100"])["result"] == "10"
     assert Decimal(deterministic_calculate("divide", ["1", "3"])["result"]) > Decimal("0.333")
+
+
+def test_requested_rounding_is_deterministic_and_traceable():
+    result = deterministic_calculate("percentage", ["14583311", "372037280"], "千元", 2)
+    assert result["result"] == "3.92"
+    assert result["unrounded_result"].startswith("3.919852")
+    assert result["decimal_places"] == 2
+    assert deterministic_calculate("divide", ["1.005", "1"], "数值", 2)["result"] == "1.01"
+    for value in [True, -1, 100000, "2"]:
+        with pytest.raises(ValueError):
+            deterministic_calculate("divide", ["1", "3"], decimal_places=value)
 
 
 @pytest.mark.parametrize("value", ["NaN", "Infinity", "1e999999", "1e-999999", "__import__('os')", "1,000", True])

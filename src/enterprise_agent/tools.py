@@ -1,6 +1,6 @@
 """Bounded document and Decimal tools; no arbitrary expression execution."""
 
-from decimal import Decimal, DecimalException, localcontext
+from decimal import Decimal, DecimalException, ROUND_HALF_UP, localcontext
 from uuid import uuid4
 
 AMOUNT_UNITS = {"元": Decimal(1), "千元": Decimal(1000), "万元": Decimal(10000),
@@ -40,9 +40,11 @@ def convert_amount(value, from_unit, to_unit):
         return numeric_string(number(value) * AMOUNT_UNITS[from_unit] / AMOUNT_UNITS[to_unit])
 
 
-def deterministic_calculate(operation, operands, unit="数值"):
+def deterministic_calculate(operation, operands, unit="数值", decimal_places=None):
     if operation not in ALLOWED_OPERATIONS:
         raise ValueError("Unsupported operation")
+    if decimal_places is not None and (type(decimal_places) is not int or not 0 <= decimal_places <= 10):
+        raise ValueError("decimal_places must be an integer 0..10, or omitted")
     if unit not in set(AMOUNT_UNITS) | {"数值", "%"}:
         raise ValueError("Unsupported input unit")
     if not isinstance(operands, list) or not 2 <= len(operands) <= 10:
@@ -51,7 +53,7 @@ def deterministic_calculate(operation, operands, unit="数值"):
         raise ValueError("This operation requires exactly two operands")
     values = [number(value) for value in operands]
     with localcontext() as context:
-        context.prec = 40
+        context.prec = 80
         if operation == "add":
             result = sum(values, Decimal(0))
         elif operation == "multiply":
@@ -71,7 +73,11 @@ def deterministic_calculate(operation, operands, unit="数值"):
                 if values[1] < 0:
                     raise ValueError("Financial growth rate needs a positive previous value")
                 result = (values[0] - values[1]) / values[1] * 100
-        return {"result": numeric_string(result),
+        original = numeric_string(result)
+        if decimal_places is not None:
+            result = result.quantize(Decimal(1).scaleb(-decimal_places), rounding=ROUND_HALF_UP)
+        return {"result": numeric_string(result), "unrounded_result": original,
+                "decimal_places": decimal_places, "rounding": "ROUND_HALF_UP",
                 "unit": "%" if operation in {"percentage", "growth_rate"} else unit,
                 "input_unit": unit}
 
@@ -124,12 +130,13 @@ class ToolService:
                           "evidence_ids": evidence_ids, "calculation_id": "calc_" + uuid4().hex}
                 self.calculations[result["calculation_id"]] = result
             elif name == "calculate":
-                if set(args) - {"operation", "operands", "unit", "evidence_ids"}:
+                if set(args) - {"operation", "operands", "unit", "evidence_ids", "decimal_places"}:
                     raise ValueError("Unexpected calculation argument")
                 evidence_ids = args.get("evidence_ids", [])
                 self._check_evidence(evidence_ids)
                 result = {"ok": True, **deterministic_calculate(
-                    args["operation"], args["operands"], args.get("unit", "数值")),
+                    args["operation"], args["operands"], args.get("unit", "数值"),
+                    args.get("decimal_places")),
                     "operation": args["operation"], "operands": [str(v) for v in args["operands"]],
                     "evidence_ids": evidence_ids, "calculation_id": "calc_" + uuid4().hex}
                 self.calculations[result["calculation_id"]] = result
@@ -179,13 +186,16 @@ class ToolService:
 
         @tool
         def calculate(operation: str, operands: list[str], unit: str = "数值",
-                      evidence_ids: list[str] | None = None) -> dict:
+                      evidence_ids: list[str] | None = None,
+                      decimal_places: int | None = None) -> dict:
             """确定性运算add/subtract/multiply/divide/percentage/growth_rate。
 
             operands先统一unit，无隐式换算。percentage=[分子,分母]*100；
-            growth_rate=[本期,上期]计算(本期-上期)/上期*100。返回calculation_id。
+            growth_rate=[本期,上期]计算(本期-上期)/上期*100。decimal_places可限定0..10位半入舍入。
+            返回calculation_id，并保留unrounded_result。题目要求两位时传decimal_places=2。
             """
             return self.dispatch("calculate", {"operation": operation, "operands": operands,
-                                               "unit": unit, "evidence_ids": evidence_ids or []})
+                                               "unit": unit, "evidence_ids": evidence_ids or [],
+                                               "decimal_places": decimal_places})
 
         return [list_documents, find_document_pages, read_document_fragment, convert_unit, calculate]

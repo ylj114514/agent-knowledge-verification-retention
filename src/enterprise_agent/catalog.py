@@ -7,6 +7,7 @@ PUBLIC_FIELDS = {
     "doc_id", "company", "company_code", "report_period", "publication_date", "title", "url",
     "sha256", "is_synthetic", "parse_status", "page_count", "source_kind", "publication_date_note",
     "printed_page_mapping_status", "navigation", "supersedes", "effective_date", "report_scope",
+    "publication_date_status", "publication_date_basis", "reuse_notice", "date_discrepancy",
 }
 
 
