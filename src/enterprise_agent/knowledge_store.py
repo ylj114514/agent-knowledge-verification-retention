@@ -56,15 +56,18 @@ def _date(value):
 
 
 class KnowledgeStore:
-    def __init__(self, root, db_path=None, policy=None):
+    def __init__(self, root, db_path=None, policy=None, audit_db_path=None, origin_runtime_dir=None):
         self.root = Path(root).resolve()
         self.db_path = Path(db_path) if db_path else self.root / "runtime/knowledge.sqlite3"
+        self.audit_db_path = Path(audit_db_path) if audit_db_path else self.root / "runtime/audit.sqlite3"
         policy_path = self.root / "config/knowledge_policy.json"
         self.policy = deepcopy(policy if policy is not None else
                                json.loads(policy_path.read_text(encoding="utf-8")) if policy_path.exists() else DEFAULT_POLICY)
         if not isinstance(self.policy.get("actors"), dict) or not self.policy["actors"]:
             raise ValueError("Trusted knowledge policy must define local actors")
-        self.validator = KnowledgeValidator(self.root)
+        self.origin_runtime_dir = (Path(origin_runtime_dir).resolve() if origin_runtime_dir is not None
+                                   else self.root / "runtime")
+        self.validator = KnowledgeValidator(self.root, origin_runtime_dir=self.origin_runtime_dir)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         with self._db() as db:
             db.executescript("""
@@ -318,6 +321,19 @@ class KnowledgeStore:
                 reasons.append("source_integrity_or_version_invalid")
         return {"applicable": not reasons, "reasons": list(dict.fromkeys(reasons)), "context": context}
 
+    def eligibility(self, card, context, actor_id):
+        """One trusted eligibility rule shared by storage and Agent tools.
+
+        Reader ACLs are not the task's selected evidence scope. Illustrative
+        examples can be outside that scope, but remain subject to source ACLs,
+        integrity, time and reviewed applicability conditions.
+        """
+        self._require(actor_id, "reader")
+        if not self._can_read(card, actor_id):
+            return {"applicable": False, "reasons": ["reader_or_source_permission_denied"],
+                    "disclose_card": False}
+        return {**self._applicability(card, self._context(context)), "disclose_card": True}
+
     def search(self, query, context, actor_id, limit=5, kinds=None):
         self._require(actor_id, "reader")
         _text(query, "query", maximum=500)
@@ -329,7 +345,7 @@ class KnowledgeStore:
         for card in self.list_cards(actor_id, limit=200):
             if kinds is not None and card["kind"] not in kinds:
                 continue
-            applicable = self._applicability(card, context)
+            applicable = self.eligibility(card, context, actor_id)
             if not applicable["applicable"]:
                 excluded.append({"knowledge_id": card["knowledge_id"], "version": card["version"], "reasons": applicable["reasons"]})
                 continue
@@ -461,7 +477,7 @@ class KnowledgeStore:
         if any(type(identifier) is not int or identifier < 1 for identifier in event_ids):
             raise ValueError("Tool event IDs must be positive audit integers")
         observations = []
-        path = self.root / "runtime/audit.sqlite3"
+        path = self.audit_db_path
         if event_ids:
             if not path.exists():
                 raise ValueError("Actual task audit database missing")
@@ -501,7 +517,7 @@ class KnowledgeStore:
         return row
 
     def import_verification(self, record_id, actor_id, overrides=None):
-        record = read_saved_candidate(self.root, record_id)
+        record = read_saved_candidate(self.root, record_id, runtime_dir=self.origin_runtime_dir)
         if not record_id.startswith("verification_"):
             raise ValueError("Expected verification candidate")
         evidence = [{key: item[key] for key in ("evidence_id", "doc_id", "source_version") if key in item} for item in record.get("evidence", [])]
@@ -529,7 +545,7 @@ class KnowledgeStore:
         return self.submit_draft(payload, actor_id, origin={"kind": "verification_candidate", "record_id": record_id, "old_status": record.get("status"), "import_is_not_approval": True})
 
     def import_feedback(self, candidate_id, actor_id, overrides=None):
-        record = read_saved_candidate(self.root, candidate_id)
+        record = read_saved_candidate(self.root, candidate_id, runtime_dir=self.origin_runtime_dir)
         if not candidate_id.startswith("feedback_"):
             raise ValueError("Expected quality feedback candidate")
         evidence = []

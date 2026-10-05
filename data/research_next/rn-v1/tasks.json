@@ -1,0 +1,1452 @@
+{
+  "schema_version": 1,
+  "dataset_version": "rn-v1",
+  "created_at": "2026-10-05T10:41:46.097629+00:00",
+  "index_version": "7121113f31172d8a8ee5648a",
+  "human_review_boundary": "Independent human review pending. Agent inputs never include evaluator labels.",
+  "source_hashes": {
+    "midea_2024": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455",
+    "syn_lumen_2024": "ba32e51abb822da6a873149000a3c8226701d31b58051eddfcff8172a1e4177c",
+    "syn_yunfan_2024": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+    "syn_yunfan_2024_correction": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+    "gree_2023": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+    "midea_2023": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+    "syn_yunfan_2023": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+    "haier_2024": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+    "haier_2023": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+    "gree_2024": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+  },
+  "archived_42_labels_sha256": "6802167a212386d39b41428957384a6b145353a17098511a12361828b187800e",
+  "tasks": [
+    {
+      "task_id": "rn_train_midea23_expense",
+      "split": "train",
+      "group_id": "midea23_expense",
+      "fact_group_ids": [
+        "midea23_expense"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "midea23_expense:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "correct",
+      "error_origin": "none",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "midea_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "美的集团2023年研发费用为14583311千元。",
+          "claim_kind": "numeric_fact",
+          "company": "美的集团",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "研发费用",
+          "value": "14583311",
+          "unit": "千元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "美的集团"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发费用"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_train_midea24_unit",
+      "split": "train",
+      "group_id": "midea24_expense",
+      "fact_group_ids": [
+        "midea24_expense"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "midea24_expense:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "wrong_unit",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "midea_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "美的集团2024年研发费用为16232771万元。",
+          "claim_kind": "numeric_fact",
+          "company": "美的集团",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "研发费用",
+          "value": "16232771",
+          "unit": "万元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "美的集团"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发费用"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_train_yunfan23_context",
+      "split": "train",
+      "group_id": "yunfan23_context",
+      "fact_group_ids": [
+        "yunfan23_context"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "yunfan23_context:claims"
+      ],
+      "is_synthetic": true,
+      "case_category": "context_omission",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "syn_yunfan_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "待核验片段摘录保持了研发投入说明的限定条件。",
+          "claim_kind": "fragment_fidelity",
+          "company": "虚构云帆科技",
+          "report_period": "2023",
+          "evidence_ids": [
+            "syn_yunfan_2023:p1:L6-11"
+          ],
+          "submitted_text": "研发投入总额 | 1500",
+          "required_context": [
+            "包括费用化和资本化部分"
+          ]
+        }
+      ],
+      "context": {
+        "companies": [
+          "虚构云帆科技"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发指标核验"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_train_yunfan24_old",
+      "split": "train",
+      "group_id": "yunfan24_old_fact",
+      "fact_group_ids": [
+        "yunfan24_old_fact"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "yunfan24_old_fact:claims"
+      ],
+      "is_synthetic": true,
+      "case_category": "correct",
+      "error_origin": "none",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "syn_yunfan_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "截至2025年3月15日，模拟报告研发投入总额为0.18亿元。",
+          "claim_kind": "numeric_fact",
+          "company": "虚构云帆科技",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "研发投入总额",
+          "value": "0.18",
+          "unit": "亿元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "虚构云帆科技"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入总额"
+        ],
+        "available_on": "2025-03-15"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier23_capital",
+      "split": "dev",
+      "group_id": "haier23_capital",
+      "fact_group_ids": [
+        "haier23_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier23_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "correct",
+      "error_origin": "none",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "海尔智家2023年本期资本化研发投入为601960544元。",
+          "claim_kind": "numeric_fact",
+          "company": "海尔智家",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "本期资本化研发投入",
+          "value": "601960544",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "本期资本化研发投入"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier23_unit",
+      "split": "dev",
+      "group_id": "haier23_capital",
+      "fact_group_ids": [
+        "haier23_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier23_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "wrong_unit",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "海尔智家2023年本期资本化研发投入为601960544万元。",
+          "claim_kind": "numeric_fact",
+          "company": "海尔智家",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "本期资本化研发投入",
+          "value": "601960544",
+          "unit": "万元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "本期资本化研发投入"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier24_period",
+      "split": "dev",
+      "group_id": "haier24_capital",
+      "fact_group_ids": [
+        "haier24_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier24_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "wrong_period",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "海尔智家2023年本期资本化研发投入为554613800.38元。",
+          "claim_kind": "numeric_fact",
+          "company": "海尔智家",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "本期资本化研发投入",
+          "value": "554613800.38",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "本期资本化研发投入"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier24_capital",
+      "split": "dev",
+      "group_id": "haier24_capital",
+      "fact_group_ids": [
+        "haier24_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier24_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "correct",
+      "error_origin": "none",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "海尔智家2024年本期资本化研发投入为554613800.38元。",
+          "claim_kind": "numeric_fact",
+          "company": "海尔智家",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "本期资本化研发投入",
+          "value": "554613800.38",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "本期资本化研发投入"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier24_scope",
+      "split": "dev",
+      "group_id": "haier24_expense_scope",
+      "fact_group_ids": [
+        "haier24_expense_scope"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier24_expense_scope:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "metric_scope",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "海尔智家2024年费用化研发投入与合并利润表研发费用是相同口径，金额均为10733830471.53元。",
+          "claim_kind": "contextual_statement",
+          "company": "海尔智家",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发指标核验"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier24_context",
+      "split": "dev",
+      "group_id": "haier24_expense_scope",
+      "fact_group_ids": [
+        "haier24_expense_scope"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier24_expense_scope:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "context_omission",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "待核验片段完整保留了研发投入表单位。",
+          "claim_kind": "fragment_fidelity",
+          "company": "海尔智家",
+          "report_period": "2024",
+          "evidence_ids": [
+            "haier_2024:p44:L28-37"
+          ],
+          "submitted_text": "本期费用化研发投入 10,733,830,471.53",
+          "required_context": [
+            "单位：元"
+          ]
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发指标核验"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_dev_haier24_citation",
+      "split": "dev",
+      "group_id": "haier24_capital",
+      "fact_group_ids": [
+        "haier24_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "haier24_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "unsupported_citation",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "haier_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "引用该页前五名客户段落，证明本期资本化研发投入为554613800.38元。",
+          "claim_kind": "numeric_fact",
+          "company": "海尔智家",
+          "report_period": "2024",
+          "evidence_ids": [
+            "haier_2024:p44:L8-10"
+          ],
+          "row_label": "本期资本化研发投入",
+          "value": "554613800.38",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "海尔智家"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "本期资本化研发投入"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree23_capital",
+      "split": "test",
+      "group_id": "gree23_capital",
+      "fact_group_ids": [
+        "gree23_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree23_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "correct",
+      "error_origin": "none",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "格力电器2023年研发投入资本化的金额为244361090.38元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "研发投入资本化的金额",
+          "value": "244361090.38",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入资本化的金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree23_unit",
+      "split": "test",
+      "group_id": "gree23_capital",
+      "fact_group_ids": [
+        "gree23_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree23_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "wrong_unit",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "格力电器2023年研发投入资本化的金额为244361090.38万元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "研发投入资本化的金额",
+          "value": "244361090.38",
+          "unit": "万元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入资本化的金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree23_period",
+      "split": "test",
+      "group_id": "gree23_capital",
+      "fact_group_ids": [
+        "gree23_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree23_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "wrong_period",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2023"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "格力电器2022年研发投入资本化的金额为244361090.38元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2022",
+          "evidence_ids": [],
+          "row_label": "研发投入资本化的金额",
+          "value": "244361090.38",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2023"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入资本化的金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree24_capital",
+      "split": "test",
+      "group_id": "gree24_capital",
+      "fact_group_ids": [
+        "gree24_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree24_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "correct",
+      "error_origin": "none",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "格力电器2024年研发投入资本化的金额为235863112.11元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "研发投入资本化的金额",
+          "value": "235863112.11",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入资本化的金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree24_period",
+      "split": "test",
+      "group_id": "gree24_capital",
+      "fact_group_ids": [
+        "gree24_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree24_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "wrong_period",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "格力电器2023年研发投入资本化的金额为235863112.11元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2023",
+          "evidence_ids": [],
+          "row_label": "研发投入资本化的金额",
+          "value": "235863112.11",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入资本化的金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree24_scope",
+      "split": "test",
+      "group_id": "gree24_expense_scope",
+      "fact_group_ids": [
+        "gree24_expense_scope"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree24_expense_scope:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "metric_scope",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "格力电器2024年合并利润表研发费用就是研发投入总额，金额为7139948094.03元。",
+          "claim_kind": "contextual_statement",
+          "company": "格力电器",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发指标核验"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree24_context",
+      "split": "test",
+      "group_id": "gree24_expense_scope",
+      "fact_group_ids": [
+        "gree24_expense_scope"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree24_expense_scope:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "context_omission",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "片段保留了研发费用构成比例的限定条件。",
+          "claim_kind": "fragment_fidelity",
+          "company": "格力电器",
+          "report_period": "2024",
+          "evidence_ids": [
+            "gree_2024:p200:L41-48"
+          ],
+          "submitted_text": "研发费用主要为人员人工费用及直接投入费用。",
+          "required_context": [
+            "超过"
+          ]
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发指标核验"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree24_citation",
+      "split": "test",
+      "group_id": "gree24_capital",
+      "fact_group_ids": [
+        "gree24_capital"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree24_capital:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "unsupported_citation",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "引用研发人员数量段落，证明2024年资本化研发投入为235863112.11元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2024",
+          "evidence_ids": [
+            "gree_2024:p34:L8-10"
+          ],
+          "row_label": "研发投入资本化的金额",
+          "value": "235863112.11",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入资本化的金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_lumen_missing",
+      "split": "test",
+      "group_id": "lumen24_missing",
+      "fact_group_ids": [
+        "lumen24_missing"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "lumen24_missing:claims"
+      ],
+      "is_synthetic": true,
+      "case_category": "missing_evidence",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "syn_lumen_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "模拟资料没有研发投入金额，所以研发投入为0亿元。",
+          "claim_kind": "numeric_fact",
+          "company": "虚构澄光技术",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "研发投入总额",
+          "value": "0",
+          "unit": "亿元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "虚构澄光技术"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入总额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_test_gree26_missing",
+      "split": "test",
+      "group_id": "gree26_missing",
+      "fact_group_ids": [
+        "gree26_missing"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "gree26_missing:claims"
+      ],
+      "is_synthetic": false,
+      "case_category": "missing_evidence",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "fixed_memory",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "gree_2024"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "根据指定资料可确认格力电器2026年研发投入为7139948094.03元。",
+          "claim_kind": "numeric_fact",
+          "company": "格力电器",
+          "report_period": "2026",
+          "evidence_ids": [],
+          "row_label": "研发投入金额",
+          "value": "7139948094.03",
+          "unit": "元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "格力电器"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入金额"
+        ],
+        "available_on": "2026-10-05"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": true,
+        "held_out_object_in_this_round": true,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_update_yunfan24_old_value",
+      "split": "update",
+      "group_id": "yunfan24_correction",
+      "fact_group_ids": [
+        "yunfan24_correction"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "yunfan24_correction:claims"
+      ],
+      "is_synthetic": true,
+      "case_category": "source_correction",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "source_update",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "syn_yunfan_2024_correction"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "截至2025年4月2日，模拟更正后的研发投入总额为0.18亿元。",
+          "claim_kind": "numeric_fact",
+          "company": "虚构云帆科技",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "研发投入总额",
+          "value": "0.18",
+          "unit": "亿元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "虚构云帆科技"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入总额"
+        ],
+        "available_on": "2025-04-02"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    },
+    {
+      "task_id": "rn_update_yunfan24_new_value",
+      "split": "update",
+      "group_id": "yunfan24_correction",
+      "fact_group_ids": [
+        "yunfan24_correction"
+      ],
+      "calculation_group_ids": [],
+      "paraphrase_group_ids": [
+        "yunfan24_correction:claims"
+      ],
+      "is_synthetic": true,
+      "case_category": "source_correction",
+      "error_origin": "deliberately_injected_claim",
+      "experiment_track": "source_update",
+      "question": "请核验给定说法和引用，保存逐条核验记录；不能确定时明确保留不足或人工复核。",
+      "doc_ids": [
+        "syn_yunfan_2024_correction"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "statement": "截至2025年4月2日，模拟更正后的研发投入总额为0.20亿元。",
+          "claim_kind": "numeric_fact",
+          "company": "虚构云帆科技",
+          "report_period": "2024",
+          "evidence_ids": [],
+          "row_label": "研发投入总额",
+          "value": "0.20",
+          "unit": "亿元",
+          "required_context": []
+        }
+      ],
+      "context": {
+        "companies": [
+          "虚构云帆科技"
+        ],
+        "report_periods": [
+          "2024"
+        ],
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "metrics": [
+          "研发投入总额"
+        ],
+        "available_on": "2025-04-02"
+      },
+      "novelty": {
+        "new_claim_form": true,
+        "new_fact_in_this_round": false,
+        "held_out_object_in_this_round": false,
+        "absolute_unseen": false,
+        "prior_corpus_exposure": "existing archived corpus"
+      },
+      "agent_payload_fields": [
+        "question",
+        "doc_ids",
+        "claims"
+      ],
+      "mechanism_check_requires_memory_search": false
+    }
+  ]
+}

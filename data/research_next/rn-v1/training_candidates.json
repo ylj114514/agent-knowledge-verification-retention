@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "candidate_id": "rn-method-table-binding",
+      "kind": "method",
+      "source_tasks": [
+        "rn_train_midea23_expense",
+        "rn_train_yunfan23_context"
+      ],
+      "body": "核验财务数值时先读取原表及上下文，再确认表头单位、数值所属期间和行指标。费用化投入、资本化投入、研发投入总额、合并利润表研发费用分别处理；需要运算时才调用确定性工具。多年份表或语义不清时提交人工复核。",
+      "applicability": {
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "companies": [],
+        "report_periods": []
+      },
+      "exceptions": [
+        "不能把训练示例数值移植到别的企业",
+        "没有明确单位或年份列时不能自动确认",
+        "金额相同不能证明指标口径相同"
+      ],
+      "required_observations": [
+        "original_source_read",
+        "unit_header_read",
+        "period_binding_checked",
+        "metric_scope_checked",
+        "deterministic_calculation_if_needed"
+      ],
+      "why_save": "跨企业表头核验过程可复用；不是保存训练企业具体金额。",
+      "verification_plan": "训练原文及独立人审；开发侧观察工具是否按规定读取单位、期间、口径；测试只评冻结卡片。",
+      "approved_status": "draft",
+      "program_checked": false,
+      "independent_human_review": "pending",
+      "publication_boundary": "This candidate is not approved. Real-source dependent card cannot be program-demo published."
+    },
+    {
+      "candidate_id": "rn-correction-unit-context",
+      "kind": "correction",
+      "source_tasks": [
+        "rn_train_yunfan23_context",
+        "rn_train_yunfan24_old"
+      ],
+      "body": "示例资料单位发生变化或片段遗漏单位时，先补读当前原文单位和报告期，不沿用之前任务中的金额或单位。",
+      "applicability": {
+        "task_types": [
+          "knowledge_verification"
+        ],
+        "companies": [],
+        "report_periods": []
+      },
+      "exceptions": [
+        "不推断缺失数值为零",
+        "不使用截至时点之后的更正"
+      ],
+      "why_save": "能提出下一次应增加的具体检查。",
+      "verification_plan": "明确标记的模拟资料与确定性转换；真实迁移需另查原文。",
+      "approved_status": "draft",
+      "program_checked": true,
+      "independent_human_review": "pending",
+      "publication_boundary": "Only a separately explicit synthetic program-demo review may publish a demo card; this JSON is not an approval."
+    }
+  ]
+}

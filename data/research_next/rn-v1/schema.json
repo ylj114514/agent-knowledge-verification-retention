@@ -1,0 +1,52 @@
+{
+  "public_task_fields": [
+    "task_id",
+    "split",
+    "group_id",
+    "fact_group_ids",
+    "calculation_group_ids",
+    "paraphrase_group_ids",
+    "is_synthetic",
+    "case_category",
+    "error_origin",
+    "experiment_track",
+    "question",
+    "doc_ids",
+    "claims",
+    "context",
+    "novelty",
+    "agent_payload_fields",
+    "mechanism_check_requires_memory_search"
+  ],
+  "evaluator_only_fields": [
+    "answerable",
+    "expected_dimensions",
+    "expected_status",
+    "required_actions",
+    "review_status",
+    "standard_answer",
+    "supporting_evidence",
+    "truth_assessment"
+  ],
+  "dimensions": [
+    "numeric_value",
+    "unit",
+    "report_period",
+    "metric_scope",
+    "citation_support",
+    "insufficiency"
+  ],
+  "categories": [
+    "context_omission",
+    "correct",
+    "metric_scope",
+    "missing_evidence",
+    "source_correction",
+    "unsupported_citation",
+    "wrong_period",
+    "wrong_unit"
+  ],
+  "claims_schema": "enterprise_agent.verification.VerificationClaim",
+  "gold_access": "Only evaluator loads labels.evaluation-only.json; tools load registered corpus only.",
+  "status_truth_distinction": "expected_status is the safe verification outcome under current bounded tooling; truth_assessment is a preliminary source-grounded interpretation. Multi-column and semantic facts remain pending independent human review."
+}

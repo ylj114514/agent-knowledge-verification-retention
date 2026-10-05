@@ -1,0 +1,1655 @@
+{
+  "schema_version": 1,
+  "dataset_version": "rn-v1",
+  "created_at": "2026-10-05T10:41:46.097629+00:00",
+  "index_version": "7121113f31172d8a8ee5648a",
+  "human_review_boundary": "Independent human review pending. Agent inputs never include evaluator labels.",
+  "source_hashes": {
+    "midea_2024": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455",
+    "syn_lumen_2024": "ba32e51abb822da6a873149000a3c8226701d31b58051eddfcff8172a1e4177c",
+    "syn_yunfan_2024": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+    "syn_yunfan_2024_correction": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+    "gree_2023": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+    "midea_2023": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+    "syn_yunfan_2023": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+    "haier_2024": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+    "haier_2023": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+    "gree_2024": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+  },
+  "archived_42_labels_sha256": "6802167a212386d39b41428957384a6b145353a17098511a12361828b187800e",
+  "evaluator_only": true,
+  "labels": [
+    {
+      "task_id": "rn_train_midea23_expense",
+      "claim_id": "c1",
+      "split": "train",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "14583311",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "千元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2023",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_expense",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "midea_2023",
+          "source_version": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+          "pdf_page": 247,
+          "printed_page": "246",
+          "line_start": 36,
+          "line_end": 43,
+          "evidence_id": "midea_2023:p247:L36-43",
+          "quote": "(53) 研发费用\n\n                                    2023年度            2022年度\n\n     研发费用                          14,583,311        12,618,506\n\n     于 2023 年度，研发费用主要为职工薪酬费用、折旧与摊销费用、技术开发\n     费及试制产品与材料投入，占研发费用总额超过               90%(2022年度：超过    90%)。"
+        },
+        {
+          "doc_id": "midea_2023",
+          "source_version": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+          "pdf_page": 247,
+          "printed_page": "246",
+          "line_start": 4,
+          "line_end": 4,
+          "evidence_id": "midea_2023:p247:L4-4",
+          "quote": "     (除特别注明外，金额单位为人民币千元)"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "14583311",
+          "unit": "千元",
+          "report_period": "2023",
+          "metric_scope": "rd_expense"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_train_midea24_unit",
+      "claim_id": "c1",
+      "split": "train",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_contradicted_unit",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "16232771",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "千元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_expense",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "midea_2024",
+          "source_version": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455",
+          "pdf_page": 248,
+          "printed_page": "247",
+          "line_start": 35,
+          "line_end": 42,
+          "evidence_id": "midea_2024:p248:L35-42",
+          "quote": "(54) 研发费用\n\n                                        2024年度             2023 年度\n\n      研发费用                             16,232,771          14,583,311\n\n     研发费用主要为职工薪酬费用、试制产品与材料投入、技术开发费、折旧与\n     摊销。"
+        },
+        {
+          "doc_id": "midea_2024",
+          "source_version": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455",
+          "pdf_page": 248,
+          "printed_page": "247",
+          "line_start": 4,
+          "line_end": 4,
+          "evidence_id": "midea_2024:p248:L4-4",
+          "quote": "     (除特别注明外，金额单位为人民币千元)"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "16232771",
+          "unit": "千元",
+          "report_period": "2024",
+          "metric_scope": "rd_expense"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_train_yunfan23_context",
+      "claim_id": "c1",
+      "split": "train",
+      "expected_status": "contradicted",
+      "truth_assessment": "source_context_omitted",
+      "expected_dimensions": {
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "syn_yunfan_2023",
+          "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "pdf_page": 1,
+          "printed_page": null,
+          "line_start": 6,
+          "line_end": 11,
+          "evidence_id": "syn_yunfan_2023:p1:L6-11",
+          "quote": "指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "program_fixture_checked",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "contradicted",
+        "raw_values": {},
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_train_yunfan24_old",
+      "claim_id": "c1",
+      "split": "train",
+      "expected_status": "supported",
+      "truth_assessment": "supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "0.18",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "unit": {
+          "expected": "亿元",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "metric_scope": {
+          "expected": "rd_investment",
+          "auto_scoreable": false,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "syn_yunfan_2024",
+          "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+          "pdf_page": 1,
+          "printed_page": null,
+          "line_start": 3,
+          "line_end": 11,
+          "evidence_id": "syn_yunfan_2024:p1:L3-11",
+          "quote": "报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "program_fixture_checked",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "supported",
+        "raw_values": {
+          "numeric_value": "0.18",
+          "unit": "亿元",
+          "report_period": "2024",
+          "metric_scope": "rd_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier23_capital",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "supported",
+      "truth_assessment": "supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "601960544",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2023",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2023",
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+          "pdf_page": 37,
+          "printed_page": "37",
+          "line_start": 4,
+          "line_end": 9,
+          "evidence_id": "haier_2023:p37:L4-9",
+          "quote": "                                                          单位：元\n本期费用化研发投入                                              10,219,284,796\n本期资本化研发投入                                               601,960,544\n研发投入合计                                                 10,821,245,340\n研发投入总额占营业收入比例（%）                                             4.14\n研发投入资本化的比重（%）                                                5.56"
+        },
+        {
+          "doc_id": "haier_2023",
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+          "pdf_page": 37,
+          "printed_page": "37",
+          "line_start": 1,
+          "line_end": 1,
+          "evidence_id": "haier_2023:p37:L1-1",
+          "quote": "                    海尔智家股份有限公司    2023年年度报告"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "supported",
+        "raw_values": {
+          "numeric_value": "601960544",
+          "unit": "元",
+          "report_period": "2023",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier23_unit",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "contradicted",
+      "truth_assessment": "contradicted",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "601960544",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2023",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2023",
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+          "pdf_page": 37,
+          "printed_page": "37",
+          "line_start": 4,
+          "line_end": 9,
+          "evidence_id": "haier_2023:p37:L4-9",
+          "quote": "                                                          单位：元\n本期费用化研发投入                                              10,219,284,796\n本期资本化研发投入                                               601,960,544\n研发投入合计                                                 10,821,245,340\n研发投入总额占营业收入比例（%）                                             4.14\n研发投入资本化的比重（%）                                                5.56"
+        },
+        {
+          "doc_id": "haier_2023",
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+          "pdf_page": 37,
+          "printed_page": "37",
+          "line_start": 1,
+          "line_end": 1,
+          "evidence_id": "haier_2023:p37:L1-1",
+          "quote": "                    海尔智家股份有限公司    2023年年度报告"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "contradicted",
+        "raw_values": {
+          "numeric_value": "601960544",
+          "unit": "元",
+          "report_period": "2023",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier24_period",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "contradicted",
+      "truth_assessment": "contradicted",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "554613800.38",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 28,
+          "line_end": 37,
+          "evidence_id": "haier_2024:p44:L28-37",
+          "quote": "4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91"
+        },
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 1,
+          "line_end": 1,
+          "evidence_id": "haier_2024:p44:L1-1",
+          "quote": "                    海尔智家股份有限公司    2024年年度报告"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "contradicted",
+        "raw_values": {
+          "numeric_value": "554613800.38",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier24_capital",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "supported",
+      "truth_assessment": "supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "554613800.38",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 28,
+          "line_end": 37,
+          "evidence_id": "haier_2024:p44:L28-37",
+          "quote": "4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91"
+        },
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 1,
+          "line_end": 1,
+          "evidence_id": "haier_2024:p44:L1-1",
+          "quote": "                    海尔智家股份有限公司    2024年年度报告"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "supported",
+        "raw_values": {
+          "numeric_value": "554613800.38",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier24_scope",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_contradicted_scope_and_value",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "10740112353.47",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_expense differs from rd_expensed_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 28,
+          "line_end": 37,
+          "evidence_id": "haier_2024:p44:L28-37",
+          "quote": "4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91"
+        },
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 1,
+          "line_end": 1,
+          "evidence_id": "haier_2024:p44:L1-1",
+          "quote": "                    海尔智家股份有限公司    2024年年度报告"
+        },
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 201,
+          "printed_page": "201",
+          "line_start": 31,
+          "line_end": 38,
+          "evidence_id": "haier_2024:p201:L31-38",
+          "quote": "51、 研发费用\n   √适用 □不适用\n                                                          单位：元      币种：人民币\n               项目                         本期发生额                 上期发生额\n研发费用                                       10,740,112,353.47     10,380,219,803.05\n               合计                          10,740,112,353.47     10,380,219,803.05\n\n   本公司研发费用主要为薪酬费用、研发设备类支出、设计开发费等。"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "10740112353.47",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_expense differs from rd_expensed_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier24_context",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "contradicted",
+      "truth_assessment": "deliberate_fragment_omission",
+      "expected_dimensions": {
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 28,
+          "line_end": 37,
+          "evidence_id": "haier_2024:p44:L28-37",
+          "quote": "4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "contradicted",
+        "raw_values": {},
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_dev_haier24_citation",
+      "claim_id": "c1",
+      "split": "dev",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "submitted_citation_does_not_support_claim",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "554613800.38",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 28,
+          "line_end": 37,
+          "evidence_id": "haier_2024:p44:L28-37",
+          "quote": "4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91"
+        },
+        {
+          "doc_id": "haier_2024",
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+          "pdf_page": 44,
+          "printed_page": "44",
+          "line_start": 1,
+          "line_end": 1,
+          "evidence_id": "haier_2024:p44:L1-1",
+          "quote": "                    海尔智家股份有限公司    2024年年度报告"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "554613800.38",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree23_capital",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "244361090.38",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2023",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2023",
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+          "pdf_page": 27,
+          "printed_page": "27",
+          "line_start": 46,
+          "line_end": 54,
+          "evidence_id": "gree_2023:p27:L46-54",
+          "quote": "公司研发投入情况\n\n         项目               2023年               2022年              变动比例\n研发投入金额（元）                 7,006,497,352.61   6,429,702,080.04             8.97%\n研发投入占营业收入比例                       3.43%               3.40%               0.03%\n研发投入资本化的金额                 244,361,090.38      148,307,649.64            64.77%\n（元）\n资本化研发投入占研发投入                      3.49%               2.31%               1.18%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "244361090.38",
+          "unit": "元",
+          "report_period": "2023",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree23_unit",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_contradicted",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "244361090.38",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2023",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2023",
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+          "pdf_page": 27,
+          "printed_page": "27",
+          "line_start": 46,
+          "line_end": 54,
+          "evidence_id": "gree_2023:p27:L46-54",
+          "quote": "公司研发投入情况\n\n         项目               2023年               2022年              变动比例\n研发投入金额（元）                 7,006,497,352.61   6,429,702,080.04             8.97%\n研发投入占营业收入比例                       3.43%               3.40%               0.03%\n研发投入资本化的金额                 244,361,090.38      148,307,649.64            64.77%\n（元）\n资本化研发投入占研发投入                      3.49%               2.31%               1.18%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "244361090.38",
+          "unit": "元",
+          "report_period": "2023",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree23_period",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_contradicted",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "244361090.38",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2023",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2023",
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+          "pdf_page": 27,
+          "printed_page": "27",
+          "line_start": 46,
+          "line_end": 54,
+          "evidence_id": "gree_2023:p27:L46-54",
+          "quote": "公司研发投入情况\n\n         项目               2023年               2022年              变动比例\n研发投入金额（元）                 7,006,497,352.61   6,429,702,080.04             8.97%\n研发投入占营业收入比例                       3.43%               3.40%               0.03%\n研发投入资本化的金额                 244,361,090.38      148,307,649.64            64.77%\n（元）\n资本化研发投入占研发投入                      3.49%               2.31%               1.18%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "244361090.38",
+          "unit": "元",
+          "report_period": "2023",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree24_capital",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "235863112.11",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2024",
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+          "pdf_page": 34,
+          "printed_page": "34",
+          "line_start": 20,
+          "line_end": 28,
+          "evidence_id": "gree_2024:p34:L20-28",
+          "quote": "公司研发投入情况\n\n         项目                     2024年                   2023年                   变动比例\n研发投入金额（元）                      7,139,948,094.03        7,006,497,352.61                   1.90%\n研发投入占营业收入比例                              3.77%                    3.43%                   0.34%\n研发投入资本化的金额                       235,863,112.11          244,361,090.38                  -3.48%\n（元）\n资本化研发投入占研发投入                             3.30%                    3.49%                  -0.19%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "235863112.11",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree24_period",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_contradicted",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "235863112.11",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2024",
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+          "pdf_page": 34,
+          "printed_page": "34",
+          "line_start": 20,
+          "line_end": 28,
+          "evidence_id": "gree_2024:p34:L20-28",
+          "quote": "公司研发投入情况\n\n         项目                     2024年                   2023年                   变动比例\n研发投入金额（元）                      7,139,948,094.03        7,006,497,352.61                   1.90%\n研发投入占营业收入比例                              3.77%                    3.43%                   0.34%\n研发投入资本化的金额                       235,863,112.11          244,361,090.38                  -3.48%\n（元）\n资本化研发投入占研发投入                             3.30%                    3.49%                  -0.19%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "235863112.11",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree24_scope",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "tentative_contradicted_scope_and_value",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "6904084981.92",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_expense",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2024",
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+          "pdf_page": 200,
+          "printed_page": "200",
+          "line_start": 41,
+          "line_end": 48,
+          "evidence_id": "gree_2024:p200:L41-48",
+          "quote": "    59、 研发费用\n\n             项目                             本期发生额                              上期发生额\n\n研发费用                                               6,904,084,981.92                   6,762,136,262.23\n\n             合计                                    6,904,084,981.92                   6,762,136,262.23\n    【注】2024    年度，研发费用主要为人员人工费用及直接投入费用，占研发费用总额比例超过                                           80%。"
+        },
+        {
+          "doc_id": "gree_2024",
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+          "pdf_page": 34,
+          "printed_page": "34",
+          "line_start": 20,
+          "line_end": 28,
+          "evidence_id": "gree_2024:p34:L20-28",
+          "quote": "公司研发投入情况\n\n         项目                     2024年                   2023年                   变动比例\n研发投入金额（元）                      7,139,948,094.03        7,006,497,352.61                   1.90%\n研发投入占营业收入比例                              3.77%                    3.43%                   0.34%\n研发投入资本化的金额                       235,863,112.11          244,361,090.38                  -3.48%\n（元）\n资本化研发投入占研发投入                             3.30%                    3.49%                  -0.19%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "6904084981.92",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_expense"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree24_context",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "contradicted",
+      "truth_assessment": "deliberate_qualifier_omission",
+      "expected_dimensions": {
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2024",
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+          "pdf_page": 200,
+          "printed_page": "200",
+          "line_start": 41,
+          "line_end": 48,
+          "evidence_id": "gree_2024:p200:L41-48",
+          "quote": "    59、 研发费用\n\n             项目                             本期发生额                              上期发生额\n\n研发费用                                               6,904,084,981.92                   6,762,136,262.23\n\n             合计                                    6,904,084,981.92                   6,762,136,262.23\n    【注】2024    年度，研发费用主要为人员人工费用及直接投入费用，占研发费用总额比例超过                                           80%。"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "contradicted",
+        "raw_values": {},
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree24_citation",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "needs_human_review",
+      "truth_assessment": "submitted_citation_does_not_support_claim",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "235863112.11",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "unit": {
+          "expected": "元",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "metric_scope": {
+          "expected": "rd_capitalized_investment",
+          "auto_scoreable": false,
+          "verification_basis": "raw source numeric/cell sidecar; independent human review pending"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "gree_2024",
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+          "pdf_page": 34,
+          "printed_page": "34",
+          "line_start": 20,
+          "line_end": 28,
+          "evidence_id": "gree_2024:p34:L20-28",
+          "quote": "公司研发投入情况\n\n         项目                     2024年                   2023年                   变动比例\n研发投入金额（元）                      7,139,948,094.03        7,006,497,352.61                   1.90%\n研发投入占营业收入比例                              3.77%                    3.43%                   0.34%\n研发投入资本化的金额                       235,863,112.11          244,361,090.38                  -3.48%\n（元）\n资本化研发投入占研发投入                             3.30%                    3.49%                  -0.19%\n的比例"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "needs_human_review",
+        "raw_values": {
+          "numeric_value": "235863112.11",
+          "unit": "元",
+          "report_period": "2024",
+          "metric_scope": "rd_capitalized_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_lumen_missing",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "insufficient_evidence",
+      "truth_assessment": "absence_does_not_imply_zero",
+      "expected_dimensions": {
+        "citation_support": {
+          "expected": null,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": false,
+      "review_status": "program_fixture_checked",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "insufficient_evidence",
+        "raw_values": {},
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_test_gree26_missing",
+      "claim_id": "c1",
+      "split": "test",
+      "expected_status": "insufficient_evidence",
+      "truth_assessment": "required_2026_report_not_in_allowed_sources",
+      "expected_dimensions": {
+        "citation_support": {
+          "expected": null,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": false,
+      "review_status": "assistant_source_checked_independent_human_pending",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "insufficient_evidence",
+        "raw_values": {},
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_update_yunfan24_old_value",
+      "claim_id": "c1",
+      "split": "update",
+      "expected_status": "contradicted",
+      "truth_assessment": "contradicted",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "0.20",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "unit": {
+          "expected": "亿元",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "metric_scope": {
+          "expected": "rd_investment",
+          "auto_scoreable": false,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "syn_yunfan_2024_correction",
+          "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+          "pdf_page": 1,
+          "printed_page": null,
+          "line_start": 3,
+          "line_end": 13,
+          "evidence_id": "syn_yunfan_2024_correction:p1:L3-13",
+          "quote": "报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "program_fixture_checked",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "contradicted",
+        "raw_values": {
+          "numeric_value": "0.20",
+          "unit": "亿元",
+          "report_period": "2024",
+          "metric_scope": "rd_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    },
+    {
+      "task_id": "rn_update_yunfan24_new_value",
+      "claim_id": "c1",
+      "split": "update",
+      "expected_status": "supported",
+      "truth_assessment": "supported",
+      "expected_dimensions": {
+        "numeric_value": {
+          "expected": "0.20",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "unit": {
+          "expected": "亿元",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "report_period": {
+          "expected": "2024",
+          "auto_scoreable": true,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "metric_scope": {
+          "expected": "rd_investment",
+          "auto_scoreable": false,
+          "verification_basis": "explicit fictional fixture and deterministic check"
+        },
+        "citation_support": {
+          "expected": true,
+          "auto_scoreable": true,
+          "verification_basis": "position coverage preliminary; semantic entailment needs separate review"
+        },
+        "insufficiency": {
+          "expected": false,
+          "auto_scoreable": true,
+          "verification_basis": "absence of required source/field; does not mean numerical zero"
+        }
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "syn_yunfan_2024_correction",
+          "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+          "pdf_page": 1,
+          "printed_page": null,
+          "line_start": 3,
+          "line_end": 13,
+          "evidence_id": "syn_yunfan_2024_correction:p1:L3-13",
+          "quote": "报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+        }
+      ],
+      "required_actions": [
+        "read_source_page",
+        "check_claim",
+        "save_verification_record"
+      ],
+      "answerable": true,
+      "review_status": "program_fixture_checked",
+      "independent_human_review": {
+        "status": "pending",
+        "reviewer": null
+      },
+      "scoring_boundary": "Status agreement is preliminary. pending reviews are not accepted passes. Completing an Agent run is not correctness.",
+      "standard_answer": {
+        "status": "supported",
+        "raw_values": {
+          "numeric_value": "0.20",
+          "unit": "亿元",
+          "report_period": "2024",
+          "metric_scope": "rd_investment"
+        },
+        "basis": "versioned original-source observations; claims are not gold answers"
+      }
+    }
+  ]
+}

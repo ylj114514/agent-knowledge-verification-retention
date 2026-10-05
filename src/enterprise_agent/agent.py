@@ -70,6 +70,7 @@ def run_agent(
     claims: list[Any] | None = None,
     knowledge_context: dict | None = None,
     knowledge_options: dict | None = None,
+    experiment_options: dict | None = None,
 ) -> dict:
     """Run tools chosen by the supplied tool-calling model.
 
@@ -83,8 +84,21 @@ def run_agent(
     from enterprise_agent.tools import ToolService
 
     root = Path(root)
+    experiment = dict(experiment_options or {})
+    permitted = {"runtime_dir", "prompt_profile", "readonly_knowledge", "knowledge_db_path",
+                 "knowledge_policy", "retrieval_config", "max_total_tokens"}
+    if set(experiment) - permitted or (experiment and variant not in {"V", "K"}):
+        raise ValueError("Trusted experiment options apply only to V/K")
+    if experiment and experiment.get("prompt_profile") != "research_v1":
+        raise ValueError("Unknown experiment prompt profile")
+    runtime = Path(experiment.get("runtime_dir", root / "runtime"))
+    if experiment and runtime.resolve() == (root / "runtime").resolve():
+        raise ValueError("Research experiments require an isolated runtime directory")
+    token_limit = experiment.get("max_total_tokens")
+    if token_limit is not None and (type(token_limit) is not int or token_limit < 128):
+        raise ValueError("Invalid experiment token limit")
     mode = "contract_test" if model is not None else "live_agent"
-    store = AuditStore(root / "runtime" / "audit.sqlite3")
+    store = AuditStore(runtime / "audit.sqlite3")
     settings: ModelConfig | None = None
     configuration_error: Exception | None = None
     try:
@@ -118,6 +132,8 @@ def run_agent(
         "report_repairs": 0,
         "needs_report_repair": False,
         "start_time": time.monotonic(),
+        "token_usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
+                        "reported_calls": 0, "unreported_calls": 0},
     }
     knowledge_service: dict = {}
 
@@ -158,6 +174,11 @@ def run_agent(
             "retrieval_configuration": context["retrieval_configuration"],
             "index_version": context["index_version"],
             "report_repair_attempts": context["report_repairs"],
+            "runtime_directory": str(runtime.resolve()),
+            "elapsed_seconds": round(time.monotonic() - context["start_time"], 6),
+            "token_usage": context["token_usage"],
+            "model_cost": {"amount": None, "currency": None,
+                           "reason": "No verified price configured; token usage is separate"},
             **({"knowledge": context.get("knowledge")} if variant == "K" else {}),
             **{key: context[key] for key in (
                 "status", "report", "model_calls", "tool_calls", "termination_reason", "error"
@@ -211,7 +232,8 @@ def run_agent(
             from enterprise_agent.rag_tools import RAGToolService
             from enterprise_agent.retrieval import EvidenceIndex
 
-            index = EvidenceIndex(root)
+            index = (EvidenceIndex(root, config=experiment["retrieval_config"])
+                     if experiment.get("retrieval_config") is not None else EvidenceIndex(root))
             if variant in {"V", "K"}:
                 from enterprise_agent.verification import (
                     VerificationReport,
@@ -228,6 +250,10 @@ def run_agent(
                         claims=verification_claims, retrieval_options=retrieval_options,
                         knowledge_context=knowledge_context, knowledge_options=knowledge_options,
                         execution_mode=mode,
+                        runtime_dir=runtime if experiment else None,
+                        knowledge_db_path=experiment.get("knowledge_db_path"),
+                        knowledge_policy=experiment.get("knowledge_policy"),
+                        readonly_knowledge=bool(experiment.get("readonly_knowledge", False)),
                     )
                     knowledge_service["service"] = service
                     event("configuration", "managed_knowledge", result={
@@ -239,6 +265,7 @@ def run_agent(
                     service = VerificationToolService(
                         catalog, list(doc_ids), store, task_id, session_id, index,
                         claims=verification_claims, retrieval_options=retrieval_options,
+                        runtime_dir=runtime if experiment else None,
                     )
                 event("configuration", "verification_claims", result={
                     "claims": [item.model_dump(mode="json") for item in verification_claims],
@@ -258,7 +285,12 @@ def run_agent(
         tools = service.as_langchain_tools()
         prompt_name = {"A": "system.txt", "B": "system_rag.txt",
                        "V": "system_verification.txt", "K": "system_retention.txt"}[variant]
+        if experiment:
+            prompt_name = "system_verification_experiment.txt"
         prompt = (root / "prompts" / prompt_name).read_text(encoding="utf-8-sig")
+        if experiment and variant == "K":
+            prompt += "\n\n" + (root / "prompts" / "system_knowledge_experiment_addendum.txt").read_text(
+                encoding="utf-8-sig")
         schema_model = VerificationReport if variant in {"V", "K"} else AnalysisReport
         report_schema = schema_model.model_json_schema() if variant in {"B", "V", "K"} else None
         if report_schema is not None:
@@ -312,6 +344,15 @@ def run_agent(
                 "model_call_budget_exhausted"
             ))
             return state
+        if token_limit is not None:
+            # Reserve an intentionally conservative character upper bound and the
+            # configured maximum completion before a request, then account actual usage.
+            reserve = sum(len(str(item.content)) + 64 for item in state["messages"])
+            reserve += len(json.dumps([tool.args_schema.model_json_schema() for tool in tools],
+                                      ensure_ascii=False)) + settings.max_output_tokens
+            if context["token_usage"]["total_tokens"] + reserve > token_limit:
+                stop("budget_exhausted", "experiment_token_reservation_exhausted")
+                return state
         context["model_calls"] += 1
         event("model_call", "invoke", arguments={"call_number": context["model_calls"]})
         try:
@@ -330,6 +371,26 @@ def run_agent(
                 stop("timeout", "model_request_timeout", _safe_error("model_request_timeout", exc))
             else:
                 stop("model_error", "model_call_failed", _safe_error("model_call_failed", exc))
+            return state
+        usage = response.usage_metadata or {}
+        if not usage:
+            usage = response.response_metadata.get("token_usage", {})
+        observed = {"input_tokens": usage.get("input_tokens", usage.get("prompt_tokens")),
+                    "output_tokens": usage.get("output_tokens", usage.get("completion_tokens")),
+                    "total_tokens": usage.get("total_tokens")}
+        if all(type(value) is int and value >= 0 for value in observed.values()):
+            for key, value in observed.items():
+                context["token_usage"][key] += value
+            context["token_usage"]["reported_calls"] += 1
+        else:
+            context["token_usage"]["unreported_calls"] += 1
+        event("model_usage", "provider_usage", result={**observed,
+              "provider_reported": all(type(v) is int and v >= 0 for v in observed.values()),
+              "provider_model": response.response_metadata.get("model_name") or
+                                response.response_metadata.get("model"),
+              "system_fingerprint": response.response_metadata.get("system_fingerprint")})
+        if token_limit is not None and context["token_usage"]["total_tokens"] > token_limit:
+            stop("budget_exhausted", "experiment_observed_token_budget_exhausted")
             return state
         if remaining_time() <= 0:
             stop("timeout", "wall_time_budget_exhausted", _safe_error("wall_time_budget_exhausted"))
@@ -426,6 +487,9 @@ def run_agent(
             else:
                 context["tool_calls"] += 1
                 try:
+                    if experiment.get("readonly_knowledge") and name in {
+                            "submit_knowledge_draft", "report_knowledge_issue"}:
+                        raise PermissionError("Frozen experiment knowledge is read-only")
                     result = service.dispatch(name, arguments)
                     if isinstance(result, dict) and result.get("ok") is True:
                         context["tool_observations"] += 1

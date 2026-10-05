@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 from datetime import date
+from pathlib import Path
 
 from enterprise_agent.knowledge_usage import classify_knowledge_use
 from enterprise_agent.verification_tools import VerificationToolService
@@ -19,7 +20,8 @@ _DRAFT_FIELDS = {"kind", "title", "body", "why_save", "conditions", "exceptions"
 class KnowledgeToolService(VerificationToolService):
     def __init__(self, catalog, allowed_doc_ids, store, task_id, session_id, index,
                  claims, retrieval_options=None, knowledge_context=None, knowledge_options=None,
-                 execution_mode="live_agent"):
+                 execution_mode="live_agent", *, runtime_dir=None, knowledge_db_path=None,
+                 knowledge_policy=None, readonly_knowledge=False):
         options = copy.deepcopy(knowledge_options or {})
         if not isinstance(options, dict) or set(options) - {"actor_id"}:
             raise ValueError("Knowledge options accept only a trusted configured actor_id")
@@ -39,7 +41,7 @@ class KnowledgeToolService(VerificationToolService):
         if dates:
             supplied["available_on"] = retrieval_options["available_on"] = min(dates)
         super().__init__(catalog, allowed_doc_ids, store, task_id, session_id, index,
-                         claims, retrieval_options)
+                         claims, retrieval_options, **({"runtime_dir": runtime_dir} if runtime_dir else {}))
         derived = {"companies": sorted({claim.company for claim in self.claims.values() if claim.company}),
                    "report_periods": sorted({claim.report_period for claim in self.claims.values()
                                              if claim.report_period}),
@@ -56,7 +58,14 @@ class KnowledgeToolService(VerificationToolService):
         self.actor_id = actor_id
         self.execution_mode = execution_mode
         from enterprise_agent.knowledge_store import KnowledgeStore
-        self.knowledge_store = KnowledgeStore(catalog.root)
+        if type(readonly_knowledge) is not bool:
+            raise ValueError("readonly_knowledge must be a trusted boolean")
+        if knowledge_db_path is None and runtime_dir is not None:
+            knowledge_db_path = Path(runtime_dir) / "knowledge.sqlite3"
+        self.knowledge_store = KnowledgeStore(catalog.root, db_path=knowledge_db_path,
+                                               policy=knowledge_policy, audit_db_path=store.db_path,
+                                               origin_runtime_dir=runtime_dir)
+        self.readonly_knowledge = readonly_knowledge
         self.knowledge_reads = []
         self.knowledge_observations = []
         self.knowledge_usage = []
@@ -73,12 +82,21 @@ class KnowledgeToolService(VerificationToolService):
             raise ValueError("Unknown or duplicate knowledge kind")
         result = self.knowledge_store.search(query, self.knowledge_context, self.actor_id,
                                               limit=limit, kinds=kinds)
-        if any(card.get("status") != "published" for card in result.get("results", [])):
-            raise ValueError("Knowledge search returned an unpublished version")
-        if any(dep.get("doc_id") not in self.allowed_doc_ids for card in result.get("results", [])
-               for dep in card.get("dependencies", [])):
-            raise ValueError("Knowledge dependencies exceed currently readable task documents")
-        return result
+        # Defense in depth, using the same task-scope/permission rule as storage.
+        # Exclude one ineligible card without discarding the other legal results.
+        safe, excluded = [], list(result.get("excluded", []))
+        hidden_count = 0
+        for card in result.get("results", []):
+            eligibility = self.knowledge_store.eligibility(card, self.knowledge_context, self.actor_id)
+            if eligibility["applicable"]:
+                safe.append({**card, "applicability": eligibility})
+            elif eligibility["disclose_card"]:
+                excluded.append({"knowledge_id": card["knowledge_id"], "version": card["version"],
+                                 "reasons": eligibility["reasons"]})
+            else:
+                hidden_count += 1
+        return {**result, "results": safe, "excluded": excluded,
+                "undisclosed_permission_exclusions": hidden_count}
 
     def _submit_draft(self, payload):
         if not isinstance(payload, dict) or set(payload) - _DRAFT_FIELDS:
@@ -138,6 +156,8 @@ class KnowledgeToolService(VerificationToolService):
             self.index.assert_current()
             if not isinstance(args, dict):
                 raise ValueError("Knowledge tool arguments must be an object")
+            if self.readonly_knowledge and name != "search_knowledge":
+                raise ValueError("Frozen research tasks cannot publish, submit or change knowledge")
             if name == "search_knowledge":
                 if set(args) - {"query", "limit", "kinds"} or "query" not in args:
                     raise ValueError("Search cannot accept actor, roles, context or statuses")
@@ -150,7 +170,7 @@ class KnowledgeToolService(VerificationToolService):
                 if set(args) != {"knowledge_id", "reason"}:
                     raise ValueError("Report accepts knowledge_id and candidate reason only")
                 result = self._report_issue(**args)
-        except (ValueError, TypeError, KeyError, OSError, RuntimeError) as exc:
+        except (ValueError, TypeError, KeyError, OSError, RuntimeError, PermissionError) as exc:
             result = {"ok": False, "error": {"code": "knowledge_input_or_permission_denied",
                                                "exception_type": type(exc).__name__}}
         event_id = self.store.record_event(self.task_id, self.session_id, "tool", name,
@@ -207,4 +227,6 @@ class KnowledgeToolService(VerificationToolService):
             """报告本任务已读取知识可能存在的问题，理由是待人工核查的候选反馈，不证明知识已错或已正式修订。"""
             return self.dispatch("report_knowledge_issue", {"knowledge_id": knowledge_id, "reason": reason})
 
-        return super().as_langchain_tools() + [search_knowledge, submit_knowledge_draft, report_knowledge_issue]
+        added = [search_knowledge] if self.readonly_knowledge else [
+            search_knowledge, submit_knowledge_draft, report_knowledge_issue]
+        return super().as_langchain_tools() + added

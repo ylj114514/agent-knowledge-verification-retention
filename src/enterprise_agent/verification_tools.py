@@ -6,6 +6,7 @@ import hashlib
 import io
 import re
 from decimal import DecimalException
+from pathlib import Path
 from uuid import uuid4
 
 from enterprise_agent.rag_tools import RAGToolService
@@ -36,13 +37,14 @@ def _line_content(value):
 
 class VerificationToolService(RAGToolService):
     def __init__(self, catalog, allowed_doc_ids, store, task_id, session_id, index,
-                 claims, retrieval_options=None):
+                 claims, retrieval_options=None, *, runtime_dir=None):
         super().__init__(catalog, allowed_doc_ids, store, task_id, session_id, index,
                          retrieval_options)
         self.claims = normalize_claims(claims)
         self.checks = {}
         self.saved_records = {}
-        self.verification_store = VerificationStore(catalog.root / "runtime" / "verification.sqlite3")
+        runtime = Path(runtime_dir) if runtime_dir is not None else catalog.root / "runtime"
+        self.verification_store = VerificationStore(runtime / "verification.sqlite3")
         self._source_pages = {}
 
     def _source_page(self, doc_id, pdf_page):

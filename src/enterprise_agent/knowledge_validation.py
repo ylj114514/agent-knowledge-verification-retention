@@ -25,12 +25,13 @@ def _line_content(value):
     return "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in value.splitlines()).strip()
 
 
-def read_saved_candidate(root, identifier):
+def read_saved_candidate(root, identifier, *, runtime_dir=None):
     root = Path(root)
+    runtime = Path(runtime_dir).resolve() if runtime_dir is not None else root / "runtime"
     if identifier.startswith("verification_"):
-        path, table, column = root / "runtime/verification.sqlite3", "verification_candidates", "record_id"
+        path, table, column = runtime / "verification.sqlite3", "verification_candidates", "record_id"
     elif identifier.startswith("feedback_"):
-        path, table, column = root / "runtime/quality_feedback.sqlite3", "quality_feedback_candidates", "candidate_id"
+        path, table, column = runtime / "quality_feedback.sqlite3", "quality_feedback_candidates", "candidate_id"
     else:
         raise ValueError("Unknown candidate ID prefix")
     if not path.exists():
@@ -45,8 +46,10 @@ def read_saved_candidate(root, identifier):
 
 
 class KnowledgeValidator:
-    def __init__(self, root):
+    def __init__(self, root, *, origin_runtime_dir=None):
         self.root = Path(root).resolve()
+        self.origin_runtime_dir = (Path(origin_runtime_dir).resolve() if origin_runtime_dir is not None
+                                   else self.root / "runtime")
         self.catalog = DataCatalog(root)
         self._chunks = None
 
@@ -212,11 +215,11 @@ class KnowledgeValidator:
                     raise ValueError("Numeric fact value and unit must occur in checked original quotes")
         origins = []
         for identifier in list(dict.fromkeys(card["origin_records"] + validation.get("record_ids", []))):
-            record = read_saved_candidate(self.root, identifier)
+            record = read_saved_candidate(self.root, identifier, runtime_dir=self.origin_runtime_dir)
             origins.append({"record_id": identifier, "status": record.get("status", record.get("review_status")), "payload_sha256": hashlib.sha256(json.dumps(record, ensure_ascii=False, sort_keys=True).encode()).hexdigest()})
         tasks = []
         if card["origin_tasks"]:
-            path = self.root / "runtime/audit.sqlite3"
+            path = self.origin_runtime_dir / "audit.sqlite3"
             if not path.exists():
                 raise ValueError("Origin task audit is unavailable")
             with readonly_db(path) as db:

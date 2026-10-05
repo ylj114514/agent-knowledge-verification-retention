@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "dataset_version": "rn-v1",
+  "fact_calculation_paraphrase_collisions": [],
+  "agent_input_label_leaks": [],
+  "passed": true,
+  "counts": {
+    "train": 4,
+    "dev": 7,
+    "test": 10,
+    "update": 2
+  },
+  "main_counts": {
+    "train": 4,
+    "dev": 7,
+    "test": 10
+  },
+  "groups": {
+    "train": [
+      "midea23_expense",
+      "midea24_expense",
+      "yunfan23_context",
+      "yunfan24_old_fact"
+    ],
+    "dev": [
+      "haier23_capital",
+      "haier24_capital",
+      "haier24_expense_scope"
+    ],
+    "test": [
+      "gree23_capital",
+      "gree24_capital",
+      "gree24_expense_scope",
+      "gree26_missing",
+      "lumen24_missing"
+    ]
+  },
+  "categories": {
+    "correct": 6,
+    "wrong_unit": 3,
+    "context_omission": 3,
+    "wrong_period": 3,
+    "metric_scope": 2,
+    "unsupported_citation": 2,
+    "missing_evidence": 2,
+    "source_correction": 2
+  },
+  "new_experiment_object_holdout": "Gree tasks held out from this round's method-formation train/dev; Haier dev, Midea and Yunfan train.",
+  "prior_exposure_boundary": "All six real reports and fictional fixtures already exist in old project. Gree and old 42 questions were previously evaluated. This is a new claim-task split, not an absolute unseen-company/model-pretraining benchmark.",
+  "old_42_question_status": "historical regression only; preserved unchanged",
+  "update_track": "Source-update tasks are separate experiments and intentionally reuse source dependency facts; excluded from fixed-memory split counts.",
+  "novelty_definitions": {
+    "unseen_question": "new claim wording/form relative to archived42",
+    "unseen_fact_in_this_round": "not a labeled fact/calculation in this round's train/dev",
+    "unseen_object_in_this_round": "not used to form/choose this round's managed methods",
+    "absolute_unseen": "not established"
+  }
+}
