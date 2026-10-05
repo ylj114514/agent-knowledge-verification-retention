@@ -10,7 +10,7 @@
 - Record observable tool calls and final reports, not fabricated private reasoning.
 - Model-injected contract tests and offline demonstrations must be labelled, never reported as live-agent results.
 - Tests: python -m pytest; lint: python -m ruff check src tests app.py scripts.
-- Keep local Git checkpoints. No remote upload is authorized for this phase.
+- Keep local Git checkpoints. Remote upload requires explicit user authorization. On 2026-10-05 the user authorized saving this project's code and documentation to their GitHub; exclude secrets, original PDFs, local models, indexes and runtime databases.
 - Model connection configuration is local-only. Track config/model.example.json, never config/model.json.
 - Index only registered corpus documents. Never use evaluation labels to create, chunk or enrich evidence.
 - Select retrieval parameters on dev only; freeze before test. Report BM25, BGE and RRF actual metrics without presumed ranking.

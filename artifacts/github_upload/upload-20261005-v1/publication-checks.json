@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "publication_version": "upload-20261005-v1",
+  "authorization_date": "2026-10-05",
+  "repository_url": "https://github.com/ylj114514/agent-knowledge-verification-retention",
+  "repository_visibility": "private",
+  "research_base_commit": "23bfaf9ce6e87981dc9d6bac7496a69a0f392b15",
+  "tests": [
+    {
+      "file": "tests.junit.xml",
+      "tests": "364",
+      "failures": "1",
+      "errors": "204",
+      "skipped": "0",
+      "time": "59.738",
+      "passed": 159,
+      "cause": "Windows restricted-process temporary-directory PermissionError; preserved, not counted as passing.",
+      "all_errors_permission_related": true
+    },
+    {
+      "file": "tests-v2.junit.xml",
+      "tests": "364",
+      "failures": "1",
+      "errors": "204",
+      "skipped": "0",
+      "time": "51.703",
+      "passed": 159,
+      "cause": "Windows restricted-process temporary-directory PermissionError; preserved, not counted as passing.",
+      "all_errors_permission_related": true
+    },
+    {
+      "file": "probe-host.junit.xml",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.651",
+      "passed": 1
+    },
+    {
+      "file": "tests-v3.junit.xml",
+      "tests": "364",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "86.701",
+      "passed": 364
+    }
+  ],
+  "lint": {
+    "command": "python -m ruff check src tests app.py scripts --output-format json",
+    "exit_code": 0,
+    "findings": []
+  },
+  "documentation_links_missing": [],
+  "model_calls_for_this_upload": 0,
+  "changes": "GitHub recovery documentation and upload authorization; research implementation unchanged.",
+  "excluded": "Secrets/local model config, PDFs, model weights, indexes, runtime databases, environments and caches.",
+  "retained": "Git history, A/B/V/K and QA/research tags, registered pages, evaluation-only labels, original experiment results.",
+  "environment_recovery": "Restricted-process temp directory writes failed. Approved host execution using a new project temp directory passed 364 tests. No tests skipped and no research scoring changes."
+}
