@@ -1,0 +1,15 @@
+{
+  "phase": "stage3_incremental_integration",
+  "script": "scripts/run_retention_demos.py",
+  "actual_exit_code": 1,
+  "mode": "tool_demo",
+  "model_calls": 0,
+  "step": "First synthetic fact publication",
+  "observed_exception": "ValueError: Versioned evidence text hash mismatch",
+  "observed_evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+  "root_cause": "The validator treated the registered chunk ID suffix as a raw-text hash. Existing chunk IDs hash source, position and chunk configuration; raw_text_sha256 is a separate field.",
+  "necessary_fix": "Resolve registered chunk IDs through the unchanged registered index, then verify raw_text_sha256 and original-page equality. Do not change the source or index ID to satisfy the new validator.",
+  "old_partial_records_preserved": true,
+  "passed": false,
+  "resolution": "A later verification record must confirm the fix; this failed attempt remains immutable."
+}

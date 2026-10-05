@@ -424,7 +424,7 @@ def main():
     st.set_page_config(page_title="企业情报知识库核验与沉淀研究", page_icon="📄", layout="wide")
     st.title("企业情报知识库核验与沉淀研究")
     st.caption("核对供 Agent 使用的知识 · 定位原文证据 · 保存问题和候选修订建议")
-    st.info("V：知识核验与维护 Agent；企业分析保留为 A / B 测试场景。B / V 无长期记忆，候选建议尚未发布。")
+    st.info("V 负责知识核验；企业分析保留为 A / B 测试场景。B / V 无长期记忆，旧核验候选仍未发布；K 在知识沉淀页只使用经审核且符合任务条件的知识卡片。")
     st.session_state.setdefault("ui_session_id", f"ui-{uuid.uuid4().hex}")
     catalog = DataCatalog(PROJECT_ROOT)
     store = AuditStore(PROJECT_ROOT / "runtime" / "audit.sqlite3")
@@ -439,7 +439,7 @@ def main():
         config = ModelConfig()
         missing = ["config/model.json 无法读取或未通过校验"]
         st.error("请检查模型配置文件。密钥应只放在环境变量中；资料与工具演示仍可使用。")
-    tabs = st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范"])
+    tabs = st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范", "知识沉淀"])
 
     with tabs[0]:
         from enterprise_agent.verification_ui import display_verification_workspace
@@ -688,6 +688,12 @@ def main():
         st.write(
             "测试年报可以作为正常检索资料；测试标准答案、支持证据标签和计算标签不进入索引。"
             "检索评估区分未找到证据；Agent 评估继续区分未读取、口径读取错误、计算错误和引用无效。"
+        )
+
+    with tabs[7]:
+        from enterprise_agent.knowledge_ui import display_knowledge_workspace
+        display_knowledge_workspace(
+            PROJECT_ROOT, catalog, store, documents, config, missing, display_run_events,
         )
 
 

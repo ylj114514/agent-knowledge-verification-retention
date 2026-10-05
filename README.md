@@ -1,6 +1,6 @@
 # 企业情报知识库构建与知识沉淀机制研究
 
-当前研究入口是 **V：知识核验与维护 Agent**。研究对象是供 Agent 使用的知识内容：逐条核对说法、原文、来源版本、单位、上下文和计算，保存问题与候选修订建议。企业研发投入分析仅作为测试场景。当前阶段尚未实现正式长期记忆的审核发布与跨会话复用，不把核验记录本身称为知识沉淀机制已经有效。
+当前研究入口是 **V：知识核验与维护 Agent** 和 **K：受管理知识沉淀**。逐条核对说法、原文、来源版本、单位、上下文和计算；候选知识经过程序校验和可信角色审核后，按权限、对象和时间用于新会话，并保留来源更新与版本记录。企业研发投入分析仅作为测试场景。本阶段已验证机制可运行，没有证明它提高任务正确率。第三阶段说明见 [README-knowledge-retention.md](README-knowledge-retention.md)。
 
 启动方式保持不变。新的默认页面、六类核验样例、真实运行与候选记录说明见 [README-verification.md](README-verification.md)，实际现状见 [docs/current-state-verification.md](docs/current-state-verification.md)。原 A、B 页面、数据、索引、标注和历史记录全部保留；下面是历史阶段说明。
 
@@ -118,3 +118,7 @@ $env:ENTERPRISE_AGENT_API_KEY = [System.Net.NetworkCredential]::new('', $taskSec
 | `artifacts` | 实际运行与验收结果 |
 
 阅读 [架构图与说明](docs/architecture.md) 和 [三种演示步骤](docs/demo.md)。修改功能前检查 `SPEC-stage1.md` 与 `AGENTS.md`，对接口和数据规则写明原因，运行相关测试后建立本地 Git 检查点。密钥、虚拟环境和运行数据库不提交；本阶段禁止上传远程仓库。
+
+## 第三阶段入口
+
+受管理知识沉淀已增量接入原应用“知识沉淀”页，A/B/V 保留。第三阶段运行说明见 [README-knowledge-retention.md](README-knowledge-retention.md)，项目全流程及架构讲解见 [docs/project-guide.md](docs/project-guide.md)。具体结果与限制见 [docs/knowledge-retention-acceptance.md](docs/knowledge-retention-acceptance.md)。
