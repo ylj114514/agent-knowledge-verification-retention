@@ -1,0 +1,117 @@
+{
+  "schema_version": "pb-v1-acceptance-v1",
+  "created_at": "2026-10-05T15:40:28.019725+00:00",
+  "status": "engineering_checks_passed_live_task_completion_failed",
+  "research_goal": "Knowledge-base verification and audited cross-task knowledge retention; enterprise reports remain scenarios",
+  "baseline_commit": "af9d7435c74dc5d1f6f1b2603c24ce47b38c7f3e",
+  "agent_code_checkpoint": "8096d58",
+  "preservation_report": "preservation-release.public.json",
+  "preservation_scope": "Protected originals, prior artifacts/indexes, snapshots and historical rows checked; content correctness not implied",
+  "data": {
+    "source": "https://github.com/wenhuchen/Table-Fact-Checking",
+    "commit": "2ab782ba42b5808076ac91fec846473aa5315a79",
+    "version": "pb-v1",
+    "train": 2,
+    "dev_official_val": 4,
+    "test_subset": 2,
+    "selection": "Fixed label-independent SHA ranking, seed20261005, rectangular full tables 1..30 rows, one original claim per table",
+    "mapping_audit": "data/public_benchmark/pb-v1/evaluator/mapping-audit.json",
+    "isolation_audit": "data/public_benchmark/pb-v1/isolation-audit.json"
+  },
+  "offline_checks": {
+    "junit": "tests/offline-release-06.xml",
+    "tests": 430,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 430,
+    "warning": "One existing jieba pkg_resources deprecation",
+    "static": "tests/static-release-06.txt",
+    "static_passed": true,
+    "boundary": "Offline tests and injected-model contracts; not live capability scores"
+  },
+  "live": {
+    "agent_runs": 16,
+    "live_runs": 16,
+    "model_calls": 53,
+    "agent_tool_calls": 74,
+    "provider_reported_tokens": 187701,
+    "elapsed_seconds_sum": 85.876,
+    "valid_final_predictions": 0,
+    "termination_counts": {
+      "experiment_token_reservation_exhausted": 15,
+      "model_call_budget_exhausted": 1
+    },
+    "additional_program_prefetch_queries": 6,
+    "model_provided_tasks": 6,
+    "monetary_cost": null
+  },
+  "paired_results": "comparison.public.json",
+  "approved_method": {
+    "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+    "version": 2,
+    "review": "training/review.public.json",
+    "authorization": "Actual user approved restricted TabFact method",
+    "independent_method_adoption_semantics": "not_completed"
+  },
+  "freeze": {
+    "freeze_id": "c14de9501478dc2663249fc12b54e03dac1741242f6b8bbf0639fc6fcedaa7b6",
+    "artifact_count": 64,
+    "check_passed": true,
+    "snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+    "test_code_prompt_rag_cards_unchanged": true
+  },
+  "presentation": {
+    "file": "知识库核验与知识沉淀研究-pb-v1.pptx",
+    "schema_version": "pb-v1-presentation-delivery.v1",
+    "release": "release-02",
+    "previous_release": "presentation root preserved",
+    "reason": "Final offline-release-06 check increased real passing test count 429 to 430; no experimental scores changed",
+    "sha256": "b0b31217eb2cc2c36957b027c27f52fa0feaa88a33a06365ae75341511eaea7e",
+    "byte_count": 57401,
+    "slide_count": 14,
+    "native_editable_table_count": 12,
+    "structural_validation": "passed",
+    "font_selection_validation": "passed",
+    "layout_validation": "passed",
+    "artifact_tool_reimport": "passed",
+    "final_rendered_slide_images_individually_inspected": 14,
+    "native_powerpoint_opening_verified": false,
+    "real_model_calls_for_presentation": 0,
+    "old_outputs_preserved": true,
+    "root_visual_checks": [
+      "initial/slide-03.png",
+      "initial/slide-09.png",
+      "initial/slide-12.png",
+      "release-02/slide-13.png"
+    ]
+  },
+  "conclusions_supported": [
+    "Official public-source mappings and label isolation are implemented and tested.",
+    "Published, applicable method was actually provided to six new model tasks by program prefetch.",
+    "Autonomous non-query is separately counted; provision and method-specific observations are distinct.",
+    "All sixteen actual runs stopped at explicit budgets before a valid final prediction.",
+    "Protected historical files and original database rows remained present."
+  ],
+  "conclusions_not_supported": [
+    "Accuracy improved by managed knowledge",
+    "Correct semantic method adoption on all provided tasks",
+    "Successful-task efficiency improvement",
+    "Full enterprise financial KB reliability",
+    "Full TabFact benchmark or public source-update performance"
+  ],
+  "pending": [
+    "No valid final answers; future context and tool contract fixes require new development version.",
+    "Six delivered method-use semantics remain unreviewed; no final semantic citation scores.",
+    "No official row-support labels/NEI scores; no invented recall or refusal accuracy.",
+    "English BGE/RRF and other public benchmarks not integrated.",
+    "Original complex financial independent review remains pending.",
+    "Source-update/approval/permission mechanism results are engineering or explicitly simulated history.",
+    "No repeat variance estimate: authorized Agent-run count exhausted.",
+    "Money and human maintenance hours not measured.",
+    "Native PowerPoint opening not verified; structural/import/render checks completed."
+  ],
+  "credential_incident": "Misfiled key exposed in initial validation tool output, no model calls on that attempt; migrated to user env and validation now hides raw inputs. Raw exception not copied to public artifacts. User should rotate key.",
+  "remote_upload_performed": false,
+  "no_fabricated_predictions_or_private_reasoning": true
+}

@@ -86,11 +86,34 @@ def run_agent(
     root = Path(root)
     experiment = dict(experiment_options or {})
     permitted = {"runtime_dir", "prompt_profile", "readonly_knowledge", "knowledge_db_path",
-                 "knowledge_policy", "retrieval_config", "max_total_tokens"}
+                 "knowledge_policy", "retrieval_config", "max_total_tokens",
+                 "benchmark_version", "benchmark_task", "knowledge_mode", "prefetch_options",
+                 "context_mode", "tool_contract", "progress_feedback", "finalize_last_call", "finalize_after_calls"}
     if set(experiment) - permitted or (experiment and variant not in {"V", "K"}):
         raise ValueError("Trusted experiment options apply only to V/K")
-    if experiment and experiment.get("prompt_profile") != "research_v1":
+    if experiment and experiment.get("prompt_profile") not in {"research_v1", "public_benchmark_v1"}:
         raise ValueError("Unknown experiment prompt profile")
+    public_profile = experiment.get("prompt_profile") == "public_benchmark_v1"
+    if not public_profile and set(experiment) & {
+            "benchmark_version", "benchmark_task", "knowledge_mode", "prefetch_options",
+            "context_mode", "tool_contract", "progress_feedback", "finalize_last_call", "finalize_after_calls"}:
+        raise ValueError("Public benchmark options require its trusted profile")
+    iteration_profile = {"profile_version": "public-iteration-profile-v2",
+                         "context_mode": experiment.get("context_mode", "full"),
+                         "tool_contract": experiment.get("tool_contract", "v1"),
+                         "progress_feedback": experiment.get("progress_feedback", False),
+                         "finalize_last_call": experiment.get("finalize_last_call", False),
+                         "finalize_after_calls": experiment.get("finalize_after_calls", 0)}
+    if (iteration_profile["context_mode"] not in {"full", "compact_v1", "compact_v2"}
+            or iteration_profile["tool_contract"] not in {"v1", "v2"}
+            or any(type(iteration_profile[key]) is not bool
+                   for key in ("progress_feedback", "finalize_last_call"))):
+        raise ValueError("Invalid trusted iteration profile")
+    closing = iteration_profile["finalize_after_calls"]
+    if type(closing) is not int or not 0 <= closing <= 4 or (closing and not iteration_profile["finalize_last_call"]):
+        raise ValueError("Invalid early finalization policy")
+    from enterprise_agent.context_projection import ObservationProjection, compact_json, request_budget_details
+    projection = ObservationProjection(iteration_profile["context_mode"])
     runtime = Path(experiment.get("runtime_dir", root / "runtime"))
     if experiment and runtime.resolve() == (root / "runtime").resolve():
         raise ValueError("Research experiments require an isolated runtime directory")
@@ -136,6 +159,7 @@ def run_agent(
                         "reported_calls": 0, "unreported_calls": 0},
     }
     knowledge_service: dict = {}
+    pending_knowledge: list[dict] = []
 
     def event(event_type: str, name: str, **kwargs: Any) -> None:
         store.record_event(task_id, session_id, event_type, name, **kwargs)
@@ -173,6 +197,7 @@ def run_agent(
             "variant": variant,
             "retrieval_configuration": context["retrieval_configuration"],
             "index_version": context["index_version"],
+            "iteration_profile": iteration_profile if public_profile else None,
             "report_repair_attempts": context["report_repairs"],
             "runtime_directory": str(runtime.resolve()),
             "elapsed_seconds": round(time.monotonic() - context["start_time"], 6),
@@ -215,10 +240,76 @@ def run_agent(
         return finish()
 
     try:
-        catalog = DataCatalog(root)
         verification_claims = None
         verification_error_type = ReportValidationError
-        if variant in {"V", "K"}:
+        if public_profile:
+            from enterprise_agent.benchmark_tools import (
+                BenchmarkReport,
+                BenchmarkToolService,
+                validate_benchmark_report,
+            )
+            from enterprise_agent.public_benchmark_data import PublicBenchmarkCatalog
+
+            benchmark_task = experiment.get("benchmark_task")
+            task_fields = {"sample_id", "statement", "table_id", "split", "official_split",
+                           "source_annotation_path", "statement_index", "language"}
+            if (not isinstance(benchmark_task, dict) or set(benchmark_task) - task_fields
+                    or not {"sample_id", "statement", "table_id", "language"} <= set(benchmark_task)
+                    or not all(isinstance(benchmark_task[field], str) and benchmark_task[field].strip()
+                               for field in ("sample_id", "statement", "table_id", "language"))
+                    or benchmark_task["language"] != "en"
+                    or list(doc_ids) != [benchmark_task["table_id"]] or claims is not None):
+                stop("invalid_task", "invalid_public_benchmark_task", _safe_error(
+                    "public_task_must_be_label_free_original_statement_table_id"))
+                return finish()
+            catalog = PublicBenchmarkCatalog(root, experiment.get("benchmark_version"))
+            delivery = None
+            knowledge_mode = experiment.get("knowledge_mode", "autonomous")
+            if knowledge_mode not in {"autonomous", "program_prefetch"}:
+                raise ValueError("Unknown public knowledge calling mode")
+            prefetch_options = dict(experiment.get("prefetch_options") or {})
+            if set(prefetch_options) - {"limit", "kinds"}:
+                raise ValueError("Prefetch accepts only trusted limit/kinds, never answers or query labels")
+            if variant == "K":
+                from enterprise_agent.knowledge_prefetch import KnowledgeDelivery
+                from enterprise_agent.knowledge_store import KnowledgeStore
+                from enterprise_agent.knowledge_validation import KnowledgeValidator
+
+                options = dict(knowledge_options or {})
+                if set(options) - {"actor_id"}:
+                    raise ValueError("Knowledge options accept only trusted actor_id")
+                public_context = {"doc_ids": list(doc_ids), "task_types": ["tabfact_verification"]}
+                supplied_context = dict(knowledge_context or {})
+                if set(supplied_context) - {"available_on"}:
+                    raise ValueError("Public tasks do not accept fabricated company/year contexts")
+                public_context.update(supplied_context)
+                managed = KnowledgeStore(root, db_path=experiment.get("knowledge_db_path")
+                                         or runtime / "knowledge.sqlite3",
+                                         policy=experiment.get("knowledge_policy"),
+                                         audit_db_path=runtime / "audit.sqlite3",
+                                         origin_runtime_dir=runtime)
+                managed.validator = KnowledgeValidator(root, origin_runtime_dir=runtime,
+                                                       public_catalog=catalog)
+                delivery = KnowledgeDelivery(managed, public_context,
+                                             options.get("actor_id", "local_student"),
+                                             task_id, session_id, store)
+            service = BenchmarkToolService(catalog, benchmark_task["table_id"], store,
+                                           task_id, session_id, knowledge_delivery=delivery,
+                                           frozen_top_k=5, tool_contract=iteration_profile["tool_contract"])
+            if delivery is not None:
+                service.knowledge_context = copy_context = dict(delivery.context)
+                knowledge_service["service"] = service
+                event("configuration", "managed_knowledge", result={
+                    "actor_id": delivery.actor_id, "context": copy_context,
+                    "read_policy": "published_applicable_permission_checked_only",
+                    "calling_mode": knowledge_mode, "write_policy": "frozen_readonly",
+                })
+            context["retrieval_configuration"] = service.retrieval_configuration
+            context["index_version"] = service.index_version
+            event("configuration", "public_benchmark_task", result=benchmark_task)
+        else:
+            catalog = DataCatalog(root)
+        if variant in {"V", "K"} and not public_profile:
             from enterprise_agent.verification import normalize_claims
 
             try:
@@ -228,7 +319,7 @@ def run_agent(
                     "invalid_verification_claims", exc
                 ))
                 return finish()
-        if variant in {"B", "V", "K"}:
+        if variant in {"B", "V", "K"} and not public_profile:
             from enterprise_agent.rag_tools import RAGToolService
             from enterprise_agent.retrieval import EvidenceIndex
 
@@ -280,21 +371,31 @@ def run_agent(
                 )
             context["retrieval_configuration"] = service.retrieval_configuration
             context["index_version"] = service.index_version
-        else:
+        elif not public_profile:
             service = ToolService(catalog, list(doc_ids), store, task_id, session_id)
         tools = service.as_langchain_tools()
         prompt_name = {"A": "system.txt", "B": "system_rag.txt",
                        "V": "system_verification.txt", "K": "system_retention.txt"}[variant]
         if experiment:
-            prompt_name = "system_verification_experiment.txt"
+            prompt_name = "system_public_verification.txt" if public_profile else "system_verification_experiment.txt"
         prompt = (root / "prompts" / prompt_name).read_text(encoding="utf-8-sig")
         if experiment and variant == "K":
-            prompt += "\n\n" + (root / "prompts" / "system_knowledge_experiment_addendum.txt").read_text(
+            addendum = "system_public_knowledge_addendum.txt" if public_profile else "system_knowledge_experiment_addendum.txt"
+            prompt += "\n\n" + (root / "prompts" / addendum).read_text(
                 encoding="utf-8-sig")
-        schema_model = VerificationReport if variant in {"V", "K"} else AnalysisReport
+        if public_profile and iteration_profile["context_mode"] == "compact_v2":
+            prompt += ("\nTool packets preserve original cells. source_ref.metadata_keys reuse exactly those source fields from the specified earlier observation. "
+                       "evidence_ref encodes actual read evidence IDs losslessly: expand prefix + each decimal row_id; example is a genuine ID. "
+                       "Only cite listed rows, never other rows. read_evidence accepts the expanded ID to reread original cells. "
+                       "These encodings are provenance references, not answers or summaries.")
+        schema_model = BenchmarkReport if public_profile else VerificationReport if variant in {"V", "K"} else AnalysisReport
         report_schema = schema_model.model_json_schema() if variant in {"B", "V", "K"} else None
         if report_schema is not None:
             schema_instruction = (
+                "Use the original statement and table to predict entailed, refuted or insufficient_evidence. "
+                "Cite only evidence IDs read in this task and calculations actually executed; "
+                "the program checks provenance, not semantic truth."
+            ) if public_profile else (
                 "最终结果只提交实际 save_verification_record 返回的 record_ids 和简短 summary。"
                 "逐条说法的结果、来源、原文和位置由已执行工具记录生成，禁止自行编造或覆盖。"
             ) if variant in {"V", "K"} else (
@@ -312,6 +413,8 @@ def run_agent(
             "variant": variant,
             "prompt_file": prompt_name,
         })
+        if public_profile:
+            event("configuration", "iteration_profile", result=iteration_profile)
         if model is None:
             from langchain_openai import ChatOpenAI
 
@@ -344,20 +447,81 @@ def run_agent(
                 "model_call_budget_exhausted"
             ))
             return state
+        finalizing = bool(public_profile and iteration_profile["finalize_last_call"]
+                          and (context["model_calls"] == settings.max_model_calls - 1
+                               or (iteration_profile["finalize_after_calls"] > 0
+                                   and context["model_calls"] >= iteration_profile["finalize_after_calls"])))
+        request_messages = list(state["messages"])
+        pending_for_reservation = pending_knowledge
+        if public_profile and iteration_profile["context_mode"] == "compact_v2" and pending_knowledge:
+            for pending in pending_knowledge:
+                preview = service.knowledge_delivery.preview_provided(pending["result"])
+                preview_content = compact_json({"ok": preview["ok"], **preview["model_content"]})
+                request_messages[pending["position"]] = (
+                    ToolMessage(content=preview_content, tool_call_id=pending["tool_call_id"], name="search_knowledge")
+                    if pending.get("tool_call_id") else HumanMessage(content=preview_content))
+            pending_for_reservation = []
+        prepared_messages = list(request_messages)
+
+        def budget_message(is_final):
+            return HumanMessage(content=json.dumps({
+                "program_budget_status": {"model_calls_remaining_including_this": settings.max_model_calls - context["model_calls"],
+                    "tool_calls_remaining": settings.max_tool_calls - context["tool_calls"],
+                    "reported_tokens_used": context["token_usage"]["total_tokens"], "total_token_limit": token_limit,
+                    "remaining_seconds": round(remaining, 2), "final_request_without_tools": is_final},
+                "guidance": ("This is the final real model request with no tools. Return the required JSON from actual evidence already read; use insufficient_evidence if needed, never invent evidence or calculations."
+                             if is_final else "Finish the required JSON as soon as current evidence permits. Avoid repeating identical reads; use only allowed named operations.")}, ensure_ascii=False))
+
+        if public_profile and (iteration_profile["progress_feedback"] or finalizing):
+            request_messages.append(budget_message(finalizing))
+        details = request_budget_details(request_messages, [] if finalizing else tools,
+                                         settings.max_output_tokens, pending_for_reservation)
+        if (token_limit is not None and public_profile and iteration_profile["finalize_last_call"]
+                and not finalizing and context["tool_observations"]
+                and context["token_usage"]["total_tokens"] + details["reserved_tokens"] > token_limit):
+            finalizing = True
+            request_messages = prepared_messages + [budget_message(True)]
+            details = request_budget_details(request_messages, [], settings.max_output_tokens, pending_for_reservation)
         if token_limit is not None:
-            # Reserve an intentionally conservative character upper bound and the
-            # configured maximum completion before a request, then account actual usage.
-            reserve = sum(len(str(item.content)) + 64 for item in state["messages"])
-            reserve += len(json.dumps([tool.args_schema.model_json_schema() for tool in tools],
-                                      ensure_ascii=False)) + settings.max_output_tokens
-            if context["token_usage"]["total_tokens"] + reserve > token_limit:
+            event("budget_admission", "model_request_reservation", result={**details,
+                "reported_tokens_used": context["token_usage"]["total_tokens"], "token_limit": token_limit,
+                "admitted": context["token_usage"]["total_tokens"] + details["reserved_tokens"] <= token_limit,
+                "final_request_without_tools": finalizing})
+            if context["token_usage"]["total_tokens"] + details["reserved_tokens"] > token_limit:
                 stop("budget_exhausted", "experiment_token_reservation_exhausted")
                 return state
+        if pending_knowledge:
+            messages = list(request_messages)
+            for pending in pending_knowledge:
+                supplied = service.knowledge_delivery.record_provided(
+                    pending["result"], event_id=pending.get("event_id"))
+                content = json.dumps({"ok": supplied["ok"], **supplied["model_content"]},
+                                     ensure_ascii=False)
+                if iteration_profile["context_mode"] == "compact_v2":
+                    content = compact_json({"ok": supplied["ok"], **supplied["model_content"]})
+                position = pending["position"]
+                if pending.get("tool_call_id"):
+                    messages[position] = ToolMessage(content=content,
+                        tool_call_id=pending["tool_call_id"], name="search_knowledge")
+                else:
+                    messages[position] = HumanMessage(content=content)
+            request_messages = messages
+            # Transient budget messages are not duplicated in future history.
+            state = {"messages": messages[:len(state["messages"])]}
+            pending_knowledge.clear()
+        if public_profile:
+            event("model_input", "actual_public_request", result={
+                "call_number": context["model_calls"] + 1, "context_mode": iteration_profile["context_mode"],
+                "tools_enabled": not finalizing,
+                "messages": [{"role": item.type, "content": item.content,
+                              **({"tool_calls": item.tool_calls} if isinstance(item, AIMessage) else {}),
+                              **({"tool_call_id": item.tool_call_id} if isinstance(item, ToolMessage) else {})}
+                             for item in request_messages]})
         context["model_calls"] += 1
         event("model_call", "invoke", arguments={"call_number": context["model_calls"]})
         try:
-            response = bound_model.invoke(
-                state["messages"],
+            response = (model if finalizing else bound_model).invoke(
+                request_messages,
                 timeout=min(settings.request_timeout_seconds, remaining),
             )
             if not isinstance(response, AIMessage):
@@ -398,11 +562,16 @@ def run_agent(
         messages = state["messages"] + [response]
         if response.tool_calls:
             event("model_response", "tool_selection", result={"tool_calls": response.tool_calls})
+            if finalizing:
+                stop("model_error", "tools_returned_during_final_request", _safe_error("tools_returned_during_final_request"))
+                return {"messages": messages}
             return {"messages": messages}
         try:
             if not context["tool_observations"]:
                 raise ReportValidationError("no_tool_observation")
-            if variant in {"V", "K"}:
+            if public_profile:
+                report = validate_benchmark_report(_final_text(response), service)
+            elif variant in {"V", "K"}:
                 report = validate_verification_report(_final_text(response), service)
             else:
                 report = validate_report(
@@ -428,6 +597,11 @@ def run_agent(
                     context["report_repairs"] += 1
                     context["needs_report_repair"] = True
                     repair_instruction = (
+                        "Repair the prediction/evidence_ids/explanation/calculation_ids JSON only. "
+                        "Read missing evidence or execute needed named table operations; never invent IDs. "
+                        "Keep insufficient_evidence when current original sources do not support a decision. "
+                        "Do not interpret schema acceptance as proof of semantic accuracy."
+                    ) if public_profile else (
                         "修正最终JSON的record_ids和summary；每条输入说法都必须有本任务实际保存的候选记录。"
                         "缺少记录时调用核验及保存工具，不能编造记录ID、证据位置、状态或原文。"
                         "工具仅给出证据不足或待人工复核时保留其状态，不凭自评升级为支持。"
@@ -500,10 +674,17 @@ def run_agent(
                     event("tool_error", name, arguments=arguments, error=error)
                     stop("tool_error", "tool_execution_failed", error)
                     result = {"ok": False, "error": error, "executed": True}
+            tool_content = json.dumps(result, ensure_ascii=False, default=str)
+            if public_profile and iteration_profile["context_mode"] in {"compact_v1", "compact_v2"} and name != "search_knowledge":
+                tool_content, projection_record = projection.project(name, result)
+                event("context_projection", "tool_observation_projection", result=projection_record)
             messages.append(ToolMessage(
-                content=json.dumps(result, ensure_ascii=False, default=str),
+                content=tool_content,
                 tool_call_id=call["id"], name=name,
             ))
+            if public_profile and name == "search_knowledge" and result.get("query_event_id"):
+                pending_knowledge.append({"position": len(messages) - 1, "result": result,
+                                          "tool_call_id": call["id"], "event_id": result.get("event_id")})
         return {"messages": messages}
 
     def after_model(state: AgentState) -> str:
@@ -526,31 +707,33 @@ def run_agent(
     })
     graph.add_conditional_edges("tools", after_tools, {"model": "model", END: END})
     compiled = graph.compile()  # No checkpointer: histories never cross sessions.
+    public_payload = {"benchmark": "TabFact", "task": benchmark_task} if public_profile else {}
+    initial_messages = [SystemMessage(content=prompt), HumanMessage(content=json.dumps({
+        "question": question, "allowed_doc_ids": list(service.allowed_doc_ids)
+        if variant in {"B", "V", "K"} else list(doc_ids),
+        "variant": variant, "retrieval": context["retrieval_configuration"], **public_payload,
+        **({"claims": [item.model_dump(mode="json") for item in verification_claims]}
+           if variant in {"V", "K"} and not public_profile else {}),
+        **({"knowledge_context": service.knowledge_context,
+            "knowledge_policy": "published_only_draft_submit_no_agent_review"}
+           if variant == "K" else {}),
+        "budgets": {"model_calls": settings.max_model_calls, "tool_calls": settings.max_tool_calls,
+                    "wall_seconds": settings.timeout_seconds},
+    }, ensure_ascii=False))]
+    if public_profile and variant == "K" and knowledge_mode == "program_prefetch":
+        from enterprise_agent.knowledge_prefetch import build_prefetch_query
+
+        searched = service.knowledge_delivery.prefetch(
+            build_prefetch_query(benchmark_task["statement"]), **prefetch_options)
+        initial_messages.append(HumanMessage(content=json.dumps({
+            "pending_auxiliary_knowledge": searched}, ensure_ascii=False)))
+        pending_knowledge.append({"position": len(initial_messages) - 1, "result": searched})
     try:
         # An inherited tracing environment must not upload source/tool contents.
         # Local SQLite is this phase's sole trace destination.
         with tracing_context(enabled=False):
             compiled.invoke(
-                {"messages": [
-                    SystemMessage(content=prompt),
-                    HumanMessage(content=json.dumps({
-                        "question": question,
-                        "allowed_doc_ids": list(service.allowed_doc_ids)
-                        if variant in {"B", "V", "K"} else list(doc_ids),
-                        "variant": variant,
-                        "retrieval": context["retrieval_configuration"],
-                        **({"claims": [item.model_dump(mode="json") for item in
-                                       verification_claims]} if variant in {"V", "K"} else {}),
-                        **({"knowledge_context": service.knowledge_context,
-                            "knowledge_policy": "published_only_draft_submit_no_agent_review"}
-                           if variant == "K" else {}),
-                        "budgets": {
-                            "model_calls": settings.max_model_calls,
-                            "tool_calls": settings.max_tool_calls,
-                            "wall_seconds": settings.timeout_seconds,
-                        },
-                    }, ensure_ascii=False)),
-                ]},
+                {"messages": initial_messages},
                 config={"recursion_limit": settings.max_model_calls * 2 + 5},
             )
     except Exception as exc:

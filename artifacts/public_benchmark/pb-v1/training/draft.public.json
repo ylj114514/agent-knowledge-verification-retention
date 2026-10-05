@@ -1,0 +1,154 @@
+{
+  "draft": {
+    "kind": "method",
+    "title": "Table verification: bind headers and examine all matching rows",
+    "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+    "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+    "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+    "metric_scope": "",
+    "is_synthetic": false,
+    "exceptions": [
+      "Do not infer an alias or time relation that the table does not establish.",
+      "No application to enterprise financial PDFs without a separate reviewed scope.",
+      "Empty results or ambiguous column meaning require more evidence or review."
+    ],
+    "steps": [
+      "Read the current complete original table and exact column headers.",
+      "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+      "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+      "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+    ],
+    "origin_tasks": [],
+    "origin_records": [],
+    "reader_ids": [
+      "local_student",
+      "local_reviewer",
+      "local_demo"
+    ],
+    "conditions": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "tabfact_verification"
+      ],
+      "metrics": [],
+      "valid_from": null,
+      "valid_to": null
+    },
+    "supporting_evidence": [
+      {
+        "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+        "doc_id": "2-16013858-13.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+      }
+    ],
+    "dependencies": [
+      {
+        "doc_id": "2-16013858-13.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "evidence_ids": [
+          "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+        ],
+        "dependency_kind": "illustrative"
+      }
+    ],
+    "fact": {},
+    "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+    "owner_id": "local_student",
+    "status": "draft",
+    "version": 1,
+    "created_at": "2026-10-05T15:00:51.749091+00:00",
+    "updated_at": "2026-10-05T15:00:51.749091+00:00",
+    "reviewer": null,
+    "review_reason": null,
+    "reviewed_at": null,
+    "origin": null,
+    "validation": null,
+    "suggestions": []
+  },
+  "source_public_task": {
+    "sample_id": "tabfact:r1_training_all:2-16013858-13.html.csv:6",
+    "statement": "on june 26 , in set 4 , it was 24 - 26",
+    "table_id": "2-16013858-13.html.csv",
+    "split": "train",
+    "official_split": "train",
+    "language": "en",
+    "source_annotation_path": "collected_data/r1_training_all.json",
+    "statement_index": 6,
+    "benchmark": "TabFact",
+    "data_version": "pb-v1",
+    "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+    "is_synthetic": false
+  },
+  "actual_source_check": {
+    "table_id": "2-16013858-13.html.csv",
+    "doc_id": "2-16013858-13.html.csv",
+    "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+    "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-16013858-13.html.csv",
+    "original_csv_sha256": "94bdea3b26fcc69a15240d8457eae9d8d9cdfab0a561c0214f9f6ba9431ddf94",
+    "source_hash_verified": true,
+    "caption": "2001 fivb volleyball world league",
+    "headers": [
+      "date",
+      "score",
+      "set 1",
+      "set 2",
+      "set 3",
+      "set 4",
+      "set 5",
+      "total"
+    ],
+    "rows": [],
+    "row_ids": [],
+    "row_count": 6,
+    "original_position": {
+      "csv_header_line": 1,
+      "csv_row_lines": []
+    },
+    "text": "2001 fivb volleyball world league\ndate # score # set 1 # set 2 # set 3 # set 4 # set 5 # total\n",
+    "ok": true,
+    "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+    "raw_text": "2001 fivb volleyball world league\ndate # score # set 1 # set 2 # set 3 # set 4 # set 5 # total\n",
+    "document": {
+      "doc_id": "2-16013858-13.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "sha256": "94bdea3b26fcc69a15240d8457eae9d8d9cdfab0a561c0214f9f6ba9431ddf94",
+      "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-16013858-13.html.csv",
+      "source_kind": "official_tabfact_csv",
+      "is_synthetic": false,
+      "publication_date": null,
+      "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+      "benchmark_version": "pb-v1",
+      "original_csv_sha256": "94bdea3b26fcc69a15240d8457eae9d8d9cdfab0a561c0214f9f6ba9431ddf94"
+    },
+    "is_synthetic": false,
+    "pdf_page": null,
+    "printed_page": null,
+    "line_start": null,
+    "line_end": null
+  },
+  "prepared_validation": {
+    "source_checks": [
+      {
+        "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+        "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total",
+        "assessment": "Exact original column header, checked against original CSV hash."
+      }
+    ],
+    "semantic_review": {
+      "decision": "supports",
+      "rationale": "REQUIRES ACTUAL REVIEWER DECISION BEFORE PUBLICATION"
+    },
+    "review_mode": "human_review",
+    "note": "Prepared review request only, not an approval."
+  },
+  "review_status": "pending_actual_human",
+  "reviewer": null,
+  "generation": {
+    "method": "developer_source_inspection",
+    "model_calls": 0,
+    "labels_read": false
+  },
+  "knowledge_database": "D:\\大四上实验课\\runtime\\public_benchmark\\pb-v1\\training\\knowledge.sqlite3"
+}

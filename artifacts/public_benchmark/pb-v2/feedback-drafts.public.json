@@ -1,0 +1,237 @@
+{
+  "schema_version": "post-test-feedback-drafts-v1",
+  "cards": [
+    {
+      "kind": "method",
+      "title": "条件范围先绑定再统计",
+      "body": "先把待核说法里的条件对应到原表列，显式保存满足条件的原始行集合。最小值、计数和比较须说明使用完整表还是该行集合。不能把限定范围内的结论改成整张表结论。等值数的展示格式不同需要先作确定性归一化，不能据此反驳。",
+      "why_save": "来自本轮实际运行中可定位的问题，帮助下一轮提出可检查的方法候选；尚未证明改善效果。",
+      "verification_plan": "先由原文与工具日志复核问题，再在不同公开训练/开发任务上检查适用性；真实审核通过后才能发布。原8题此后只用于回归。",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "仅适用于通用表格核验，不自动用于企业PDF。",
+        "含义、别名、条件范围不能自动确定时保留待核。",
+        "未独立复核，禁止进入当前正式知识检索或改写本轮测试结果。"
+      ],
+      "steps": [
+        "Read current full table and headers.",
+        "Bind every scope condition to exact columns and explicit original row IDs.",
+        "Apply the named operation only to the intended row set.",
+        "Compare numeric values after deterministic normalization, retaining original cells."
+      ],
+      "origin_tasks": [
+        "task_a8a7a24c200d498cbfa9307938fd8b53"
+      ],
+      "origin_records": [
+        "public_benchmark/pb-v2/final-new-test-v1/records/4-K_P.json"
+      ],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "2-17100961-8.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_id": "tabfact:2-17100961-8.html.csv:b9a570033e078546:r0"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "2-17100961-8.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-17100961-8.html.csv:b9a570033e078546:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_813c8a238ff84f88882e9dcdd3e9c3f0",
+      "owner_id": "local_student",
+      "status": "draft",
+      "version": 1,
+      "created_at": "2026-10-05T16:41:49.773005+00:00",
+      "updated_at": "2026-10-05T16:41:49.773005+00:00",
+      "reviewer": null,
+      "review_reason": null,
+      "reviewed_at": null,
+      "origin": {
+        "mode": "developer_log_analysis",
+        "stage": "post_test_feedback",
+        "official_answers_in_body": false,
+        "never_used_in_current_test": true
+      },
+      "validation": null,
+      "suggestions": []
+    },
+    {
+      "kind": "correction",
+      "title": "比较方向与差值符号核对",
+      "body": "数值比较先明确左值、右值、谁比谁多或少，再调用受限compare操作，核对关系和有符号差值。读到两个正确数值仍不能跳过方向检查。多行包含全称条件时逐项核对范围，含义不清时保留不足或复核。",
+      "why_save": "来自本轮实际运行中可定位的问题，帮助下一轮提出可检查的方法候选；尚未证明改善效果。",
+      "verification_plan": "先由原文与工具日志复核问题，再在不同公开训练/开发任务上检查适用性；真实审核通过后才能发布。原8题此后只用于回归。",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "仅适用于通用表格核验，不自动用于企业PDF。",
+        "含义、别名、条件范围不能自动确定时保留待核。",
+        "未独立复核，禁止进入当前正式知识检索或改写本轮测试结果。"
+      ],
+      "steps": [
+        "Read the exact current rows and numeric column.",
+        "Identify left/right subject and comparison direction.",
+        "Call named compare using those original row IDs.",
+        "Check signed difference against the wording before deciding."
+      ],
+      "origin_tasks": [
+        "task_1c27de24f5384580a8d0b53357505d06"
+      ],
+      "origin_records": [
+        "public_benchmark/pb-v2/final-new-test-v1/records/6-K_P.json"
+      ],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "2-1612222-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_id": "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r0"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "2-1612222-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_69c20aa5422d4d3e9a280c8543be1710",
+      "owner_id": "local_student",
+      "status": "draft",
+      "version": 1,
+      "created_at": "2026-10-05T16:41:49.793823+00:00",
+      "updated_at": "2026-10-05T16:41:49.793823+00:00",
+      "reviewer": null,
+      "review_reason": null,
+      "reviewed_at": null,
+      "origin": {
+        "mode": "developer_log_analysis",
+        "stage": "post_test_feedback",
+        "official_answers_in_body": false,
+        "never_used_in_current_test": true
+      },
+      "validation": null,
+      "suggestions": []
+    },
+    {
+      "kind": "correction",
+      "title": "结构化判定与解释一致性检查",
+      "body": "提交前检查prediction与解释里的明确最终判定是否一致。发现自相矛盾时记录问题，要求核对原证据并修订报告，或说明不能完成。不能由评分器提取解释替换prediction来抬高成绩。",
+      "why_save": "来自本轮实际运行中可定位的问题，帮助下一轮提出可检查的方法候选；尚未证明改善效果。",
+      "verification_plan": "先由原文与工具日志复核问题，再在不同公开训练/开发任务上检查适用性；真实审核通过后才能发布。原8题此后只用于回归。",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "仅适用于通用表格核验，不自动用于企业PDF。",
+        "含义、别名、条件范围不能自动确定时保留待核。",
+        "未独立复核，禁止进入当前正式知识检索或改写本轮测试结果。"
+      ],
+      "steps": [
+        "Inspect the final prediction and explicit conclusion in explanation.",
+        "If contradictory, mark an issue and revisit current evidence within budget.",
+        "Keep the actual submitted report and evaluation; do not silently swap the predicted class."
+      ],
+      "origin_tasks": [
+        "task_1c27de24f5384580a8d0b53357505d06"
+      ],
+      "origin_records": [
+        "public_benchmark/pb-v2/final-new-test-v1/records/6-K_P.json"
+      ],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "doc_id": "2-1612222-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_id": "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r0"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "2-1612222-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_e16614bfc97349e2b5c266d90d3d1728",
+      "owner_id": "local_student",
+      "status": "draft",
+      "version": 1,
+      "created_at": "2026-10-05T16:41:49.812877+00:00",
+      "updated_at": "2026-10-05T16:41:49.812877+00:00",
+      "reviewer": null,
+      "review_reason": null,
+      "reviewed_at": null,
+      "origin": {
+        "mode": "developer_log_analysis",
+        "stage": "post_test_feedback",
+        "official_answers_in_body": false,
+        "never_used_in_current_test": true
+      },
+      "validation": null,
+      "suggestions": []
+    }
+  ],
+  "db_path": "D:\\大四上实验课\\runtime\\public_benchmark\\pb-v2\\post-test-feedback\\knowledge.sqlite3",
+  "db_sha256": "8f889a38d8542f4e18613da1b2261514df9b44104d31bbc1a8988a10a46b3eca",
+  "review": "pending; no forged reviewer",
+  "formal_search_results": [],
+  "boundary": "Actual developer extraction from observable failures, not autonomous learning. No publication, no frozen snapshot edits, no test-score changes."
+}

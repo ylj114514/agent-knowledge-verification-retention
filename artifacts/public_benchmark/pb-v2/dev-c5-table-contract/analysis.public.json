@@ -1,0 +1,2166 @@
+{
+  "schema_version": "public-development-audit-v5",
+  "round_id": "dev-c5-table-contract",
+  "created_at": "2026-10-05T16:36:00.006317+00:00",
+  "analysis_execution": "read_only_log_and_source_check; no_model_call; no_test_access",
+  "scope": {
+    "benchmark": "TabFact",
+    "subset": "four fixed historical old_dev tasks from official labeled training annotations",
+    "live_runs": 8,
+    "groups": [
+      "V",
+      "K_P"
+    ],
+    "not_official_test": true,
+    "new_test_read": false,
+    "existing_artifacts_preserved": true,
+    "classification_boundary": "Official binary labels score outputs; source positions and arithmetic checks below are separate engineering observations; method/citation semantics not independently reviewed"
+  },
+  "comparison": {
+    "baseline_round": "dev-c4-early-final",
+    "candidate_round": "dev-c5-table-contract",
+    "agent_major_change": {
+      "tool_contract": {
+        "from": "v1",
+        "to": "v2"
+      }
+    },
+    "unchanged_agent_conditions": {
+      "context_mode": "compact_v2",
+      "finalize_after_calls": 2,
+      "finalize_last_call": true,
+      "progress_feedback": false,
+      "model": {
+        "model_name": "deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+        "temperature": 0.0,
+        "max_model_calls": 5,
+        "max_tool_calls": 18,
+        "timeout_seconds": 120,
+        "request_timeout_seconds": 30,
+        "max_output_tokens": 900,
+        "thinking_mode": "disabled"
+      },
+      "per_run": {
+        "max_model_calls": 5,
+        "max_tool_calls": 18,
+        "max_total_tokens": 25000,
+        "max_output_tokens": 900,
+        "timeout_seconds": 120,
+        "request_timeout_seconds": 30
+      },
+      "retrieval": {
+        "mode": "english_bm25",
+        "top_k": 5,
+        "k1": 1.5,
+        "b": 0.75
+      },
+      "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+      "contracts_sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce"
+    },
+    "input_hash_differences": [
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_iteration.py",
+        "C4": "79f4a83c1880393fcc7c930d50e18eabb699a50f40b7033d18f33c0e1c443bc3",
+        "C5": "a94b204d5f4f98a0a26b998a6d4ec4455067ee1c5f8ca19a90270b5988bed7a3"
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_iteration_ui.py",
+        "C4": null,
+        "C5": "702ceaab044073c93e27e87e78c4f69aac02f4b8a7a6a7098e95db5bdeb0a6cf"
+      }
+    ],
+    "hash_boundary": "Not every manifest input is byte-identical: runner budget extension and new UI file are listed. agent.py, benchmark_tools.py, both public prompts, knowledge snapshot and contracts remain identical in round manifests. Budget allocation changed to dev_extension_8, while per-task allowances stayed identical. Exactly one intended Agent factor changed."
+  },
+  "observed_results": {
+    "C4": {
+      "K_P": {
+        "correct": 4,
+        "denominator": 4,
+        "accuracy": 1.0,
+        "official_accuracy_reportable": 1.0,
+        "prediction_coverage": 4,
+        "unanswered_or_failed": 0,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 12,
+        "tool_calls": 10,
+        "elapsed_seconds": 19.172,
+        "reported_tokens": 39347,
+        "knowledge_states": {
+          "needs_human_review": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 4,
+        "denominator": 4,
+        "accuracy": 1.0,
+        "official_accuracy_reportable": 1.0,
+        "prediction_coverage": 4,
+        "unanswered_or_failed": 0,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 12,
+        "tool_calls": 14,
+        "elapsed_seconds": 19.14,
+        "reported_tokens": 30409,
+        "knowledge_states": {
+          "not_enabled": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      }
+    },
+    "C5": {
+      "K_P": {
+        "correct": 4,
+        "denominator": 4,
+        "accuracy": 1.0,
+        "official_accuracy_reportable": 1.0,
+        "prediction_coverage": 4,
+        "unanswered_or_failed": 0,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 12,
+        "tool_calls": 10,
+        "elapsed_seconds": 18.36,
+        "reported_tokens": 40756,
+        "knowledge_states": {
+          "needs_human_review": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 3,
+        "denominator": 4,
+        "accuracy": 0.75,
+        "official_accuracy_reportable": 0.75,
+        "prediction_coverage": 3,
+        "unanswered_or_failed": 1,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 10,
+        "tool_calls": 8,
+        "elapsed_seconds": 43.72,
+        "reported_tokens": 22543,
+        "knowledge_states": {
+          "not_enabled": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      }
+    },
+    "C4_to_C5_transitions": {
+      "correct_retained": 7,
+      "correct_to_run_failure": 1
+    },
+    "paired_records": [
+      {
+        "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+        "group": "K_P",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 10646,
+        "C5_reported_tokens": 10834,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_ids": [
+            27
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/0-K_P.json",
+          "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+          "event_ids": [
+            27
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+        "group": "V",
+        "transition": "correct_to_run_failure",
+        "C4_status": "completed",
+        "C5_status": "model_error",
+        "C4_correct": true,
+        "C5_correct": false,
+        "C4_reported_tokens": 7432,
+        "C5_reported_tokens": 0,
+        "C5_unknown_usage_requests": 1,
+        "C4": {
+          "record": "dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_ids": [
+            22
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/0-V.json",
+          "task_id": "task_396f1c260a354aea861f6a6e69c23330",
+          "event_ids": [
+            7
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+        "group": "K_P",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 10843,
+        "C5_reported_tokens": 11285,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_ids": [
+            27
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/1-K_P.json",
+          "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+          "event_ids": [
+            27
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+        "group": "V",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 10274,
+        "C5_reported_tokens": 8901,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_ids": [
+            34
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/1-V.json",
+          "task_id": "task_69a82c7e7e084c6a9cf145bcaa5bbf6a",
+          "event_ids": [
+            24
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+        "group": "K_P",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 9051,
+        "C5_reported_tokens": 9264,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_ids": [
+            25
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/2-K_P.json",
+          "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+          "event_ids": [
+            25
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+        "group": "V",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 6527,
+        "C5_reported_tokens": 6762,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_ids": [
+            22
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/2-V.json",
+          "task_id": "task_85f9e3f4cced4d1895e8515706f3148e",
+          "event_ids": [
+            22
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+        "group": "K_P",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 8807,
+        "C5_reported_tokens": 9373,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_ids": [
+            25
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            25
+          ]
+        }
+      },
+      {
+        "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+        "group": "V",
+        "transition": "correct_retained",
+        "C4_status": "completed",
+        "C5_status": "completed",
+        "C4_correct": true,
+        "C5_correct": true,
+        "C4_reported_tokens": 6176,
+        "C5_reported_tokens": 6880,
+        "C5_unknown_usage_requests": 0,
+        "C4": {
+          "record": "dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_ids": [
+            22
+          ]
+        },
+        "C5": {
+          "record": "dev-c5-table-contract/records/3-V.json",
+          "task_id": "task_eb72c90205b84eb4843f9f113a1134eb",
+          "event_ids": [
+            24
+          ]
+        }
+      }
+    ],
+    "C5_paired_V_to_K": {
+      "both_correct": 3,
+      "V_timeout_K_correct": 1,
+      "wrong_completed_V_to_correct_K": 0,
+      "memory_causal_effect": "not_established",
+      "boundary": "The one 0-to-1 pair is an unavailable V prediction following a first-call provider timeout, not an evidenced correction of reasoning by memory."
+    }
+  },
+  "cost": {
+    "actual_invocation_attempts": 22,
+    "provider_usage_returned_requests": 21,
+    "unknown_usage_requests": 1,
+    "provider_reported_tokens": 63299,
+    "unknown_request": {
+      "evidence": {
+        "record": "dev-c5-table-contract/records/0-V.json",
+        "task_id": "task_396f1c260a354aea861f6a6e69c23330",
+        "event_ids": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "exception_type": "OpenAITimeoutError",
+      "result_status": "model_error",
+      "elapsed_seconds": 30.875,
+      "provider_usage_event_present": false,
+      "token_usage_zero_is_initialization_not_provider_proof": true,
+      "logged_initial_character_reservation": 7950,
+      "reservation_is_not_actual_provider_tokens": true
+    },
+    "C4_provider_reported_tokens": 69756,
+    "raw_difference_reported_tokens": -6457,
+    "difference_not_cost_saving_conclusion": "C5 omitted a timed-out request without usage and changed later tool selections; no whole-round actual cost saving established. Money unconfigured.",
+    "known_completed_matched_pairs_only": {
+      "number_of_pairs": 7,
+      "C4_reported_tokens": 62324,
+      "C5_reported_tokens": 63299,
+      "difference": 975,
+      "not_equal_trajectories": true
+    },
+    "group_reported_tokens": {
+      "V": 22543,
+      "K_P": 40756
+    },
+    "budget_ledger_gap": {
+      "summary_observed_or_conservatively_charged": {
+        "model_calls": 22,
+        "tokens": 63299
+      },
+      "unknown_failed_request_charged_tokens_in_current_ledger": 0,
+      "source_code_locations": [
+        "src/enterprise_agent/agent.py:158",
+        "src/enterprise_agent/agent.py:529",
+        "src/enterprise_agent/agent.py:550",
+        "src/enterprise_agent/public_benchmark_iteration.py:333"
+      ],
+      "reason": "The exception returns before usage processing and initialized unreported_calls remains 0; ledger trusts reported total 0. Preserve original accounting but expose the unknown request. Full allocation remained reserved, so zero reported cost is not evidence of free execution."
+    }
+  },
+  "actual_tools": {
+    "C4_tool_calls": 24,
+    "C4_failed_tool_calls": 2,
+    "C5_tool_calls": 18,
+    "C5_failed_tool_calls": 0,
+    "C5_operations": {
+      "filter": 6,
+      "count": 2,
+      "compare": 1
+    },
+    "C5_filter_groups_calls": 0,
+    "C5_multi_predicate_AND_calls": 0,
+    "online_OR_adoption": "not_observed",
+    "online_AND_logic_improvement": "not_established; observed filters each contain one predicate",
+    "schema_payload_boundary": "Actual model_input audit retains tools_enabled but not the exact bound schema bytes. v2 schema is confirmed by round profile, unchanged benchmark source hash and actual v2 tool result fields; model schema enum cannot be independently reconstructed from model_input alone."
+  },
+  "observations": [
+    {
+      "id": "O1",
+      "finding": "七个成功任务都在第三次真实请求禁用工具并返回最终报告。0-V第一次请求超时，未到第三次。早收尾参数与C4相同，因此不能把C5差异重新归因于新的收尾策略。",
+      "evidence": [
+        {
+          "record": "dev-c5-table-contract/records/0-K_P.json",
+          "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+          "event_ids": [
+            8,
+            15,
+            24,
+            27
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-K_P.json",
+          "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+          "event_ids": [
+            8,
+            15,
+            24,
+            27
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-V.json",
+          "task_id": "task_69a82c7e7e084c6a9cf145bcaa5bbf6a",
+          "event_ids": [
+            5,
+            12,
+            21,
+            24
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-K_P.json",
+          "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+          "event_ids": [
+            8,
+            15,
+            22,
+            25
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-V.json",
+          "task_id": "task_85f9e3f4cced4d1895e8515706f3148e",
+          "event_ids": [
+            5,
+            12,
+            19,
+            22
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            8,
+            15,
+            22,
+            25
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-V.json",
+          "task_id": "task_eb72c90205b84eb4843f9f113a1134eb",
+          "event_ids": [
+            5,
+            12,
+            21,
+            24
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/0-V.json",
+          "task_id": "task_396f1c260a354aea861f6a6e69c23330",
+          "event_ids": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "automatic_proof": "model_input.tools_enabled sequence True,True,False in all seven completed runs"
+    },
+    {
+      "id": "O2",
+      "finding": "奖牌K真实运行已正确调用compare；源表列total为索引5，原始行4与6对应11和7，工具差值4、关系gt。候选范围仍为全部12行，但计算依赖明确为[4,6]，返回证据r0表头与r4、r6。最终报告引用该真实calculation ID。",
+      "evidence": [
+        {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            12,
+            13,
+            18,
+            19,
+            20,
+            22,
+            25
+          ]
+        }
+      ],
+      "deterministic_check": {
+        "column_header": "total",
+        "column_index": 5,
+        "row_4_total": "11",
+        "row_6_total": "7",
+        "relation": "gt",
+        "difference": "4",
+        "dependency_row_ids": [
+          4,
+          6
+        ],
+        "tool_evidence_row_ids": [
+          0,
+          4,
+          6
+        ],
+        "calculation_id": "tablecalc_27816f913b952ba2e90edd48"
+      },
+      "source_code_locations": [
+        "src/enterprise_agent/benchmark_tools.py:286",
+        "src/enterprise_agent/benchmark_tools.py:303",
+        "src/enterprise_agent/benchmark_tools.py:326"
+      ],
+      "boundary": "Correct source-bound arithmetic is proven; whether memory caused this call and whether all explanation semantics are sound remain separate questions."
+    },
+    {
+      "id": "O3",
+      "finding": "C4奖牌V/K都错误把compare_row_ids当operation而被工具拒绝。C5的K改为合法compare；C5的V仅读取两条原文，没有执行compare。只可报告K该次调用的工具合法性改善，不可说V也执行了新算子。",
+      "evidence": [
+        {
+          "record": "dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_ids": [
+            16,
+            19,
+            22
+          ]
+        },
+        {
+          "record": "dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_ids": [
+            19,
+            22,
+            25
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-V.json",
+          "task_id": "task_eb72c90205b84eb4843f9f113a1134eb",
+          "event_ids": [
+            9,
+            16,
+            18,
+            21,
+            24
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            18,
+            19,
+            20,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "finding": "本轮9次表格运算没有filter_groups，6次filter和2次count的过滤均只有一个谓词；compare没有过滤谓词。OR能力属于源码/工程能力，本轮没有在线采用证据；不能据此声称AND/OR修复提升在线成绩。",
+      "evidence": [
+        {
+          "record": "dev-c5-table-contract/records/0-K_P.json",
+          "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+          "event_ids": [
+            19,
+            21
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-K_P.json",
+          "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+          "event_ids": [
+            19,
+            21
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-V.json",
+          "task_id": "task_69a82c7e7e084c6a9cf145bcaa5bbf6a",
+          "event_ids": [
+            16,
+            18
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-K_P.json",
+          "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+          "event_ids": [
+            19
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-V.json",
+          "task_id": "task_85f9e3f4cced4d1895e8515706f3148e",
+          "event_ids": [
+            16
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O5",
+      "finding": "1-K_P真实count与filter均成功，7个runner-up日期都在2005–2010；解释明确提到两个真实calculation ID，但结构化calculation_ids为空。二元标签答对不代表数值引用格式完整，保留为展示/格式待核项，不在当前分析中改写结果。",
+      "evidence": [
+        {
+          "record": "dev-c5-table-contract/records/1-K_P.json",
+          "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+          "event_ids": [
+            12,
+            19,
+            21,
+            24,
+            27
+          ]
+        }
+      ],
+      "executed_calculation_ids": [
+        "tablecalc_bf1ceeca0d87bc42f1c00000",
+        "tablecalc_49a00635e8a24a31cca461f7"
+      ],
+      "report_calculation_ids": [],
+      "count_result": "7",
+      "filtered_row_ids": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        10
+      ],
+      "dates_check": "All seven date strings returned in event21 carry years within the claimed range; this is developer source checking, not independent semantic approval."
+    },
+    {
+      "id": "O6",
+      "finding": "四个K均发生一次program_prefetch查询及实际提供同一卡片v2；全部三次请求都携带实际辅助内容。方法合同在三题匹配3/3步骤，奖牌题仅匹配1/3（未执行合同定义的filter），四题最终仍needs_human_review。提供、可观察步骤和语义正确采用分别保留，不能写成4题成功复用。",
+      "evidence": [
+        {
+          "record": "dev-c5-table-contract/records/0-K_P.json",
+          "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+          "event_ids": [
+            5,
+            7,
+            12,
+            19,
+            21
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-K_P.json",
+          "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+          "event_ids": [
+            5,
+            7,
+            12,
+            19,
+            21
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-K_P.json",
+          "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+          "event_ids": [
+            5,
+            7,
+            12,
+            19
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            5,
+            7,
+            12,
+            19
+          ]
+        }
+      ],
+      "actual_queries": {
+        "program_prefetch": 4,
+        "autonomous": 0
+      },
+      "method_contract_coverage": {
+        "0-K_P": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "1-K_P": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "2-K_P": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "3-K_P": {
+          "required_steps": 3,
+          "matched_steps": 1,
+          "ratio": 0.3333333333333333
+        }
+      },
+      "boundary": "A filter-specific contract cannot infer adoption from arbitrary compare or read_evidence. Missing contract steps are not fabricated; interpretation remains pending."
+    },
+    {
+      "id": "O7",
+      "finding": "四个固定开发说法官方标签均refuted。C5的7个完成输出也全部refuted。常量refuted基线在这4题上同样4/4；该开发子集的高成绩不足以证明通用表格核验、来源更新或记忆提升。0-V超时计入V的4题分母，不能删除失败取得100%。",
+      "evidence": [
+        {
+          "record": "dev-c5-table-contract/records/0-K_P.json",
+          "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+          "event_ids": [
+            27
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/0-V.json",
+          "task_id": "task_396f1c260a354aea861f6a6e69c23330",
+          "event_ids": [
+            7
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-K_P.json",
+          "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+          "event_ids": [
+            27
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/1-V.json",
+          "task_id": "task_69a82c7e7e084c6a9cf145bcaa5bbf6a",
+          "event_ids": [
+            24
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-K_P.json",
+          "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+          "event_ids": [
+            25
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/2-V.json",
+          "task_id": "task_85f9e3f4cced4d1895e8515706f3148e",
+          "event_ids": [
+            22
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-K_P.json",
+          "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+          "event_ids": [
+            25
+          ]
+        },
+        {
+          "record": "dev-c5-table-contract/records/3-V.json",
+          "task_id": "task_eb72c90205b84eb4843f9f113a1134eb",
+          "event_ids": [
+            24
+          ]
+        }
+      ],
+      "label_distribution": {
+        "refuted": 4,
+        "supported": 0
+      },
+      "constant_refuted_label_accuracy_on_four_tasks": 1.0,
+      "result_boundary": "Historical fixed development/regression tasks, not untouched final test or full official leaderboard score."
+    }
+  ],
+  "context_and_provenance_checks": {
+    "projection_count": 18,
+    "original_characters": 39444,
+    "supplied_characters": 25399,
+    "saved_characters": 14045,
+    "saved_ratio": 0.3560744346415171,
+    "identical_repeats": 0,
+    "protected_projection_checks_passed": 18,
+    "projection_denominator": 18,
+    "projection_checks": [
+      {
+        "record": "0-K_P",
+        "projection_event_id": 13,
+        "source_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "0-K_P",
+        "projection_event_id": 20,
+        "source_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "0-K_P",
+        "projection_event_id": 22,
+        "source_tool_event_id": 21,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 13,
+        "source_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 20,
+        "source_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 22,
+        "source_tool_event_id": 21,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 10,
+        "source_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 17,
+        "source_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 19,
+        "source_tool_event_id": 18,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "2-K_P",
+        "projection_event_id": 13,
+        "source_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "2-K_P",
+        "projection_event_id": 20,
+        "source_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "2-V",
+        "projection_event_id": 10,
+        "source_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "2-V",
+        "projection_event_id": 17,
+        "source_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "3-K_P",
+        "projection_event_id": 13,
+        "source_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "3-K_P",
+        "projection_event_id": 20,
+        "source_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "3-V",
+        "projection_event_id": 10,
+        "source_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "3-V",
+        "projection_event_id": 17,
+        "source_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      },
+      {
+        "record": "3-V",
+        "projection_event_id": 19,
+        "source_tool_event_id": 18,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "supplied_length_matches": true
+      }
+    ],
+    "message_characters_checks_passed": 22,
+    "message_characters_denominator": 22,
+    "all_recorded_admissions_true": true,
+    "pending_reservation_nonzero_requests": 0,
+    "guard_checks": [
+      {
+        "record": "0-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters": 7503,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "0-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters": 10365,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "0-K_P",
+        "model_input_event_id": 24,
+        "budget_event_id": 23,
+        "message_characters": 13236,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "0-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters": 4140,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "1-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters": 7526,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "1-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters": 10305,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "1-K_P",
+        "model_input_event_id": 24,
+        "budget_event_id": 23,
+        "message_characters": 13799,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "1-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters": 4159,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "1-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters": 6943,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "1-V",
+        "model_input_event_id": 21,
+        "budget_event_id": 20,
+        "message_characters": 10759,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "2-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters": 7492,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "2-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters": 9350,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "2-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters": 11001,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "2-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters": 4125,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "2-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters": 5981,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "2-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters": 7671,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "3-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters": 7495,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "3-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters": 9104,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 3336,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "3-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters": 10722,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "3-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters": 4128,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "3-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters": 5747,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": false,
+        "schema_characters": 2910,
+        "pending_knowledge_reserve": 0
+      },
+      {
+        "record": "3-V",
+        "model_input_event_id": 21,
+        "budget_event_id": 20,
+        "message_characters": 7856,
+        "matches_logged_reservation": true,
+        "admitted": true,
+        "final_without_tools": true,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0
+      }
+    ],
+    "knowledge_packet_checks": [
+      {
+        "record": "0-K_P",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "knowledge_versions": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2
+          }
+        ],
+        "actual_model_input_events_with_exact_packet": [
+          8,
+          15,
+          24
+        ],
+        "provision_count": 1,
+        "adoption": "not_proven"
+      },
+      {
+        "record": "1-K_P",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "knowledge_versions": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2
+          }
+        ],
+        "actual_model_input_events_with_exact_packet": [
+          8,
+          15,
+          24
+        ],
+        "provision_count": 1,
+        "adoption": "not_proven"
+      },
+      {
+        "record": "2-K_P",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "knowledge_versions": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2
+          }
+        ],
+        "actual_model_input_events_with_exact_packet": [
+          8,
+          15,
+          22
+        ],
+        "provision_count": 1,
+        "adoption": "not_proven"
+      },
+      {
+        "record": "3-K_P",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "knowledge_versions": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2
+          }
+        ],
+        "actual_model_input_events_with_exact_packet": [
+          8,
+          15,
+          22
+        ],
+        "provision_count": 1,
+        "adoption": "not_proven"
+      }
+    ],
+    "evidence_membership_valid_completed_reports": 7,
+    "completed_report_denominator": 7,
+    "nonempty_calculation_arrays": 5,
+    "calculation_membership_boundary": "Every nonempty declared ID resolves to an actual successful tool record; empty arrays are not treated as executed calculation proof. Membership does not prove semantic citation support."
+  },
+  "per_run": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "K_P",
+      "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 10834,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.954,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 24,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        27
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r24",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r25"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [
+          "tablecalc_b02a4081a2100ab0a14ab650",
+          "tablecalc_d9dd27e8760aca4f1cab59e3"
+        ],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "needs_human_review",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/0-K_P.json",
+        "task_id": "task_b5f76b2139424cc19ba559e82c36049f",
+        "event_ids": [
+          12,
+          19,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "V",
+      "task_id": "task_396f1c260a354aea861f6a6e69c23330",
+      "status": "model_error",
+      "correct": false,
+      "model_calls": 1,
+      "tool_calls": 0,
+      "reported_tokens": 0,
+      "provider_usage_requests": 0,
+      "unknown_usage_requests": 1,
+      "elapsed_seconds": 30.875,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        }
+      ],
+      "final_event_ids": [],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": false,
+        "evidence_ids": [],
+        "all_ids_registered_by_actual_tools": false,
+        "calculation_ids": [],
+        "all_nonempty_calculation_ids_executed": false,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "not_enabled",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/0-V.json",
+        "task_id": "task_396f1c260a354aea861f6a6e69c23330",
+        "event_ids": [
+          7
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "K_P",
+      "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 11285,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.547,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 24,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        27
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "needs_human_review",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/1-K_P.json",
+        "task_id": "task_44fe2853b93b4e979b1d0a778673f9b8",
+        "event_ids": [
+          12,
+          19,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "V",
+      "task_id": "task_69a82c7e7e084c6a9cf145bcaa5bbf6a",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 8901,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.078,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 21,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        24
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [
+          "tablecalc_bf1ceeca0d87bc42f1c00000",
+          "tablecalc_49a00635e8a24a31cca461f7"
+        ],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "not_enabled",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/1-V.json",
+        "task_id": "task_69a82c7e7e084c6a9cf145bcaa5bbf6a",
+        "event_ids": [
+          9,
+          16,
+          18,
+          24
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "K_P",
+      "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 9264,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 3.859,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        25
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [
+          "tablecalc_9d00ac74f88ad366ff3c8339"
+        ],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "needs_human_review",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/2-K_P.json",
+        "task_id": "task_8fdaf5be81b0410680d4193234644d9f",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "V",
+      "task_id": "task_85f9e3f4cced4d1895e8515706f3148e",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 6762,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 3.829,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        22
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [
+          "tablecalc_6a872e4c59b9eac0ee1b2d1f"
+        ],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "not_enabled",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/2-V.json",
+        "task_id": "task_85f9e3f4cced4d1895e8515706f3148e",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "K_P",
+      "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 9373,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.0,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        25
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [
+          "tablecalc_27816f913b952ba2e90edd48"
+        ],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "needs_human_review",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/3-K_P.json",
+        "task_id": "task_55af4e813d0d4ed1949349c9a50625f0",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "V",
+      "task_id": "task_eb72c90205b84eb4843f9f113a1134eb",
+      "status": "completed",
+      "correct": true,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 6880,
+      "provider_usage_requests": 3,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 3.938,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 21,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_event_ids": [
+        24
+      ],
+      "tool_errors": [],
+      "citation_id_membership": {
+        "report_exists": true,
+        "evidence_ids": [
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+        ],
+        "all_ids_registered_by_actual_tools": true,
+        "calculation_ids": [],
+        "all_nonempty_calculation_ids_executed": true,
+        "semantic_support": "not_scored"
+      },
+      "knowledge_usage_outcome": "not_enabled",
+      "evidence": {
+        "record": "dev-c5-table-contract/records/3-V.json",
+        "task_id": "task_eb72c90205b84eb4843f9f113a1134eb",
+        "event_ids": [
+          9,
+          16,
+          18,
+          24
+        ]
+      }
+    }
+  ],
+  "supported_causes_vs_hypotheses": {
+    "log_supported": [
+      "0-V failed before any evidence/tool response because a model invocation raised OpenAITimeoutError.",
+      "C4 award tool failures originated in illegal operation name; C5 K actually used the supported operation and bound original numeric rows.",
+      "All completed C5 calls followed unchanged early final after two tool-enabled requests.",
+      "C5 made no OR query; observed filter legality alone cannot prove compound logic behavior."
+    ],
+    "unproven_hypotheses": [
+      "Tool schema enum/description encouraged the K medal comparison rather than stochastic trajectory differences; only one run per version cannot isolate probabilistic behavior.",
+      "Managed method content caused successful interpretation or comparison; the same class-skewed labels and no semantic adoption review cannot establish this.",
+      "Early final after two queries generalizes to larger tables/more conjuncts; development tasks are too few and mostly short.",
+      "Timeout is unrelated to provider/server fluctuations versus client transport; only exception and elapsed time were logged."
+    ]
+  },
+  "selection_and_follow_up": {
+    "candidate_choice_boundary": "C5 is a defensible candidate for legal structured source-bound tools even though aggregate development accuracy is 7/8 versus C4 8/8. Do not present selection as maximizing observed accuracy or proving memory improvement. Freeze before untouched test.",
+    "retain_failures": true,
+    "pending_review": [
+      "Semantic support and full claim coverage for all citations; no independent semantic reviewer has signed these results.",
+      "Method adoption semantics; all four K usage outcomes remain needs_human_review.",
+      "1-K_P missing structured calculation_ids despite mentioning executed IDs.",
+      "0-V provider usage/cost unknown; summary ledger zero is not actual zero-cost evidence."
+    ],
+    "engineering_regression_targets": [
+      "v1 remains available and behaves according to its existing contract.",
+      "v2 enum rejects illegal operation names, OR-of-AND is tested as engineering logic separately from online ability.",
+      "compare dependency_row_ids and expanded r0/r4/r6 survive compact projection.",
+      "Success and timeout remain in denominators; unknown usage separately counted."
+    ],
+    "no_changes_made_to_existing_results": true
+  },
+  "input_provenance": {
+    "summary_C4_sha256": "e9e7ecfc8258803d912871b8cfc2b372fade07229852e14b4b8d519502a01034",
+    "summary_C5_sha256": "6d4082f777b8e36d24a9de678d53b1bbf6559bb4aa2628a321f62d0903b47231",
+    "record_C5_sha256": {
+      "0-K_P.json": "674665690931697474c16708106d8d95db926e3b63af14500ccfd9fe4cef0f2f",
+      "0-V.json": "62431b58263dfa5aa0357f37a6f1d6bc9dc2d46d6166359b5b56129e4b6a11f9",
+      "1-K_P.json": "d1995dd70e98e0cbc2aa092f705e5a8cf7ef0146bce8c3ae9538ef11ae2e5e0b",
+      "1-V.json": "b0a3ee763278a81ad6592d59a04393fbb9f8fbdc3f9a40ae3ffe93f92f39ae93",
+      "2-K_P.json": "e507c7bf917e53e4cd5def362e8aaea9b14a08bad43defefa2f6880ecfa4eae6",
+      "2-V.json": "de5866fd2cb4dc842b88623f709a819db67834c09cb863186a8e118317ed34d1",
+      "3-K_P.json": "e82680164ce162feb17f225a409184d57828dd339ad6c07fb42102411c48ef72",
+      "3-V.json": "93ed73b67b08929cf746a09378df590dcc17cccca5066c6002162279c2922695"
+    }
+  }
+}

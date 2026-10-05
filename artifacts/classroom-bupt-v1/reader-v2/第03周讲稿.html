@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第03周讲稿</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/weekly/第03周-解析与切分有没有保住原来的意思-逐页讲稿.md">在GitHub阅读原文与流程图</a></nav><h1>第3周：解析与切分有没有保住原来的意思</h1>
+<p>原PDF、解析页、片段与单元格对应</p>
+<p>这是一份依据当前真实成果组织的课堂讲解稿，不表示该周真实发生了全部开发。每份PPT12页：第1—10页主讲各90秒，共15分钟；第11—12页为备份，不计主讲。讲述时把程序检查、真实模型运行、历史回放、模拟案例和未完成项目分开。</p>
+<p>先读本周组员准备清单，再按逐页稿练习。屏幕只保留短句，以下讲解供讲者使用；不要把备注全部贴上PPT。</p>
+<h2>第1页：检索之前，先检查资料有没有被整理错</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>原文件 → 解析页 → 入库片段</li>
+<li>数字要跟表头与年份一起看</li>
+<li>登记成功不能替代内容核实</li>
+</ul>
+<p>这一页讲什么：检索之前，先检查资料有没有被整理错。</p>
+<p>通俗讲解与逻辑：把PDF变成可检索文字，是让Agent使用资料的前提，但这一步可能丢掉行列位置。我们把原PDF、抽取页和入库片段并排看：数字有没有漏，单位有没有被切到另一段，年份列有没有错位。来源链接和文件哈希只能告诉我们拿的是哪份文件；内容是否整理正确，要用这些对应关系继续核对。先检查资料质量，再讨论检索算法哪种更好。</p>
+<p>操作与真实记录出处：打开研究结果与人工复核入口的原PDF/解析页/片段对照，选择已经定位的页。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：从一个完整对应关系看，证据应该保存什么。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/verification-record-format.md">verification-record-format.md</a></li>
+</ul>
+<h2>第2页：每个片段要能回到实际原文</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>片段ID与文档ID</li>
+<li>来源版本、页码与行范围</li>
+<li>上下文关联，不只有摘要</li>
+</ul>
+<p>这一页讲什么：每个片段要能回到实际原文。</p>
+<p>通俗讲解与逻辑：引用如果只写“来源是年报”，老师无法确认指的是哪一页、哪一行、哪个版本。当前片段保存文档ID、来源哈希、公司、覆盖期、PDF页、必要印刷页和原始行区间。证据ID与位置、版本相关，正文改变后不能沿用旧ID指新文字。解析正文与原PDF的哈希分别保存，因为人工校正的文本不是原PDF文件本身。</p>
+<p>操作与真实记录出处：打开retrieval.md中的ID与哈希说明，再点击真实证据原文；不把片段预览当完整证据。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：位置可追溯之后，切分如何保留表头？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/verification-record-format.md">verification-record-format.md</a></li>
+</ul>
+<h2>第3页：现有切分：有重叠的页内行窗口</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>layout-line-window-v1</li>
+<li>目标400字符、最多80行</li>
+<li>表格前文最多补12行</li>
+</ul>
+<p>这一页讲什么：现有切分：有重叠的页内行窗口。</p>
+<p>通俗讲解与逻辑：系统根据页内原始行组成窗口，而不是每几百字随意切断。窗口之间有重叠，表格能够装进80行时尽量保留完整表和必要前文。实际重叠取窗口行数三分之一与20行上限的较小值；不能说所有片段都机械重复20行。大表可能超过窗口，程序明确标风险，不假装可靠恢复全部单元格。这个规则是当前工程选择，没有读取标准答案来决定切在哪里。</p>
+<p>操作与真实记录出处：指architecture-stage2.md的切分参数与超大表标记，选一条财务片段查看表头和前文。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：即使有表头，复杂表仍要单独检查行列。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+</ul>
+<h2>第4页：复杂表最小检查记录</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>行：具体指标名称</li>
+<li>列：对应数据年度</li>
+<li>单位、数值、位置、核验状态</li>
+</ul>
+<p>这一页讲什么：复杂表最小检查记录。</p>
+<p>通俗讲解与逻辑：一个金额不能孤立保存。检查记录要明确它处于哪个指标行、哪个年度列、表头单位是什么、原PDF位置在哪里。项目已经为6份真实年报建立10条事实、16个单元格、8个PDF页的对应记录。程序检查、开发助手观察与独立人审分别标记；目前独立人审10条仍待核。我们展示的是对应关系和待办，不是说这6份年报已全面准确。</p>
+<p>操作与真实记录出处：进入真实资料侧车/人工复核入口，点开单元格记录和对应PDF；保留pending字段。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：用真实研发数据看为什么指标名称也很重要。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第5页：研发投入与研发费用不能互换</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>研发投入、费用化、资本化分别记录</li>
+<li>研发费用可能来自另一处附注</li>
+<li>金额接近不能证明口径相同</li>
+</ul>
+<p>这一页讲什么：研发投入与研发费用不能互换。</p>
+<p>通俗讲解与逻辑：海尔2024资料中，原PDF第44页给出费用化投入、资本化投入及合计；第201页利润表附注给研发费用。两处都和研发有关，但不能因为数值接近就认定同一个指标。核验时必须先确认行指标定义与包含范围，再决定是否能比较或相加。这里金额是开发助手已经定位的原文观察，独立审核仍待完成，不把助手读到数字当完整财务认证。</p>
+<p>操作与真实记录出处：按rn-v1验收报告打开海尔2024的两页对应记录，先读行名再指金额；讲解不需要现场重新计算。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：相同文本也不自动证明原PDF版面关系正确。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第6页：文字一致与版面正确分开判断</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>逐行比对能发现字词和数值变化</li>
+<li>横向空白变化要保留记录</li>
+<li>合并单元格与跨页仍需复核</li>
+</ul>
+<p>这一页讲什么：文字一致与版面正确分开判断。</p>
+<p>通俗讲解与逻辑：程序可以重新抽取原页并比对已保存文字，发现数字、否定词或者限定条件是否变了。但是PDF的多列排版可能抽出同样文字，却把列关系处理错。因此文字一致只能通过文字检查，不能自动通过视觉表格关系检查。现有选页记录发现水平空白差异而数字和非填充文字一致，这些差异留作原始记录，不通过跨行拼接来凑一个新数字。</p>
+<p>操作与真实记录出处：在原文对照页观察原始空白和行号；指verification-record-format.md的逐行与版面边界。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：再看切分最容易丢失的限定条件。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/verification-record-format.md">verification-record-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第7页：否定词与范围一旦丢失，意思就变了</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>“未披露”不是0</li>
+<li>“该年度”不能扩到所有年份</li>
+<li>局部表不能证明全表最值</li>
+</ul>
+<p>这一页讲什么：否定词与范围一旦丢失，意思就变了。</p>
+<p>通俗讲解与逻辑：说法里的否定、截至时间、对象和范围决定了结论。一个片段保留了数字却切掉“未披露”或者“仅包括某部分”，模型就可能按完全不同意思回答。处理这类问题时，不应让模型补造缺失内容，而要补读上下文。最终TabFact错误中也出现范围扩大：当前条件选中的行被换成全表最小值，说明范围问题既可能来自切分，也可能来自证据使用，不能事先归咎切分。</p>
+<p>操作与真实记录出处：打开最终index4错误分析，区分原完整表仍在与模型使用范围出错。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：BGE输入截断会带来另一种风险。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json">analysis.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/verification-record-format.md">verification-record-format.md</a></li>
+</ul>
+<h2>第8页：BGE编码截断不等于原文被删除</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>中文BGE最大512 token</li>
+<li>向量只编码上限内内容</li>
+<li>读取工具仍返回保存原文</li>
+</ul>
+<p>这一页讲什么：BGE编码截断不等于原文被删除。</p>
+<p>通俗讲解与逻辑：语义向量需要把片段送进固定模型，超过512 token的输入会截断。因此可能存在原文保存完整，但向量没有表示后半部分的情况。旧索引5086片段里有1015个超过上限；rn-v1开发范围1663片段里有317个超过上限。两组统计范围不同，不能相加。开发目标仍有至少一个完整支持候选，所以也不能把BGE所有失败都归因截断。</p>
+<p>操作与真实记录出处：查看旧索引manifest和rn-v1检索风险分析；强调编码输入与read_evidence输出是两种对象。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：定位问题以后，如何修正而不覆盖旧资料？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第9页：修正要保存新版本，而不是悄悄改原文</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>原始文件不可覆盖</li>
+<li>记录修改前后与理由</li>
+<li>解析修正和事实更正分别登记</li>
+</ul>
+<p>这一页讲什么：修正要保存新版本，而不是悄悄改原文。</p>
+<p>通俗讲解与逻辑：解析把单位识别错，修正的是抽取或索引；企业发布更正公告，修正的是事实来源。两者不能写成同一种错误。原文件保持不变，新增校正记录和新版本，保存旧片段、修改理由和验证结果。没有定位出真实错误时也不为展示而强行制造一个所谓修复；需要演示设错，可以用明确标为模拟的案例，不能混进真实质量结论。</p>
+<p>操作与真实记录出处：指项目AGENTS原文件不可变规则、核验记录格式以及旧版本入口。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：第三周的验收以真实对应和待核清单为成果。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/AGENTS.md">AGENTS.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/verification-record-format.md">verification-record-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第10页：第三周交付：对应关系和未核事项</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>6份年报关键事实有对应记录</li>
+<li>独立人审仍待完成</li>
+<li>下一周检索比较只评价已有标注范围</li>
+</ul>
+<p>这一页讲什么：第三周交付：对应关系和未核事项。</p>
+<p>通俗讲解与逻辑：本周交付是可回原文的片段、单元格对应和人工待核入口。我们能够解释某个数字来自哪里，也知道哪些检查仅限文本、哪些还需要看PDF版面。不能把“全部有索引”当作全部核验通过。下周讨论检索时，会用标注支持区间检查找到了多少，而不是把模型认为相关的段落当作标准答案。</p>
+<p>操作与真实记录出处：由资料负责人随机选择一条事实，展示原PDF、解析页、片段和状态四个位置。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：进入第四周：检索能不能找到需要的证据。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+</ul>
+<h2>第11页：原PDF页码与印刷页码为什么不同</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>PDF页是文件内序号</li>
+<li>印刷页是页内标出的编号</li>
+<li>未确认印刷页不能猜填</li>
+</ul>
+<p>这一页讲什么：原PDF页码与印刷页码为什么不同。</p>
+<p>通俗讲解与逻辑：报告可能有封面、目录和插页，所以文件的第44页不一定等于印刷页44。程序保存PDF页作为可靠定位，印刷页已确认才填写。演示时明确“PDF第几页”，不能读一列后猜另一列。这个差别尤其影响论文或财务附注引用。</p>
+<p>操作与真实记录出处：查看某条证据的pdf_page与printed_page字段。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/verification-record-format.md">verification-record-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+</ul>
+<h2>第12页：是否需要重新建立全部索引</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>先复现具体解析或切分错误</li>
+<li>无依据不整体重建</li>
+<li>新索引应与旧索引并存</li>
+</ul>
+<p>这一页讲什么：是否需要重新建立全部索引。</p>
+<p>通俗讲解与逻辑：rn-v1检查并没有发现足够依据要求全面替换旧索引，所以保留旧5086片段。后续若定位到开发问题才建立新版本，并在相同任务比较修改前后，V/K仍必须使用同一新配置。增量维护避免丢失历史，也避免把检索改动和记忆改动一起归因。</p>
+<p>操作与真实记录出处：打开rn-v1验收“没有新建索引”的记录。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>本周可能提问与回答</h2>
+<p><strong>问：抽取文本相同是不是核验通过？</strong></p>
+<p>只说明已执行的文字比较相符，不自动说明多列关系、指标口径和视觉版面正确。</p>
+<p><strong>问：为什么不能研发相关就当研发投入？</strong></p>
+<p>研发费用、费用化投入和资本化投入属于不同定义；必须读行指标和说明，金额相同也不能证明同口径。</p>
+<p><strong>问：标注未人审还可展示吗？</strong></p>
+<p>可以展示来源对应和初步程序结果，但明确待核，不称最终可靠财务标签。</p>
+<h2>组员课前准备清单</h2>
+<ul>
+<li>准备原PDF、解析页、片段三联对照，不只打开检索预览。</li>
+<li>资料负责人先核对海尔两个位置和口径，避免口误。</li>
+<li>把10条独立人审pending与程序检查分别说明。</li>
+</ul>
+<p>课堂出现故障时：使用已经保存的原始记录或PPT证据表回放；不要将预设内容冒充现场真实Agent运行，不删除历史输出绕过保护。</p>
+</main></html>

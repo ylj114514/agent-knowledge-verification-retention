@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第01周讲稿</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/weekly/第01周-为什么研究知识核验与知识沉淀-逐页讲稿.md">在GitHub阅读原文与流程图</a></nav><h1>第1周：为什么研究知识核验与知识沉淀</h1>
+<p>研究目标、已有系统和工程验收</p>
+<p>这是一份依据当前真实成果组织的课堂讲解稿，不表示该周真实发生了全部开发。每份PPT12页：第1—10页主讲各90秒，共15分钟；第11—12页为备份，不计主讲。讲述时把程序检查、真实模型运行、历史回放、模拟案例和未完成项目分开。</p>
+<p>先读本周组员准备清单，再按逐页稿练习。屏幕只保留短句，以下讲解供讲者使用；不要把备注全部贴上PPT。</p>
+<h2>第1页：我们研究的是Agent凭什么信、以后怎样复用</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>核验供Agent使用的资料</li>
+<li>把可靠经验保存为受管理知识</li>
+<li>企业财务只是测试场景</li>
+</ul>
+<p>这一页讲什么：我们研究的是Agent凭什么信、以后怎样复用。</p>
+<p>通俗讲解与逻辑：这项课题不是再做一个企业分析机器人。我们研究两件连续的事：现在送给Agent的文字、数字和引用是否整理正确；任务完成后，哪些事实、方法或纠错经验值得保存，下一次用的时候如何确认仍适用。企业年报帮助我们暴露单位、年份和口径问题，公开表格帮助我们做可复核评分。今天按这两个问题理解整个项目，后面每个技术模块才有明确作用。</p>
+<p>操作与真实记录出处：打开README-public-iteration.md和验收报告首页，指明当前研究目标；不先展示一份漂亮报告当作研究成果。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：先区分资料检索和长期知识，避免把两个不同问题混为一谈。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/README-public-iteration.md">README-public-iteration.md</a></li>
+</ul>
+<h2>第2页：有RAG为什么还要核验</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>检索只能找到候选原文</li>
+<li>解析和切分可能改变上下文</li>
+<li>回答可能读错原本正确的证据</li>
+</ul>
+<p>这一页讲什么：有RAG为什么还要核验。</p>
+<p>通俗讲解与逻辑：RAG做的是先找资料，再把找到的内容交给模型。找到一个包含“研发”的片段，并不代表找到了所问指标；找到了正确表格，也不代表模型读对年份列。错误可能发生在来源、解析、检索或者回答。我们因此逐环节保存证据，而不是只拿最后答案问模型“你觉得自己对吗”。检索排序解决相关性，核验解决具体说法是否受到原文支持。</p>
+<p>操作与真实记录出处：在docs/architecture-stage2.md查看search_evidence与read_evidence分工，再打开最终失败分析看正确原表仍被误用的例子。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：明确RAG的边界后，再说明为什么沉淀也不是自动写聊天记录。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json">analysis.public.json</a></li>
+</ul>
+<h2>第3页：长期知识保存什么</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>已核实事实：说法与证据</li>
+<li>可复用方法：条件与步骤</li>
+<li>纠错经验：触发条件与追加检查</li>
+</ul>
+<p>这一页讲什么：长期知识保存什么。</p>
+<p>通俗讲解与逻辑：完整聊天里有猜测、临时状态和未经核实的回答，整段存进去会把错误也带到下次。我们只考虑三类内容。事实要绑定对象、期间和支持证据；方法要写明什么任务能用、怎么执行、有什么例外；纠错经验要解释哪种情况会错、下次增加哪项检查。保存之前仍是候选，审核后才成为正式知识。个人偏好不是本项目的主要研究对象。</p>
+<p>操作与真实记录出处：打开knowledge-card-format.md，依次指kind、conditions、supporting_evidence、verification_plan四组字段。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：这三类知识需要治理规则，论文能帮助我们说明为什么这样设计。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第4页：Nonaka：把经验说成别人能执行的步骤</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>经验不能只写“注意检查”</li>
+<li>记录为何检查及何时不适用</li>
+<li>新成员执行后还需验证</li>
+</ul>
+<p>这一页讲什么：Nonaka：把经验说成别人能执行的步骤。</p>
+<p>通俗讲解与逻辑：Nonaka讨论个人经验如何经过交流和表达，成为别人能够使用的知识。我们借鉴的是这个观察角度：把“这个数字看着不对”进一步写成“先看表头单位，再核对年份列，再核对指标行”。这些说明能让另一名组员重复操作。但把步骤写出来不等于别人已经学会，更不等于Agent用了就一定正确。理论帮助设计记录方式，效果必须由项目自己的任务和日志验证。</p>
+<p>操作与真实记录出处：读桌面Nonaka研读笔记；PPT只展示经验转成条件、步骤和例外的过程。当前工程应用与边界见论文应用说明。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：把经验表达清楚之后，还要解决保存、传递和维护。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/pb-v2-paper-methods.md">pb-v2-paper-methods.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第5页：Alavi–Leidner：保存之后还要传递和应用</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>形成、保存、传递、应用分别检查</li>
+<li>文件存在不等于知识被正确使用</li>
+<li>版本更新属于持续维护</li>
+</ul>
+<p>这一页讲什么：Alavi–Leidner：保存之后还要传递和应用。</p>
+<p>通俗讲解与逻辑：这篇知识管理综述提醒我们，文件保存在电脑里只是其中一环。知识还要找得到、传给适当任务，并在新场景里正确使用。因此我们分别记录候选生成、审核发布、实际读取和后续执行。原文并没有规定本项目的数据库表，也没有证明RAG卡片会提高准确率；SQLite结构是我们根据这些职责做的工程设计。桌面笔记采用工作论文版本，不能把其页码冒充期刊最终版页码。</p>
+<p>操作与真实记录出处：打开论文应用说明中的Alavi–Leidner边界，再展示knowledge_reads与knowledge_usage为何分成两类记录。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：这些职责在项目中分别由哪些版本承担？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/pb-v2-paper-methods.md">pb-v2-paper-methods.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第6页：A、B、V、K各回答不同问题</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>A：指定资料的基础分析</li>
+<li>B：RAG分析，无长期记忆</li>
+<li>V：知识核验；K：核验加受管理知识</li>
+</ul>
+<p>这一页讲什么：A、B、V、K各回答不同问题。</p>
+<p>通俗讲解与逻辑：A和B是历史起点，演示原模型如何读取资料、计算和生成引用报告。后来研究目标改为核验，所以V输入的是待核验说法，K在V的公共能力上增加受管理知识。主实验应当比较同类任务的V和K，不能拿B的企业报告与K的核验成绩直接混比。我们保留旧版本，是为了让大家看到增量改动，而不是删除历史后假装所有能力一次完成。</p>
+<p>操作与真实记录出处：在当前应用保留的历史入口查看A/B/V/K；以README和验收报告作为职责依据。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：接下来把这些版本放进同一张真实系统图。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+</ul>
+<h2>第7页：已有工程：一个Agent，四类程序职责</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>LangGraph组织模型与工具循环</li>
+<li>工具读取原文并确定性计算</li>
+<li>SQLite保存证据、卡片与审计</li>
+<li>Streamlit展示实际记录</li>
+</ul>
+<p>这一页讲什么：已有工程：一个Agent，四类程序职责。</p>
+<p>通俗讲解与逻辑：模型负责根据观察选择下一步；程序负责实际打开文件、执行允许的计算、检查权限、更新状态和保存事件。LangGraph提供循环结构，SQLite让不同会话和重启后还能读取记录，Streamlit让老师和组员看到原文与操作。只有一个Agent，没有为了显得复杂而增加多Agent、GraphRAG或者登录系统。框架名称不能代替证据核验规则，研究贡献要讲到具体边界和可检查记录。</p>
+<p>操作与真实记录出处：指src/enterprise_agent/agent.py、knowledge_store.py、app.py的角色；演示只读实际结果。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：知道模块职责后，再明确什么叫本阶段完成。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/agent.py">agent.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/app.py">app.py</a></li>
+</ul>
+<h2>第8页：工程验收与研究效果是两种证据</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>工具能执行：工程能力</li>
+<li>官方标签匹配：任务正确率</li>
+<li>知识是否导致变化：需要公平对照</li>
+</ul>
+<p>这一页讲什么：工程验收与研究效果是两种证据。</p>
+<p>通俗讲解与逻辑：一个测试能证明草稿无法进入正式检索，但不能证明知识能提高答案正确率。一次运行completed说明得到最终报告，也不说明报告正确。准确率由固定任务和标签计算；记忆作用则需要V/K资料、公共规则和预算一致，并逐题比较。当前最终V答对7题、K答对6题，因此我们不会把可运行写成已经提高能力。这个区分是老师最容易追问的地方。</p>
+<p>操作与真实记录出处：打开验收报告的检查段与最终对照表，指出484项工程测试和8题能力评分的分母完全不同。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：公平比较还必须把资料和答案隔开。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第9页：证据、标准答案和日志分开放</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>Agent可以读公开原表</li>
+<li>只能评估器读取官方标签</li>
+<li>日志保存真实调用与结果</li>
+</ul>
+<p>这一页讲什么：证据、标准答案和日志分开放。</p>
+<p>通俗讲解与逻辑：测试资料可以进入检索，因为任务本来就要求根据资料判断。测试标签则不能进入模型、索引或者方法卡，否则系统只是提前看到答案。工具日志用于检查执行了什么，并不保存或伪造模型内部思考。课堂可以回放已经发生的真实接口任务，但必须标为历史回放。模拟更正只能作为工程检查，不混入公开准确率。</p>
+<p>操作与真实记录出处：打开public_benchmark_iteration.py的PUBLIC_FIELDS白名单，以及最终任务record和评估汇总各自内容。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：最后用实际状态限定我们能讲出的成果。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/public_benchmark_iteration.py">public_benchmark_iteration.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第10页：第一周交付：把研究问题变成验收清单</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>已保留旧版本与真实记录</li>
+<li>当前真实结论：机制可运行，增益未证明</li>
+<li>下周登记资料、划分和数据边界</li>
+</ul>
+<p>这一页讲什么：第一周交付：把研究问题变成验收清单。</p>
+<p>通俗讲解与逻辑：本周的成果是统一问题、职责和验收条件，而不是虚构第一周发生过哪些开发。十周是课程展示组织，所有内容依据当前已经存在的系统和记录。我们已经有真实数据、工具和受管理知识，但质量审核覆盖有限，最终小样本没有记忆增益。下一周从资料登记开始，让每个数字、样本和划分都能回到明确来源。</p>
+<p>操作与真实记录出处：展示当前验收报告的“实际交付”与“仍未完成”，由组员复述已实现与未证明各一项。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：进入第二周：资料从哪里来，如何避免把答案混进知识库。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第11页：老师问：这是不是只拼框架</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>框架负责运行方式</li>
+<li>研究规则负责准入、证据、适用和更新</li>
+<li>真实失败检验规则是否足够</li>
+</ul>
+<p>这一页讲什么：老师问：这是不是只拼框架。</p>
+<p>通俗讲解与逻辑：可以直接回答：我们使用现成框架，但是研究问题不靠框架名成立。我们把来源版本、草稿准入、跨任务适用、更新影响和读取采用分开实现，并记录失败。K虽然收到方法仍可能读错范围，这种真实结果说明治理机制可运行和实际有效是不同问题。不要说我们发明了LangGraph或完整复现所有论文。</p>
+<p>操作与真实记录出处：必要时打开最终失败记录和知识卡格式说明。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第12页：老师问：审核是否阻碍自动化</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>官方准确率由标签自动算</li>
+<li>程序校验负责结构与权限</li>
+<li>无自动标签的语义保留待核</li>
+</ul>
+<p>这一页讲什么：老师问：审核是否阻碍自动化。</p>
+<p>通俗讲解与逻辑：不是每个问题都要人手打分。TabFact二分类准确率可以直接对官方标签。审核主要用在方法发布、复杂原文解释和引用支持等没有现成标准标签的环节；程序也会自动检查来源、权限、版本和数值。无法自动确定时保留待核，比把模型自评当正确性证明更诚实。当前独立专家审核未完成，不能伪造签名。</p>
+<p>操作与真实记录出处：指官方评分表与方法采用pending的不同字段。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>本周可能提问与回答</h2>
+<p><strong>问：为什么企业分析不是研究主体？</strong></p>
+<p>它提供单位、期间和口径等可观察问题；研究主体是证据如何核验，以及知识怎样经过审核后跨任务使用和更新。</p>
+<p><strong>问：这十周是否真实开发日历？</strong></p>
+<p>不是。它是按当前成果安排的十次课堂汇报，不说明真实投入时间或逐周在线成绩。</p>
+<p><strong>问：主要比较RAG前后还是V/K？</strong></p>
+<p>A/B可以说明历史检索接入。当前知识沉淀主实验比较相同核验任务V/K，RAG版本两组相同。</p>
+<h2>组员课前准备清单</h2>
+<ul>
+<li>每人能说清A/B/V/K职责，不把B与K混比。</li>
+<li>演示员提前打开验收、卡片字段和最终对照三个入口。</li>
+<li>论文主讲读Nonaka和Alavi–Leidner旧笔记，明确概念借鉴与未验证效果。</li>
+</ul>
+<p>课堂出现故障时：使用已经保存的原始记录或PPT证据表回放；不要将预设内容冒充现场真实Agent运行，不删除历史输出绕过保护。</p>
+</main></html>

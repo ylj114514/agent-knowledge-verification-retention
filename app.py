@@ -439,7 +439,15 @@ def main():
         config = ModelConfig()
         missing = ["config/model.json 无法读取或未通过校验"]
         st.error("请检查模型配置文件。密钥应只放在环境变量中；资料与工具演示仍可使用。")
-    tabs = st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范", "知识沉淀", "研究结果与人工复核"])
+    tabs = st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范", "知识沉淀", "研究结果与人工复核", "公开基准与版本对照", "公开基准增量优化"])
+
+    with tabs[10]:
+        from enterprise_agent.public_iteration_ui import display_public_iteration
+        display_public_iteration(PROJECT_ROOT)
+
+    with tabs[9]:
+        from enterprise_agent.public_benchmark_ui import display_public_benchmark
+        display_public_benchmark(PROJECT_ROOT)
 
     with tabs[8]:
         from enterprise_agent.research_ui import display_research_workspace

@@ -1,0 +1,64 @@
+{
+  "version": "pb-v2",
+  "stage": "before_final_test",
+  "selected_round": "dev-c5-table-contract",
+  "selected_profile": {
+    "context_mode": "compact_v2",
+    "tool_contract": "v2",
+    "progress_feedback": false,
+    "finalize_last_call": true,
+    "finalize_after_calls": 2
+  },
+  "reason": "C4 restored real final responses; C5 removes observed invalid operation usage and binds comparison evidence. Choose the tool contract despite one real provider timeout. No held-out test label used in this choice.",
+  "dev_scores": {
+    "C4": {
+      "V": [
+        4,
+        4
+      ],
+      "K_P": [
+        4,
+        4
+      ]
+    },
+    "C5": {
+      "V": [
+        3,
+        4
+      ],
+      "K_P": [
+        4,
+        4
+      ]
+    }
+  },
+  "limitations": [
+    "All four historical development labels are refuted: constant-refuted baseline is 4/4.",
+    "No OR call occurred in C5: OR is engineering-tested only.",
+    "New four validation tasks were prepared but not run in this bounded cycle.",
+    "No new knowledge published; existing actual user-approved restricted card version2 reused.",
+    "Binary label match does not certify explanation/citation semantics or prove memory effect."
+  ],
+  "offline_checks": {
+    "pytest": "484 passed; one existing dependency warning",
+    "junit": "tests/full06.xml",
+    "ruff": "all checks passed"
+  },
+  "budget": {
+    "base": {
+      "agent_runs": 48,
+      "model_calls": 240,
+      "tokens": 1200000
+    },
+    "separate_dev_extension": {
+      "agent_runs": 8,
+      "model_calls": 40,
+      "tokens": 200000
+    },
+    "total_caps": {
+      "agent_runs": 56,
+      "model_calls": 280,
+      "tokens": 1400000
+    }
+  }
+}

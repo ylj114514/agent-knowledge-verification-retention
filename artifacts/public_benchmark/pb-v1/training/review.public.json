@@ -1,0 +1,594 @@
+{
+  "status": "published",
+  "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+  "version": 2,
+  "reviewer_display": "本项目用户（课程审核）",
+  "program_actor_id": "local_reviewer",
+  "reason": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。",
+  "authorization_basis": "2026-10-05 当前聊天实际用户回复：批准发布这条受限方法",
+  "human_review": "actual_user_action_recorded",
+  "independent_semantic_review": "not_completed",
+  "snapshot": {
+    "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v1\\training\\knowledge-freeze.sqlite3",
+    "sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+    "source": "D:\\大四上实验课\\runtime\\public_benchmark\\pb-v1\\training\\knowledge.sqlite3"
+  },
+  "history": {
+    "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+    "current": {
+      "kind": "method",
+      "title": "Table verification: bind headers and examine all matching rows",
+      "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+      "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+      "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "Do not infer an alias or time relation that the table does not establish.",
+        "No application to enterprise financial PDFs without a separate reviewed scope.",
+        "Empty results or ambiguous column meaning require more evidence or review."
+      ],
+      "steps": [
+        "Read the current complete original table and exact column headers.",
+        "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+        "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+        "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+      ],
+      "origin_tasks": [],
+      "origin_records": [],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+          "doc_id": "2-16013858-13.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "2-16013858-13.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+      "owner_id": "local_student",
+      "status": "published",
+      "version": 2,
+      "created_at": "2026-10-05T15:00:51.749091+00:00",
+      "updated_at": "2026-10-05T15:11:44.564930+00:00",
+      "reviewer": "local_reviewer",
+      "review_reason": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。",
+      "reviewed_at": "2026-10-05T15:11:44.564930+00:00",
+      "origin": null,
+      "validation": {
+        "executed": true,
+        "source_hashes_checked": true,
+        "source_checks": [
+          {
+            "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+            "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total",
+            "assessment": "Exact original column header, checked against original CSV hash.",
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "pdf_page": null,
+            "line_start": null,
+            "line_end": null,
+            "original_position": {
+              "csv_header_line": 1,
+              "csv_row_lines": []
+            },
+            "raw_text_sha256": "e94b367047732634ca4f96e1b4e0868d7f219b8a75ab52eacea32929f6f203e0",
+            "quote_matches_original": true
+          }
+        ],
+        "review_mode": "human_review",
+        "human_review_status": "reviewer_recorded",
+        "origin_records_checked": [],
+        "semantic_review": {
+          "decision": "supports",
+          "rationale": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。"
+        },
+        "origin_tasks_checked": [],
+        "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+      },
+      "effective_status": "published"
+    },
+    "revisions": [
+      {
+        "kind": "method",
+        "title": "Table verification: bind headers and examine all matching rows",
+        "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+        "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+        "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "Do not infer an alias or time relation that the table does not establish.",
+          "No application to enterprise financial PDFs without a separate reviewed scope.",
+          "Empty results or ambiguous column meaning require more evidence or review."
+        ],
+        "steps": [
+          "Read the current complete original table and exact column headers.",
+          "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+          "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+          "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+        "owner_id": "local_student",
+        "status": "draft",
+        "version": 1,
+        "created_at": "2026-10-05T15:00:51.749091+00:00",
+        "updated_at": "2026-10-05T15:00:51.749091+00:00",
+        "reviewer": null,
+        "review_reason": null,
+        "reviewed_at": null,
+        "origin": null,
+        "validation": null,
+        "effective_status": "superseded"
+      },
+      {
+        "kind": "method",
+        "title": "Table verification: bind headers and examine all matching rows",
+        "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+        "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+        "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "Do not infer an alias or time relation that the table does not establish.",
+          "No application to enterprise financial PDFs without a separate reviewed scope.",
+          "Empty results or ambiguous column meaning require more evidence or review."
+        ],
+        "steps": [
+          "Read the current complete original table and exact column headers.",
+          "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+          "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+          "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-05T15:00:51.749091+00:00",
+        "updated_at": "2026-10-05T15:11:44.564930+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。",
+        "reviewed_at": "2026-10-05T15:11:44.564930+00:00",
+        "origin": null,
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+              "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total",
+              "assessment": "Exact original column header, checked against original CSV hash.",
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "e94b367047732634ca4f96e1b4e0868d7f219b8a75ab52eacea32929f6f203e0",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        },
+        "effective_status": "published"
+      }
+    ],
+    "events": [
+      {
+        "event_id": "kevent_502432db5b65436296409d04c259be0d",
+        "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+        "version": 1,
+        "actor_id": "local_student",
+        "action": "submit_draft",
+        "reason": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+        "created_at": "2026-10-05T15:00:51.753607+00:00",
+        "before": null,
+        "after": {
+          "kind": "method",
+          "title": "Table verification: bind headers and examine all matching rows",
+          "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+          "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+          "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "Do not infer an alias or time relation that the table does not establish.",
+            "No application to enterprise financial PDFs without a separate reviewed scope.",
+            "Empty results or ambiguous column meaning require more evidence or review."
+          ],
+          "steps": [
+            "Read the current complete original table and exact column headers.",
+            "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+            "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+            "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "owner_id": "local_student",
+          "status": "draft",
+          "version": 1,
+          "created_at": "2026-10-05T15:00:51.749091+00:00",
+          "updated_at": "2026-10-05T15:00:51.749091+00:00",
+          "reviewer": null,
+          "review_reason": null,
+          "reviewed_at": null,
+          "origin": null,
+          "validation": null
+        },
+        "validation": null
+      },
+      {
+        "event_id": "kevent_e92b2bdf46824c1c86922c6e552cf643",
+        "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+        "version": 2,
+        "actor_id": "local_reviewer",
+        "action": "approve",
+        "reason": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。",
+        "created_at": "2026-10-05T15:11:44.570936+00:00",
+        "before": {
+          "kind": "method",
+          "title": "Table verification: bind headers and examine all matching rows",
+          "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+          "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+          "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "Do not infer an alias or time relation that the table does not establish.",
+            "No application to enterprise financial PDFs without a separate reviewed scope.",
+            "Empty results or ambiguous column meaning require more evidence or review."
+          ],
+          "steps": [
+            "Read the current complete original table and exact column headers.",
+            "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+            "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+            "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "owner_id": "local_student",
+          "status": "draft",
+          "version": 1,
+          "created_at": "2026-10-05T15:00:51.749091+00:00",
+          "updated_at": "2026-10-05T15:00:51.749091+00:00",
+          "reviewer": null,
+          "review_reason": null,
+          "reviewed_at": null,
+          "origin": null,
+          "validation": null,
+          "effective_status": "draft"
+        },
+        "after": {
+          "kind": "method",
+          "title": "Table verification: bind headers and examine all matching rows",
+          "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+          "why_save": "The public training table contains repeated dates and multiple set columns; row-only snippets can select the wrong date or set. These checking steps transfer without transferring a training answer.",
+          "verification_plan": "Read the current source, observe source-bound headers and row predicates; check official binary outcomes separately. Independent semantic adoption review remains required.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "Do not infer an alias or time relation that the table does not establish.",
+            "No application to enterprise financial PDFs without a separate reviewed scope.",
+            "Empty results or ambiguous column meaning require more evidence or review."
+          ],
+          "steps": [
+            "Read the current complete original table and exact column headers.",
+            "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+            "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+            "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "owner_id": "local_student",
+          "status": "published",
+          "version": 2,
+          "created_at": "2026-10-05T15:00:51.749091+00:00",
+          "updated_at": "2026-10-05T15:11:44.564930+00:00",
+          "reviewer": "local_reviewer",
+          "review_reason": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。",
+          "reviewed_at": "2026-10-05T15:11:44.564930+00:00",
+          "origin": null,
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total",
+                "assessment": "Exact original column header, checked against original CSV hash.",
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "e94b367047732634ca4f96e1b4e0868d7f219b8a75ab52eacea32929f6f203e0",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          }
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+              "quote": "date # score # set 1 # set 2 # set 3 # set 4 # set 5 # total",
+              "assessment": "Exact original column header, checked against original CSV hash.",
+              "doc_id": "2-16013858-13.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "e94b367047732634ca4f96e1b4e0868d7f219b8a75ab52eacea32929f6f203e0",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户明确批准发布这条受限方法：先核对当前完整表格、表头和匹配行，数值使用确定性工具，多条件分别核验；仅限TabFact，不代表方法全面、独立专家审核或效果已经证明。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        }
+      }
+    ],
+    "dependencies": [
+      {
+        "version": 1,
+        "doc_id": "2-16013858-13.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "evidence_ids": [
+          "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+        ],
+        "dependency_kind": "illustrative"
+      },
+      {
+        "version": 2,
+        "doc_id": "2-16013858-13.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "evidence_ids": [
+          "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+        ],
+        "dependency_kind": "illustrative"
+      }
+    ],
+    "reads": [],
+    "usage": [],
+    "suggestions": []
+  },
+  "boundary": "Local course review; no enterprise authentication or independent expert signature claimed"
+}

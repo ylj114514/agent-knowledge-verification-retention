@@ -1,0 +1,269 @@
+{
+  "mode": "tool_demo",
+  "model_calls": 0,
+  "actual_query": {
+    "ok": true,
+    "mode": "program_prefetch",
+    "context": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "tabfact_verification"
+      ],
+      "metrics": [],
+      "doc_ids": [
+        "2-184806-4.html.csv"
+      ],
+      "available_on": null
+    },
+    "results": [
+      {
+        "kind": "method",
+        "title": "Table verification: bind headers and examine all matching rows",
+        "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+        "exceptions": [
+          "Do not infer an alias or time relation that the table does not establish.",
+          "No application to enterprise financial PDFs without a separate reviewed scope.",
+          "Empty results or ambiguous column meaning require more evidence or review."
+        ],
+        "steps": [
+          "Read the current complete original table and exact column headers.",
+          "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+          "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+          "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-16013858-13.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+        "status": "published",
+        "version": 2
+      }
+    ],
+    "excluded": [],
+    "undisclosed_permission_exclusions": 0,
+    "origin": "trusted_knowledge_delivery",
+    "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object.",
+    "query_event_id": 1
+  },
+  "outcome": {
+    "scorer_version": "knowledge-delivery-v3",
+    "outcome": "found_not_provided",
+    "cards": [],
+    "query_count": 1,
+    "failed_query_count": 0,
+    "autonomous_queries": 0,
+    "program_prefetch_queries": 1,
+    "found_cards": 1,
+    "provided_cards": 0,
+    "provided_versions": [],
+    "causal_attribution": "not_established",
+    "boundary": "A query is not delivery; delivery is not adoption; completed is not correctness",
+    "reason": "Found cards were not supplied to a model request",
+    "context": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "tabfact_verification"
+      ],
+      "metrics": [],
+      "doc_ids": [
+        "2-184806-4.html.csv"
+      ],
+      "available_on": null
+    },
+    "delivery_events": [
+      {
+        "event_id": 1,
+        "event_type": "knowledge_query",
+        "name": "search_knowledge",
+        "arguments": {
+          "query": "table verification original headers rows column count compare the netherlands and switzerland are one after the other in voting order",
+          "limit": 5,
+          "kinds": null,
+          "mode": "program_prefetch"
+        },
+        "result": {
+          "ok": true,
+          "mode": "program_prefetch",
+          "context": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "doc_ids": [
+              "2-184806-4.html.csv"
+            ],
+            "available_on": null
+          },
+          "results": [
+            {
+              "kind": "method",
+              "title": "Table verification: bind headers and examine all matching rows",
+              "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+              "exceptions": [
+                "Do not infer an alias or time relation that the table does not establish.",
+                "No application to enterprise financial PDFs without a separate reviewed scope.",
+                "Empty results or ambiguous column meaning require more evidence or review."
+              ],
+              "steps": [
+                "Read the current complete original table and exact column headers.",
+                "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+                "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+                "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+              ],
+              "conditions": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                  "doc_id": "2-16013858-13.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "2-16013858-13.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                  "evidence_ids": [
+                    "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                  ],
+                  "dependency_kind": "illustrative"
+                }
+              ],
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "status": "published",
+              "version": 2
+            }
+          ],
+          "excluded": [],
+          "undisclosed_permission_exclusions": 0,
+          "origin": "trusted_knowledge_delivery",
+          "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object."
+        }
+      }
+    ],
+    "readonly_knowledge": true
+  },
+  "actual_events": [
+    {
+      "event_id": 1,
+      "task_id": "task_883436ad287246b4860f87ecb0a04316",
+      "session_id": "session_ff2df117bb8042418beb1f955df81861",
+      "created_at": "2026-10-05T15:14:42.728245+00:00",
+      "event_type": "knowledge_query",
+      "name": "search_knowledge",
+      "arguments": {
+        "query": "table verification original headers rows column count compare the netherlands and switzerland are one after the other in voting order",
+        "limit": 5,
+        "kinds": null,
+        "mode": "program_prefetch"
+      },
+      "result": {
+        "ok": true,
+        "mode": "program_prefetch",
+        "context": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "doc_ids": [
+            "2-184806-4.html.csv"
+          ],
+          "available_on": null
+        },
+        "results": [
+          {
+            "kind": "method",
+            "title": "Table verification: bind headers and examine all matching rows",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "status": "published",
+            "version": 2
+          }
+        ],
+        "excluded": [],
+        "undisclosed_permission_exclusions": 0,
+        "origin": "trusted_knowledge_delivery",
+        "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object."
+      },
+      "evidence": null,
+      "error": null
+    }
+  ],
+  "boundary": "Actual program retrieval on an unseen development table after user-approved publication. No model request, so not provided and not adopted; not a public benchmark score."
+}

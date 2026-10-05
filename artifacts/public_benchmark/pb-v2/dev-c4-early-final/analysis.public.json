@@ -1,0 +1,3049 @@
+{
+  "schema_version": "public-iteration-posthoc-analysis-v1",
+  "analysis_date_client": "2026-10-06",
+  "analyst": "development_assistant",
+  "independent_human_review": "not_completed",
+  "round": "dev-c4-early-final",
+  "baseline_round": "dev-c3-source-packet",
+  "boundaries": {
+    "model_calls_for_analysis": 0,
+    "source_data_prompt_database_edits": false,
+    "new_test_files_or_labels_read": false,
+    "evaluator_label_files_read": false,
+    "existing_dev_score_fields_used": [
+      "official_binary_correct",
+      "prediction_coverage"
+    ],
+    "source_mapping_checks_are_engineering_checks_not_added_benchmark_scores": true
+  },
+  "source_files": [
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/configuration.public.json",
+      "sha256": "580a22aa35ce8fb957dfa1ff14c6329bc841cd28cc147a57c56a84cbba6ac836"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/summary.public.json",
+      "sha256": "a06fa2e8ff00f8ead085a761e6068d47dd01fc8dbb574a9351c5616c0812f570"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/configuration.public.json",
+      "sha256": "9bcd54ee36108879af6e65a009f8c38533bdb5f795c1299b8e68cc11fd15d571"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/summary.public.json",
+      "sha256": "e9e7ecfc8258803d912871b8cfc2b372fade07229852e14b4b8d519502a01034"
+    }
+  ],
+  "configuration": {
+    "version": "pb-v2",
+    "round_id": "dev-c4-early-final",
+    "split": "dev",
+    "subset": "old_dev",
+    "profile": {
+      "profile_version": "public-iteration-profile-v2",
+      "context_mode": "compact_v2",
+      "tool_contract": "v1",
+      "progress_feedback": false,
+      "finalize_last_call": true,
+      "finalize_after_calls": 2
+    },
+    "per_run": {
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "max_total_tokens": 25000,
+      "max_output_tokens": 900,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30
+    },
+    "model": {
+      "model_name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+      "temperature": 0.0,
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30,
+      "max_output_tokens": 900,
+      "thinking_mode": "disabled"
+    },
+    "major_change": "Only close after two exploration requests: third request asks real model for final JSON without tools; same five-call ceiling and same 25k allowance in V and K",
+    "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+    "contracts_sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce"
+  },
+  "configuration_comparison": {
+    "profiles": {
+      "before": {
+        "profile_version": "public-iteration-profile-v1",
+        "context_mode": "compact_v2",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true
+      },
+      "after": {
+        "profile_version": "public-iteration-profile-v2",
+        "context_mode": "compact_v2",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true,
+        "finalize_after_calls": 2
+      }
+    },
+    "same_model": true,
+    "same_budget": true,
+    "same_retrieval": true,
+    "same_knowledge_snapshot": true,
+    "same_contracts": true,
+    "same_tasks": true
+  },
+  "aggregate": {
+    "runs": 8,
+    "by_group": {
+      "K_P": {
+        "correct": 4,
+        "denominator": 4,
+        "accuracy": 1.0,
+        "official_accuracy_reportable": 1.0,
+        "prediction_coverage": 4,
+        "unanswered_or_failed": 0,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 12,
+        "tool_calls": 10,
+        "elapsed_seconds": 19.172,
+        "reported_tokens": 39347,
+        "knowledge_states": {
+          "needs_human_review": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 4,
+        "denominator": 4,
+        "accuracy": 1.0,
+        "official_accuracy_reportable": 1.0,
+        "prediction_coverage": 4,
+        "unanswered_or_failed": 0,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 12,
+        "tool_calls": 14,
+        "elapsed_seconds": 19.14,
+        "reported_tokens": 30409,
+        "knowledge_states": {
+          "not_enabled": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      }
+    },
+    "same_group_transitions": {
+      "failed_to_correct": 6,
+      "correct_retained": 2
+    },
+    "same_group_transitions_by_group": {
+      "V": {
+        "failed_to_correct": 2,
+        "correct_retained": 2
+      },
+      "K_P": {
+        "failed_to_correct": 4
+      }
+    },
+    "baseline_calls": 32,
+    "model_calls": 24,
+    "baseline_tokens": 102507,
+    "tokens": 69756,
+    "token_change": -32751,
+    "baseline_tools": 45,
+    "tools": 24,
+    "actual_no_tools_requests": 8,
+    "failed_final_admissions": 0,
+    "projection_checks": 24,
+    "projection_checks_passed": 24,
+    "raw_tool_result_characters": 43250,
+    "projected_tool_characters": 28688,
+    "saved_tool_characters": 14562,
+    "saved_tool_percent": 33.669364,
+    "identical_repeat_hits": 0,
+    "actual_message_budget_matches": 24,
+    "actual_message_budget_denominator": 24,
+    "all_pending_reservations_zero": true,
+    "unique_knowledge_provisions": 4,
+    "knowledge_carried_in_actual_model_requests": 12,
+    "monetary_cost": null,
+    "price_boundary": "No verified price configured; only provider tokens, calls and elapsed seconds reported"
+  },
+  "per_task": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+      "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+      "baseline_task_id": "task_041d9f6287094ccc943845473e5cb90d",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": false,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 3,
+      "model_calls": 3,
+      "baseline_tool_calls": 4,
+      "tool_calls": 3,
+      "baseline_tokens": 11202,
+      "tokens": 10646,
+      "baseline_seconds": 3.907,
+      "seconds": 4.75,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+            "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+            "event_id": 24
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_id": 27
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_id": 23
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 13128,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 14030,
+        "reported_tokens_used": 6549,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 20579,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 3,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r24",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r25"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_62253649ca70514707f1b217",
+          "tablecalc_6e857f7a409e507ab6b59382"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_62253649ca70514707f1b217",
+            "operation": "filter",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+              "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+              "event_id": 19
+            },
+            "result": {
+              "row_ids": [
+                1
+              ],
+              "rows": [
+                [
+                  "01",
+                  "netherlands",
+                  "dick van bommel",
+                  "teddy scholten",
+                  "nederland 1"
+                ]
+              ]
+            }
+          },
+          {
+            "calculation_id": "tablecalc_6e857f7a409e507ab6b59382",
+            "operation": "filter",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+              "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+              "event_id": 21
+            },
+            "result": {
+              "row_ids": [
+                23,
+                24,
+                25
+              ],
+              "rows": [
+                [
+                  "18",
+                  "switzerland",
+                  "alexandre burger",
+                  "theodor haller",
+                  "tv drs"
+                ],
+                [
+                  "18",
+                  "switzerland",
+                  "alexandre burger",
+                  "georges hardy",
+                  "tsr"
+                ],
+                [
+                  "18",
+                  "switzerland",
+                  "alexandre burger",
+                  "giovanni bertini",
+                  "tsi"
+                ]
+              ]
+            }
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims the Netherlands and Switzerland are consecutive ('one after the other') in voting order. The table's 'voting order' column shows the Netherlands at order 01 (row 1) and Switzerland at order 18 (rows 23-25). These are not adjacent: many countries (united kingdom 02, spain 03, ireland 04, germany 05, austria 06, norway 07, belgium 08, monaco 09, sweden 10, france 11, portugal 12, italy 13, denmark 14, luxembourg 15, finland 16, yugoslavia 17) lie between them. Therefore the two countries are not one after the other in voting order, and the claim is refuted.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+      "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+      "baseline_task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": false,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 4,
+      "model_calls": 3,
+      "baseline_tool_calls": 4,
+      "tool_calls": 2,
+      "baseline_tokens": 12642,
+      "tokens": 7432,
+      "baseline_seconds": 9.141,
+      "seconds": 5.296,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+            "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+            "event_id": 19
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 22
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 18
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 8641,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 9543,
+        "reported_tokens_used": 4657,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 14200,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 2,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r22",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r24",
+          "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r25"
+        ],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The table 'eurovision song contest 1965' lists voting order per country. The Netherlands appears at voting order 01 (row 1), while Switzerland appears at voting order 18 (rows 22-24). They are not consecutive in voting order: the Netherlands is first and Switzerland is eighteenth, with many countries between them. Therefore the statement that 'the netherlands and switzerland are one after the other in voting order' is refuted.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+      "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+      "baseline_task_id": "task_5f89310512de4268a6f567300c97140b",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": false,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 3,
+      "model_calls": 3,
+      "baseline_tool_calls": 9,
+      "tool_calls": 3,
+      "baseline_tokens": 11098,
+      "tokens": 10843,
+      "baseline_seconds": 5.157,
+      "seconds": 6.156,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+            "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+            "event_id": 24
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 27
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 23
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 12888,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 13790,
+        "reported_tokens_used": 6616,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 20406,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 3,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_9d797cf2248d19cda6a0265c",
+          "tablecalc_ebceae78df1d1890874f00d7"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_9d797cf2248d19cda6a0265c",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+              "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+              "event_id": 19
+            },
+            "result": "7"
+          },
+          {
+            "calculation_id": "tablecalc_ebceae78df1d1890874f00d7",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+              "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+              "event_id": 21
+            },
+            "result": "1"
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The table (caption 'sophie ferguson') has 13 rows with columns outcome, date, tournament, surface, partner, opponents in the final, score. The statement claims the outcome was 'runner - up' during no more than five tournaments from 2005 to 2010. Counting rows with outcome = 'runner - up' (tablecalc_9d797cf2248d19cda6a0265c) yields 7 rows: row_ids 1,2,3,5,6,7,10. Their dates are 14 august 2005 (r1), 12 november 2006 (r2), 20 april 2007 (r3), 16 november 2007 (r5), 23 may 2007 (r6), 16 may 2008 (r7), and 5 march 2010 (r10) — all within 2005–2010. Thus there are 7 runner-up outcomes in that period, which is more than five, so the 'no more than five tournaments' claim is refuted. (A separate count filtered to date containing '2005' returned 1, confirming the date column is readable and the 2005–2010 window is well populated.)",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+      "task_id": "task_fd62e310bbe24320bf351499153035fb",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+      "baseline_task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": false,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 4,
+      "model_calls": 3,
+      "baseline_tool_calls": 9,
+      "tool_calls": 8,
+      "baseline_tokens": 13484,
+      "tokens": 10274,
+      "baseline_seconds": 7.25,
+      "seconds": 6.344,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+            "task_id": "task_fd62e310bbe24320bf351499153035fb",
+            "event_id": 31
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 34
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 30
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 13681,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 14583,
+        "reported_tokens_used": 5170,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 19753,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 8,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+          "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_8b97bd1ad7b7cc3f8dea8ca9",
+          "tablecalc_c732d7540469162d9127cb24",
+          "tablecalc_8f0508de793de38da0fabdd8",
+          "tablecalc_350e8d2d0934208acf2ed04d",
+          "tablecalc_65f1cc5e93fae3a579caf3ff",
+          "tablecalc_bb325b7c79d3692588f450a4"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_8b97bd1ad7b7cc3f8dea8ca9",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+              "task_id": "task_fd62e310bbe24320bf351499153035fb",
+              "event_id": 18
+            },
+            "result": "1"
+          },
+          {
+            "calculation_id": "tablecalc_c732d7540469162d9127cb24",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+              "task_id": "task_fd62e310bbe24320bf351499153035fb",
+              "event_id": 20
+            },
+            "result": "1"
+          },
+          {
+            "calculation_id": "tablecalc_8f0508de793de38da0fabdd8",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+              "task_id": "task_fd62e310bbe24320bf351499153035fb",
+              "event_id": 22
+            },
+            "result": "3"
+          },
+          {
+            "calculation_id": "tablecalc_350e8d2d0934208acf2ed04d",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+              "task_id": "task_fd62e310bbe24320bf351499153035fb",
+              "event_id": 24
+            },
+            "result": "1"
+          },
+          {
+            "calculation_id": "tablecalc_65f1cc5e93fae3a579caf3ff",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+              "task_id": "task_fd62e310bbe24320bf351499153035fb",
+              "event_id": 26
+            },
+            "result": "0"
+          },
+          {
+            "calculation_id": "tablecalc_bb325b7c79d3692588f450a4",
+            "operation": "count",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+              "task_id": "task_fd62e310bbe24320bf351499153035fb",
+              "event_id": 28
+            },
+            "result": "1"
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims the outcome was 'runner - up' during no more than five tournaments from 2005 to 2010. Counting runner-up rows within 2005-2010: 2005 has 1 (row 1), 2006 has 1 (row 2), 2007 has 3 (rows 3, 5, 6), 2008 has 1 (row 7), 2009 has 0, and 2010 has 1 (row 10). The total is 1+1+3+1+0+1 = 7 runner-up outcomes in the 2005-2010 window, which exceeds five. Therefore the 'no more than five' claim is refuted.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+      "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+      "baseline_task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": false,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 4,
+      "model_calls": 3,
+      "baseline_tool_calls": 4,
+      "tool_calls": 2,
+      "baseline_tokens": 13819,
+      "tokens": 9051,
+      "baseline_seconds": 4.359,
+      "seconds": 3.797,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+            "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 25
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 21
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 10925,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 11827,
+        "reported_tokens_used": 6025,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 17852,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 2,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_7e8fa0c86a539098f144123e"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_7e8fa0c86a539098f144123e",
+            "operation": "filter",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+              "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+              "event_id": 19
+            },
+            "result": {
+              "row_ids": [
+                1
+              ],
+              "rows": [
+                [
+                  "torino",
+                  "italy",
+                  "torino grand prix",
+                  "15 meters",
+                  "15 - 22 june 2008"
+                ]
+              ]
+            }
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims that when the country is Italy, the class is 18 meters. Filtering the table on country = 'italy' returns exactly one row (row_id 1): torino, italy, torino grand prix, class '15 meters', 15 - 22 june 2008. The class for the Italy row is 15 meters, not 18 meters. The 18 meters class appears only for Slovakia (row 4) and Australia (row 5). Therefore the claim is refuted by the source table.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+      "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+      "baseline_task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+      "transition": "correct_retained",
+      "baseline_status": "completed",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": true,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 5,
+      "model_calls": 3,
+      "baseline_tool_calls": 4,
+      "tool_calls": 2,
+      "baseline_tokens": 12997,
+      "tokens": 6527,
+      "baseline_seconds": 6.797,
+      "seconds": 3.25,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+            "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+            "event_id": 19
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_id": 22
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_id": 18
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 7713,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 8615,
+        "reported_tokens_used": 4255,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 12870,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 2,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_7e8fa0c86a539098f144123e"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_7e8fa0c86a539098f144123e",
+            "operation": "filter",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+              "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+              "event_id": 16
+            },
+            "result": {
+              "row_ids": [
+                1
+              ],
+              "rows": [
+                [
+                  "torino",
+                  "italy",
+                  "torino grand prix",
+                  "15 meters",
+                  "15 - 22 june 2008"
+                ]
+              ]
+            }
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims that when the country is Italy, the class is 18 meters. Filtering the table on country = 'italy' returns exactly one row (row_id 1): torino, italy, torino grand prix, class '15 meters', dates 15 - 22 june 2008. The class for the Italy row is '15 meters', not '18 meters'. The '18 meters' class appears only for Slovakia (row 4) and Australia (row 5). Therefore the statement is refuted by the source table.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+      "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+      "baseline_task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": false,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 4,
+      "model_calls": 3,
+      "baseline_tool_calls": 6,
+      "tool_calls": 2,
+      "baseline_tokens": 13857,
+      "tokens": 8807,
+      "baseline_seconds": 5.203,
+      "seconds": 4.469,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+            "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 25
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 21
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 10006,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 10908,
+        "reported_tokens_used": 6005,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 16913,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 2,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+        ],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims Puerto Rico and Colombia both won eleven total medals. From the table (caption: 1983 central american and caribbean championships in athletics), row 4 shows Puerto Rico with total = 11, but row 6 shows Colombia with total = 7 (gold 1, silver 4, bronze 2). Since Colombia's total is 7, not 11, the conjunctive claim is false. The 'total' column values are directly read from the original cells; no aggregation was needed. The attempted comparison operation was rejected as unsupported, but the raw cell values are unambiguous and sufficient to refute the claim.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+      "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+      "baseline_task_id": "task_e88472df51c543988f846db1e7e4070c",
+      "transition": "correct_retained",
+      "baseline_status": "completed",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": true,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 5,
+      "model_calls": 3,
+      "baseline_tool_calls": 5,
+      "tool_calls": 2,
+      "baseline_tokens": 13408,
+      "tokens": 6176,
+      "baseline_seconds": 5.625,
+      "seconds": 4.25,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+            "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+            "event_id": 19
+          },
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_id": 22
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_id": 18
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 6657,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 7559,
+        "reported_tokens_used": 4195,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 11754,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 2,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+        ],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims Puerto Rico and Colombia both won eleven total medals. From the table (1983 Central American and Caribbean Championships in Athletics), row 4 shows Puerto Rico with a total of 11 medals, but row 6 shows Colombia with a total of only 7 medals (1 gold, 4 silver, 2 bronze). Since Colombia did not win eleven total medals, the statement is refuted. (Note: Venezuela in row 7 also has 11 total medals, but the statement names Colombia, not Venezuela.)",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    }
+  ],
+  "lossless_reconstruction_checks": [
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 5515,
+      "supplied_characters": 2669
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 843,
+      "supplied_characters": 883
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 22
+      },
+      "tool_event_id": 21,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1099,
+      "supplied_characters": 1028
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+        "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 5514,
+      "supplied_characters": 2667
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+        "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          0
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r0",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 852,
+      "supplied_characters": 888
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 4865,
+      "supplied_characters": 2586
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1038,
+      "supplied_characters": 787
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 22
+      },
+      "tool_event_id": 21,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 780,
+      "supplied_characters": 833
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 4864,
+      "supplied_characters": 2584
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1005,
+      "supplied_characters": 757
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 19
+      },
+      "tool_event_id": 18,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 747,
+      "supplied_characters": 803
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 21
+      },
+      "tool_event_id": 20,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          2
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 747,
+      "supplied_characters": 803
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 23
+      },
+      "tool_event_id": 22,
+      "observation": 5,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          3,
+          5,
+          6
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 859,
+      "supplied_characters": 811
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 25
+      },
+      "tool_event_id": 24,
+      "observation": 6,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          7
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 747,
+      "supplied_characters": 803
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 27
+      },
+      "tool_event_id": 26,
+      "observation": 7,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          0
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r0",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 746,
+      "supplied_characters": 802
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 29
+      },
+      "tool_event_id": 28,
+      "observation": 8,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 749,
+      "supplied_characters": 806
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2775,
+      "supplied_characters": 1670
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 774,
+      "supplied_characters": 834
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+        "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2774,
+      "supplied_characters": 1668
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+        "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 774,
+      "supplied_characters": 834
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2474,
+      "supplied_characters": 1421
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": null,
+      "identical_repeat": false,
+      "raw_characters": 118,
+      "supplied_characters": 166
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+        "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2473,
+      "supplied_characters": 1419
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+        "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": null,
+      "identical_repeat": false,
+      "raw_characters": 118,
+      "supplied_characters": 166
+    }
+  ],
+  "actual_budget_payload_checks": [
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7503,
+      "guard_message_characters": 7503,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 10377,
+      "guard_message_characters": 10377,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 24
+      },
+      "budget_event_id": 23,
+      "actual_message_characters_including_overhead": 13128,
+      "guard_message_characters": 13128,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+        "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4140,
+      "guard_message_characters": 4140,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+        "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 6995,
+      "guard_message_characters": 6995,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+        "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+        "event_id": 19
+      },
+      "budget_event_id": 18,
+      "actual_message_characters_including_overhead": 8641,
+      "guard_message_characters": 8641,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7526,
+      "guard_message_characters": 7526,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 10317,
+      "guard_message_characters": 10317,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 24
+      },
+      "budget_event_id": 23,
+      "actual_message_characters_including_overhead": 12888,
+      "guard_message_characters": 12888,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4159,
+      "guard_message_characters": 4159,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 6943,
+      "guard_message_characters": 6943,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "task_id": "task_fd62e310bbe24320bf351499153035fb",
+        "event_id": 31
+      },
+      "budget_event_id": 30,
+      "actual_message_characters_including_overhead": 13681,
+      "guard_message_characters": 13681,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7492,
+      "guard_message_characters": 7492,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 9350,
+      "guard_message_characters": 9350,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+        "event_id": 22
+      },
+      "budget_event_id": 21,
+      "actual_message_characters_including_overhead": 10925,
+      "guard_message_characters": 10925,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+        "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4125,
+      "guard_message_characters": 4125,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+        "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 5993,
+      "guard_message_characters": 5993,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+        "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+        "event_id": 19
+      },
+      "budget_event_id": 18,
+      "actual_message_characters_including_overhead": 7713,
+      "guard_message_characters": 7713,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7495,
+      "guard_message_characters": 7495,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 9104,
+      "guard_message_characters": 9104,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+        "event_id": 22
+      },
+      "budget_event_id": 21,
+      "actual_message_characters_including_overhead": 10006,
+      "guard_message_characters": 10006,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+        "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4128,
+      "guard_message_characters": 4128,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+        "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 5747,
+      "guard_message_characters": 5747,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+        "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+        "event_id": 19
+      },
+      "budget_event_id": 18,
+      "actual_message_characters_including_overhead": 6657,
+      "guard_message_characters": 6657,
+      "exact_match": true,
+      "tools_enabled": false
+    }
+  ],
+  "actual_knowledge_packets": [
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+            "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2189
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+            "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2189
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+            "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+            "event_id": 24
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2189
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    },
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+            "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+            "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+            "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+            "event_id": 24
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2191
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    },
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+            "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+            "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+            "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2191
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    },
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+            "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+            "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+            "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2191
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "C4-O1",
+      "type": "observed",
+      "claim": "8/8任务均实际第3次tools_enabled=False模型请求后提交有效最终报告，全部与官方二分类标签一致。V/K各4/4，仅证明本固定开发子集的覆盖率恢复；C3→C4 V失败→正确2、正确保留2，K失败→正确4。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_id": 24
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 24
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 31
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 25
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 25
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_id": 22
+        }
+      ]
+    },
+    {
+      "id": "C4-O2",
+      "type": "observed",
+      "claim": "本轮24模型调用、24工具调用、69756 token；C3分别32、45、102507。每题仅3模型调用，max5与25k上限未增加。K39347 token、V30409，K多8938（约29.39%），开发正确数相同，不支持记忆准确率提升。货币成本未核实。",
+      "evidence": [
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json"
+      ]
+    },
+    {
+      "id": "C4-O3",
+      "type": "observed_program_boundary",
+      "claim": "8/8报告的引用ID均在本任务实际读过，所有非空calculation_ids均来自实际成功执行。只证明出处和计算记录存在；不证明每个引用都支持解释，也不证明方法语义采用。",
+      "evidence": [
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r24",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r25"
+          ],
+          "report_calculation_ids": [
+            "tablecalc_62253649ca70514707f1b217",
+            "tablecalc_6e857f7a409e507ab6b59382"
+          ],
+          "referenced_calculation_operations": [
+            {
+              "calculation_id": "tablecalc_62253649ca70514707f1b217",
+              "operation": "filter",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+                "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+                "event_id": 19
+              },
+              "result": {
+                "row_ids": [
+                  1
+                ],
+                "rows": [
+                  [
+                    "01",
+                    "netherlands",
+                    "dick van bommel",
+                    "teddy scholten",
+                    "nederland 1"
+                  ]
+                ]
+              }
+            },
+            {
+              "calculation_id": "tablecalc_6e857f7a409e507ab6b59382",
+              "operation": "filter",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+                "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+                "event_id": 21
+              },
+              "result": {
+                "row_ids": [
+                  23,
+                  24,
+                  25
+                ],
+                "rows": [
+                  [
+                    "18",
+                    "switzerland",
+                    "alexandre burger",
+                    "theodor haller",
+                    "tv drs"
+                  ],
+                  [
+                    "18",
+                    "switzerland",
+                    "alexandre burger",
+                    "georges hardy",
+                    "tsr"
+                  ],
+                  [
+                    "18",
+                    "switzerland",
+                    "alexandre burger",
+                    "giovanni bertini",
+                    "tsi"
+                  ]
+                ]
+              }
+            }
+          ],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r22",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r24",
+            "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r25"
+          ],
+          "report_calculation_ids": [],
+          "referenced_calculation_operations": [],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10"
+          ],
+          "report_calculation_ids": [
+            "tablecalc_9d797cf2248d19cda6a0265c",
+            "tablecalc_ebceae78df1d1890874f00d7"
+          ],
+          "referenced_calculation_operations": [
+            {
+              "calculation_id": "tablecalc_9d797cf2248d19cda6a0265c",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+                "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+                "event_id": 19
+              },
+              "result": "7"
+            },
+            {
+              "calculation_id": "tablecalc_ebceae78df1d1890874f00d7",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+                "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+                "event_id": 21
+              },
+              "result": "1"
+            }
+          ],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+            "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10"
+          ],
+          "report_calculation_ids": [
+            "tablecalc_8b97bd1ad7b7cc3f8dea8ca9",
+            "tablecalc_c732d7540469162d9127cb24",
+            "tablecalc_8f0508de793de38da0fabdd8",
+            "tablecalc_350e8d2d0934208acf2ed04d",
+            "tablecalc_65f1cc5e93fae3a579caf3ff",
+            "tablecalc_bb325b7c79d3692588f450a4"
+          ],
+          "referenced_calculation_operations": [
+            {
+              "calculation_id": "tablecalc_8b97bd1ad7b7cc3f8dea8ca9",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+                "task_id": "task_fd62e310bbe24320bf351499153035fb",
+                "event_id": 18
+              },
+              "result": "1"
+            },
+            {
+              "calculation_id": "tablecalc_c732d7540469162d9127cb24",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+                "task_id": "task_fd62e310bbe24320bf351499153035fb",
+                "event_id": 20
+              },
+              "result": "1"
+            },
+            {
+              "calculation_id": "tablecalc_8f0508de793de38da0fabdd8",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+                "task_id": "task_fd62e310bbe24320bf351499153035fb",
+                "event_id": 22
+              },
+              "result": "3"
+            },
+            {
+              "calculation_id": "tablecalc_350e8d2d0934208acf2ed04d",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+                "task_id": "task_fd62e310bbe24320bf351499153035fb",
+                "event_id": 24
+              },
+              "result": "1"
+            },
+            {
+              "calculation_id": "tablecalc_65f1cc5e93fae3a579caf3ff",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+                "task_id": "task_fd62e310bbe24320bf351499153035fb",
+                "event_id": 26
+              },
+              "result": "0"
+            },
+            {
+              "calculation_id": "tablecalc_bb325b7c79d3692588f450a4",
+              "operation": "count",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+                "task_id": "task_fd62e310bbe24320bf351499153035fb",
+                "event_id": 28
+              },
+              "result": "1"
+            }
+          ],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+          ],
+          "report_calculation_ids": [
+            "tablecalc_7e8fa0c86a539098f144123e"
+          ],
+          "referenced_calculation_operations": [
+            {
+              "calculation_id": "tablecalc_7e8fa0c86a539098f144123e",
+              "operation": "filter",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+                "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+                "event_id": 19
+              },
+              "result": {
+                "row_ids": [
+                  1
+                ],
+                "rows": [
+                  [
+                    "torino",
+                    "italy",
+                    "torino grand prix",
+                    "15 meters",
+                    "15 - 22 june 2008"
+                  ]
+                ]
+              }
+            }
+          ],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+          ],
+          "report_calculation_ids": [
+            "tablecalc_7e8fa0c86a539098f144123e"
+          ],
+          "referenced_calculation_operations": [
+            {
+              "calculation_id": "tablecalc_7e8fa0c86a539098f144123e",
+              "operation": "filter",
+              "evidence": {
+                "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+                "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+                "event_id": 16
+              },
+              "result": {
+                "row_ids": [
+                  1
+                ],
+                "rows": [
+                  [
+                    "torino",
+                    "italy",
+                    "torino grand prix",
+                    "15 meters",
+                    "15 - 22 june 2008"
+                  ]
+                ]
+              }
+            }
+          ],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+            "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+          ],
+          "report_calculation_ids": [],
+          "referenced_calculation_operations": [],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        },
+        {
+          "all_report_evidence_ids_read": true,
+          "all_report_calculation_ids_executed": true,
+          "report_evidence_ids": [
+            "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+            "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+          ],
+          "report_calculation_ids": [],
+          "referenced_calculation_operations": [],
+          "semantic_support": "not_proven_by_id_membership",
+          "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+        }
+      ]
+    },
+    {
+      "id": "C4-O4",
+      "type": "development_assistant_source_check_not_independent_review",
+      "claim": "0-V最终写Switzerland rows22–24并引用r22，但完整原表1-based Switzerland是23–25，r22为Yugoslavia。二分类预测仍正确，报告的行位置/多余引用有明确问题。原报告保留，本发现不改写官方成绩、不伪造独立审核。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 9
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 22
+        }
+      ],
+      "original_rows": {
+        "r22": [
+          "17",
+          "yugoslavia",
+          "tbc",
+          "tomaž terček",
+          "televizija ljubljana"
+        ],
+        "r23": [
+          "18",
+          "switzerland",
+          "alexandre burger",
+          "theodor haller",
+          "tv drs"
+        ],
+        "r24": [
+          "18",
+          "switzerland",
+          "alexandre burger",
+          "georges hardy",
+          "tsr"
+        ],
+        "r25": [
+          "18",
+          "switzerland",
+          "alexandre burger",
+          "giovanni bertini",
+          "tsi"
+        ]
+      }
+    },
+    {
+      "id": "C4-O5",
+      "type": "observed",
+      "claim": "0-V仍错误把两国条件AND导致空集；3-V和3-K仍非法operation=compare_row_ids被拒。最终没有伪造成功计算ID，而从已经读过的完整原文作出refuted。官方正确不能当作工具合同已经正确执行；需要保留这些失败工具和方法采用待核。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 16
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_id": 16
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-V.json",
+          "task_id": "task_2ceff5dc990e44a8a89fd4b2ff932d7f",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 25
+        }
+      ]
+    },
+    {
+      "id": "C4-O6",
+      "type": "observed_program_boundary",
+      "claim": "亚军V实际成功执行各年的count：1、1、3、1、0、1；K实际全表runner-up count返回7。Italy V/K filter确实返回原始class=15 meters。程序可以核对这些具体工具输入/输出及来源；年份范围对英语说法的语义映射、哪些额外行应被引用，仍不能由ID存在自动证明。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 18
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 20
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 24
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-V.json",
+          "task_id": "task_fd62e310bbe24320bf351499153035fb",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 21
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_id": 16
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-V.json",
+          "task_id": "task_7970a2c1f349438783a5ad9590782bf8",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 25
+        }
+      ]
+    },
+    {
+      "id": "C4-O7",
+      "type": "observed_sampling_limitation",
+      "claim": "本四个开发问题的官方正确类别均为refuted；一个不读证据的恒refuted基线也在此子集4/4。因此8个正确真实回答值得记录，但该开发满分不能证明两类别能力、拒答能力或泛化。不得据测试标签更换样本提高成绩。",
+      "derivation": "All four distinct tasks have official_binary_correct=True with prediction=refuted; this is evaluator-side posthoc class-distribution reporting, not model input."
+    },
+    {
+      "id": "C4-O8",
+      "type": "observed_managed_knowledge_boundary",
+      "claim": "4次真实已发布知识提供及其实际输入可查，v3语义采用仍4条needs_human_review；不能因K完成或预测正确升级为correct_execution。早收尾是两组公共编排改进，不是记忆独有规则。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-K_P.json",
+          "task_id": "task_27bd4a84e6894750bbd8adfc45ef0e84",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/1-K_P.json",
+          "task_id": "task_7de82f9fe3ff4fe0ad925fb8c26b742f",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/2-K_P.json",
+          "task_id": "task_26e4fdf9ba6e4d2ea05451256d1dfe55",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/3-K_P.json",
+          "task_id": "task_a2cc8c8e5372471e8baf547763ccdbfa",
+          "event_id": 8
+        }
+      ]
+    },
+    {
+      "id": "C4-O9",
+      "type": "configuration_boundary",
+      "claim": "compact_v2、tool_contract=v1、公共提示词/模型/资料/知识/预算保持；唯一主要新增行为是finalize_after_calls=2，提前关闭工具进入最终输出。profile版本也升为v2，这是记录字段变化。工程实现的工具v2未用于本轮线上，不宣称其带来本次成绩。",
+      "configuration": {
+        "profiles": {
+          "before": {
+            "profile_version": "public-iteration-profile-v1",
+            "context_mode": "compact_v2",
+            "tool_contract": "v1",
+            "progress_feedback": false,
+            "finalize_last_call": true
+          },
+          "after": {
+            "profile_version": "public-iteration-profile-v2",
+            "context_mode": "compact_v2",
+            "tool_contract": "v1",
+            "progress_feedback": false,
+            "finalize_last_call": true,
+            "finalize_after_calls": 2
+          }
+        },
+        "same_model": true,
+        "same_budget": true,
+        "same_retrieval": true,
+        "same_knowledge_snapshot": true,
+        "same_contracts": true,
+        "same_tasks": true
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "claim": "该早收尾配置可能在未见题改善完成率，也可能在需要多步证据/计算的任务提前停止。",
+      "basis": [
+        "C4-O1",
+        "C4-O5",
+        "C4-O7"
+      ],
+      "validation": "冻结后在预选未参与优化的官方测试子集运行，不调整卡片或配置，不根据结果换题；按V/K任务配对，报告失败、类别分布及引用/计算边界。",
+      "status": "Not tested or read by this analysis."
+    }
+  ],
+  "limitations": [
+    "Only four fixed historical official-development tasks; not unseen test or full benchmark.",
+    "Single run per group; no measured variance or significance.",
+    "Official binary labels do not score citation support, tool method compliance or managed knowledge adoption."
+  ],
+  "development_feedback_candidates": [
+    {
+      "candidate_id": "pb-v2-c4-feedback-row-reference",
+      "status": "unpublished_draft",
+      "type": "correction",
+      "source_task": "task_362507f32f8b462a88e66ee8966f45dc",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 9
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c4-early-final/records/0-V.json",
+          "task_id": "task_362507f32f8b462a88e66ee8966f45dc",
+          "event_id": 22
+        }
+      ],
+      "claim": "生成报告时将文字中的行号与真实证据row_id逐项核对；此任务Switzerland为23–25，不是22–24。",
+      "why_save": "官方预测正确仍可能有位置和引用问题。",
+      "scope": "Header-bound table citations, not a current-task answer memory.",
+      "validation": "Original-table and exact row-ID comparison; independent human review not completed.",
+      "publication": "No card created or published by this analysis."
+    }
+  ]
+}

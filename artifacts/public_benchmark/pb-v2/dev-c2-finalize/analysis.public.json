@@ -1,0 +1,1333 @@
+{
+  "schema_version": "public-finalization-analysis-v1",
+  "analysis_id": "pb-v2-dev-c2-finalize-posthoc-v1",
+  "analysis_date_client": "2026-10-06",
+  "analyst": "development_assistant",
+  "independent_human_review": "not_completed",
+  "scope": "Actual fixed official historical development subset C1→C2; not formal unseen test",
+  "boundaries": {
+    "analysis_model_calls": 0,
+    "source_or_prompt_edits": false,
+    "data_or_database_edits": false,
+    "new_test_files_or_labels_read": false,
+    "evaluator_label_files_read": false,
+    "existing_development_evaluator_fields_used": [
+      "official_binary_correct",
+      "prediction_coverage"
+    ],
+    "no_answer_or_scoring_labels_sent_to_models_by_analysis": true
+  },
+  "source_files": [
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c1-compact/configuration.public.json",
+      "sha256": "435fa333b96bcc7a2c7ea28a045831dd8aa423f2f137c5719822da2bd6c6bfd2"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c1-compact/summary.public.json",
+      "sha256": "65dacf07efdef9f377e4c9698e921653c10cead84336376d008fcbd08149bae6"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/configuration.public.json",
+      "sha256": "71b1e3227da22cec6044051868e2c7755c2c8ec18d991eb9c1afd69728ae63ad"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/summary.public.json",
+      "sha256": "276a2da64cbb11675bec27ee91e9d9fc4d7d9ac6b7f96bcca693078ee18d7eff"
+    }
+  ],
+  "configuration": {
+    "version": "pb-v2",
+    "round_id": "dev-c2-finalize",
+    "split": "dev",
+    "subset": "old_dev",
+    "profile": {
+      "profile_version": "public-iteration-profile-v1",
+      "context_mode": "compact_v1",
+      "tool_contract": "v1",
+      "progress_feedback": false,
+      "finalize_last_call": true
+    },
+    "per_run": {
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "max_total_tokens": 25000,
+      "max_output_tokens": 900,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30
+    },
+    "model": {
+      "model_name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+      "temperature": 0.0,
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30,
+      "max_output_tokens": 900,
+      "thinking_mode": "disabled"
+    },
+    "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+    "contracts_sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce",
+    "major_change": "reserve-a-real-final-request-only"
+  },
+  "configuration_comparison": {
+    "profile_changes": {
+      "finalize_last_call": {
+        "before": false,
+        "after": true
+      }
+    },
+    "model_equal": true,
+    "per_run_equal": true,
+    "knowledge_snapshot_equal": true,
+    "contracts_equal": true,
+    "retrieval_equal": true,
+    "task_ids_equal": true
+  },
+  "aggregate": {
+    "actual_agent_runs": 8,
+    "actual_model_calls": 31,
+    "baseline_model_calls": 31,
+    "actual_reported_tokens": 105354,
+    "baseline_reported_tokens": 107034,
+    "token_change": -1680,
+    "token_change_percent": -1.569595,
+    "actual_tool_calls": 40,
+    "baseline_tool_calls": 41,
+    "actual_tools_disabled_model_requests": 2,
+    "final_report_count": 2,
+    "valid_prediction_coverage": 2,
+    "completed_and_official_correct": 2,
+    "score_by_group": {
+      "K_P": {
+        "correct": 0,
+        "denominator": 4,
+        "accuracy": 0.0,
+        "official_accuracy_reportable": 0.0,
+        "prediction_coverage": 0,
+        "unanswered_or_failed": 4,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 14,
+        "tool_calls": 16,
+        "elapsed_seconds": 18.984,
+        "reported_tokens": 51255,
+        "knowledge_states": {
+          "needs_human_review": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 2,
+        "denominator": 4,
+        "accuracy": 0.5,
+        "official_accuracy_reportable": 0.5,
+        "prediction_coverage": 2,
+        "unanswered_or_failed": 2,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 17,
+        "tool_calls": 24,
+        "elapsed_seconds": 27.827,
+        "reported_tokens": 54099,
+        "knowledge_states": {
+          "not_enabled": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      }
+    },
+    "same_group_c1_to_c2_transitions": {
+      "failure_retained": 6,
+      "failed_to_correct": 2
+    },
+    "same_group_c1_to_c2_transitions_by_group": {
+      "V": {
+        "failure_retained": 2,
+        "failed_to_correct": 2
+      },
+      "K_P": {
+        "failure_retained": 4
+      }
+    },
+    "current_v_k_pair_boundary": {
+      "denominator": 4,
+      "counts": {
+        "both_wrong": 2,
+        "correct_to_wrong": 2
+      },
+      "records": [
+        {
+          "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+          "transition": "both_wrong",
+          "baseline_status": "budget_exhausted",
+          "candidate_status": "budget_exhausted"
+        },
+        {
+          "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+          "transition": "both_wrong",
+          "baseline_status": "budget_exhausted",
+          "candidate_status": "budget_exhausted"
+        },
+        {
+          "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+          "transition": "correct_to_wrong",
+          "baseline_status": "completed",
+          "candidate_status": "budget_exhausted"
+        },
+        {
+          "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+          "transition": "correct_to_wrong",
+          "baseline_status": "completed",
+          "candidate_status": "budget_exhausted"
+        }
+      ],
+      "causal_effect": "not_established_small_exploratory_sample"
+    },
+    "failed_final_admissions": 6,
+    "failure_reasons": {
+      "experiment_token_reservation_exhausted": 6
+    },
+    "monetary_cost": null,
+    "monetary_cost_reason": "No verified model price configured; report provider tokens, model calls and elapsed time only",
+    "correctness_boundary": "Official binary score uses all 4 group tasks including failures; independent semantic citation/adoption scoring is not completed"
+  },
+  "valid_correct_cases": [
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "V",
+      "candidate_task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+      "baseline_task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "completed",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": true,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 1,
+      "baseline_model_calls": 5,
+      "candidate_model_calls": 5,
+      "baseline_tool_calls": 5,
+      "candidate_tool_calls": 4,
+      "baseline_reported_tokens": 14592,
+      "candidate_reported_tokens": 13890,
+      "token_change": -702,
+      "baseline_elapsed_seconds": 7.672,
+      "candidate_elapsed_seconds": 6.671,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+            "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+            "event_id": 33
+          },
+          "call_number": 5,
+          "tools_enabled": false
+        }
+      ],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 32
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 11104,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 12006,
+        "reported_tokens_used": 10257,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 22263,
+        "over_limit_by": 0
+      },
+      "termination_reason": "model_final_report",
+      "public_report_prediction": "refuted",
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 36
+        }
+      ],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "actual_provenance_check": {
+        "evidence_ids_read_in_current_task": true,
+        "calculation_ids_executed_in_current_task": true,
+        "evidence_id_count": 3,
+        "calculation_id_count": 1,
+        "boundary": "Program source bindings and official binary score observed; independent semantic citation review remains separate"
+      },
+      "explanation": "The statement claims that when the country is Italy, the class is 18 meters. Filtering the table on country = 'italy' returns exactly one row (row 1, torino), whose class value is '15 meters', not '18 meters'. The '18 meters' class appears only in rows for Slovakia (row 4) and Australia (row 5), not Italy. Therefore the claim is contradicted by the table."
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "V",
+      "candidate_task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+      "baseline_task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+      "transition": "failed_to_correct",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "completed",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": true,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 1,
+      "baseline_model_calls": 5,
+      "candidate_model_calls": 5,
+      "baseline_tool_calls": 6,
+      "candidate_tool_calls": 5,
+      "baseline_reported_tokens": 15320,
+      "candidate_reported_tokens": 14025,
+      "token_change": -1295,
+      "baseline_elapsed_seconds": 6.609,
+      "candidate_elapsed_seconds": 6.766,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+            "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+            "event_id": 35
+          },
+          "call_number": 5,
+          "tools_enabled": false
+        }
+      ],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 34
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 9875,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 10777,
+        "reported_tokens_used": 10471,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 21248,
+        "over_limit_by": 0
+      },
+      "termination_reason": "model_final_report",
+      "public_report_prediction": "refuted",
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 38
+        }
+      ],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "actual_provenance_check": {
+        "evidence_ids_read_in_current_task": true,
+        "calculation_ids_executed_in_current_task": true,
+        "evidence_id_count": 2,
+        "calculation_id_count": 3,
+        "boundary": "Program source bindings and official binary score observed; independent semantic citation review remains separate"
+      },
+      "explanation": "The statement claims Puerto Rico and Colombia both won eleven total medals. The table's 'total' column shows Puerto Rico (row 4) with 11 total medals, but Colombia (row 6) with only 7 total medals. The comparison confirms Puerto Rico's total (11) is greater than Colombia's (7), a difference of 4. Since Colombia did not win eleven total medals, the statement is refuted."
+    }
+  ],
+  "failed_final_admissions": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "K_P",
+      "candidate_task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+      "baseline_task_id": "task_c81d4802705e4b949197869cc01c0715",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "budget_exhausted",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": false,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 0,
+      "baseline_model_calls": 3,
+      "candidate_model_calls": 3,
+      "baseline_tool_calls": 4,
+      "candidate_tool_calls": 4,
+      "baseline_reported_tokens": 11712,
+      "candidate_reported_tokens": 11750,
+      "token_change": 38,
+      "baseline_elapsed_seconds": 4.328,
+      "candidate_elapsed_seconds": 4.453,
+      "actual_final_requests": [],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 30
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 14831,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 15733,
+        "reported_tokens_used": 11750,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 27483,
+        "over_limit_by": 2483
+      },
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "public_report_prediction": null,
+      "final_report_events": [],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "no_actual_final_request": true,
+      "no_final_report": true,
+      "pending_reserve_removed_static_total": 27483
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "V",
+      "candidate_task_id": "task_fa0b7898e4ca4ad39359b5bc6f107a6e",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+      "baseline_task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "budget_exhausted",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": false,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 0,
+      "baseline_model_calls": 4,
+      "candidate_model_calls": 4,
+      "baseline_tool_calls": 6,
+      "candidate_tool_calls": 6,
+      "baseline_reported_tokens": 14560,
+      "candidate_reported_tokens": 14610,
+      "token_change": 50,
+      "baseline_elapsed_seconds": 7.578,
+      "candidate_elapsed_seconds": 8.281,
+      "actual_final_requests": [],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+          "task_id": "task_fa0b7898e4ca4ad39359b5bc6f107a6e",
+          "event_id": 36
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 12979,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 13881,
+        "reported_tokens_used": 14610,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 28491,
+        "over_limit_by": 3491
+      },
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "public_report_prediction": null,
+      "final_report_events": [],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "no_actual_final_request": true,
+      "no_final_report": true,
+      "pending_reserve_removed_static_total": 28491
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "K_P",
+      "candidate_task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+      "baseline_task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "budget_exhausted",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": false,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 0,
+      "baseline_model_calls": 3,
+      "candidate_model_calls": 3,
+      "baseline_tool_calls": 3,
+      "candidate_tool_calls": 4,
+      "baseline_reported_tokens": 11301,
+      "candidate_reported_tokens": 11353,
+      "token_change": 52,
+      "baseline_elapsed_seconds": 4.719,
+      "candidate_elapsed_seconds": 4.359,
+      "actual_final_requests": [],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 30
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 14519,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 15421,
+        "reported_tokens_used": 11353,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 26774,
+        "over_limit_by": 1774
+      },
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "public_report_prediction": null,
+      "final_report_events": [],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "no_actual_final_request": true,
+      "no_final_report": true,
+      "pending_reserve_removed_static_total": 26774
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "V",
+      "candidate_task_id": "task_90b68a812f934a6999e255bb3087d698",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+      "baseline_task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "budget_exhausted",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": false,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 0,
+      "baseline_model_calls": 3,
+      "candidate_model_calls": 3,
+      "baseline_tool_calls": 9,
+      "candidate_tool_calls": 9,
+      "baseline_reported_tokens": 11427,
+      "candidate_reported_tokens": 11574,
+      "token_change": 147,
+      "baseline_elapsed_seconds": 5.812,
+      "candidate_elapsed_seconds": 6.109,
+      "actual_final_requests": [],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+          "task_id": "task_90b68a812f934a6999e255bb3087d698",
+          "event_id": 37
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 15153,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 16055,
+        "reported_tokens_used": 11574,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 27629,
+        "over_limit_by": 2629
+      },
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "public_report_prediction": null,
+      "final_report_events": [],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "no_actual_final_request": true,
+      "no_final_report": true,
+      "pending_reserve_removed_static_total": 27629
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "K_P",
+      "candidate_task_id": "task_032579fd243045dc974b2430f75291c9",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+      "baseline_task_id": "task_0f9229a6ea904a8594799b6419469483",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "budget_exhausted",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": false,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 0,
+      "baseline_model_calls": 4,
+      "candidate_model_calls": 4,
+      "baseline_tool_calls": 4,
+      "candidate_tool_calls": 4,
+      "baseline_reported_tokens": 14041,
+      "candidate_reported_tokens": 14061,
+      "token_change": 20,
+      "baseline_elapsed_seconds": 5.531,
+      "candidate_elapsed_seconds": 5.25,
+      "actual_final_requests": [],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 35
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 14413,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 4298,
+        "max_output_tokens": 900,
+        "reserved_tokens": 19613,
+        "reported_tokens_used": 14061,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 33674,
+        "over_limit_by": 8674
+      },
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "public_report_prediction": null,
+      "final_report_events": [],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "no_actual_final_request": true,
+      "no_final_report": true,
+      "pending_reserve_removed_static_total": 29376
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "K_P",
+      "candidate_task_id": "task_d888b421a487460884e92a49fa38a14c",
+      "candidate_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+      "baseline_task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "candidate_status": "budget_exhausted",
+      "baseline_official_binary_correct": false,
+      "candidate_official_binary_correct": false,
+      "baseline_valid_prediction": 0,
+      "candidate_valid_prediction": 0,
+      "baseline_model_calls": 4,
+      "candidate_model_calls": 4,
+      "baseline_tool_calls": 4,
+      "candidate_tool_calls": 4,
+      "baseline_reported_tokens": 14081,
+      "candidate_reported_tokens": 14091,
+      "token_change": 10,
+      "baseline_elapsed_seconds": 6.375,
+      "candidate_elapsed_seconds": 4.922,
+      "actual_final_requests": [],
+      "last_budget_admission": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 35
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 12699,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 13601,
+        "reported_tokens_used": 14091,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 27692,
+        "over_limit_by": 2692
+      },
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "public_report_prediction": null,
+      "final_report_events": [],
+      "model_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      },
+      "no_actual_final_request": true,
+      "no_final_report": true,
+      "pending_reserve_removed_static_total": 27692
+    }
+  ],
+  "knowledge_context_and_pending": [
+    {
+      "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+      "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+      "real_queries": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+            "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+            "event_id": 5
+          },
+          "mode": "program_prefetch",
+          "returned_cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2
+            }
+          ]
+        }
+      ],
+      "actual_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+            "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+            "event_id": 7
+          },
+          "actual_payload_characters": 2265,
+          "cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2,
+              "status": "published"
+            }
+          ]
+        }
+      ],
+      "initial_pending_reserve": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 6
+        },
+        "pending_knowledge_reserve": 4285,
+        "message_characters": 7201,
+        "admitted": true
+      },
+      "final_pending_reserve": 0,
+      "final_message_characters": 14831,
+      "final_total_used_and_reserved": 27483,
+      "usage_state": "needs_human_review",
+      "not_causal": "Provided knowledge does not by itself prove adoption or explain the accuracy gap"
+    },
+    {
+      "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+      "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+      "real_queries": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+            "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+            "event_id": 5
+          },
+          "mode": "program_prefetch",
+          "returned_cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2
+            }
+          ]
+        }
+      ],
+      "actual_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+            "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+            "event_id": 7
+          },
+          "actual_payload_characters": 2267,
+          "cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2,
+              "status": "published"
+            }
+          ]
+        }
+      ],
+      "initial_pending_reserve": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 6
+        },
+        "pending_knowledge_reserve": 4287,
+        "message_characters": 7224,
+        "admitted": true
+      },
+      "final_pending_reserve": 0,
+      "final_message_characters": 14519,
+      "final_total_used_and_reserved": 26774,
+      "usage_state": "needs_human_review",
+      "not_causal": "Provided knowledge does not by itself prove adoption or explain the accuracy gap"
+    },
+    {
+      "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+      "task_id": "task_032579fd243045dc974b2430f75291c9",
+      "real_queries": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+            "task_id": "task_032579fd243045dc974b2430f75291c9",
+            "event_id": 5
+          },
+          "mode": "program_prefetch",
+          "returned_cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2
+            }
+          ]
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+            "task_id": "task_032579fd243045dc974b2430f75291c9",
+            "event_id": 33
+          },
+          "mode": "autonomous",
+          "returned_cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2
+            }
+          ]
+        }
+      ],
+      "actual_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+            "task_id": "task_032579fd243045dc974b2430f75291c9",
+            "event_id": 7
+          },
+          "actual_payload_characters": 2267,
+          "cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2,
+              "status": "published"
+            }
+          ]
+        }
+      ],
+      "initial_pending_reserve": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 6
+        },
+        "pending_knowledge_reserve": 4287,
+        "message_characters": 7190,
+        "admitted": true
+      },
+      "final_pending_reserve": 4298,
+      "final_message_characters": 14413,
+      "final_total_used_and_reserved": 33674,
+      "usage_state": "needs_human_review",
+      "not_causal": "Provided knowledge does not by itself prove adoption or explain the accuracy gap"
+    },
+    {
+      "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+      "task_id": "task_d888b421a487460884e92a49fa38a14c",
+      "real_queries": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+            "task_id": "task_d888b421a487460884e92a49fa38a14c",
+            "event_id": 5
+          },
+          "mode": "program_prefetch",
+          "returned_cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2
+            }
+          ]
+        }
+      ],
+      "actual_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+            "task_id": "task_d888b421a487460884e92a49fa38a14c",
+            "event_id": 7
+          },
+          "actual_payload_characters": 2267,
+          "cards": [
+            {
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "version": 2,
+              "status": "published"
+            }
+          ]
+        }
+      ],
+      "initial_pending_reserve": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 6
+        },
+        "pending_knowledge_reserve": 4287,
+        "message_characters": 7193,
+        "admitted": true
+      },
+      "final_pending_reserve": 0,
+      "final_message_characters": 12699,
+      "final_total_used_and_reserved": 27692,
+      "usage_state": "needs_human_review",
+      "not_causal": "Provided knowledge does not by itself prove adoption or explain the accuracy gap"
+    }
+  ],
+  "findings": [
+    {
+      "id": "O1",
+      "classification": "observed",
+      "claim": "C2 V的Italy和medals两题均有真实无工具第5次模型请求及有效refuted最终报告，且与官方二分类标签一致。C1两题为未回答失败；本轮是失败→有效正确，不是把已有完整错误回答改正。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 32
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 33
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 36
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 37
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 38
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "classification": "observed",
+      "claim": "其余6题虽在预算事件标记final_request_without_tools=True，但admitted=False，没有tools_enabled=False的model_input或final_report。它们没有实际执行最终请求，不能把预算尝试记成模型读取/输出。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+          "task_id": "task_fa0b7898e4ca4ad39359b5bc6f107a6e",
+          "event_id": 36
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+          "task_id": "task_90b68a812f934a6999e255bb3087d698",
+          "event_id": 37
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "classification": "observed",
+      "claim": "V Italy无工具final的入场算式10257+11104+2+900=22263，真实该调用3633 token；medals为10471+9875+2+900=21248，真实该调用3554 token。仅这两题证明共享最后调用策略能在本批任务恢复最终输出，不证明所有任务都能收尾。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 32
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 33
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 37
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "classification": "observed",
+      "claim": "C1→C2同组固定配对：V失败→正确2题、继续失败2题；K继续失败4题。模型参数、资料、RAG、卡片快照、执行合同和预算固定，主配置只finalize_last_call变化。单次4题历史开发回归不能作为独立正式测试或显著性结论。",
+      "evidence": [
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json"
+      ],
+      "configuration_evidence": [
+        "artifacts/public_benchmark/pb-v2/dev-c1-compact/configuration.public.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/configuration.public.json"
+      ]
+    },
+    {
+      "id": "O5",
+      "classification": "observed",
+      "claim": "K首请求真实提供同一已发布方法v2，每题知识模型JSON2265–2267字符；首请求同时有4285–4287 pending预留，但四次都admitted=True。三题最终pending=0仍被拦截，所以不能把首次重复pending预留说成四个K失败的直接唯一原因。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O6",
+      "classification": "observed",
+      "claim": "Italy K第4次再次查询同一已提供card ID/version（tool34、query33），没有第二次provision，final预算多出4298 pending。最终总33674；仅去掉pending仍29376，仍高于25k。重复查询确实增加负担，但日志不支持它是唯一失败原因。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 33
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O7",
+      "classification": "observed",
+      "claim": "两国K仍把netherlands和switzerland放同一AND得到空行后拆开；V亚军第三次又把2005和2006 contains同时AND得到0；投票及奖牌任务仍有非法operation=compare_row_ids。错误真实发生，但失败题没有最终结论，不能直接说这些错误已经造成错误最终答案。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+          "task_id": "task_90b68a812f934a6999e255bb3087d698",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+          "task_id": "task_fa0b7898e4ca4ad39359b5bc6f107a6e",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "event_id": 16
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 19
+        }
+      ]
+    },
+    {
+      "id": "O8",
+      "classification": "observed",
+      "claim": "全轮model_calls仍31，token107034→105354（-1680），tool_calls41→40。V token55899→54099（-1800），K51135→51255（+120）。这是真实用量，货币价格未核实，不能填报金额。不同题后续工具选择及提前停止不同，不能把较低用量单独当整体效率提升。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "model_usage_event_ids": [
+            10,
+            17,
+            24
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+          "task_id": "task_fa0b7898e4ca4ad39359b5bc6f107a6e",
+          "model_usage_event_ids": [
+            7,
+            14,
+            23,
+            32
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "model_usage_event_ids": [
+            10,
+            17,
+            24
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+          "task_id": "task_90b68a812f934a6999e255bb3087d698",
+          "model_usage_event_ids": [
+            7,
+            14,
+            33
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "model_usage_event_ids": [
+            10,
+            17,
+            24,
+            31
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+          "task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+          "model_usage_event_ids": [
+            7,
+            14,
+            21,
+            28,
+            35
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "model_usage_event_ids": [
+            10,
+            17,
+            24,
+            31
+          ]
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+          "task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+          "model_usage_event_ids": [
+            7,
+            14,
+            21,
+            30,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O9",
+      "classification": "observed",
+      "claim": "正式方法4/4已真实提供，但K4/4行为语义采用仍需人工复核；V50%与K0%的差异含K运行失败，不能得出长期记忆损害判断能力或方法已经提高正确率的因果结论。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+          "task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+          "task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+          "task_id": "task_032579fd243045dc974b2430f75291c9",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+          "task_id": "task_d888b421a487460884e92a49fa38a14c",
+          "event_id": 7
+        }
+      ],
+      "score_records": [
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json"
+      ]
+    }
+  ],
+  "hypotheses_and_next_iteration": [
+    {
+      "id": "H1",
+      "hypothesis": "进一步减少重复来源标识序列化及按真实辅助packet计算预算，可能让仍失败的最终请求入场。",
+      "basis": [
+        "O2",
+        "O5",
+        "O6"
+      ],
+      "validation": "C3独立版本保存真实source词典/ID映射、辅助packet预算组成、模型输入及逐题分数。两个子改动均属于上下文因素，但应明确其同时变化，不能将结果归因给单一子改动。",
+      "unproven": "本文件不读取或预设C3成绩；实际无效果或退步同样保留。"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "工具名称Schema和filters逻辑改进可能减少已观察误用。",
+      "basis": [
+        "O7"
+      ],
+      "validation": "后续独立开发版本再验证，不将工具Schema修改暗中并入C3上下文改动。",
+      "unproven": "类型或算术正确不证明英语语义理解正确。"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "K额外内容可能通过上下文负担影响预算完成率，也可能改变工具选择。",
+      "basis": [
+        "O5",
+        "O6",
+        "O9"
+      ],
+      "validation": "维持共同规则和相同冻结资料，记录具体消息差异/预算阈值及实际调用，再做配对与必要重复。",
+      "unproven": "当前没有重复运行方差或因果消融，不能把V>K简单解释为记忆有害。"
+    }
+  ],
+  "preservation": "Only this new analysis artifact is written; C1/C2 records retained"
+}

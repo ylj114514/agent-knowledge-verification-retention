@@ -1,0 +1,1478 @@
+{
+  "schema_version": "classroom-bupt-delivery-v1",
+  "created_utc": "2026-10-05T17:10:35.543768+00:00",
+  "visual_template": "北邮视觉规范改编版",
+  "official_template_imported": false,
+  "official_assets_manifest": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\template\\source-manifest.public.json",
+  "main": {
+    "week": null,
+    "title": "知识库核验与知识沉淀研究总汇报",
+    "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\main-v2\\知识库核验与知识沉淀研究-北邮版-v1.pptx",
+    "relative_path": "artifacts/classroom-bupt-v1/presentation/main-v2/知识库核验与知识沉淀研究-北邮版-v1.pptx",
+    "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\知识库核验与知识沉淀研究-北邮版-v1.pptx",
+    "sha256": "cbb3c62ae93ec6237c0468d96f890ee70ce181eb703feb646821cb7a9c30305f",
+    "slides": 16,
+    "planned_seconds": 450,
+    "native_charts": 2,
+    "native_tables": 10,
+    "notes_count": 16,
+    "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\main-v2\\preview",
+    "content": [
+      {
+        "slide": 1,
+        "title": "供Agent使用的知识库核验与知识沉淀机制研究",
+        "seconds": 15
+      },
+      {
+        "slide": 2,
+        "title": "研究对象与本轮范围",
+        "seconds": 25
+      },
+      {
+        "slide": 3,
+        "title": "现有系统与增量架构",
+        "seconds": 25
+      },
+      {
+        "slide": 4,
+        "title": "RAG检索与证据追溯",
+        "seconds": 25
+      },
+      {
+        "slide": 5,
+        "title": "知识沉淀的审核与更新规则",
+        "seconds": 25
+      },
+      {
+        "slide": 6,
+        "title": "公开数据与公平对照协议",
+        "seconds": 30
+      },
+      {
+        "slide": 7,
+        "title": "固定开发任务上的五轮修改",
+        "seconds": 30
+      },
+      {
+        "slide": 8,
+        "title": "论文借鉴与实际实现",
+        "seconds": 25
+      },
+      {
+        "slide": 9,
+        "title": "开发成绩与开发集偏差",
+        "seconds": 30
+      },
+      {
+        "slide": 10,
+        "title": "真实开发案例：比较两国奖牌",
+        "seconds": 50
+      },
+      {
+        "slide": 11,
+        "title": "冻结后新测试：V 7/8，K 6/8",
+        "seconds": 35
+      },
+      {
+        "slide": 12,
+        "title": "失败案例：条件范围扩大",
+        "seconds": 30
+      },
+      {
+        "slide": 13,
+        "title": "失败案例：输出字段与解释矛盾",
+        "seconds": 30
+      },
+      {
+        "slide": 14,
+        "title": "知识读取与正确采用分开计数",
+        "seconds": 25
+      },
+      {
+        "slide": 15,
+        "title": "调用成本与真实结果边界",
+        "seconds": 25
+      },
+      {
+        "slide": 16,
+        "title": "本轮结论与下一次验证",
+        "seconds": 25
+      }
+    ]
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "title": "为什么研究知识核验与知识沉淀",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-01-v1\\第01周-为什么研究知识核验与知识沉淀-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-01-v1/第01周-为什么研究知识核验与知识沉淀-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第01周-为什么研究知识核验与知识沉淀-北邮版.pptx",
+      "sha256": "d8a3b9a703231a3434112dcea48f91779253d49f4b1ae43b1531a83381962d5c",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-01-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "我们研究的是Agent凭什么信、以后怎样复用",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/README-public-iteration.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "有RAG为什么还要核验",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/architecture-stage2.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "长期知识保存什么",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "Nonaka：把经验说成别人能执行的步骤",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "Alavi–Leidner：保存之后还要传递和应用",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "A、B、V、K各回答不同问题",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/architecture-stage2.md"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "已有工程：一个Agent，四类程序职责",
+          "kind": "flow",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/agent.py",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py",
+            "D:/大四上实验课/app.py"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "工程验收与研究效果是两种证据",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "证据、标准答案和日志分开放",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/public_benchmark_iteration.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第一周交付：把研究问题变成验收清单",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "老师问：这是不是只拼框架",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "老师问：审核是否阻碍自动化",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "原始资料与公开基准怎样登记",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-02-v1\\第02周-原始资料与公开基准怎样登记-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-02-v1/第02周-原始资料与公开基准怎样登记-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第02周-原始资料与公开基准怎样登记-北邮版.pptx",
+      "sha256": "384d56a4f3007b1812b09ad9519723359dae6ff7b89109929994d3d01c9f166e",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-02-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "同一资料先回答六个来源问题",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/data.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "覆盖期间、发布日期、表格年份不能混用",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "为什么接入TabFact",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "https://github.com/wenhuchen/Table-Fact-Checking"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "固定版本与抽样，不因分数换题",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "训练、开发、测试各承担什么",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/public_benchmark_iteration.py"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "准备20表，最终新测试8题",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "资料能进模型，标准答案不能进",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/public_benchmark_iteration.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "真实问题、模拟错误与工程测试分开",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/artifacts/research_next/rn-v1/updates-v3/summary.public.json"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "逐题保存，比只有平均分更可复查",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/demo-public-iteration.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第二周交付与数据边界",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "为什么文件名training不一定等于训练集",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "FEVER、FinQA、LongMemEval有没有跑",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "解析与切分有没有保住原来的意思",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-03-v1\\第03周-解析与切分有没有保住原来的意思-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-03-v1/第03周-解析与切分有没有保住原来的意思-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第03周-解析与切分有没有保住原来的意思-北邮版.pptx",
+      "sha256": "0de8f9f94fd10fe14f42f000d8984a3dc46af81bd6a55310a47634e9ffca22ea",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 0,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-03-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "检索之前，先检查资料有没有被整理错",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/docs/verification-record-format.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "每个片段要能回到实际原文",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/retrieval.md",
+            "D:/大四上实验课/docs/verification-record-format.md"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "现有切分：有重叠的页内行窗口",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/architecture-stage2.md",
+            "D:/大四上实验课/docs/retrieval.md"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "复杂表最小检查记录",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "研发投入与研发费用不能互换",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "文字一致与版面正确分开判断",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "否定词与范围一旦丢失，意思就变了",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/verification-record-format.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "BGE编码截断不等于原文被删除",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/architecture-stage2.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "修正要保存新版本，而不是悄悄改原文",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/AGENTS.md",
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第三周交付：对应关系和未核事项",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/docs/architecture-stage2.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "原PDF页码与印刷页码为什么不同",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/docs/retrieval.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "是否需要重新建立全部索引",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "BM25、BGE和RRF各怎样找证据",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-04-v1\\第04周-BM25、BGE和RRF各怎样找证据-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-04-v1/第04周-BM25、BGE和RRF各怎样找证据-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第04周-BM25、BGE和RRF各怎样找证据-北邮版.pptx",
+      "sha256": "aa070aadf4d5cfb1b3dca23982f06e0dc82f8e0828bc04d63b20af4a4949ede4",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-04-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "检索要回答：需要的证据有没有被找到",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/architecture-stage2.md",
+            "D:/大四上实验课/docs/retrieval.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "BM25：稀有词更有辨识力，重复词贡献递减",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/retrieval.py",
+            "D:/大四上实验课/docs/retrieval.md"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "BGE：把问题和片段编码成向量",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/retrieval.md",
+            "https://huggingface.co/BAAI/bge-small-zh-v1.5/blob/7999e1d3359715c523056ef9478215996d62a620/README.md"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "RRF：把两路排名转成可相加的贡献",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/retrieval.md",
+            "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "过滤先于排名，日期不等于报告期",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/retrieval.md",
+            "D:/大四上实验课/docs/architecture-stage2.md"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "Recall@5的分母是已标注支持区间",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "中文开发结果：RRF本批最高，不代表普遍最好",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "英文TabFact：完整小表与独立BM25",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "没有找到与找到后读错分别记录",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第四周交付：检索配置与有边界的指标",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/retrieval.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "为什么不使用RAPTOR或GraphRAG",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "RAGAs能不能替代全部评分",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "核验Agent怎样行动、计算和结束",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-05-v1\\第05周-核验Agent怎样行动、计算和结束-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-05-v1/第05周-核验Agent怎样行动、计算和结束-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第05周-核验Agent怎样行动、计算和结束-北邮版.pptx",
+      "sha256": "9202b0f96906522d8a4bf0786688f26d86a089cdf8cbb66a081ca6662bd3c621",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-05-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "模型选下一步，程序执行和记录",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/agent.py",
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/docs/demo-public-iteration.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "claims输入：一条记录检查一个说法",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "四状态与官方二分类协议分别处理",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "确定性工具限制允许操作",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/benchmark_tools.py",
+            "D:/大四上实验课/docs/verification-record-format.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "Chain-of-Table：每一步留下可检查结果",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/papers/2401.04398v2_chain_of_table.pdf",
+            "D:/大四上实验课/src/enterprise_agent/benchmark_tools.py"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "工具合同v2：行列与条件不含糊",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/benchmark_tools.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "真实开发回放：两国是否都获11枚奖牌",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/demo-public-iteration.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/dev-c5-table-contract/records/3-K_P.json"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "探索不能用完全部预算而没有最终报告",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/agent.py"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "报告校验能挡住假引用，但不能证明语义",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/src/enterprise_agent/agent.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第五周交付：真实调用链与可追踪错误",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/demo-public-iteration.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "是不是只有工具算对就算任务正确",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/verification-record-format.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "是否完整复现ReAct与Chain-of-Table",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "从核验记录提炼值得保存的知识",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-06-v1\\第06周-从核验记录提炼值得保存的知识-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-06-v1/第06周-从核验记录提炼值得保存的知识-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第06周-从核验记录提炼值得保存的知识-北邮版.pptx",
+      "sha256": "13202052d8d6bfd7b6210dfb898805b1ed6def00a1a72c9ba6b5f9a103a8fc21",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-06-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "任务结束，不是把所有聊天存成记忆",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "事实卡：把断言绑到对象和来源",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/knowledge-retention-acceptance.md"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "方法卡：写成有条件的执行步骤",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/training/reuse.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "纠错经验：记录触发、原因和追加检查",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/feedback-drafts.public.json"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "知识卡不是只有一段正文",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "factual、required与illustrative分开",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "验证计划要对应具体内容",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "实际测试后保存3条待审核建议",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/feedback-drafts.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "候选价值不能只看生成数量",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第六周交付：有依据、有限制的候选",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "这是不是模型自我优化",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "STACKFEED应用到什么程度",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "title": "审核、发布、权限与知识版本",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-07-v1\\第07周-审核、发布、权限与知识版本-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-07-v1/第07周-审核、发布、权限与知识版本-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第07周-审核、发布、权限与知识版本-北邮版.pptx",
+      "sha256": "a0297db719985a76630d9738597ad43c77dc5fdd9acbd49e8cd7006a8695d062",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-07-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "正式知识必须有可信的发布动作",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "五种状态，正式检索只取当前发布项",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "修订新增版本，不改旧正文",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "发布前程序具体检查什么",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-retention-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "当前任务范围与读取权限是两个检查",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "TabFact方法v2：真实课程用户批准",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/training/reuse.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "SQLite把版本、事件、依赖和读取分表保存",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/knowledge-retention-acceptance.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "重复与冲突先提出建议，保留各自依据",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "审核覆盖率与任务准确率分开",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-retention-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第七周交付：可审、可撤、可追溯",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "审核者一定要独立专家吗",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "页面权限是不是企业级安全",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "title": "知识进入新任务后有没有被正确采用",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-08-v1\\第08周-知识进入新任务后有没有被正确采用-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-08-v1/第08周-知识进入新任务后有没有被正确采用-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第08周-知识进入新任务后有没有被正确采用-北邮版.pptx",
+      "sha256": "144ae7e9868290e6a6ccdf37fac1f926e525df1eb91ee10b34d0d54f15603843",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-08-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "记忆找到、提供、执行、用对分别观察",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_usage_v3.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "历史中性K任务没有主动查询",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_usage_v3.py"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "program_prefetch：由程序在任务开始查询",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_prefetch.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "实际知识packet只预留一次，不伪造读取",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_prefetch.py",
+            "D:/大四上实验课/src/enterprise_agent/context_projection.py"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "ReadAgent启发原文回读，不等于知识卡算法",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/papers/2402.09727v3_readagent.pdf",
+            "D:/大四上实验课/src/enterprise_agent/context_projection.py"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "执行合同：针对这张方法定义可观察步骤",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/training/contracts-reviewed-v1.json",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_usage_v3.py"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "八种读取与采用结果，不压成一个成功率",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_usage_v3.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "最终K：提供8/8，完整观察合同5/8",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "两条K错题也匹配3/3步骤",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第八周交付：真实提供与采用边界",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "used_verified为什么不能写记忆提高准确率",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_usage_v3.py"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "为什么不要求每题先调用search_knowledge",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/public_benchmark_iteration.py",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "title": "来源更正如何影响已发布知识",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-09-v1\\第09周-来源更正如何影响已发布知识-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-09-v1/第09周-来源更正如何影响已发布知识-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第09周-来源更正如何影响已发布知识-北邮版.pptx",
+      "sha256": "ca0aad706932d701de8f867427c94599af665bbc46b050f98eaacc47285955a9",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 0,
+      "native_tables": 2,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-09-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "来源更新是独立机制，不能混进准确率",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/artifacts/research_next/rn-v1/updates-v3/summary.public.json"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "知识依赖绑定文档、片段和来源版本",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "四种变化对应不同处理理由",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "定向待复核：只处理相关依赖",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/knowledge-card-format.md",
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "模拟事实更正：v1到v5保留全过程",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/demo-stage3.md",
+            "D:/大四上实验课/docs/knowledge-retention-acceptance.md"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "按时间顺序提供资料，不提前给更正",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/artifacts/research_next/rn-v1/updates-v3/summary.public.json"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "新年度增加事实，不删除旧年度历史",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/research-next-acceptance.md",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "实际模拟工程检查：14/14适用项",
+          "kind": "table",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/research_next/rn-v1/updates-v3/summary.public.json",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "固定记忆对照与来源更新分成两个实验",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第九周交付：可追溯维护与真实更新缺口",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/research-next-acceptance.md"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "方法示例金额更正，方法一定失效吗",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/src/enterprise_agent/knowledge_store.py",
+            "D:/大四上实验课/docs/knowledge-card-format.md"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "能不能现场点击更正来提高分数",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/demo-stage3.md",
+            "D:/大四上实验课/docs/demo-public-iteration.md"
+          ]
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "title": "公开开发迭代、冻结测试与课堂结论",
+      "path": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-10-v1\\第10周-公开开发迭代、冻结测试与课堂结论-北邮版.pptx",
+      "relative_path": "artifacts/classroom-bupt-v1/presentation/week-10-v1/第10周-公开开发迭代、冻结测试与课堂结论-北邮版.pptx",
+      "desktop_path": "C:\\Users\\52697\\Desktop\\沟槽杨忠良\\课堂展示-北邮版-v1\\第10周-公开开发迭代、冻结测试与课堂结论-北邮版.pptx",
+      "sha256": "bc0b82df5def1de9d2eb52810f7911ce802c10259d88145becc2fc59abebc2a4",
+      "slides": 12,
+      "planned_seconds": 900,
+      "native_charts": 2,
+      "native_tables": 1,
+      "notes_count": 12,
+      "preview_dir": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\week-10-v1\\preview",
+      "content": [
+        {
+          "slide": 1,
+          "title": "先开发，再冻结；失败也算研究成果",
+          "kind": "cover",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json"
+          ]
+        },
+        {
+          "slide": 2,
+          "title": "C1—C3：上下文变小，仍可能无法结束",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json"
+          ]
+        },
+        {
+          "slide": 3,
+          "title": "TAP4LLM：预算内组织完整必要表格",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/papers/2312.09039v3_tap4llm.pdf",
+            "D:/大四上实验课/src/enterprise_agent/context_projection.py"
+          ]
+        },
+        {
+          "slide": 4,
+          "title": "C4与C5：完成恢复，操作更明确",
+          "kind": "development_chart",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json"
+          ]
+        },
+        {
+          "slide": 5,
+          "title": "开发4题全反驳，满分不能证明泛化",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json"
+          ]
+        },
+        {
+          "slide": 6,
+          "title": "冻结与公平V/K：公共能力相同",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 7,
+          "title": "最终新8题：V7/8，K6/8",
+          "kind": "final_chart",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json"
+          ]
+        },
+        {
+          "slide": 8,
+          "title": "真实失败一：限定行变成全表最值",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        },
+        {
+          "slide": 9,
+          "title": "真实失败二：预测支持，解释末句反驳",
+          "kind": "concept",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/feedback-drafts.public.json"
+          ]
+        },
+        {
+          "slide": 10,
+          "title": "第十周交付：有真实结果，也有明确局限",
+          "kind": "close",
+          "seconds": 90,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json"
+          ]
+        },
+        {
+          "slide": 11,
+          "title": "所有轮次和成本都保留",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/public-iteration-acceptance.md",
+            "D:/大四上实验课/artifacts/public_benchmark/pb-v2/comparison.public.json"
+          ]
+        },
+        {
+          "slide": 12,
+          "title": "论文应用与没有复现的部分",
+          "kind": "backup",
+          "seconds": 0,
+          "source_refs": [
+            "D:/大四上实验课/docs/pb-v2-paper-methods.md",
+            "D:/大四上实验课/docs/public-iteration-acceptance.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "decks": 11,
+    "slides": 136,
+    "native_charts": 4,
+    "native_tables": 20,
+    "speaker_notes": 136
+  },
+  "copy_verification": "All 11 desktop PPTX hashes match project source files. Old files remain untouched.",
+  "visual_review_receipt": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\visual-review.public.json",
+  "native_powerpoint_application_checked": false,
+  "authoring": "Presentations skill, @oai/artifact-tool JS ES modules. No python-pptx."
+}

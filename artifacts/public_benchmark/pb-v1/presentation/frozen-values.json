@@ -1,0 +1,101 @@
+{
+  "dataset_version": "pb-v1",
+  "freeze_id": "c14de9501478dc2663249fc12b54e03dac1741242f6b8bbf0639fc6fcedaa7b6",
+  "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+  "knowledge_version": 2,
+  "monetary_cost": null,
+  "development_rows": [
+    [
+      "V",
+      "0/4",
+      "无跨会话知识",
+      "有效预测0/4"
+    ],
+    [
+      "K自主",
+      "0/4",
+      "提供0/4",
+      "未查询3/4"
+    ],
+    [
+      "K程序预取",
+      "0/4",
+      "提供4/4",
+      "3/3动作2/4"
+    ]
+  ],
+  "paired_rows": [
+    [
+      "V / K自主",
+      "0",
+      "0",
+      "0",
+      "4"
+    ],
+    [
+      "V / K预取",
+      "0",
+      "0",
+      "0",
+      "4"
+    ]
+  ],
+  "development_note": "三组均预算终止，无有效预测；自主K3次未查、1次找到未提供",
+  "development_source": "D:/大四上实验课/artifacts/public_benchmark/pb-v1/dev-autonomous-v1/summary.public.json；dev-prefetch-v1/summary.public.json。所有12次开发运行budget_exhausted，无有效预测。按官方二分类协议将失败计为不正确，每组分母4；不是12次正常分类全部判断错误。预取4/4实际提供，2/4合同3/3动作吻合，但语义采用均needs_human_review。配对保持错含预算失败，不用于因果提升结论。",
+  "final_rows": [
+    [
+      "V",
+      "0/2",
+      "0 / 2",
+      "0/2"
+    ],
+    [
+      "K程序预取",
+      "0/2",
+      "0 / 2",
+      "0/2"
+    ]
+  ],
+  "final_note": "两组均无有效预测；官方test的2题子集属于探索性实验",
+  "final_source": "D:/大四上实验课/artifacts/public_benchmark/pb-v1/final-test-v1/summary.public.json；freeze.public.json。官方test子集2题、每题V/K新会话同快照，4次均真实运行但budget_exhausted。失败按官方二分类计不正确；有效预测0/2，pending不通过。K预取2/2实际提供，语义采用均待核。",
+  "freeze_lines": [
+    "冻结策略program_prefetch，证据配置英文BM25、top-k=5。",
+    "每题5次模型调用、18次工具调用、25000 token、120秒。",
+    "测试期间不改知识卡或系统；配置、来源和评分均保存哈希。"
+  ],
+  "review_text": "用户批准v2发布；后续方法采用的独立人工复核待完成",
+  "case_lines": [
+    "用户批准方法v2，迁移至意大利表格核验任务。",
+    "K预取真实提供卡片，随后读取原表并筛选country=italy。",
+    "3/3动作吻合，语义采用待核，预算耗尽未形成最终预测。"
+  ],
+  "cost_rows": [
+    [
+      "Agent / 模型调用",
+      "16次 / 53次（预算16次 / 80次）"
+    ],
+    [
+      "Token / 累计耗时",
+      "187701 token / 85.876秒"
+    ],
+    [
+      "离线检查 / 金额",
+      "429项通过、静态检查通过；金额未记录"
+    ]
+  ],
+  "cost_source": "三个summary.public.json中各组model_calls求和53，reported_tokens求和187701，elapsed_seconds求和85.876。16真实Agent运行中15次experiment_token_reservation_exhausted、1次model_call_budget_exhausted。阶段上限16运行、80模型调用、400000 token。模型deepseek-flash、temperature0、thinking disabled，每题实际max_output_tokens900。金额monetary_cost=null，没有依据估算费用。离线完整pytest429项通过，静态检查通过，父验收报告留存日志。初始模型配置失败记录0模型调用，单列不进入能力成绩。",
+  "failure_lines": [
+    "15次单题token预留不足，1次调用次数耗尽。",
+    "方法采用语义均待核，较短耗时不能当作提效。"
+  ],
+  "conclusion_lines": [
+    "预取已验证真实投递，正确率提升尚无证据。"
+  ],
+  "source_artifacts": [
+    "D:/大四上实验课/artifacts/public_benchmark/pb-v1/dev-autonomous-v1/summary.public.json",
+    "D:/大四上实验课/artifacts/public_benchmark/pb-v1/dev-prefetch-v1/summary.public.json",
+    "D:/大四上实验课/artifacts/public_benchmark/pb-v1/final-test-v1/summary.public.json",
+    "D:/大四上实验课/artifacts/public_benchmark/pb-v1/freeze.public.json",
+    "D:/大四上实验课/artifacts/public_benchmark/pb-v1/training/review.public.json"
+  ]
+}

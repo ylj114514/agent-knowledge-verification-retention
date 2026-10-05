@@ -1,0 +1,359 @@
+{
+  "schema_version": "public-iteration-round-v1",
+  "version": "pb-v2",
+  "round_id": "dev-c5-table-contract",
+  "split": "dev",
+  "subset": "old_dev",
+  "groups": [
+    "V",
+    "K_P"
+  ],
+  "profile": {
+    "profile_version": "public-iteration-profile-v2",
+    "context_mode": "compact_v2",
+    "tool_contract": "v2",
+    "progress_feedback": false,
+    "finalize_last_call": true,
+    "finalize_after_calls": 2
+  },
+  "per_run": {
+    "max_model_calls": 5,
+    "max_tool_calls": 18,
+    "max_total_tokens": 25000,
+    "max_output_tokens": 900,
+    "timeout_seconds": 120,
+    "request_timeout_seconds": 30
+  },
+  "model": {
+    "model_name": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+    "temperature": 0.0,
+    "max_model_calls": 5,
+    "max_tool_calls": 18,
+    "timeout_seconds": 120,
+    "request_timeout_seconds": 30,
+    "max_output_tokens": 900,
+    "thinking_mode": "disabled"
+  },
+  "budget_allocation": "dev_extension_8",
+  "budget_limits": {
+    "agent_runs": 8,
+    "model_calls": 40,
+    "tokens": 200000
+  },
+  "task_ids": [
+    "tabfact:r2_training_all:2-184806-4.html.csv:6",
+    "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+    "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+    "tabfact:r2_training_all:2-14420686-3.html.csv:8"
+  ],
+  "execution_mode": "live_agent",
+  "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+  "contracts_sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce",
+  "freeze_id": null,
+  "major_change": "Only tool contract v1 to v2: enumerated operation names, explicit AND/OR and original comparison-row dependencies; same early closing, model and per-run budget",
+  "labels_boundary": "Official labels read only by evaluator; never in Agent/tool inputs",
+  "task_order": "Fixed public subset order; group order alternates by task position",
+  "retrieval": {
+    "mode": "english_bm25",
+    "top_k": 5,
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "research_boundary": "Historical old_dev is regression; new_dev tunes; new_test remains frozen",
+  "input_hashes": [
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\__init__.py",
+      "sha256": "2df5a299b7b03e22f2a6071f8b66bb2646a24aced6437f93c633824f007c5ca0"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\agent.py",
+      "sha256": "66deae306720fda2c3d2c465603ecbf7f2269c9a034a19ab2915c3598137837b"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\audit.py",
+      "sha256": "405df1eb55a6f6bf15be485bea7edad6046d83b72a20405f61a28d906f32d6f0"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\benchmark_tools.py",
+      "sha256": "8e9d9464b723168fc99fe84908f18c04f95b5b14b3eb6390e87cc8b78e4c9df7"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\catalog.py",
+      "sha256": "7881bc2ae5b70a7e0c933d5e5b597bbfcb7f50a2edd4058b83f6c5e9e2a1e301"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\chunking.py",
+      "sha256": "110c7361e34fb9664bcbb805294efd219c104d5631ae4b67f95af6031cb7cf27"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\config.py",
+      "sha256": "2f0b91f0affda5c6623c18d904c3262e1317b6033189fe4687a04abf4262a90c"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\context_projection.py",
+      "sha256": "3a05c738297afa29a3e475166dd617aee6b2ec24485fe375143673cd581ae391"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\embedding.py",
+      "sha256": "020f760c9c1b18c89a6a645bc8b73e98febf2cd4b4339f127eaf98603bb45057"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\evaluate.py",
+      "sha256": "91065091224b805bf308825cb0b310f475f578f2c0cbe527a5acf8ab997bb2bb"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_prefetch.py",
+      "sha256": "614ceafc9a140a0522d9548c14bc5d3d4a1091ee92d68758e43f459b446258d2"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_store.py",
+      "sha256": "fa325f5c000571b6da77a6fe58ccc3bf3ada25dd109ecf97b4777adae5abe964"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_tools.py",
+      "sha256": "a70cc97f0980a63c94962f545c10d132426812cab6ad0ced7477850c77d0d017"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_ui.py",
+      "sha256": "155bdfd166abdaa0e58a3a5725efa782e0aad256ca074be54b75d893ab75397c"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_usage.py",
+      "sha256": "cae9d369be6be33c2d9d2299bb9d3e7facf4a13d740e8b3a870fb7bbae3962cd"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_usage_v2.py",
+      "sha256": "979b1029abb6f5e4b03406f69b1d1c79c82be2d9c7774d9336edc06a69ca2a9d"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_usage_v3.py",
+      "sha256": "dcace84c62ec5d79f9c105a891cfc59c8d9ae9a937242f66db10874562c152b6"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_validation.py",
+      "sha256": "b3507b2a1cdb42413f1bab2aa697bdc13d2026e8d901ccda53af27a68960ddcf"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_data.py",
+      "sha256": "882e0e505adda6c04c25f70d074e24f4b9cf9ca74ae80201ed88a119d0c610dc"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_experiment.py",
+      "sha256": "6fa7cfd4d1f399c711bad83319e3f0e747c3920a8bafa828724ab94856889357"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_iteration.py",
+      "sha256": "a94b204d5f4f98a0a26b998a6d4ec4455067ee1c5f8ca19a90270b5988bed7a3"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_review.py",
+      "sha256": "6f5f73af5bb26ab633a8e9c5a0aea0231a6fdc2229f969007368aa914b43df9b"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_ui.py",
+      "sha256": "5badb19718a4530b9ae9f18560a68d47a474013d3d531890f6639cd5a6105620"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_iteration_ui.py",
+      "sha256": "702ceaab044073c93e27e87e78c4f69aac02f4b8a7a6a7098e95db5bdeb0a6cf"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_calculation_review.py",
+      "sha256": "9ad6d68841045b0db4a5f9a12bcdab299e10f92a2aa7d025a36d312e6effa326"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_corpus.py",
+      "sha256": "6fe643078559d0d28fe764c72258f16ea9600efd01347a4221f306ef90657d85"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_evaluation.py",
+      "sha256": "aa84415bc78c1fa1f486669f708652cd18b7c5c867e93716c2a770e100bdb623"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_feedback.py",
+      "sha256": "a424655fbddba8ff0206f8c4e204190b427c85b5eabf5ec49f1a68ac56bb9905"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_ui.py",
+      "sha256": "d9012eb2a18763eb5be3b840b0d164bbd32c8785ff2cf2c4ac41554a296e0829"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_versions.py",
+      "sha256": "160deb1702d0548cee608fefaa04c2d72de1f33ccecb1dcca6b625f57b476028"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\rag_tools.py",
+      "sha256": "1f070817d0b1cdcebedf2d98a02819b57d3ff18a91ad5ee763ce0864a94f043f"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\report.py",
+      "sha256": "29e085346d63c48a750c7b9a98cd098b37377c33b4697297716449e4ec69bdd0"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_corpus.py",
+      "sha256": "af8a54fd447a903bf0c971f7cf99706f709482fa7b043af3c1553ebbd801ef33"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_dataset.py",
+      "sha256": "0c817ea6d8cad287576978842b226e3e78526fb65bd3de14d04389f04d96735c"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_experiment.py",
+      "sha256": "810f11668b63e1b4d16c18a09ed5625f9443689ef327c47d9a48c2e07cebf56c"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_review.py",
+      "sha256": "9df3448aa7f48dff87162e62d9d43ebf7191d25b9269fc3377bc003a46044ab7"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_scoring.py",
+      "sha256": "d8fa3b8a4755573f0476d3a472488c0ee90da7fb29cf797651c6d4da69d92f18"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_ui.py",
+      "sha256": "bd7bd09ea5989deb36ec33ccd5795ea4a5acf86aa4a408b80b4867cdde25e570"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_updates.py",
+      "sha256": "ca9eb110d884c208477be10dff6d1cc1af9c87c8b5fa449adbc11ad91e51efea"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\retrieval.py",
+      "sha256": "ddb42ed1c38ceff9418d1c169ef1f953b6780637f674b95342e0991f94092130"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\retrieval_eval.py",
+      "sha256": "9c8bd623926db3db6ca3bf11368494718f33ceef30c3a5eacc2c7ca4d6a4dc3a"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\tools.py",
+      "sha256": "c24ab89742901552b935c0465078b31452bfd2936b7de3e8745e7b48c62e8679"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification.py",
+      "sha256": "10998eb0ca5f2a649799323cbf5a379500a967638933c175dbb7d92f504e5b5a"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_examples.py",
+      "sha256": "8d86273e1f24924dea991eac49be90fc53e14cba7367f60732f9fb99d83d82cd"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_store.py",
+      "sha256": "52c20d047a28afd5952ce2341cc51f8798ad39785d5fc3608cb42ad0e32655fa"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_tools.py",
+      "sha256": "b2ba5dcdb41fa6eff617589e3ffa0db886eb19acb318c9de24afbc6f30e979c8"
+    },
+    {
+      "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_ui.py",
+      "sha256": "ea7a0b93b5c76e463e5b19650298f424c40e8692bc86a19fc69b627ff99b326b"
+    },
+    {
+      "path": "D:\\大四上实验课\\prompts\\system_public_knowledge_addendum.txt",
+      "sha256": "9336e9528abfec45c12b8512323560a66c9207966b46baf8d6211fd0dccd7bad"
+    },
+    {
+      "path": "D:\\大四上实验课\\prompts\\system_public_verification.txt",
+      "sha256": "d94fb0bb6722696cf92840c7e5e6d9cea677c7a953414bffa3d6e65830cde837"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\manifest.json",
+      "sha256": "0bdd39564dea22158fff5a055f9cfcc3475f393cb9e26420cd425de1d8953464"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\tasks\\dev.jsonl",
+      "sha256": "0b82b1522e785064a2c7fa493c41808664ccced27ff5585fde40b167f5367741"
+    },
+    {
+      "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\selection.public.json",
+      "sha256": "214319ec71b7353854d0655e643652382211299b1ec3189ad6baf8e1ddb13d51"
+    },
+    {
+      "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\training\\contracts-reviewed-v1.json",
+      "sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-11715748-2.html.csv.json",
+      "sha256": "5144733788ba701d4d1fe981ffa575cfc0cf3ec070e330f8be7edb8cc83f2ee4"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-14312471-1.html.csv.json",
+      "sha256": "3655cfc1a112a4cb6d3a67d16afd8db8c7aa5041ef35069857a6540eb24162d1"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-20361783-1.html.csv.json",
+      "sha256": "5d9316c87721184953480c4774ecf479729f53da42431b0a0332d79b5491e540"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-26493520-1.html.csv.json",
+      "sha256": "7656ec4f55e95977b0dc114134ee35988dec1d518ae1b805aed975f05f6101d5"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-10361426-2.html.csv.json",
+      "sha256": "7e19fc22e19c66db980aaf8740be0b840dafb82c670c13e74dcc54e421f12e11"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-11611293-10.html.csv.json",
+      "sha256": "3e21f25f6cc3632be30ca8f7b1e0556b927f44467ede5ad7a360fd083b1759eb"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-12383208-6.html.csv.json",
+      "sha256": "7bdcec661404d9c52d515bd0cd6622b699d936fa0271c4b24b433c4b6c168ad7"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-12552861-1.html.csv.json",
+      "sha256": "c728906338fb2b86e45d3be43f8a123fba5937c95171b71512dfcfb2fa83ca78"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-14407512-14.html.csv.json",
+      "sha256": "f0a3391a81c7b2fa189e4f806fc89323d5bddd280d550256821feee74611ee87"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-14420686-3.html.csv.json",
+      "sha256": "b35a704ccf5e99bf14b3bf772fb28301c6f28987590bad0161d3f4fe8592924d"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-14473419-6.html.csv.json",
+      "sha256": "8d1443d4043d4e34abc8e613e94147477ae7f20373eedc078e50d7cbc4a640f4"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-15179071-3.html.csv.json",
+      "sha256": "b908c48dbceaf4a1e9a6d97d3f451e3142b9a75fb5d3b7d07f0903bef83e63e9"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-15198842-19.html.csv.json",
+      "sha256": "95ceedc7dc9a9f46e65ff9379c5d935a665c80800490341961e15e49b0e1acba"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-16013858-13.html.csv.json",
+      "sha256": "edd860e3a1537031233f560322d05bdc5ce274679e8eb991b2415b3f96ad7e80"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-1612222-2.html.csv.json",
+      "sha256": "bf5329492e92758e53815b55aa237d661e12e8e46c098badd992cacaab453644"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-167638-3.html.csv.json",
+      "sha256": "386503aedd99ccc30e32e74c7752b06902f842df1628f84048e5d3b5e2cd8bbb"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-17100961-8.html.csv.json",
+      "sha256": "cf2cb0682e98cdcd90ed578dce84217b41160d80d3f16cc38817f82b3c06181b"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-17277703-2.html.csv.json",
+      "sha256": "9d1b6347e97561a290df890c90288aa151c0a4cb7e3f2051df94cebc7f14dd55"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-17337904-12.html.csv.json",
+      "sha256": "4d2a9cb179cb22dc23c06951951ce5d4d8b756d1b5360042e9ed0fa529f07402"
+    },
+    {
+      "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-184806-4.html.csv.json",
+      "sha256": "94c5da15bd388d145fce4376cbeddd191b6e906ee38fdc2d7290df664d796f5e"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>快速上手</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/team-quickstart.md">在GitHub阅读原文与流程图</a></nav><h1>组员十分钟上手：先看真实记录，再参与项目</h1>
+<p>适用目录：<code>D:\大四上实验课</code>。本指南依据现有代码和pb-v2验收编写，不改动原资料、旧索引、卡片或测试结果。我们的研究题目是“供Agent使用的知识库核验与知识沉淀机制”，企业财务资料只是其中一个应用场景。</p>
+<p>**先记住三句话。**RAG负责找到可回读的原始证据；核验Agent检查具体说法是否被这些证据支持；知识沉淀把值得复用的方法或纠错建议存成有来源、有范围、有审核、有版本的卡片。卡片发布不等于方法已经提高正确率。</p>
+<h2>0—2分钟：启动，不需要API</h2>
+<p>在PowerShell中执行：</p>
+<pre><code class="language-powershell">Set-Location -LiteralPath &#39;D:\大四上实验课&#39;
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+</code></pre>
+<p>打开启动提示中的本地地址，通常是<code>http://127.0.0.1:8501</code>。若服务已经运行，直接打开现有地址，避免启动多个服务。端口被占用时看终端实际给出的地址，或在新启动命令中明确增加<code>--server.port 8502</code>。</p>
+<p>如果是在组员的新电脑上，不要直接搬运另一台电脑的<code>.venv</code>。按根目录README的安装步骤创建Python 3.12虚拟环境，安装<code>requirements.lock.txt</code>并以可编辑方式安装项目。GitHub不保存本机全部PDF、模型权重、索引和运行数据库；缺资料时先看<code>README-GitHub.md</code>及数据恢复登记，不能把缺文件补成假数据。</p>
+<p>Git副本不包含原始年报/论文PDF、私有<code>config/model.json</code>、运行SQLite、模型权重和索引。克隆后可使用仓库已保存的公开JSON作结果回放；这不等于拥有原机数据库，也不等于能直接重跑冻结API实验。PDF按来源目录/登记hash恢复，公开CSV用现有collector恢复；只有原件在场时才能声称回到原文件做了核对。</p>
+<h2>2—4分钟：找本轮结论</h2>
+<p>点击最右侧第11页 <strong>“公开基准增量优化”</strong>。这是已保存真实接口记录的回放，本页不会调用模型。</p>
+<p>在“查看轮次”中选<code>final-new-test-v1</code>，先读配对成绩：V无跨会话知识，7/8；K程序预取已发布方法，6/8。8题是官方TabFact测试划分的小表子集，不是完整排行榜。V/K共用模型、公共规则、表格、检索、工具和预算。</p>
+<p>再看“知识阶段统计”：K确实查询并提供知识8/8，但完整三步执行合同只有5/8，8条语义采用都待复核。不能把5/8叫“正确采用率”。两条错误任务也完成了合同三步。</p>
+<h2>4—7分钟：按一条证据链讲清流程</h2>
+<p>将“查看轮次”改为<code>dev-c5-table-contract</code>；在“逐题实际过程”中选K_P、样本ID包含<code>2-14420686-3.html.csv</code>的记录。</p>
+<ol>
+<li>读原说法：<code>puerto rico and colombia both won eleven total medals</code>。</li>
+<li>看原CSV和表头<code>rank, nation, gold, silver, bronze, total</code>。原始第4行Puerto Rico的total=11，第6行Colombia的total=7。</li>
+<li>在“实际工具调用”中先看<code>read_table</code>，再看<code>table_operation</code>。实际参数为<code>operation=compare</code>、<code>column=total</code>、<code>compare_row_ids=[4,6]</code>。</li>
+<li>工具结果为11&gt;7、差4，来源依赖含表头r0及r4/r6。最终prediction为refuted，与官方标签一致。</li>
+<li>展开“知识查询、版本、实际提供与具体方法执行”。说明：程序在任务开始时预取受限方法v2；这是program_prefetch，不能说Agent自主想起。</li>
+</ol>
+<p>这个正例证明工具链和记录可检查，不能单凭一个正例证明记忆导致正确。</p>
+<h2>7—9分钟：展示一个真实失败</h2>
+<p>回到<code>final-new-test-v1</code>，选样本ID包含<code>2-17100961-8.html.csv</code>的K_P记录，即保存文件<code>records/4-K_P.json</code>。说法中的条件选中了原始第3行，pick=8；全表min=3在原始第19、20行。K把限定范围扩大成整张表，并误用了8与8.0的表现差异。正确算出全表最小值，仍然可能用错计算范围。</p>
+<p>备用失败是<code>records/6-K_P.json</code>：prediction字段为entailed，解释末句却写refuted。官方成绩按实际提交prediction判定，不能人工选择解释里正确的一句来抬高准确率。</p>
+<h2>9—10分钟：分工与下一步</h2>
+<p>打开<a href="项目完整讲解.html">完整项目讲解</a>，按职责分工；打开<a href="总汇报逐页讲稿与答辩.html">讲者手册</a>排练；十周材料和北邮风格PPT的最终路径见本目录的<code>delivery-manifest.json</code>（交付清单由总负责人整合）。若清单暂未就绪，旧pb-v2主汇报位于<code>artifacts/public_benchmark/pb-v2/presentation/release-03</code>，不要猜测新文件名。</p>
+<table>
+<thead>
+<tr>
+<th>组员职责</th>
+<th>第一件可做的事</th>
+<th>交付物</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>资料与证据</td>
+<td>从第9页“真实资料与人工待核”核对一条PDF的指标、表头、年份列</td>
+<td>有理由的实际复核记录，不能空勾全部正确</td>
+</tr>
+<tr>
+<td>RAG与工具</td>
+<td>读<code>retrieval.py</code>、<code>benchmark_tools.py</code>，重现一个开发错误</td>
+<td>新版本问题记录与相关工程测试</td>
+</tr>
+<tr>
+<td>知识治理</td>
+<td>读第8页卡片及版本、依赖；区分示例与事实依赖</td>
+<td>有适用范围、例外和验证计划的草稿</td>
+</tr>
+<tr>
+<td>实验与评分</td>
+<td>核对同题V/K、固定分母、官方标签隔离</td>
+<td>配对结果表，不把pending算通过</td>
+</tr>
+<tr>
+<td>展示与文档</td>
+<td>按讲者手册走一遍成功与失败回放</td>
+<td>明确角色的讲稿、时间与备用文件</td>
+</tr>
+</tbody></table>
+<h2>页面索引：名称和顺序与app.py一致</h2>
+<table>
+<thead>
+<tr>
+<th align="right">页</th>
+<th>实际名称</th>
+<th>首次上手用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>知识核验</td>
+<td>看claims、原文核对及候选记录；真实运行按钮会调用模型</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>RAG质量验收</td>
+<td>来源/解析/片段对照、历史Recall、模拟修订</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>企业分析测试场景</td>
+<td>保留A/B财务查询与计算，作为历史基线</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>来源目录</td>
+<td>URL、文件hash、公司、报告期、发布日期</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>资料与工具演示</td>
+<td>读取、换算与确定性计算；工具演示不等于模型运行</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>运行记录</td>
+<td>task_id、session_id、真实调用、错误和导出</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>数据评测规范</td>
+<td>数据划分、评分与隔离规则</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>知识沉淀</td>
+<td>本地卡片、审核、版本和模拟来源维护</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>研究结果与人工复核</td>
+<td>rn-v1真实PDF待核、迁移规则、历史实验</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>公开基准与版本对照</td>
+<td>pb-v1公开接入及预算失败历史</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>公开基准增量优化</td>
+<td>pb-v2开发、冻结测试、证据及失败回放</td>
+</tr>
+</tbody></table>
+<h2>只有做新在线任务才配置密钥</h2>
+<p><code>config/model.json</code>是本机私有配置，填写模型名、服务地址、环境变量名和预算，<strong>不填写密钥值</strong>。模板是<code>config/model.example.json</code>。已有用户环境变量但当前进程未继承时：</p>
+<pre><code class="language-powershell">$env:ENTERPRISE_AGENT_API_KEY = [Environment]::GetEnvironmentVariable(&#39;ENTERPRISE_AGENT_API_KEY&#39;, &#39;User&#39;)
+</code></pre>
+<p>重新设置密钥可用本机隐藏输入：</p>
+<pre><code class="language-powershell">$courseSecret = Read-Host &#39;输入模型服务密钥&#39; -AsSecureString
+$env:ENTERPRISE_AGENT_API_KEY = [System.Net.NetworkCredential]::new(&#39;&#39;, $courseSecret).Password
+</code></pre>
+<p>从这个会话启动页面。不要把密钥写进聊天、代码、日志、PPT或Git。接口必须支持工具调用。课堂回放完全不需要密钥。</p>
+<h2>不花模型费用的检查</h2>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m ruff check --no-cache src tests app.py scripts
+</code></pre>
+<p>这些是工程检查；注入模型的合同测试不是公开能力成绩。新增JUnit必须用新文件名，不覆盖旧<code>full06.xml</code>。若临时目录无写权限，先给TEMP/TMP指定一个新的可写目录，不删旧结果来让检查“通过”。</p>
+<p>本轮已保存结果是484项完整工程测试通过、16项交付页面检查通过。它们不等于模型准确率。56次真实运行、188次请求、586,589个已报token，以及一次开发超时的未知用量，见<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/public-iteration-acceptance.md">实际验收</a>。</p>
+<h2>第一天不要做的操作</h2>
+<p>不要重跑已存在输出的构建/演示脚本，不要删预算账本解锁调用，不要改冻结测试答案、已批准快照或旧知识版本，不要把测试题正确答案写入方法卡。pb-v2的旧预算已用满；新真实实验必须登记新的数据/实验版本与有限预算，当前8题之后只能叫回归。</p>
+<p>只读回放出问题时，先核对根目录、虚拟环境、所选轮次和资料文件。页面打不开可以用真实JSON与正式PPT回放；说清这是备用展示，不制作假截图、不替换失败记录。</p>
+</main></html>

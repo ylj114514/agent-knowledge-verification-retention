@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06周讲稿</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/weekly/第06周-从核验记录提炼值得保存的知识-逐页讲稿.md">在GitHub阅读原文与流程图</a></nav><h1>第6周：从核验记录提炼值得保存的知识</h1>
+<p>事实、方法、纠错经验与候选准入</p>
+<p>这是一份依据当前真实成果组织的课堂讲解稿，不表示该周真实发生了全部开发。每份PPT12页：第1—10页主讲各90秒，共15分钟；第11—12页为备份，不计主讲。讲述时把程序检查、真实模型运行、历史回放、模拟案例和未完成项目分开。</p>
+<p>先读本周组员准备清单，再按逐页稿练习。屏幕只保留短句，以下讲解供讲者使用；不要把备注全部贴上PPT。</p>
+<h2>第1页：任务结束，不是把所有聊天存成记忆</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>先选值得复用的内容</li>
+<li>给出依据、范围和验证办法</li>
+<li>候选不等于正式知识</li>
+</ul>
+<p>这一页讲什么：任务结束，不是把所有聊天存成记忆。</p>
+<p>通俗讲解与逻辑：任务日志中既有成功读取，也有误解和临时尝试。全部存进知识库会把这些混在一起。我们提取一个具体事实，或者一套能迁移的检查步骤，再说明为什么值得保存、从哪个任务和原文得到、适用于什么情况、怎样验证。缺少依据先待确认，模型的反思可以提出建议，但不能靠“我认为有效”证明正确。本周只看候选形成，不把发布和效果提前写成成功。</p>
+<p>操作与真实记录出处：打开卡片字段格式和测试后草稿记录，展示正文以外的来源和验证计划。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：不同类型的知识，需要不同保存方式。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第2页：事实卡：把断言绑到对象和来源</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>具体对象、期间、指标口径</li>
+<li>原始数值与单位</li>
+<li>支持证据和确切来源版本</li>
+</ul>
+<p>这一页讲什么：事实卡：把断言绑到对象和来源。</p>
+<p>通俗讲解与逻辑：事实卡保存的是某个具体说法，例如某个对象在特定期间的某个指标。下一次不能把它的数值直接迁移到另一公司。卡片必须保留原始单位、口径和证据位置；来源更正后需要定向复核。我们当前公开主实验用的是方法卡，不用事实卡替模型提前记住测试答案；历史模拟事实卡仅用于工程生命周期展示。</p>
+<p>操作与真实记录出处：打开knowledge-card-format.md的fact、metric_scope和dependencies；说明历史案例is_synthetic。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：方法卡迁移的是步骤，不是示例里的数值。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-retention-acceptance.md">knowledge-retention-acceptance.md</a></li>
+</ul>
+<h2>第3页：方法卡：写成有条件的执行步骤</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>适用任务和对象范围</li>
+<li>先后步骤与必要证据</li>
+<li>明确例外，不能处处都适用</li>
+</ul>
+<p>这一页讲什么：方法卡：写成有条件的执行步骤。</p>
+<p>通俗讲解与逻辑：“核对清楚再回答”太空泛，无法检查Agent是否执行。受限TabFact方法写成先读当前完整表和表头、把条件绑定具体列、检查全部匹配行，数值计算使用确定性工具，多条件逐项检查。它只适合当前表格核验，别名或语义不清仍待核；不说明所有财务复杂口径都能处理。适用条件要在审核时确认，不能看到一题成功就发布成通用万能方法。</p>
+<p>操作与真实记录出处：展示已批准TabFact v2的steps与conditions，以及来源训练表，避免展示测试标签。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：纠错经验还需要说清哪种情况会触发检查。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/training/reuse.public.json">reuse.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第4页：纠错经验：记录触发、原因和追加检查</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>何种输入容易错</li>
+<li>错误发生在哪个环节</li>
+<li>下次增加什么可观察动作</li>
+</ul>
+<p>这一页讲什么：纠错经验：记录触发、原因和追加检查。</p>
+<p>通俗讲解与逻辑：纠错经验不是再抄一次错误答案。比如限定overall=38时，模型却用整张表的最小值，这提示以后先固定满足条件的行集合，再对集合内比较。触发条件、原文和工具事件让别人知道经验由何而来。原因如果只是推测要标假设；本轮能看到范围扩大，但不能证明是记忆引起。因此草稿描述可观察错误与检查要求，不写没有证据的因果。</p>
+<p>操作与真实记录出处：打开最终index4分析和feedback-drafts.public.json中的范围候选；指未发布。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：三个类型都需要统一可追溯字段。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json">analysis.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/feedback-drafts.public.json">feedback-drafts.public.json</a></li>
+</ul>
+<h2>第5页：知识卡不是只有一段正文</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>ID、类型、正文、适用与例外</li>
+<li>来源任务、证据和依赖</li>
+<li>状态、版本、负责人及审核理由</li>
+</ul>
+<p>这一页讲什么：知识卡不是只有一段正文。</p>
+<p>通俗讲解与逻辑：正文让人理解方法，来源让人核对依据，条件防止错用，状态决定能不能作为正式辅助知识，版本让修改可追踪。负责人不是模型自称，审核人也必须来自实际操作记录。我们还有why_save和verification_plan，说明保存价值与验证方法。原核验记录不被覆盖，草稿引用它作为产生依据。数据库中这些字段共同构成一条可管理知识，而不是只保存embedding。</p>
+<p>操作与真实记录出处：按格式文档指五组字段，不朗读每个英文键；让组员找到一个来源任务和一条支持证据。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：来源依赖类型决定能否跨任务用。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第6页：factual、required与illustrative分开</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>事实依据不能离开当前范围</li>
+<li>必要方法依据仍要满足要求</li>
+<li>示例只解释方法由何而来</li>
+</ul>
+<p>这一页讲什么：factual、required与illustrative分开。</p>
+<p>通俗讲解与逻辑：factual绑定具体事实，required是方法不可缺少的依据，二者仍要满足当前任务范围、来源版本和时间。illustrative表示形成方法时的示例，可以不在新任务所选文档内，但使用者仍需有示例来源权限，方法也要明确适用新对象。这种区分允许A案例形成的方法用于B，却不把A的金额当B事实。权限和任务文档范围是两个条件，不能为了迁移删掉所有检查。</p>
+<p>操作与真实记录出处：读knowledge_store.py的eligibility与_applicability，查看rn-v1 transfer前后复现。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：候选正确性也要依不同内容验证。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+</ul>
+<h2>第7页：验证计划要对应具体内容</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>事实：原文与结构化字段核对</li>
+<li>方法：可观察步骤与适用检查</li>
+<li>语义未确定：人工待核</li>
+</ul>
+<p>这一页讲什么：验证计划要对应具体内容。</p>
+<p>通俗讲解与逻辑：发布前先检查来源文件与证据版本、引用是否存在，数字用确定性方式核对。方法需要指出该任务中怎样观察步骤，而不是看到任意calculate就判采用。复杂解释和表格关系没有足够程序证据时保留人工审核。这个设计让审核者知道要检查什么；模型自评不是独立验证，程序结构检查也不能替代全部语义。</p>
+<p>操作与真实记录出处：打开knowledge-card-format.md的发布校验说明，比较program_demo、developer_check和真实课程用户批准。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：本轮实际新生成的候选是什么状态？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第8页：实际测试后保存3条待审核建议</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>条件范围绑定与数字等价</li>
+<li>比较方向与差值</li>
+<li>预测字段与解释一致性</li>
+</ul>
+<p>这一页讲什么：实际测试后保存3条待审核建议。</p>
+<p>通俗讲解与逻辑：这三条来自冻结后真实日志，由开发助手提炼，使用已有KnowledgeStore保存在隔离数据库。它们全部是草稿，没有审核人，没有发布，不进入本轮最终知识。它们不是Agent自主学得，也没有经过新的公开任务验证。我们展示这一步，是证明失败能够留下可检查的反馈，而不是把后验建议写进测试上下文让分数变好。</p>
+<p>操作与真实记录出处：打开feedback-drafts.public.json：确认draft v1、published=0、正式检索0；原冻结知识未变。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：知识生成和知识效果必须分开报告。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/feedback-drafts.public.json">feedback-drafts.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第9页：候选价值不能只看生成数量</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>卡片数量不是正确采用数量</li>
+<li>生成与维护也有成本</li>
+<li>后续验证必须使用新任务</li>
+</ul>
+<p>这一页讲什么：候选价值不能只看生成数量。</p>
+<p>通俗讲解与逻辑：生成十条经验很容易，但十条重复、冲突或过窄的经验未必有用。价值要看它能否在新的适用任务中被找到、执行并减少目标错误，还要看token、审核和维护成本。本轮K收到方法仍没有准确率增益，三条后验草稿也不能宣传成改进效果。下一轮可以在新的公开开发任务中验证，审核后冻结，再用新的未见测试。</p>
+<p>操作与真实记录出处：指最终成本和方法采用pending表，以及草稿verification_plan。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：本周交付候选接口，下一周才讨论可信发布。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第10页：第六周交付：有依据、有限制的候选</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>复用原核验记录，不覆盖原文</li>
+<li>三类内容和验证计划可查看</li>
+<li>下一周展示审核与版本</li>
+</ul>
+<p>这一页讲什么：第六周交付：有依据、有限制的候选。</p>
+<p>通俗讲解与逻辑：本周能够从真实记录生成可追溯候选，但不自动把任何回答变成正式知识。旧公开训练方法的真实批准会在下周讲，新测试后的3条仍待审核。这样既保留反馈，也避免测试时不断加知识泄漏答案。小组展示要把“生成了”与“批准了”“用对了”逐个说清，不能把四个环节压成一个成功箭头。</p>
+<p>操作与真实记录出处：让组员用五个问题检查一条候选：是什么、来源、适用、例外、验证。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：进入第七周：谁能发布，修改后旧版本怎么保存。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第11页：这是不是模型自我优化</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>模型或助手只能提出候选</li>
+<li>程序检查与实际审核决定发布</li>
+<li>新任务独立验证才评价效果</li>
+</ul>
+<p>这一页讲什么：这是不是模型自我优化。</p>
+<p>通俗讲解与逻辑：可以说有反馈驱动的改进过程，但不能说系统已无监督自证正确。本轮具体候选由开发助手从真实错误提炼，原始模型并没有自动发布，效果未验证。我们保留真实产生角色，避免把人工或程序操作说成Agent自主学习。</p>
+<p>操作与真实记录出处：指3条草稿的产生依据和未发布状态。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第12页：STACKFEED应用到什么程度</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>借鉴反馈定位和记录</li>
+<li>没有复现完整MCTS或作者实验</li>
+<li>项目成绩来自自己的任务</li>
+</ul>
+<p>这一页讲什么：STACKFEED应用到什么程度。</p>
+<p>通俗讲解与逻辑：桌面资料中的STACKFEED启发我们保存问题依据和迭代反馈，但当前没有完整复现它的搜索过程、MCTS或者参考模型。不能把它的论文名贴在卡片旁就宣称已实现算法。当前实际工程是已有知识卡与审核流程，加版本化的失败分析。</p>
+<p>操作与真实记录出处：打开论文应用说明的实际采用与未采用表。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/pb-v2-paper-methods.md">pb-v2-paper-methods.md</a></li>
+</ul>
+<h2>本周可能提问与回答</h2>
+<p><strong>问：可不可以直接把最终报告放进长期记忆？</strong></p>
+<p>本项目不这样发布。报告含任务特定结论和未经核实解释，需提取具体事实或可迁移方法，带来源与条件。</p>
+<p><strong>问：三条草稿是否已经有效？</strong></p>
+<p>没有。它们只完成可追溯保存，尚未审核发布或在新任务验证效果。</p>
+<p><strong>问：A案例方法能用于B吗？</strong></p>
+<p>已审核条件允许B、示例来源权限可读等要求满足时可迁移步骤；A数值不能迁移为B事实。</p>
+<h2>组员课前准备清单</h2>
+<ul>
+<li>知识主讲会区分fact/method/correction及三种依赖。</li>
+<li>演示员准备已发布v2与测试后3草稿并列展示。</li>
+<li>成员各自按来源、条件、例外、验证计划审读一张卡，不补造批准。</li>
+</ul>
+<p>课堂出现故障时：使用已经保存的原始记录或PPT证据表回放；不要将预设内容冒充现场真实Agent运行，不删除历史输出绕过保护。</p>
+</main></html>

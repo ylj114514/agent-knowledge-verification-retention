@@ -46,11 +46,17 @@ def read_saved_candidate(root, identifier, *, runtime_dir=None):
 
 
 class KnowledgeValidator:
-    def __init__(self, root, *, origin_runtime_dir=None):
+    def __init__(self, root, *, origin_runtime_dir=None, public_catalog=None):
         self.root = Path(root).resolve()
         self.origin_runtime_dir = (Path(origin_runtime_dir).resolve() if origin_runtime_dir is not None
                                    else self.root / "runtime")
         self.catalog = DataCatalog(root)
+        self.public_catalog = public_catalog
+        if public_catalog is not None:
+            from enterprise_agent.public_benchmark_data import PublicBenchmarkCatalog
+            if (not isinstance(public_catalog, PublicBenchmarkCatalog)
+                    or public_catalog.root != self.root):
+                raise ValueError("Public source catalog must be explicitly versioned in this project")
         self._chunks = None
 
     def original_page(self, doc_id, pdf_page):
@@ -69,7 +75,21 @@ class KnowledgeValidator:
 
     def source(self, doc_id, source_version):
         if doc_id not in self.catalog._documents:
-            raise ValueError("Knowledge dependency is not a registered source")
+            if self.public_catalog is None:
+                raise ValueError("Knowledge dependency is not a registered source")
+            table = self.public_catalog.table(doc_id)
+            original = self.public_catalog.read_raw_csv(doc_id)
+            if (table["source_version"] != source_version
+                    or original["source_version"] != source_version
+                    or original["sha256"] != table["original_csv_sha256"]):
+                raise ValueError("Public source version or original CSV hash differs")
+            return {"doc_id": table["table_id"], "source_version": source_version,
+                    "sha256": original["sha256"], "url": table["source_url"],
+                    "source_kind": "official_tabfact_csv", "is_synthetic": False,
+                    "publication_date": None,
+                    "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+                    "benchmark_version": self.public_catalog.version,
+                    "original_csv_sha256": original["sha256"]}
         raw = self.catalog._documents[doc_id]
         if raw.get("sha256") != source_version:
             raise ValueError("Source version differs from registered original hash")
@@ -88,6 +108,21 @@ class KnowledgeValidator:
             raise ValueError("Evidence needs ID, document and source version")
         document = self.source(item["doc_id"], item["source_version"])
         identifier = item["evidence_id"]
+        if document.get("source_kind") == "official_tabfact_csv":
+            from enterprise_agent.benchmark_tools import source_table_evidence
+            table = self.public_catalog.table(item["doc_id"])
+            match = re.fullmatch(r"tabfact:(.+):([0-9a-f]{16}):r(\d+)", identifier)
+            if (match is None or match[1] != item["doc_id"]
+                    or match[2] != table["original_csv_sha256"][:16]):
+                raise ValueError("Public evidence ID differs from registered original CSV")
+            row_id = int(match[3])
+            if not 0 <= row_id <= len(table["rows"]):
+                raise ValueError("Public evidence row is outside original table")
+            result = source_table_evidence(table, [row_id] if row_id else [])
+            return {**result, "ok": True, "evidence_id": identifier,
+                    "raw_text": result["text"], "document": document,
+                    "is_synthetic": False, "pdf_page": None, "printed_page": None,
+                    "line_start": None, "line_end": None}
         # Registered page IDs, versioned page reads and verifier-expanded quotes.
         # ev: identifiers hash a chunk identity, not just raw text. Resolve those
         # through the registered index before considering page reader formats.
@@ -151,7 +186,7 @@ class KnowledgeValidator:
             parsed_text = next(row["text"] for row in self.catalog._pages(item["doc_id"]) if row["pdf_page"] == result["pdf_page"])
             if _line_content(original_text) != _line_content(parsed_text):
                 raise ValueError("Indexed parsed page differs from original re-extraction; human repair required")
-        return {**result, "evidence_id": identifier, "source_version": document["sha256"]}
+        return {**result, "evidence_id": identifier, "source_version": item["source_version"]}
 
     def validate_publication(self, card, validation):
         if not isinstance(validation, dict) or set(validation) - {"source_checks", "semantic_review", "record_ids", "note", "review_mode", "human_review_status"}:
@@ -195,7 +230,7 @@ class KnowledgeValidator:
                     or not isinstance(assessment, str) or len(assessment.strip()) < 5):
                 raise ValueError("Reviewer quote must match actual original evidence")
             covered.add(item["evidence_id"])
-            observations.append({**check, "doc_id": item["doc_id"], "source_version": item["source_version"], "pdf_page": item["pdf_page"], "line_start": item["line_start"], "line_end": item["line_end"], "raw_text_sha256": hashlib.sha256(item["raw_text"].encode()).hexdigest(), "quote_matches_original": True})
+            observations.append({**check, "doc_id": item["doc_id"], "source_version": item["source_version"], "pdf_page": item["pdf_page"], "line_start": item["line_start"], "line_end": item["line_end"], "original_position": item.get("original_position"), "raw_text_sha256": hashlib.sha256(item["raw_text"].encode()).hexdigest(), "quote_matches_original": True})
         if covered != set(evidence):
             raise ValueError("Every supporting evidence item requires a concrete source check")
         if card["kind"] == "fact" and card.get("fact"):

@@ -1,0 +1,107 @@
+{
+  "schema_version": "public-feedback-draft-v1",
+  "status": "draft",
+  "origin": "developer_analysis_of_actual_development_tool_events",
+  "published": false,
+  "type": "correction",
+  "body": "表格比较先确认工具的operation名称为compare，而不是compare_row_ids；compare_row_ids只用于给出待比较的行号。调用前核对当前原表、具体列及单元格是否是可确定的纯数值；复合单元格保留原文待核。",
+  "why_save": "多个固定开发任务重复出现同一个接口名称错误，实际工具拒绝执行。这个候选不保存题目答案。",
+  "applicable_conditions": {
+    "task_types": [
+      "tabfact_verification"
+    ],
+    "tool_schema": "BenchmarkToolService.table_operation pb-v1"
+  },
+  "exceptions": [
+    "接口名称或工具版本已变化",
+    "含排名/注释的复合数值不能强制转换",
+    "该建议不证明说法真假"
+  ],
+  "source_tasks": [
+    {
+      "task_id": "task_f7db2a838bef40898ee3f29d3436fc2d",
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "tool_event_id": 15,
+      "round_id": "dev-autonomous-v1"
+    },
+    {
+      "task_id": "task_299715f36a6e46b69148486e1b8aa815",
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "tool_event_id": 11,
+      "round_id": "dev-autonomous-v1"
+    },
+    {
+      "task_id": "task_876b6ac15a5c4c96970751aeb278a3c6",
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "tool_event_id": 10,
+      "round_id": "dev-autonomous-v1"
+    }
+  ],
+  "evidence": [
+    {
+      "round_id": "dev-autonomous-v1",
+      "group": "V",
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "task_id": "task_f7db2a838bef40898ee3f29d3436fc2d",
+      "event_id": 15,
+      "tool": "table_operation",
+      "arguments": {
+        "operation": "compare_row_ids",
+        "column": "voting order",
+        "compare_row_ids": [
+          1,
+          23
+        ]
+      },
+      "error": {
+        "code": "invalid_tool_input",
+        "message": "Unsupported named table operation"
+      }
+    },
+    {
+      "round_id": "dev-autonomous-v1",
+      "group": "K_A",
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "task_id": "task_299715f36a6e46b69148486e1b8aa815",
+      "event_id": 11,
+      "tool": "table_operation",
+      "arguments": {
+        "operation": "compare_row_ids",
+        "column": "total",
+        "compare_row_ids": [
+          4,
+          6
+        ]
+      },
+      "error": {
+        "code": "invalid_tool_input",
+        "message": "Unsupported named table operation"
+      }
+    },
+    {
+      "round_id": "dev-autonomous-v1",
+      "group": "V",
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "task_id": "task_876b6ac15a5c4c96970751aeb278a3c6",
+      "event_id": 10,
+      "tool": "table_operation",
+      "arguments": {
+        "operation": "compare_row_ids",
+        "column": "total",
+        "compare_row_ids": [
+          4,
+          6
+        ]
+      },
+      "error": {
+        "code": "invalid_tool_input",
+        "message": "Unsupported named table operation"
+      }
+    }
+  ],
+  "validation_completed": "Observed unsupported operation and checked existing named operation schema; no future model improvement tested",
+  "verification_plan": "在新开发版本执行相同接口合同和新的配对任务，观察非法操作是否减少、有效最终回答是否增加；不可把当前测试重新称作未见测试。",
+  "reviewer": null,
+  "approval_reason": null,
+  "boundary": "Unpublished feedback only; excluded from frozen knowledge snapshot and formal retrieval"
+}

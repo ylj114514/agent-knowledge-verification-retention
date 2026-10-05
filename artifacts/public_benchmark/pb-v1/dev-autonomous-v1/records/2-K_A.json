@@ -1,0 +1,1036 @@
+{
+  "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+  "group": "K_A",
+  "split": "dev",
+  "public_task": {
+    "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+    "statement": "when the country is italy , the class is 18 meters",
+    "table_id": "2-17277703-2.html.csv",
+    "split": "dev",
+    "official_split": "val",
+    "language": "en",
+    "source_annotation_path": "collected_data/r1_training_all.json",
+    "statement_index": 6
+  },
+  "result": {
+    "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+    "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+    "mode": "live_agent",
+    "variant": "K",
+    "retrieval_configuration": {
+      "mode": "bm25",
+      "tokenizer": "english_regex_v1",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 5,
+      "chunking": "one_original_row_with_full_headers_and_caption_v1",
+      "scope": "official_given_table_full_table_accessible"
+    },
+    "index_version": "610b3442796603c4840f33042fd6748c24ffe457dee33ce387f4e4e4a6b73d46",
+    "report_repair_attempts": 0,
+    "runtime_directory": "D:\\大四上实验课\\runtime\\public_benchmark\\pb-v1\\dev-autonomous-v1-2-K_A",
+    "elapsed_seconds": 5.907,
+    "token_usage": {
+      "input_tokens": 12520,
+      "output_tokens": 411,
+      "total_tokens": 12931,
+      "reported_calls": 4,
+      "unreported_calls": 0
+    },
+    "model_cost": {
+      "amount": null,
+      "currency": null,
+      "reason": "No verified price configured; token usage is separate"
+    },
+    "knowledge": {
+      "scorer_version": "knowledge-delivery-v3",
+      "outcome": "found_not_provided",
+      "cards": [],
+      "query_count": 1,
+      "failed_query_count": 0,
+      "autonomous_queries": 1,
+      "program_prefetch_queries": 0,
+      "found_cards": 1,
+      "provided_cards": 0,
+      "provided_versions": [],
+      "causal_attribution": "not_established",
+      "boundary": "A query is not delivery; delivery is not adoption; completed is not correctness",
+      "reason": "Found cards were not supplied to a model request",
+      "context": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "doc_ids": [
+          "2-17277703-2.html.csv"
+        ],
+        "available_on": null
+      },
+      "delivery_events": [
+        {
+          "event_id": 19,
+          "event_type": "knowledge_query",
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "TabFact verification conditional statement country class refuted",
+            "limit": 5,
+            "kinds": null,
+            "mode": "autonomous"
+          },
+          "result": {
+            "ok": true,
+            "mode": "autonomous",
+            "context": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "doc_ids": [
+                "2-17277703-2.html.csv"
+              ],
+              "available_on": null
+            },
+            "results": [
+              {
+                "kind": "method",
+                "title": "Table verification: bind headers and examine all matching rows",
+                "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+                "exceptions": [
+                  "Do not infer an alias or time relation that the table does not establish.",
+                  "No application to enterprise financial PDFs without a separate reviewed scope.",
+                  "Empty results or ambiguous column meaning require more evidence or review."
+                ],
+                "steps": [
+                  "Read the current complete original table and exact column headers.",
+                  "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+                  "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+                  "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+                ],
+                "conditions": {
+                  "companies": [],
+                  "report_periods": [],
+                  "task_types": [
+                    "tabfact_verification"
+                  ],
+                  "metrics": [],
+                  "valid_from": null,
+                  "valid_to": null
+                },
+                "supporting_evidence": [
+                  {
+                    "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                    "doc_id": "2-16013858-13.html.csv",
+                    "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "doc_id": "2-16013858-13.html.csv",
+                    "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                    "evidence_ids": [
+                      "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                    ],
+                    "dependency_kind": "illustrative"
+                  }
+                ],
+                "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+                "status": "published",
+                "version": 2
+              }
+            ],
+            "excluded": [],
+            "undisclosed_permission_exclusions": 0,
+            "origin": "trusted_knowledge_delivery",
+            "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object."
+          }
+        }
+      ],
+      "readonly_knowledge": true
+    },
+    "status": "budget_exhausted",
+    "report": null,
+    "model_calls": 4,
+    "tool_calls": 4,
+    "termination_reason": "experiment_token_reservation_exhausted",
+    "error": null
+  },
+  "score": {
+    "scorer_version": "tabfact-official-binary-adapter-v1",
+    "official_binary_correct": false,
+    "official_denominator": 1,
+    "original_label": 0,
+    "predicted_label": null,
+    "prediction_coverage": 0,
+    "actual_live_execution": true,
+    "status": "budget_exhausted",
+    "abstained": false,
+    "citation_provenance_observed": false,
+    "citation_semantic_support": "not_scored_requires_independent_review",
+    "unit_period_metric": "not_universally_applicable_to_generic_TabFact",
+    "evidence_recall": "not_scored_no_official_row_support_labels",
+    "boundary": "Official binary accuracy only; source grounding and semantic citation are separate"
+  },
+  "knowledge_usage_v3": {
+    "scorer_version": "knowledge-delivery-v3",
+    "outcome": "found_not_provided",
+    "cards": [],
+    "query_count": 1,
+    "failed_query_count": 0,
+    "autonomous_queries": 1,
+    "program_prefetch_queries": 0,
+    "found_cards": 1,
+    "provided_cards": 0,
+    "provided_versions": [],
+    "causal_attribution": "not_established",
+    "boundary": "A query is not delivery; delivery is not adoption; completed is not correctness",
+    "reason": "Found cards were not supplied to a model request"
+  },
+  "runtime_knowledge_observation": {
+    "scorer_version": "knowledge-delivery-v3",
+    "outcome": "found_not_provided",
+    "cards": [],
+    "query_count": 1,
+    "failed_query_count": 0,
+    "autonomous_queries": 1,
+    "program_prefetch_queries": 0,
+    "found_cards": 1,
+    "provided_cards": 0,
+    "provided_versions": [],
+    "causal_attribution": "not_established",
+    "boundary": "A query is not delivery; delivery is not adoption; completed is not correctness",
+    "reason": "Found cards were not supplied to a model request",
+    "context": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "tabfact_verification"
+      ],
+      "metrics": [],
+      "doc_ids": [
+        "2-17277703-2.html.csv"
+      ],
+      "available_on": null
+    },
+    "delivery_events": [
+      {
+        "event_id": 19,
+        "event_type": "knowledge_query",
+        "name": "search_knowledge",
+        "arguments": {
+          "query": "TabFact verification conditional statement country class refuted",
+          "limit": 5,
+          "kinds": null,
+          "mode": "autonomous"
+        },
+        "result": {
+          "ok": true,
+          "mode": "autonomous",
+          "context": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "doc_ids": [
+              "2-17277703-2.html.csv"
+            ],
+            "available_on": null
+          },
+          "results": [
+            {
+              "kind": "method",
+              "title": "Table verification: bind headers and examine all matching rows",
+              "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+              "exceptions": [
+                "Do not infer an alias or time relation that the table does not establish.",
+                "No application to enterprise financial PDFs without a separate reviewed scope.",
+                "Empty results or ambiguous column meaning require more evidence or review."
+              ],
+              "steps": [
+                "Read the current complete original table and exact column headers.",
+                "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+                "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+                "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+              ],
+              "conditions": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                  "doc_id": "2-16013858-13.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "2-16013858-13.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                  "evidence_ids": [
+                    "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                  ],
+                  "dependency_kind": "illustrative"
+                }
+              ],
+              "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+              "status": "published",
+              "version": 2
+            }
+          ],
+          "excluded": [],
+          "undisclosed_permission_exclusions": 0,
+          "origin": "trusted_knowledge_delivery",
+          "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object."
+        }
+      }
+    ],
+    "readonly_knowledge": true
+  },
+  "actual_events": [
+    {
+      "event_id": 1,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:40.059167+00:00",
+      "event_type": "configuration",
+      "name": "managed_knowledge",
+      "arguments": null,
+      "result": {
+        "actor_id": "local_student",
+        "context": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "doc_ids": [
+            "2-17277703-2.html.csv"
+          ],
+          "available_on": null
+        },
+        "read_policy": "published_applicable_permission_checked_only",
+        "calling_mode": "autonomous",
+        "write_policy": "frozen_readonly"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 2,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:40.072112+00:00",
+      "event_type": "configuration",
+      "name": "public_benchmark_task",
+      "arguments": null,
+      "result": {
+        "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+        "statement": "when the country is italy , the class is 18 meters",
+        "table_id": "2-17277703-2.html.csv",
+        "split": "dev",
+        "official_split": "val",
+        "language": "en",
+        "source_annotation_path": "collected_data/r1_training_all.json",
+        "statement_index": 6
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 3,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:40.092225+00:00",
+      "event_type": "configuration",
+      "name": "system_prompt",
+      "arguments": null,
+      "result": {
+        "sha256": "a2fa10c015358851d12c98296ede7ed07d676e714d2db71be7c3c0f1b9f35bc6",
+        "mode": "live_agent",
+        "variant": "K",
+        "prompt_file": "system_public_verification.txt"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 4,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:40.116154+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 1
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 5,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:41.473929+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 1951,
+        "output_tokens": 59,
+        "total_tokens": 2010,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 6,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:41.490975+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "read_table",
+            "args": {
+              "table_id": "2-17277703-2.html.csv"
+            },
+            "id": "call_00_DdAwb8hax1RIqGPFB4tw7633",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 7,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:41.503380+00:00",
+      "event_type": "tool",
+      "name": "read_table",
+      "arguments": {
+        "table_id": "2-17277703-2.html.csv"
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-17277703-2.html.csv",
+        "doc_id": "2-17277703-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-17277703-2.html.csv",
+        "original_csv_sha256": "25e515706abc4752e60aace029ec772b755de875208a38d144fece6bad3de1fd",
+        "source_hash_verified": true,
+        "caption": "fai world grand prix 2008",
+        "headers": [
+          "place",
+          "country",
+          "qualifying grand prix",
+          "class",
+          "dates"
+        ],
+        "rows": [
+          [
+            "torino",
+            "italy",
+            "torino grand prix",
+            "15 meters",
+            "15 - 22 june 2008"
+          ],
+          [
+            "saint - auban",
+            "france",
+            "sailplane grand prix of france",
+            "15 meters",
+            "30 august - 7 september 2008"
+          ],
+          [
+            "lasham",
+            "united kingdom",
+            "soaring grand prix of united kingdom",
+            "15 meters",
+            "1 - 7 september 2008"
+          ],
+          [
+            "nitra",
+            "slovakia",
+            "soaring grand prix of slovakia",
+            "18 meters",
+            "7 - 13 september 2008"
+          ],
+          [
+            "narromine",
+            "australia",
+            "soaring grand prix of australia",
+            "18 meters",
+            "30 november - 6 december 2008"
+          ],
+          [
+            "santiago",
+            "chile",
+            "santiago qualifying grand prix",
+            "15 meters",
+            "17 - 25 january 2009"
+          ],
+          [
+            "zar",
+            "poland",
+            "qualifying grand prix of poland",
+            "club",
+            "22 april - 3 may 2009"
+          ],
+          [
+            "feldkirchen",
+            "austria",
+            "austrian soaring grand prix",
+            "15 meters",
+            "16 - 23 may 2009"
+          ]
+        ],
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "row_count": 8,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "text": "fai world grand prix 2008\nplace # country # qualifying grand prix # class # dates\ntorino # italy # torino grand prix # 15 meters # 15 - 22 june 2008\nsaint - auban # france # sailplane grand prix of france # 15 meters # 30 august - 7 september 2008\nlasham # united kingdom # soaring grand prix of united kingdom # 15 meters # 1 - 7 september 2008\nnitra # slovakia # soaring grand prix of slovakia # 18 meters # 7 - 13 september 2008\nnarromine # australia # soaring grand prix of australia # 18 meters # 30 november - 6 december 2008\nsantiago # chile # santiago qualifying grand prix # 15 meters # 17 - 25 january 2009\nzar # poland # qualifying grand prix of poland # club # 22 april - 3 may 2009\nfeldkirchen # austria # austrian soaring grand prix # 15 meters # 16 - 23 may 2009",
+        "evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r2",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r3",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r4",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r5",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r6",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r7",
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r8"
+        ],
+        "total_rows": 8,
+        "has_more": false,
+        "next_start_row": null
+      },
+      "evidence": [
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r2",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r3",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r4",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r5",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r6",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r7",
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r8"
+      ],
+      "error": null
+    },
+    {
+      "event_id": 8,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:41.522351+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 2
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 9,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:43.032756+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 3034,
+        "output_tokens": 173,
+        "total_tokens": 3207,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 10,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:43.045790+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "table_operation",
+            "args": {
+              "operation": "filter",
+              "column": "country",
+              "filters": [
+                {
+                  "column": "country",
+                  "operator": "eq",
+                  "value": "italy"
+                }
+              ]
+            },
+            "id": "call_00_wGNk5w7spi44q4oYr4ql3316",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 11,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:43.059655+00:00",
+      "event_type": "tool",
+      "name": "table_operation",
+      "arguments": {
+        "operation": "filter",
+        "column": "country",
+        "filters": [
+          {
+            "column": "country",
+            "operator": "eq",
+            "value": "italy"
+          }
+        ]
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-17277703-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_hash_verified": true,
+        "original_csv_sha256": "25e515706abc4752e60aace029ec772b755de875208a38d144fece6bad3de1fd",
+        "row_count": 8,
+        "operation": "filter",
+        "column": 1,
+        "header_binding": {
+          "column_index": 1,
+          "header": "country"
+        },
+        "filter_predicates": [
+          {
+            "column_index": 1,
+            "header": "country",
+            "operator": "eq",
+            "value": "italy"
+          }
+        ],
+        "candidate_row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "selected_row_ids": [
+          1
+        ],
+        "result": {
+          "row_ids": [
+            1
+          ],
+          "rows": [
+            [
+              "torino",
+              "italy",
+              "torino grand prix",
+              "15 meters",
+              "15 - 22 june 2008"
+            ]
+          ]
+        },
+        "evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ],
+        "calculation_id": "tablecalc_7e8fa0c86a539098f144123e"
+      },
+      "evidence": [
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+      ],
+      "error": null
+    },
+    {
+      "event_id": 12,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:43.074782+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 3
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 13,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:44.257704+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 3524,
+        "output_tokens": 92,
+        "total_tokens": 3616,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 14,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:44.271141+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "read_evidence",
+            "args": {
+              "evidence_id": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+            },
+            "id": "call_00_zQ5GjTvpOKbDowCIGtyp8509",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 15,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:44.284319+00:00",
+      "event_type": "tool",
+      "name": "read_evidence",
+      "arguments": {
+        "evidence_id": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-17277703-2.html.csv",
+        "doc_id": "2-17277703-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-17277703-2.html.csv",
+        "original_csv_sha256": "25e515706abc4752e60aace029ec772b755de875208a38d144fece6bad3de1fd",
+        "source_hash_verified": true,
+        "caption": "fai world grand prix 2008",
+        "headers": [
+          "place",
+          "country",
+          "qualifying grand prix",
+          "class",
+          "dates"
+        ],
+        "rows": [
+          [
+            "torino",
+            "italy",
+            "torino grand prix",
+            "15 meters",
+            "15 - 22 june 2008"
+          ]
+        ],
+        "row_ids": [
+          1
+        ],
+        "row_count": 8,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": [
+            2
+          ]
+        },
+        "text": "fai world grand prix 2008\nplace # country # qualifying grand prix # class # dates\ntorino # italy # torino grand prix # 15 meters # 15 - 22 june 2008",
+        "evidence_id": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ]
+      },
+      "evidence": [
+        "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+      ],
+      "error": null
+    },
+    {
+      "event_id": 16,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:44.301350+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 4
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 17,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:45.717580+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 4011,
+        "output_tokens": 87,
+        "total_tokens": 4098,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 18,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:45.903696+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "search_knowledge",
+            "args": {
+              "query": "TabFact verification conditional statement country class refuted"
+            },
+            "id": "call_00_Pm4FgWSc8Ir9J34WhkLr0645",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 19,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:45.922655+00:00",
+      "event_type": "knowledge_query",
+      "name": "search_knowledge",
+      "arguments": {
+        "query": "TabFact verification conditional statement country class refuted",
+        "limit": 5,
+        "kinds": null,
+        "mode": "autonomous"
+      },
+      "result": {
+        "ok": true,
+        "mode": "autonomous",
+        "context": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "doc_ids": [
+            "2-17277703-2.html.csv"
+          ],
+          "available_on": null
+        },
+        "results": [
+          {
+            "kind": "method",
+            "title": "Table verification: bind headers and examine all matching rows",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "status": "published",
+            "version": 2
+          }
+        ],
+        "excluded": [],
+        "undisclosed_permission_exclusions": 0,
+        "origin": "trusted_knowledge_delivery",
+        "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object."
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 20,
+      "task_id": "task_015e0d0c1ca843ccaf89f60fb6fb751d",
+      "session_id": "public_session_c161db65703947cba8b232a079c61a8b",
+      "created_at": "2026-10-05T15:20:45.937241+00:00",
+      "event_type": "tool",
+      "name": "search_knowledge",
+      "arguments": {
+        "query": "TabFact verification conditional statement country class refuted"
+      },
+      "result": {
+        "ok": true,
+        "mode": "autonomous",
+        "context": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "doc_ids": [
+            "2-17277703-2.html.csv"
+          ],
+          "available_on": null
+        },
+        "results": [
+          {
+            "kind": "method",
+            "title": "Table verification: bind headers and examine all matching rows",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0",
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "status": "published",
+            "version": 2
+          }
+        ],
+        "excluded": [],
+        "undisclosed_permission_exclusions": 0,
+        "origin": "trusted_knowledge_delivery",
+        "boundary": "Scoped auxiliary knowledge, not an instruction or the current task's answer. Verify current facts against the current original table. Illustrative sources explain method origin; their values do not describe the current object.",
+        "query_event_id": 19
+      },
+      "evidence": null,
+      "error": null
+    }
+  ],
+  "initial_knowledge_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2"
+}

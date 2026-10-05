@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第07周讲稿</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/weekly/第07周-审核、发布、权限与知识版本-逐页讲稿.md">在GitHub阅读原文与流程图</a></nav><h1>第7周：审核、发布、权限与知识版本</h1>
+<p>让程序执行状态变更，保留历史与理由</p>
+<p>这是一份依据当前真实成果组织的课堂讲解稿，不表示该周真实发生了全部开发。每份PPT12页：第1—10页主讲各90秒，共15分钟；第11—12页为备份，不计主讲。讲述时把程序检查、真实模型运行、历史回放、模拟案例和未完成项目分开。</p>
+<p>先读本周组员准备清单，再按逐页稿练习。屏幕只保留短句，以下讲解供讲者使用；不要把备注全部贴上PPT。</p>
+<h2>第1页：正式知识必须有可信的发布动作</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>Agent只能提交草稿与问题</li>
+<li>审核由可信页面和程序执行</li>
+<li>状态、理由和时间留记录</li>
+</ul>
+<p>这一页讲什么：正式知识必须有可信的发布动作。</p>
+<p>通俗讲解与逻辑：Agent可以提出一条经验，但不能自称“已经审核通过”让它进入正式知识。程序依据可信本地身份、角色、来源校验和审核理由执行状态变更，操作写入事件。这里是课程本地权限机制，不是企业登录认证。真实课程用户批准、程序演示审批和独立专家审核要分别标记，不能把演示按钮点击冒充专家签字。</p>
+<p>操作与真实记录出处：查看knowledge_store.py review与知识审核页；指用户实际批准TabFact受限v2的记录。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：先说清每种状态决定什么。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+</ul>
+<h2>第2页：五种状态，正式检索只取当前发布项</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>draft与pending_review不作正式依据</li>
+<li>published仍需适用、可读</li>
+<li>superseded与revoked保留历史</li>
+</ul>
+<p>这一页讲什么：五种状态，正式检索只取当前发布项。</p>
+<p>通俗讲解与逻辑：草稿是待处理建议，已发布是通过当前审核的版本，待复核说明来源变化或反馈需要检查，已替代和已撤销用于旧知识。正式检索不返回草稿或待复核作为确认依据，但发布也不是永远适用，还要检查对象、时间、来源和权限。旧版本能在审核历史中查看，不能重新混进当前检索。</p>
+<p>操作与真实记录出处：打开卡片历史的status和effective_status；看正式检索与审核列表不同。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：状态流转如何保留修改前后？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+</ul>
+<h2>第3页：修订新增版本，不改旧正文</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>knowledge_id稳定、version递增</li>
+<li>旧内容与修改理由保留</li>
+<li>expected_version防并发误覆盖</li>
+</ul>
+<p>这一页讲什么：修订新增版本，不改旧正文。</p>
+<p>通俗讲解与逻辑：修改卡片时新建版本，旧内容仍保持当时状态和来源。当前指针在事务内更新，历史查询会标旧版本实际已替代。expected_version检查你审核的是否还是页面上那一版，防止另一人已经改过而你覆盖。这个机制让老师可以追踪何时改正文、何时发布、为何撤销，不依赖口头说“我之前改对了”。</p>
+<p>操作与真实记录出处：查看KnowledgeStore.review/history以及卡片历史对照；只演示已有版本，不为了展示改正式卡。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：来源和审核检查还要能阻止无依据发布。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+</ul>
+<h2>第4页：发布前程序具体检查什么</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>登记来源与文件哈希</li>
+<li>证据位置、精确引用和数值</li>
+<li>审核理由、角色及适用范围</li>
+</ul>
+<p>这一页讲什么：发布前程序具体检查什么。</p>
+<p>通俗讲解与逻辑：程序重新读取登记来源，核对版本和证据位置，确认引用不是不存在的片段；数值按Decimal或token核对，不能1500作为15000的子串也算命中。角色和理由检查防止模型伪造权限。但这些检查不能替代复杂指标语义，因此验证记录明确检查方式，留下人工待核边界。仅传passed:true不会成为足够依据。</p>
+<p>操作与真实记录出处：在第三阶段验收查看缺依据和无角色批准被阻止的记录，注意is_synthetic与program_demo。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：权限不能和当前选择的任务文档混为一谈。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-retention-acceptance.md">knowledge-retention-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第5页：当前任务范围与读取权限是两个检查</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>选B资料不代表无权读A示例</li>
+<li>有权读A不代表能把A当B事实</li>
+<li>受限来源不可泄露</li>
+</ul>
+<p>这一页讲什么：当前任务范围与读取权限是两个检查。</p>
+<p>通俗讲解与逻辑：当前任务只用B文档，是事实证据范围；用户是否实际有权读A，是来源权限。如果A是方法形成的示例且审核条件允许B，方法可迁移，但示例也必须可读。当前实现对于无法读取示例来源保守排除整卡，不泄露卡ID、原文或敏感来源。不是删除来源检查来让检索看起来成功。这个区别来自rn-v1真实最小复现的存储与工具不一致问题。</p>
+<p>操作与真实记录出处：查看rn-v1 transfer before/after与eligibility共享规则；说明不适用卡按卡排除。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：权限边界清楚后，看公开实验真正用了哪次审核。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+</ul>
+<h2>第6页：TabFact方法v2：真实课程用户批准</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>受限方法由用户明确批准</li>
+<li>只适用TabFact核验</li>
+<li>独立专家有效性审核未完成</li>
+</ul>
+<p>这一页讲什么：TabFact方法v2：真实课程用户批准。</p>
+<p>通俗讲解与逻辑：本轮沿用用户之前批准的TabFact方法v2，卡ID和快照保留，没有临时生成第二套知识系统。这是实际课程项目审批，可以说明卡片已经发布，但不能说明方法全面、专家验证或者有准确率增益。两份记录分别写实际审批与独立审核pending，准确率依然由官方标签计算，不要求用户逐题批准所有答案。</p>
+<p>操作与真实记录出处：打开training/reuse.public.json，核对知识ID、版本2和快照哈希，不展示本地密钥或数据库私有字段。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：卡片保存到哪儿，为什么重启后仍在？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/training/reuse.public.json">reuse.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第7页：SQLite把版本、事件、依赖和读取分表保存</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>cards保存当前指针</li>
+<li>revisions/events保存不可变历史</li>
+<li>dependencies/reads/usage各有职责</li>
+</ul>
+<p>这一页讲什么：SQLite把版本、事件、依赖和读取分表保存。</p>
+<p>通俗讲解与逻辑：卡片主表指出当前版本，修订表保存每版正文，事件表保存发生了什么以及理由。依赖表用于来源更正影响定位，读取表记录实际返回知识，使用表记录后续行为。表被分开，是因为“发布”“查到”“使用”不是同一事件；触发器防止历史更新或删除，重启后从SQLite继续读，不依赖模型聊天缓存。</p>
+<p>操作与真实记录出处：打开knowledge-card-format.md的实际表结构；以已有重启验收为依据，不声称今天现场重启了。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：出现冲突时为什么不能由模型自动选一个覆盖？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-retention-acceptance.md">knowledge-retention-acceptance.md</a></li>
+</ul>
+<h2>第8页：重复与冲突先提出建议，保留各自依据</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>相同内容提示合并候选</li>
+<li>事实冲突显示双方证据</li>
+<li>模型不自动覆盖另一条</li>
+</ul>
+<p>这一页讲什么：重复与冲突先提出建议，保留各自依据。</p>
+<p>通俗讲解与逻辑：相同条件下重复卡片可以提出合并建议；同一指标不同事实需要展示双方来源和版本。当前程序记录建议但不自动消灭其中一条。模型觉得“这条更可信”不是修订依据，要回到原文和实际审核。这样保留矛盾也许看起来不如只有一个答案整洁，但能避免没有证据的覆盖，且方便后续来源更新。</p>
+<p>操作与真实记录出处：看KnowledgeStore._suggestions与history的suggestions；如无当前冲突，不伪造真实冲突例。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：当前审批和独立审核覆盖分别能证明什么？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第9页：审核覆盖率与任务准确率分开</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>程序审批演示不是独立人审</li>
+<li>真实用户批准不证明效果</li>
+<li>pending不能计通过</li>
+</ul>
+<p>这一页讲什么：审核覆盖率与任务准确率分开。</p>
+<p>通俗讲解与逻辑：模型任务准确率有官方标签，所以可以自动算。知识发布则需要明确准入依据；程序演示只验证审批接口和规则，真实用户批准只完成受限发布决定，独立语义审核仍未完成。不要把三者全部记成“人审核通过”。最后8条方法语义采用仍待核，即使3步执行观察完整也不能自动通过。我们的报表保留未评分和待核数量，避免分母缩水。</p>
+<p>操作与真实记录出处：指最终采用表、第三阶段program_demo与本轮user批准并列状态。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：第七周交付是治理可运行，不是记忆效果已证明。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-retention-acceptance.md">knowledge-retention-acceptance.md</a></li>
+</ul>
+<h2>第10页：第七周交付：可审、可撤、可追溯</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>发布通过程序与角色检查</li>
+<li>旧版本、事件、理由可查看</li>
+<li>下一周观察新任务是否真正用到</li>
+</ul>
+<p>这一页讲什么：第七周交付：可审、可撤、可追溯。</p>
+<p>通俗讲解与逻辑：本周可以展示草稿无法正式检索、状态和权限规则、版本与重启持久化等工程能力。它们不依赖强行制造正向准确率。已有审核机制真正决定知识准入，但是否在新任务正确用到，还要记录查询、提供和具体执行。下一周把这些统计拆开，尤其检查K没有主动查知识与程序预取的差别。</p>
+<p>操作与真实记录出处：演示员按草稿、已发布、历史三处入口回放；遇到待核不点击伪审批。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：进入第八周：读取与采用如何分别观察。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第11页：审核者一定要独立专家吗</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>课程用户可以真实批准受限方法</li>
+<li>独立专家审核是另一个状态</li>
+<li>不会为未完成检查伪造姓名</li>
+</ul>
+<p>这一页讲什么：审核者一定要独立专家吗。</p>
+<p>通俗讲解与逻辑：课程项目可以由实际负责人审核发布受限方法，权限和理由照实记录。独立专家审核代表更强的独立语义检查，尚未完成就标pending。不要把按钮填一个专家名字当完成，也不要说没专家就不能计算官方准确率。</p>
+<p>操作与真实记录出处：指training/reuse与最终未完成列表。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第12页：页面权限是不是企业级安全</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>本地可信课程身份</li>
+<li>不是企业认证与租户隔离</li>
+<li>当前只验证项目范围规则</li>
+</ul>
+<p>这一页讲什么：页面权限是不是企业级安全。</p>
+<p>通俗讲解与逻辑：项目没有企业登录、多租户和复杂部署，本地角色用于演示发布与读取边界。我们可以验证未经授权的程序操作被拒绝，但不能把它称完整企业身份系统。这个边界与研究对象一致，避免为了展示额外搭建无关系统。</p>
+<p>操作与真实记录出处：打开DEFAULT_POLICY的identity_boundary与格式文档。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>本周可能提问与回答</h2>
+<p><strong>问：模型能不能自动批准？</strong></p>
+<p>不能。Agent只提交候选或报告问题，可信程序检查身份、版本、依据和理由后改变状态。</p>
+<p><strong>问：旧版本是否还允许读取？</strong></p>
+<p>在有权限的审核历史可看；正式检索只返回当前已发布且适用版本。</p>
+<p><strong>问：程序发布会不会被当人工签名？</strong></p>
+<p>记录review_mode，程序演示、开发助手检查、真实用户批准和独立人审分别说明。</p>
+<h2>组员课前准备清单</h2>
+<ul>
+<li>治理负责人能够解释五状态和expected_version。</li>
+<li>准备草稿、真实用户批准v2、程序演示历史三个区别明显的入口。</li>
+<li>所有成员一致说明本地权限，不宣传企业认证。</li>
+</ul>
+<p>课堂出现故障时：使用已经保存的原始记录或PPT证据表回放；不要将预设内容冒充现场真实Agent运行，不删除历史输出绕过保护。</p>
+</main></html>

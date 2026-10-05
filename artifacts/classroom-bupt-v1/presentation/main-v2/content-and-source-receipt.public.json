@@ -1,0 +1,741 @@
+{
+  "finalPath": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\main-v2\\知识库核验与知识沉淀研究-北邮版-v1.pptx",
+  "slides": 16,
+  "planned_seconds": 450,
+  "notes": [
+    {
+      "slide": 1,
+      "title": "",
+      "seconds": 15,
+      "spoken": "这轮研究继续围绕供Agent使用的知识内容。我们展示真实公开任务中的开发与退步，并把跨会话方法的读取和实际采用分开评价。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\summary.public.json"
+    },
+    {
+      "slide": 2,
+      "title": "研究对象与本轮范围",
+      "seconds": 25,
+      "spoken": "企业年报保留为应用材料。主体是入库内容、证据使用和知识沉淀。本轮补上真实公开基准，追踪同题修改前后的变化。最终测试独立于开发，页面可运行并不说明知识已经全面可靠。",
+      "sources": "D:/大四上实验课/AGENTS.md。桌面原两份大纲保持不变，新的展示依据本轮实际结果修订。"
+    },
+    {
+      "slide": 3,
+      "title": "现有系统与增量架构",
+      "seconds": 25,
+      "spoken": "我们延续单Agent工程，模型决定下一步工具。工具保留真实来源和确定性计算，SQLite同时记录完整审计和知识卡版本。K多一个经过范围和权限检查的知识入口。旧A/B仍能访问，新研究展示页增到第11个。",
+      "sources": "D:/大四上实验课/app.py、agent.py、benchmark_tools.py、context_projection.py、knowledge_store.py、public_iteration_ui.py。"
+    },
+    {
+      "slide": 4,
+      "title": "RAG检索与证据追溯",
+      "seconds": 25,
+      "spoken": "中文企业库仍使用已有三种检索。BM25靠词项匹配，BGE编码语义，RRF按排名融合。英文基准独立分词，指定原表里的完整行都可读取。给定表格的核验成绩不能当成全库检索召回率。",
+      "sources": "D:/大四上实验课/retrieval.py、embedding.py、benchmark_tools.py。BM25、C-Pack/BGE、RRF、RAG原文见桌面01至04笔记。RRF https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf。"
+    },
+    {
+      "slide": 5,
+      "title": "知识沉淀的审核与更新规则",
+      "seconds": 25,
+      "spoken": "卡片分事实、方法和纠错经验。候选必须有来源、适用条件、例外和验证方案。可信程序执行批准，Agent不能自行发布。本轮复用用户实际批准的受限TabFact方法v2，没有基于测试答案新增发布。来源更正流程保留为工程机制，未计入本轮公开成绩。",
+      "sources": "D:/大四上实验课/knowledge_store.py、knowledge_validation.py；pb-v1/training/review.public.json与knowledge-freeze.sqlite3。概念设计参考Nonaka、Alavi–Leidner，反馈定位借鉴STACKFEED，不声称完整原算法复现。"
+    },
+    {
+      "slide": 6,
+      "title": "公开数据与公平对照协议",
+      "seconds": 30,
+      "spoken": "我们固定官方仓库版本和原始ID，沿用原题和原表。2个训练题形成受限方法，固定4个旧开发题选择策略，冻结后评测8个没有参加优化的新官方测试题。V和K公共规则、模型、工具、RAG及预算相同。官方答案仅在运行后交给评估器。",
+      "sources": "TabFact官方仓库固定提交2ab782ba42b5808076ac91fec846473aa5315a79，https://github.com/wenhuchen/Table-Fact-Checking。官方二元标签仅由评估器读取。本展示为固定原始小表子集，不是完整官方排行榜成绩。 D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\selection.public.json D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\freeze.public.json"
+    },
+    {
+      "slide": 7,
+      "title": "固定开发任务上的五轮修改",
+      "seconds": 30,
+      "spoken": "先前失败不是已经完成的错误判断，而是没有最终报告。我们一次修改一个主要因素。单纯压缩和最后一轮收尾仍没让K完成。将事实工具阶段控制为两轮后，两组都产生了完整回答。第五轮增加受限操作合同，发生了一次V接口超时，也保留在分母。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c1-compact\\configuration.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c2-finalize\\configuration.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c3-source-packet\\configuration.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c4-early-final\\configuration.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c5-table-contract\\configuration.public.json"
+    },
+    {
+      "slide": 8,
+      "title": "论文借鉴与实际实现",
+      "seconds": 25,
+      "spoken": "TAP4LLM提醒我们同时处理表格结构和预算，所以本项目保留完整小表，不使用答案筛行。ReadAgent启发精简后仍能按来源ID回读，未实现LLM gist。Chain-of-Table启发预定义操作和中间结果核验，实际工具仅有限命名操作。图是原论文结构，不是本项目界面或结果。",
+      "sources": "TAP4LLM: Table Provider on Sampling, Augmenting, and Packing Semi-structured Data for Large Language Model Reasoning https://arxiv.org/pdf/2312.09039v3，本地D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\papers\\2312.09039v3_tap4llm.pdf\nChain-of-Table: Evolving Tables in the Reasoning Chain for Table Understanding https://arxiv.org/pdf/2401.04398v2，本地D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\papers\\2401.04398v2_chain_of_table.pdf\nA Human-Inspired Reading Agent with Gist Memory of Very Long Contexts https://arxiv.org/pdf/2402.09727v3，本地D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\papers\\2402.09727v3_readagent.pdf"
+    },
+    {
+      "slide": 9,
+      "title": "开发成绩与开发集偏差",
+      "seconds": 30,
+      "spoken": "图中每轮都用相同四题，分母不删掉失败。C4恢复了报告输出，C5一题超时造成V回落。但四题官方标签全为反驳，恒定反驳也得满分。它们只能指导错误定位，不能证明泛化准确率或记忆收益。正式判断要看未参与优化的数据。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c1-compact\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c2-finalize\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c3-source-packet\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c4-early-final\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c5-table-contract\\summary.public.json"
+    },
+    {
+      "slide": 10,
+      "title": "真实开发案例：比较两国奖牌",
+      "seconds": 50,
+      "spoken": "这里回放C5真实接口记录。原说法是两国都得到十一枚。当前原表中Puerto Rico是十一，Colombia是七。Agent读取原表后调用合法compare，选total列和原始第4、第6行，工具返回差四及可追溯证据。K确实收到了方法卡，但这个成功不能单独证明记忆造成改进。",
+      "sources": "TabFact官方仓库固定提交2ab782ba42b5808076ac91fec846473aa5315a79，https://github.com/wenhuchen/Table-Fact-Checking。官方二元标签仅由评估器读取。本展示为固定原始小表子集，不是完整官方排行榜成绩。 D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c5-table-contract\\records\\3-K_P.json 工具事件19，计算tablecalc_27816f913b952ba2e90edd48。原文https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14420686-3.html.csv。"
+    },
+    {
+      "slide": 11,
+      "title": "冻结后新测试：V 7/8，K 6/8",
+      "seconds": 35,
+      "spoken": "最终方案在新测试开始前冻结源码、提示、索引、知识快照和评分器。两组16次都完成。V七题判对、一题拒答，K六题判对、两题二元错误。K比V低12.5个百分点，没有观察到记忆增益。恒反驳在这批题上只有3/8，说明它不同于开发集。样本仍很少，结果是探索性的。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\summary.public.json D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\freeze.public.json freeze_id=7d7667d2b6c902cf9f8c0927fd126bdf8d1304662fb72cf97a30d876f4776125"
+    },
+    {
+      "slide": 12,
+      "title": "失败案例：条件范围扩大",
+      "seconds": 30,
+      "spoken": "这题说明计算工具算得对，结论仍可能读错。overall等于38只选中原始第三行，pick等于8。K随后把全表最小值3用于这个条件说法，还把8和8.0的格式差当作错误。官方标签支持，V判对，K判错。V解释声称前20行均为8也有错误，最后两行是3，二元判对不保证解释正确。两组工具基本相同，不能仅凭日志断定记忆导致差异。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\records\\4-V.json D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\records\\4-K_P.json when the overall pick number was 38 , the lowest pick number was 8.0"
+    },
+    {
+      "slide": 13,
+      "title": "失败案例：输出字段与解释矛盾",
+      "seconds": 30,
+      "spoken": "Alexandra的2013原数值是25，Serena在2012有24、23、20。K解释中已经指出25不比这些数少一，但prediction却输出entailed。评分严格使用结构化字段，不能用解释末句替换成正确答案。V拒答也按官方协议记错。输出一致性及方向理解是下一版需要解决的问题。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\records\\6-K_P.json D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\records\\6-V.json 原说法：alexandra stevenson had 1 less ace in 2013 than serena williams had in 2012"
+    },
+    {
+      "slide": 14,
+      "title": "知识读取与正确采用分开计数",
+      "seconds": 25,
+      "spoken": "本轮K使用程序预取，不能叫自主发现。八题都查询并把已发布v2卡提供给模型。五题观察到完整合同步骤，另三题只有原表读取，两条错误题也达到了3/3步骤。因此匹配步骤不等于语义正确采用，八题仍需后续人工复核。官方二元标签评分不需要你逐题审批。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\records knowledge_usage_v3，知识ID knowledge_c72af0e14ab844839f1dbe7db14d4e3e，版本2。"
+    },
+    {
+      "slide": 15,
+      "title": "调用成本与真实结果边界",
+      "seconds": 25,
+      "spoken": "全轮56次Agent运行，188次模型调用，已报告token合计586589，开发另有一个超时请求usage未知，不能当零。最终测试K比V多21595 token，约36.9%，这批题却少答对一题。货币及人工维护成本未获得。我们可以证明流程实际运行，不能证明已全面可靠或记忆收益。",
+      "sources": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c1-compact\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c2-finalize\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c3-source-packet\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c4-early-final\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c5-table-contract\\summary.public.json\nD:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\final-new-test-v1\\summary.public.json"
+    },
+    {
+      "slide": 16,
+      "title": "本轮结论与下一次验证",
+      "seconds": 25,
+      "spoken": "本轮保留公开原题、全部失败和逐题证据，恢复了有效报告并完成独立新测试。最终没有观察到受管理知识提高准确率。下一版优先检查数值等价、条件范围及预测与解释一致性，用新的开发版本验证，再使用未参与优化的数据。英文BGE与其他记忆基准仍未测。原十周大纲已按实际成果改写成新版，原文件保持不变。",
+      "sources": "D:/大四上实验课/docs/ppt-public-iteration-outline.md，D:/大四上实验课/docs/demo-public-iteration.md，D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\selection-decision.public.json"
+    }
+  ],
+  "development": [
+    {
+      "round": "dev-c1-compact",
+      "by_group": {
+        "K_P": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0,
+          "official_accuracy_reportable": 0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 14,
+          "tool_calls": 15,
+          "elapsed_seconds": 20.953,
+          "reported_tokens": 51135,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0,
+          "official_accuracy_reportable": 0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 17,
+          "tool_calls": 26,
+          "elapsed_seconds": 27.671,
+          "reported_tokens": 55899,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round": "dev-c2-finalize",
+      "by_group": {
+        "K_P": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0,
+          "official_accuracy_reportable": 0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 14,
+          "tool_calls": 16,
+          "elapsed_seconds": 18.984,
+          "reported_tokens": 51255,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 2,
+          "denominator": 4,
+          "accuracy": 0.5,
+          "official_accuracy_reportable": 0.5,
+          "prediction_coverage": 2,
+          "unanswered_or_failed": 2,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 17,
+          "tool_calls": 24,
+          "elapsed_seconds": 27.827,
+          "reported_tokens": 54099,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round": "dev-c3-source-packet",
+      "by_group": {
+        "K_P": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0,
+          "official_accuracy_reportable": 0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 14,
+          "tool_calls": 23,
+          "elapsed_seconds": 18.626,
+          "reported_tokens": 49976,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 2,
+          "denominator": 4,
+          "accuracy": 0.5,
+          "official_accuracy_reportable": 0.5,
+          "prediction_coverage": 2,
+          "unanswered_or_failed": 2,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 18,
+          "tool_calls": 22,
+          "elapsed_seconds": 28.813,
+          "reported_tokens": 52531,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round": "dev-c4-early-final",
+      "by_group": {
+        "K_P": {
+          "correct": 4,
+          "denominator": 4,
+          "accuracy": 1,
+          "official_accuracy_reportable": 1,
+          "prediction_coverage": 4,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 12,
+          "tool_calls": 10,
+          "elapsed_seconds": 19.172,
+          "reported_tokens": 39347,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 4,
+          "denominator": 4,
+          "accuracy": 1,
+          "official_accuracy_reportable": 1,
+          "prediction_coverage": 4,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 12,
+          "tool_calls": 14,
+          "elapsed_seconds": 19.14,
+          "reported_tokens": 30409,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round": "dev-c5-table-contract",
+      "by_group": {
+        "K_P": {
+          "correct": 4,
+          "denominator": 4,
+          "accuracy": 1,
+          "official_accuracy_reportable": 1,
+          "prediction_coverage": 4,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 12,
+          "tool_calls": 10,
+          "elapsed_seconds": 18.36,
+          "reported_tokens": 40756,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 3,
+          "denominator": 4,
+          "accuracy": 0.75,
+          "official_accuracy_reportable": 0.75,
+          "prediction_coverage": 3,
+          "unanswered_or_failed": 1,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 10,
+          "tool_calls": 8,
+          "elapsed_seconds": 43.72,
+          "reported_tokens": 22543,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    }
+  ],
+  "final": {
+    "by_group": {
+      "K_P": {
+        "correct": 6,
+        "denominator": 8,
+        "accuracy": 0.75,
+        "official_accuracy_reportable": 0.75,
+        "prediction_coverage": 8,
+        "unanswered_or_failed": 0,
+        "not_run": 0,
+        "live_runs": 8,
+        "model_calls": 24,
+        "tool_calls": 20,
+        "elapsed_seconds": 39.982,
+        "reported_tokens": 80117,
+        "knowledge_states": {
+          "needs_human_review": 8
+        },
+        "citation_semantic_unscored": 8,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 7,
+        "denominator": 8,
+        "accuracy": 0.875,
+        "official_accuracy_reportable": 0.875,
+        "prediction_coverage": 7,
+        "unanswered_or_failed": 1,
+        "not_run": 0,
+        "live_runs": 8,
+        "model_calls": 24,
+        "tool_calls": 19,
+        "elapsed_seconds": 36.874,
+        "reported_tokens": 58522,
+        "knowledge_states": {
+          "not_enabled": 8
+        },
+        "citation_semantic_unscored": 8,
+        "monetary_cost": null
+      }
+    },
+    "paired": {
+      "both_correct": 6,
+      "correct_to_wrong": 1,
+      "both_wrong": 1
+    }
+  },
+  "totals": {
+    "runs": 56,
+    "calls": 188,
+    "known_tokens": 586589
+  },
+  "knowledge": {
+    "queries": 8,
+    "provisions": 8,
+    "complete_contracts": 5,
+    "matched_steps": 18,
+    "pending": 8
+  },
+  "freeze_id": "7d7667d2b6c902cf9f8c0927fd126bdf8d1304662fb72cf97a30d876f4776125",
+  "selected_profile": {
+    "context_mode": "compact_v2",
+    "tool_contract": "v2",
+    "progress_feedback": false,
+    "finalize_last_call": true,
+    "finalize_after_calls": 2
+  },
+  "powerpoint_opened": false,
+  "browser_screenshot_used": false,
+  "visual_template": "北邮视觉规范改编版",
+  "official_template_imported": false,
+  "source_pdf_image": "TAP4LLM v3 Figure 2 PDF page3; original graphic only",
+  "validation_receipt": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\private-build-02\\.codex-finalizer\\validation.json",
+  "receipt": {
+    "finalPath": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\main-v2\\知识库核验与知识沉淀研究-北邮版-v1.pptx",
+    "receiptPath": "D:\\大四上实验课\\artifacts\\classroom-bupt-v1\\presentation\\private-build-02\\.codex-finalizer\\validation.json",
+    "schemaVersion": "presentation-finalization.v1",
+    "finalSha256": "cbb3c62ae93ec6237c0468d96f890ee70ce181eb703feb646821cb7a9c30305f",
+    "byteCount": 1178630,
+    "packageIntegrity": {
+      "chart_count": 2,
+      "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+      "finding_count": 0,
+      "findings": [],
+      "notes_parts_skipped": 16,
+      "relationship_part_count": 39,
+      "slide_count": 16,
+      "status": "pass",
+      "exitCode": 0,
+      "findingCount": 0,
+      "warnings": []
+    },
+    "presentationLayout": {
+      "finding_count": 0,
+      "findings": [],
+      "font_policy": {
+        "checked_text_script_count": 275,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "Microsoft YaHei"
+        ],
+        "observed_font_use_counts": {
+          "Microsoft YaHei": 275
+        },
+        "passed": true,
+        "performed": true
+      },
+      "slide_count": 16,
+      "slide_size_in": [
+        13.3333,
+        7.5
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "exitCode": 0,
+      "findingCount": 0,
+      "fontPolicy": {
+        "checked_text_script_count": 275,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "Microsoft YaHei"
+        ],
+        "observed_font_use_counts": {
+          "Microsoft YaHei": 275
+        },
+        "passed": true,
+        "performed": true
+      }
+    },
+    "fontSelection": {
+      "basis": "design",
+      "approvedFamilies": [
+        "Microsoft YaHei"
+      ],
+      "scriptFonts": {},
+      "referenceSha256": null,
+      "referenceFontsVerifiedInEncodedText": false,
+      "checked_text_script_count": 275,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Microsoft YaHei"
+      ],
+      "observed_font_use_counts": {
+        "Microsoft YaHei": 275
+      },
+      "passed": true,
+      "performed": true
+    },
+    "firstPartyImport": {
+      "performed": true,
+      "passed": true,
+      "slideCount": 16,
+      "sha256": "cbb3c62ae93ec6237c0468d96f890ee70ce181eb703feb646821cb7a9c30305f",
+      "runtimeNodeModules": "C:/Users/52697/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+      "nodeExecutable": "C:\\Users\\52697\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
+    },
+    "nativeTableArithmetic": {
+      "performed": true,
+      "checked_column_count": 0,
+      "checks": [],
+      "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+      "eligible_table_count": 0,
+      "finding_count": 0,
+      "findings": [],
+      "native_table_count": 10,
+      "passed": true,
+      "schema_version": "presentation-native-table-arithmetic.v1",
+      "skipped_tables": [
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 3,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 4,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 5,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 6,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 7,
+          "table": 1
+        },
+        {
+          "reason": "no_unambiguous_bottom_total",
+          "slide": 10,
+          "table": 1
+        },
+        {
+          "reason": "no_unambiguous_bottom_total",
+          "slide": 12,
+          "table": 1
+        },
+        {
+          "reason": "no_unambiguous_bottom_total",
+          "slide": 13,
+          "table": 1
+        },
+        {
+          "reason": "no_numeric_amounts",
+          "slide": 14,
+          "table": 1
+        },
+        {
+          "reason": "no_unambiguous_bottom_total",
+          "slide": 15,
+          "table": 1
+        }
+      ],
+      "slide_count": 16,
+      "warning_count": 0,
+      "warnings": []
+    },
+    "nativeChartTitles": {
+      "performed": true,
+      "checks": [
+        {
+          "chart": 1,
+          "slide": 9,
+          "status": "absent"
+        },
+        {
+          "chart": 1,
+          "slide": 11,
+          "status": "absent"
+        }
+      ],
+      "finding_count": 0,
+      "findings": [],
+      "native_chart_count": 2,
+      "native_powerpoint_verified": false,
+      "passed": true,
+      "presentation_sha256": "cbb3c62ae93ec6237c0468d96f890ee70ce181eb703feb646821cb7a9c30305f",
+      "schema_version": "presentation-native-chart-titles.v1",
+      "slide_count": 16,
+      "source_text_emitted": false,
+      "unresolved_linked_title_count": 0
+    },
+    "sourceDerivedPolicyFlags": [
+      "--expected-slide-size-emu",
+      "12192000,6858000",
+      "--validate-bullet-geometry",
+      "--validate-heading-fit",
+      "--require-native-table-slide",
+      "3",
+      "--require-native-table-slide",
+      "4",
+      "--require-native-table-slide",
+      "5",
+      "--require-native-table-slide",
+      "6",
+      "--require-native-table-slide",
+      "7",
+      "--require-native-table-slide",
+      "10",
+      "--require-native-table-slide",
+      "12",
+      "--require-native-table-slide",
+      "13",
+      "--require-native-table-slide",
+      "14",
+      "--require-native-table-slide",
+      "15",
+      "--cover-role",
+      "none",
+      "--expected-slide-count",
+      "16",
+      "--approved-font-family",
+      "Microsoft YaHei"
+    ],
+    "nativeChartValidation": {
+      "detectedOwnerSlides": [
+        9,
+        11
+      ],
+      "detectedChartCount": 2,
+      "targetApplication": "portable",
+      "sourceChartOwnersExplicitlyDeclared": true,
+      "validatorRan": true,
+      "passed": true
+    },
+    "nativeQuantitativeCharts": {
+      "report": {
+        "claim_boundary": "OOXML/workbook structural validation only; source provenance and native PowerPoint opening remain separate checks.",
+        "expected_quantitative_chart_slides": [
+          9,
+          11
+        ],
+        "failed_slide_count": 0,
+        "failed_slides": [],
+        "formal_human_reviewed": false,
+        "native_application_open_verified": false,
+        "package_sha256": "cbb3c62ae93ec6237c0468d96f890ee70ce181eb703feb646821cb7a9c30305f",
+        "passed": true,
+        "results": [
+          {
+            "approved_source_figure_exception": false,
+            "charts": [
+              {
+                "cache_reference_ranges_verified": true,
+                "embedded_workbook_count": 1,
+                "embedded_workbook_sheet_count": 1,
+                "native_chart_types": [
+                  "barChart"
+                ],
+                "numeric_cache_point_count": 10,
+                "series_formula_count": 4,
+                "workbook_numeric_cell_count": 10
+              }
+            ],
+            "failure_codes": [],
+            "native_chart_count": 1,
+            "raster_picture_count": 1,
+            "required_native_chart_count": 1,
+            "slide_number": 9,
+            "status": "passed"
+          },
+          {
+            "approved_source_figure_exception": false,
+            "charts": [
+              {
+                "cache_reference_ranges_verified": true,
+                "embedded_workbook_count": 1,
+                "embedded_workbook_sheet_count": 1,
+                "native_chart_types": [
+                  "barChart"
+                ],
+                "numeric_cache_point_count": 3,
+                "series_formula_count": 2,
+                "workbook_numeric_cell_count": 3
+              }
+            ],
+            "failure_codes": [],
+            "native_chart_count": 1,
+            "raster_picture_count": 1,
+            "required_native_chart_count": 1,
+            "slide_number": 11,
+            "status": "passed"
+          }
+        ],
+        "schema_version": "owner-private.quantitative-chart-native-gate.v1",
+        "slide_count": 16,
+        "source_attachments_accessed": false,
+        "validated_slide_count": 2
+      },
+      "exitCode": 0,
+      "validatedSlideCount": 2,
+      "requiredOwnerSlides": [
+        9,
+        11
+      ],
+      "approvedSourceFigureExceptionSlides": []
+    },
+    "chartDataPackaging": {
+      "conversion": "chart_data_snapshot",
+      "converted_chart_count": 2,
+      "converted_charts": [
+        {
+          "chart_part": "ppt/slides/charts/chart1.xml",
+          "owner_slide": 9,
+          "point_count": 10,
+          "series_count": 2,
+          "workbook_part": "ppt/embeddings/chart-data-snapshot-001.xlsx"
+        },
+        {
+          "chart_part": "ppt/slides/charts/chart2.xml",
+          "owner_slide": 11,
+          "point_count": 3,
+          "series_count": 1,
+          "workbook_part": "ppt/embeddings/chart-data-snapshot-002.xlsx"
+        }
+      ],
+      "detected_chart_owner_slides": [
+        9,
+        11
+      ],
+      "experimental": true,
+      "input_sha256": "8555057885aaeed99c3f94b4bb41f91e710cda5f081fcf312ea72b4cbd9ac670",
+      "new_formulas_describe_snapshot_only": true,
+      "output_bytes": 1178630,
+      "output_sha256": "cbb3c62ae93ec6237c0468d96f890ee70ce181eb703feb646821cb7a9c30305f",
+      "portable_chart_validation_passed": true,
+      "portable_validated_owner_slides": [
+        9,
+        11
+      ],
+      "preserved_existing_workbook_chart_count": 0,
+      "preserved_existing_workbook_charts": [],
+      "schema_version": "experimental.literal-chart-workbook-snapshot.v1",
+      "source_formula_required_slides": [],
+      "source_formulas_preserved": false,
+      "source_workbook_preserved": false,
+      "source_workbook_required_slides": []
+    }
+  }
+}

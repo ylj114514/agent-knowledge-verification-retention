@@ -1,0 +1,678 @@
+{
+  "sample_id": "tabfact:r1_training_all:2-14407512-14.html.csv:2",
+  "group": "V",
+  "split": "test",
+  "public_task": {
+    "sample_id": "tabfact:r1_training_all:2-14407512-14.html.csv:2",
+    "statement": "the overall wc points (rank) of tom hilde is more than the overall wc points (rank) for janne ahonen",
+    "table_id": "2-14407512-14.html.csv",
+    "split": "test",
+    "official_split": "test",
+    "language": "en",
+    "source_annotation_path": "collected_data/r1_training_all.json",
+    "statement_index": 2
+  },
+  "result": {
+    "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+    "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+    "mode": "live_agent",
+    "variant": "V",
+    "retrieval_configuration": {
+      "mode": "bm25",
+      "tokenizer": "english_regex_v1",
+      "k1": 1.5,
+      "b": 0.75,
+      "top_k": 5,
+      "chunking": "one_original_row_with_full_headers_and_caption_v1",
+      "scope": "official_given_table_full_table_accessible"
+    },
+    "index_version": "c00426bf4379f38ddce783c454edb5044956489a2c00dd5929d4a860a23e0d6d",
+    "report_repair_attempts": 0,
+    "runtime_directory": "D:\\大四上实验课\\runtime\\public_benchmark\\pb-v1\\final-test-v1-1-V",
+    "elapsed_seconds": 4.547,
+    "token_usage": {
+      "input_tokens": 11408,
+      "output_tokens": 529,
+      "total_tokens": 11937,
+      "reported_calls": 4,
+      "unreported_calls": 0
+    },
+    "model_cost": {
+      "amount": null,
+      "currency": null,
+      "reason": "No verified price configured; token usage is separate"
+    },
+    "status": "budget_exhausted",
+    "report": null,
+    "model_calls": 4,
+    "tool_calls": 5,
+    "termination_reason": "experiment_token_reservation_exhausted",
+    "error": null
+  },
+  "score": {
+    "scorer_version": "tabfact-official-binary-adapter-v1",
+    "official_binary_correct": false,
+    "official_denominator": 1,
+    "original_label": 0,
+    "predicted_label": null,
+    "prediction_coverage": 0,
+    "actual_live_execution": true,
+    "status": "budget_exhausted",
+    "abstained": false,
+    "citation_provenance_observed": false,
+    "citation_semantic_support": "not_scored_requires_independent_review",
+    "unit_period_metric": "not_universally_applicable_to_generic_TabFact",
+    "evidence_recall": "not_scored_no_official_row_support_labels",
+    "boundary": "Official binary accuracy only; source grounding and semantic citation are separate"
+  },
+  "knowledge_usage_v3": {},
+  "runtime_knowledge_observation": {},
+  "actual_events": [
+    {
+      "event_id": 1,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:54.191577+00:00",
+      "event_type": "configuration",
+      "name": "public_benchmark_task",
+      "arguments": null,
+      "result": {
+        "sample_id": "tabfact:r1_training_all:2-14407512-14.html.csv:2",
+        "statement": "the overall wc points (rank) of tom hilde is more than the overall wc points (rank) for janne ahonen",
+        "table_id": "2-14407512-14.html.csv",
+        "split": "test",
+        "official_split": "test",
+        "language": "en",
+        "source_annotation_path": "collected_data/r1_training_all.json",
+        "statement_index": 2
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 2,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:54.211123+00:00",
+      "event_type": "configuration",
+      "name": "system_prompt",
+      "arguments": null,
+      "result": {
+        "sha256": "aad41edc9429d7809a0738e964202623e85b2cbe237e59177aaa04386fef47af",
+        "mode": "live_agent",
+        "variant": "V",
+        "prompt_file": "system_public_verification.txt"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 3,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:54.232088+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 1
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 4,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:55.361620+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 1633,
+        "output_tokens": 74,
+        "total_tokens": 1707,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 5,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:55.375671+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "read_table",
+            "args": {
+              "table_id": "2-14407512-14.html.csv",
+              "max_rows": 80
+            },
+            "id": "call_00_3xRmIC2CxZ1yHf3nkxnS9472",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 6,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:55.387239+00:00",
+      "event_type": "tool",
+      "name": "read_table",
+      "arguments": {
+        "table_id": "2-14407512-14.html.csv",
+        "max_rows": 80
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-14407512-14.html.csv",
+        "doc_id": "2-14407512-14.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14407512-14.html.csv",
+        "original_csv_sha256": "7e2eae2c76074f93369c30a69787effd4fcb05da6ab881d4ed41423d3d499114",
+        "source_hash_verified": true,
+        "caption": "2007 - 08 fis ski jumping world cup",
+        "headers": [
+          "rank",
+          "name",
+          "nationality",
+          "1st (m)",
+          "points",
+          "overall wc points (rank)"
+        ],
+        "rows": [
+          [
+            "1",
+            "janne ahonen",
+            "fin",
+            "199.5",
+            "187.9",
+            "810 (2)"
+          ],
+          [
+            "2",
+            "tom hilde",
+            "nor",
+            "193.0",
+            "185.6",
+            "682 (4)"
+          ],
+          [
+            "3",
+            "anders jacobsen",
+            "nor",
+            "191.0",
+            "181.2",
+            "283 (13)"
+          ],
+          [
+            "4",
+            "dmitry vassiliev",
+            "rus",
+            "191.0",
+            "178.2",
+            "236 (16)"
+          ],
+          [
+            "5",
+            "thomas morgenstern",
+            "aut",
+            "188.0",
+            "177.6",
+            "1115 (1)"
+          ]
+        ],
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "row_count": 5,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "text": "2007 - 08 fis ski jumping world cup\nrank # name # nationality # 1st (m) # points # overall wc points (rank)\n1 # janne ahonen # fin # 199.5 # 187.9 # 810 (2)\n2 # tom hilde # nor # 193.0 # 185.6 # 682 (4)\n3 # anders jacobsen # nor # 191.0 # 181.2 # 283 (13)\n4 # dmitry vassiliev # rus # 191.0 # 178.2 # 236 (16)\n5 # thomas morgenstern # aut # 188.0 # 177.6 # 1115 (1)",
+        "evidence_ids": [
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r3",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r4",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r5"
+        ],
+        "total_rows": 5,
+        "has_more": false,
+        "next_start_row": null
+      },
+      "evidence": [
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r3",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r4",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r5"
+      ],
+      "error": null
+    },
+    {
+      "event_id": 7,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:55.404409+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 2
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 8,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:56.440672+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 2490,
+        "output_tokens": 166,
+        "total_tokens": 2656,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 9,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:56.452551+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "read_evidence",
+            "args": {
+              "evidence_id": "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1"
+            },
+            "id": "call_00_S5Dmi5DxFnyxgaiqn78U2270",
+            "type": "tool_call"
+          },
+          {
+            "name": "read_evidence",
+            "args": {
+              "evidence_id": "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2"
+            },
+            "id": "call_01_SYYFAOwoPFbtPEBNAuaV7840",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 10,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:56.466246+00:00",
+      "event_type": "tool",
+      "name": "read_evidence",
+      "arguments": {
+        "evidence_id": "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1"
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-14407512-14.html.csv",
+        "doc_id": "2-14407512-14.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14407512-14.html.csv",
+        "original_csv_sha256": "7e2eae2c76074f93369c30a69787effd4fcb05da6ab881d4ed41423d3d499114",
+        "source_hash_verified": true,
+        "caption": "2007 - 08 fis ski jumping world cup",
+        "headers": [
+          "rank",
+          "name",
+          "nationality",
+          "1st (m)",
+          "points",
+          "overall wc points (rank)"
+        ],
+        "rows": [
+          [
+            "1",
+            "janne ahonen",
+            "fin",
+            "199.5",
+            "187.9",
+            "810 (2)"
+          ]
+        ],
+        "row_ids": [
+          1
+        ],
+        "row_count": 5,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": [
+            2
+          ]
+        },
+        "text": "2007 - 08 fis ski jumping world cup\nrank # name # nationality # 1st (m) # points # overall wc points (rank)\n1 # janne ahonen # fin # 199.5 # 187.9 # 810 (2)",
+        "evidence_id": "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1",
+        "evidence_ids": [
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1"
+        ]
+      },
+      "evidence": [
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1"
+      ],
+      "error": null
+    },
+    {
+      "event_id": 11,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:56.479260+00:00",
+      "event_type": "tool",
+      "name": "read_evidence",
+      "arguments": {
+        "evidence_id": "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2"
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-14407512-14.html.csv",
+        "doc_id": "2-14407512-14.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14407512-14.html.csv",
+        "original_csv_sha256": "7e2eae2c76074f93369c30a69787effd4fcb05da6ab881d4ed41423d3d499114",
+        "source_hash_verified": true,
+        "caption": "2007 - 08 fis ski jumping world cup",
+        "headers": [
+          "rank",
+          "name",
+          "nationality",
+          "1st (m)",
+          "points",
+          "overall wc points (rank)"
+        ],
+        "rows": [
+          [
+            "2",
+            "tom hilde",
+            "nor",
+            "193.0",
+            "185.6",
+            "682 (4)"
+          ]
+        ],
+        "row_ids": [
+          2
+        ],
+        "row_count": 5,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": [
+            3
+          ]
+        },
+        "text": "2007 - 08 fis ski jumping world cup\nrank # name # nationality # 1st (m) # points # overall wc points (rank)\n2 # tom hilde # nor # 193.0 # 185.6 # 682 (4)",
+        "evidence_id": "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2",
+        "evidence_ids": [
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2"
+        ]
+      },
+      "evidence": [
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2"
+      ],
+      "error": null
+    },
+    {
+      "event_id": 12,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:56.494663+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 3
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 13,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:57.856508+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 3514,
+        "output_tokens": 212,
+        "total_tokens": 3726,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 14,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:57.867393+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "table_operation",
+            "args": {
+              "operation": "compare_row_ids",
+              "column": "points",
+              "compare_row_ids": [
+                2,
+                1
+              ]
+            },
+            "id": "call_00_CPQKD9s03AvAqR1x79HK8785",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 15,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:57.880301+00:00",
+      "event_type": "tool",
+      "name": "table_operation",
+      "arguments": {
+        "operation": "compare_row_ids",
+        "column": "points",
+        "compare_row_ids": [
+          2,
+          1
+        ]
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "invalid_tool_input",
+          "message": "Unsupported named table operation"
+        }
+      },
+      "evidence": null,
+      "error": {
+        "code": "invalid_tool_input",
+        "message": "Unsupported named table operation"
+      }
+    },
+    {
+      "event_id": 16,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:57.906240+00:00",
+      "event_type": "model_call",
+      "name": "invoke",
+      "arguments": {
+        "call_number": 4
+      },
+      "result": null,
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 17,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:58.656090+00:00",
+      "event_type": "model_usage",
+      "name": "provider_usage",
+      "arguments": null,
+      "result": {
+        "input_tokens": 3771,
+        "output_tokens": 77,
+        "total_tokens": 3848,
+        "provider_reported": true,
+        "provider_model": "deepseek-flash",
+        "system_fingerprint": "aeb56401ca74e127821c4f9126dcb669"
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 18,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:58.708898+00:00",
+      "event_type": "model_response",
+      "name": "tool_selection",
+      "arguments": null,
+      "result": {
+        "tool_calls": [
+          {
+            "name": "table_operation",
+            "args": {
+              "operation": "compare",
+              "column": "points",
+              "compare_row_ids": [
+                2,
+                1
+              ]
+            },
+            "id": "call_00_ZbBqHBA3LxGhtxx5DS1E7422",
+            "type": "tool_call"
+          }
+        ]
+      },
+      "evidence": null,
+      "error": null
+    },
+    {
+      "event_id": 19,
+      "task_id": "task_6d2109835e4c414f8b97110e60ab5ec6",
+      "session_id": "public_session_5c4b41fa2d824d998ac47d67c99d77b9",
+      "created_at": "2026-10-05T15:24:58.720880+00:00",
+      "event_type": "tool",
+      "name": "table_operation",
+      "arguments": {
+        "operation": "compare",
+        "column": "points",
+        "compare_row_ids": [
+          2,
+          1
+        ]
+      },
+      "result": {
+        "ok": true,
+        "table_id": "2-14407512-14.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_hash_verified": true,
+        "original_csv_sha256": "7e2eae2c76074f93369c30a69787effd4fcb05da6ab881d4ed41423d3d499114",
+        "row_count": 5,
+        "operation": "compare",
+        "column": 4,
+        "header_binding": {
+          "column_index": 4,
+          "header": "points"
+        },
+        "filter_predicates": [],
+        "candidate_row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "selected_row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "result": {
+          "left": "185.6",
+          "right": "187.9",
+          "relation": "lt",
+          "difference": "-2.3",
+          "row_ids": [
+            2,
+            1
+          ]
+        },
+        "evidence_ids": [
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r3",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r4",
+          "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r5"
+        ],
+        "calculation_id": "tablecalc_d58c088f1b984cb3b34d2364"
+      },
+      "evidence": [
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r1",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r2",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r3",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r4",
+        "tabfact:2-14407512-14.html.csv:7e2eae2c76074f93:r5"
+      ],
+      "error": null
+    }
+  ],
+  "initial_knowledge_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2"
+}

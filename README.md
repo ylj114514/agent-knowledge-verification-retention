@@ -1,3 +1,25 @@
+# 课堂展示与组员上手：北邮视觉规范改编版
+
+正式总汇报、十周PPT、逐页讲稿和组员指南见 [课堂材料入口](docs/classroom-bupt-v1/README.md)。推荐先读 [快速上手](docs/classroom-bupt-v1/team-quickstart.md)，再按 [十周索引](docs/classroom-bupt-v1/weekly-index.md)分工排练。桌面已有离线阅读入口和分享压缩包。
+
+本次仅完善课堂交付，不修改已冻结实验。官方TabFact固定8题最终V为7/8、K为6/8，不能据此声称沉淀提高准确率。下文“不上传”等为对应历史阶段的边界；用户已授权本次GitHub同步，上传的公开内容快照排除原始PDF、密钥、私有配置、运行数据库、模型与索引。原始文件及本地提交历史继续保留。
+
+---
+
+# 当前研究入口：pb-v2真实公开任务与增量优化
+
+第11页“公开基准增量优化”展示5轮实际开发、冻结后的8题V/K配对和失败。56次真实Agent运行，最终V7/8、K6/8，未证明知识沉淀增益。请查看[运行说明](README-public-iteration.md)、[实际验收](docs/public-iteration-acceptance.md)及[论文应用](docs/pb-v2-paper-methods.md)。旧资料、索引、卡片、审核和历史记录完整保留，本轮不上传远程。
+
+以下为此前各阶段原说明，成绩与边界保持其历史含义。
+
+---
+
+# 当前研究入口：pb-v1公开基准与知识交付
+
+请查看 [本轮说明](README-public-benchmark.md)、[实际验收](docs/public-benchmark-acceptance.md) 和 [课堂演示](docs/public-benchmark-demo.md)。原A/B/V/K、资料、索引和历史成果保留。16次真实公开实验均在预算内未形成有效最终答案，不能声称准确率提高；详细失败记录已交付。
+
+---
+
 # 企业情报知识库构建与知识沉淀机制研究
 
 GitHub保存与首次运行说明见 [README-GitHub.md](README-GitHub.md)。仓库保留代码、文档、已登记解析资料、评估器标注和历史实验记录；原始PDF、模型权重、索引、密钥与运行数据库保留在本机。下文“不上传”等表述是此前阶段的历史边界，2026-10-05用户已授权本次GitHub保存。

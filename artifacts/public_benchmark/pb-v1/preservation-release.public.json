@@ -1,0 +1,250 @@
+{
+  "schema_version": "public-preservation-v1",
+  "created_at": "2026-10-05T15:37:32.505324+00:00",
+  "audit_stage": "final preservation check after offline-release-06.xml full offline tests",
+  "previous_report": "artifacts/public_benchmark/pb-v1/preservation.public.json",
+  "baseline_path": "D:\\大四上实验课\\artifacts\\research_next\\pb-v1\\baseline.json",
+  "baseline_commit": "af9d7435c74dc5d1f6f1b2603c24ce47b38c7f3e",
+  "scope": "Read-only file and SQLite verification; only this new report written; no model/API calls or Git mutations",
+  "files": {
+    "all_baseline_files_checked": 687,
+    "all_modified_or_missing": [
+      {
+        "path": ".gitignore",
+        "baseline_sha256": "d9f33ca9115731801cd9d3ba903be791561aa456dc44fbc9cc792252ef52d8fc",
+        "current_sha256": "ca1988129c3aab2fdc3300646c9df1a90ede0427f8230d1cc06c4725f7e205ba",
+        "status": "modified"
+      },
+      {
+        "path": "app.py",
+        "baseline_sha256": "e507b386345deba7e4ad68e085789e4f81231c6d93a68abaaea9858a7f863e78",
+        "current_sha256": "5a5460957d52683f7a188d6c259b1afb79d6df7ba01d0656f568269f494e5288",
+        "status": "modified"
+      },
+      {
+        "path": "src/enterprise_agent/agent.py",
+        "baseline_sha256": "c12ad161e63ccf701881b7dbd0c9c0a33d4a2fc80adf0cb0b39df99287bc9626",
+        "current_sha256": "b821aafd6c5a7f23c1d7a7bb7ddcfce6819a7048113f557b4b2df8f8657becc2",
+        "status": "modified"
+      },
+      {
+        "path": "src/enterprise_agent/config.py",
+        "baseline_sha256": "3dfba576f49cde0991f9993bf330aae18e7ae90ee99f7fdc4faa8f44f5d61d21",
+        "current_sha256": "2f0b91f0affda5c6623c18d904c3262e1317b6033189fe4687a04abf4262a90c",
+        "status": "modified"
+      },
+      {
+        "path": "src/enterprise_agent/knowledge_validation.py",
+        "baseline_sha256": "9e2626c5d4dbf9ea484946cee4f73738ba675dff09259a82f0bbf0ca3cc21f66",
+        "current_sha256": "b3507b2a1cdb42413f1bab2aa697bdc13d2026e8d901ccda53af27a68960ddcf",
+        "status": "modified"
+      }
+    ],
+    "protected_files_checked": 513,
+    "protected_categories": {
+      "artifacts": 425,
+      "config": 2,
+      "data": 69,
+      "models": 13,
+      "prompts": 4
+    },
+    "protected_modified_or_missing": [],
+    "protected_files_passed": true
+  },
+  "baseline_snapshots": {
+    "database_snapshots_checked": 5,
+    "database_snapshots": [
+      {
+        "database": "audit.sqlite3",
+        "path": "artifacts/research_next/pb-v1/baseline_snapshots/audit.sqlite3",
+        "hash_match": true
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "path": "artifacts/research_next/pb-v1/baseline_snapshots/knowledge.sqlite3",
+        "hash_match": true
+      },
+      {
+        "database": "quality_feedback.sqlite3",
+        "path": "artifacts/research_next/pb-v1/baseline_snapshots/quality_feedback.sqlite3",
+        "hash_match": true
+      },
+      {
+        "database": "smoke.sqlite3",
+        "path": "artifacts/research_next/pb-v1/baseline_snapshots/smoke.sqlite3",
+        "hash_match": true
+      },
+      {
+        "database": "verification.sqlite3",
+        "path": "artifacts/research_next/pb-v1/baseline_snapshots/verification.sqlite3",
+        "hash_match": true
+      }
+    ],
+    "source_snapshots_checked": 157,
+    "source_snapshot_mismatches": [],
+    "passed": true
+  },
+  "historical_database_rows": {
+    "tables_checked": 13,
+    "baseline_rows_checked": 1885,
+    "row_hash_algorithm": "SHA256(UTF8(json.dumps(dict(sqlite.Row), ensure_ascii=False, sort_keys=True))) with default JSON separators; same capture_research_baseline algorithm; additionally checks Counter multiplicity",
+    "records": [
+      {
+        "database": "audit.sqlite3",
+        "table": "runs",
+        "baseline_rows": 213,
+        "baseline_distinct_rows": 213,
+        "status": "checked",
+        "current_rows": 222,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 9
+      },
+      {
+        "database": "audit.sqlite3",
+        "table": "events",
+        "baseline_rows": 1552,
+        "baseline_distinct_rows": 1552,
+        "status": "checked",
+        "current_rows": 1573,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 21
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "knowledge_cards",
+        "baseline_rows": 6,
+        "baseline_distinct_rows": 6,
+        "status": "checked",
+        "current_rows": 6,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "knowledge_revisions",
+        "baseline_rows": 13,
+        "baseline_distinct_rows": 13,
+        "status": "checked",
+        "current_rows": 13,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "knowledge_events",
+        "baseline_rows": 13,
+        "baseline_distinct_rows": 13,
+        "status": "checked",
+        "current_rows": 13,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "knowledge_dependencies",
+        "baseline_rows": 12,
+        "baseline_distinct_rows": 12,
+        "status": "checked",
+        "current_rows": 12,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "source_change_events",
+        "baseline_rows": 1,
+        "baseline_distinct_rows": 1,
+        "status": "checked",
+        "current_rows": 1,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "knowledge_reads",
+        "baseline_rows": 4,
+        "baseline_distinct_rows": 4,
+        "status": "checked",
+        "current_rows": 4,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "knowledge.sqlite3",
+        "table": "knowledge_usage",
+        "baseline_rows": 4,
+        "baseline_distinct_rows": 4,
+        "status": "checked",
+        "current_rows": 4,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "quality_feedback.sqlite3",
+        "table": "quality_feedback_candidates",
+        "baseline_rows": 2,
+        "baseline_distinct_rows": 2,
+        "status": "checked",
+        "current_rows": 2,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "smoke.sqlite3",
+        "table": "runs",
+        "baseline_rows": 1,
+        "baseline_distinct_rows": 1,
+        "status": "checked",
+        "current_rows": 1,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "smoke.sqlite3",
+        "table": "events",
+        "baseline_rows": 0,
+        "baseline_distinct_rows": 0,
+        "status": "checked",
+        "current_rows": 0,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 0
+      },
+      {
+        "database": "verification.sqlite3",
+        "table": "verification_candidates",
+        "baseline_rows": 64,
+        "baseline_distinct_rows": 64,
+        "status": "checked",
+        "current_rows": 67,
+        "old_rows_preserved": true,
+        "missing_baseline_rows": 0,
+        "new_row_count": 3
+      }
+    ],
+    "passed": true
+  },
+  "freeze_integrity": {
+    "status": "passed",
+    "artifacts_checked": 64,
+    "freeze_id": "c14de9501478dc2663249fc12b54e03dac1741242f6b8bbf0639fc6fcedaa7b6",
+    "check_method": "existing check_freeze with current configured model, supplied original knowledge snapshot, scorer, policy and all frozen hashes; no API request"
+  },
+  "boundary": [
+    "Changed mutable code/configuration/documentation paths are explicitly listed; preserved baseline code snapshots checked separately.",
+    "Original files are checked only where listed by the baseline; hashes do not prove content correctness.",
+    "All current runtime tables read using SQLite mode=ro; no database writes, approvals, API requests or remote operations."
+  ],
+  "preservation_passed": true
+}

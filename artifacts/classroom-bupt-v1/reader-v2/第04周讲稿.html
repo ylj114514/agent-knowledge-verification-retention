@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第04周讲稿</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/weekly/第04周-BM25、BGE和RRF各怎样找证据-逐页讲稿.md">在GitHub阅读原文与流程图</a></nav><h1>第4周：BM25、BGE和RRF各怎样找证据</h1>
+<p>检索原理、过滤、Recall与语言边界</p>
+<p>这是一份依据当前真实成果组织的课堂讲解稿，不表示该周真实发生了全部开发。每份PPT12页：第1—10页主讲各90秒，共15分钟；第11—12页为备份，不计主讲。讲述时把程序检查、真实模型运行、历史回放、模拟案例和未完成项目分开。</p>
+<p>先读本周组员准备清单，再按逐页稿练习。屏幕只保留短句，以下讲解供讲者使用；不要把备注全部贴上PPT。</p>
+<h2>第1页：检索要回答：需要的证据有没有被找到</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>先确定允许范围</li>
+<li>再比较相关性排名</li>
+<li>最后读取原文判断支持</li>
+</ul>
+<p>这一页讲什么：检索要回答：需要的证据有没有被找到。</p>
+<p>通俗讲解与逻辑：检索是在允许资料里找可能支持当前说法的片段，不是判断事实正确的最终裁判。我们先限制文档、公司、报告期和截至日期，然后比较BM25、BGE、RRF的排名。返回片段还要读原文核对单位和口径。今天讲算法时把“相关”和“可信”分开，后面统计Recall也只计算已标注支持证据被覆盖多少。</p>
+<p>操作与真实记录出处：打开检索页条件与结果，指条件、排名和read_evidence原文三个层次。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：先看最直接的关键词方法BM25。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+</ul>
+<h2>第2页：BM25：稀有词更有辨识力，重复词贡献递减</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>查询词出现会加分</li>
+<li>罕见词权重较高</li>
+<li>避免长片段只靠篇幅占优势</li>
+</ul>
+<p>这一页讲什么：BM25：稀有词更有辨识力，重复词贡献递减。</p>
+<p>通俗讲解与逻辑：BM25逐个查询词计分。一个片段出现“资本化”比所有文档都有的普通词更能区分目标，所以IDF考虑词出现在多少片段。词出现很多次会加分，但贡献逐渐饱和，不能重复一百次就无限加分。片段长度也归一化，避免大段文字只是更容易碰到词而占便宜。当前中文使用jieba分词和正IDF实现，英文表格采用自己的English BM25，不把中文分词硬搬过去。</p>
+<p>操作与真实记录出处：打开retrieval.py的BM25.get_scores与retrieval.md，不需要现场推整页公式。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：BM25重视字面词；换一种说法时语义模型可能有帮助。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/retrieval.py">retrieval.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+</ul>
+<h2>第3页：BGE：把问题和片段编码成向量</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>固定中文模型与revision</li>
+<li>CLS、L2归一化、点积排序</li>
+<li>语义相近仍需原文核验</li>
+</ul>
+<p>这一页讲什么：BGE：把问题和片段编码成向量。</p>
+<p>通俗讲解与逻辑：BGE把一段文本表示成数值向量，问题与片段使用相同编码方式后可计算相似度。当前实现取CLS向量并做长度归一化，再用点积排序。这样表达不同但含义相近的词可能找到相同资料。但相似度不核对数字、年份和否定，所以它不能当事实可信度。本项目固定bge-small-zh-v1.5的revision和512 token上限，登记真实权重，不用随机向量冒充模型。</p>
+<p>操作与真实记录出处：看retrieval.md和官方固定模型说明链接；只说已实际存在的中文向量能力。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：两路分数刻度不同，融合时怎么办？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+<li><a href="https://huggingface.co/BAAI/bge-small-zh-v1.5/blob/7999e1d3359715c523056ef9478215996d62a620/README.md">README.md</a></li>
+</ul>
+<h2>第4页：RRF：把两路排名转成可相加的贡献</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>每一路贡献1/(60+rank)</li>
+<li>同一片段两路命中可相加</li>
+<li>融合结果需要真实对照</li>
+</ul>
+<p>这一页讲什么：RRF：把两路排名转成可相加的贡献。</p>
+<p>通俗讲解与逻辑：BM25分数和向量相似度不在同一个刻度，直接相加很难解释。RRF主要用排名：第一名得到1除以61，第二名1除以62，某一路没出现就没有该路贡献。两路都靠前的片段会受到共同支持。当前常数60、候选深度20、最终top-k5都有记录。这个规则容易复现，但不能因此提前认定RRF在每个任务最好；本项目实际结果要看具体数据与标签。</p>
+<p>操作与真实记录出处：在retrieval.md查看公式与RRF原论文链接；页面切换三种模式，保留相同过滤。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：排名之前，三个方法必须使用同一允许范围。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+<li><a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">cormacksigir09-rrf.pdf</a></li>
+</ul>
+<h2>第5页：过滤先于排名，日期不等于报告期</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>公司与文档范围</li>
+<li>报告覆盖期</li>
+<li>截至当时已发布的资料</li>
+</ul>
+<p>这一页讲什么：过滤先于排名，日期不等于报告期。</p>
+<p>通俗讲解与逻辑：如果查询某公司2023年，在所有公司所有年报里先取top-k再过滤，正确范围里的片段可能根本进不了候选。当前先形成允许子集，再检索排名。资料可用时间按发布日期，指标所属年份另读表头。BGE有结果也不表示有答案，它总能在允许子集里找最相似项；缺少关键资料时需要明确不足，不能从别的公司补一个数值。</p>
+<p>操作与真实记录出处：用现有检索页展示公司、报告期和available_on条件，确认结果均属于允许资料。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：过滤正确后，我们怎样定义找到正确证据？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/architecture-stage2.md">architecture-stage2.md</a></li>
+</ul>
+<h2>第6页：Recall@5的分母是已标注支持区间</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>14个支持区间是当前分母</li>
+<li>top-5主片段并集完整覆盖才命中</li>
+<li>无证据题不放入该分母</li>
+</ul>
+<p>这一页讲什么：Recall@5的分母是已标注支持区间。</p>
+<p>通俗讲解与逻辑：rn-v1开发7个问题只有3个底层事实组，登记14个支持区间。一个区间要被同来源、同页的top-5主片段行范围并集完整覆盖，才算命中，碰到一个数字不够。Recall等于命中的区间数除以14。由于标注不是所有相关内容的穷尽枚举，而且独立审核待做，我们不报告可信Precision，也不把7个改写当7个独立事实。</p>
+<p>操作与真实记录出处：打开rn-v1检索汇总和验收Recall定义，指出分母、命中条件和人审状态。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：使用相同标注得到实际三路结果。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第7页：中文开发结果：RRF本批最高，不代表普遍最好</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>BM25：13/14</li>
+<li>BGE：9/14</li>
+<li>RRF：14/14；标签独立人审待核</li>
+</ul>
+<p>这一页讲什么：中文开发结果：RRF本批最高，不代表普遍最好。</p>
+<p>通俗讲解与逻辑：相同开发支持区间下，BM25覆盖13个、BGE9个、RRF14个。RRF这批最高，这是可以展示的真实初步结果。但只有3个底层事实组，支持标签仍待独立审核，不能宣布融合必胜。我们继续检查每个BGE失败：编码截断、查询表达、过滤和标注边界都可能有影响，不能看到较低分就只归因某一个因素。</p>
+<p>操作与真实记录出处：指rn-v1实际检索结果，不把这张表贴到TabFact成绩页。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：英文公开实验采用不同证据单位和配置。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第8页：英文TabFact：完整小表与独立BM25</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>指定原表、English BM25</li>
+<li>k1=1.5、b=.75、top-k=5</li>
+<li>没有官方行标签，不计算伪Recall</li>
+</ul>
+<p>这一页讲什么：英文TabFact：完整小表与独立BM25。</p>
+<p>通俗讲解与逻辑：本轮英文任务给定表格，表最多30行，模型通过工具读取完整表头和行。我们没有把中文BGE配置强行当英文实验，也没有为它生成新分数。TabFact官方只有说法二分类标签，没有逐行支持标注，因此只能报告官方正确率以及我们自定义的可观察工具指标。这个配置仍保留检索模块，但不能把小表读取说成大规模开放检索能力已验证。</p>
+<p>操作与真实记录出处：打开最终configuration和原表读取事件；与中文retrieval_frozen配置并排指明语言不同。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：检索问题和读错证据要分开定位。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json">analysis.public.json</a></li>
+</ul>
+<h2>第9页：没有找到与找到后读错分别记录</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>解析/切分：资料表示问题</li>
+<li>过滤/检索：候选缺失问题</li>
+<li>读取/计算/引用：证据使用问题</li>
+</ul>
+<p>这一页讲什么：没有找到与找到后读错分别记录。</p>
+<p>通俗讲解与逻辑：如果正确支持片段不在top-k，我们查解析、切分、过滤和检索。如果正确完整表已经进入模型，但模型把限定范围扩大，则是使用问题。计算工具数字对也不代表输入范围对。分环节定位才能决定改索引、改查询还是改执行规则；否则增加卡片或换模型只是碰运气。最终index4两组工具相同，主要观察到读法差异，不把它假称为检索失败。</p>
+<p>操作与真实记录出处：查看最终index4原表、filter与min结果，对照失败分类。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：本周可以交付哪些结论？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/public_benchmark/pb-v2/final-new-test-v1/analysis.public.json">analysis.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第10页：第四周交付：检索配置与有边界的指标</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>原中文三路配置保留</li>
+<li>英文公开任务单独报告</li>
+<li>下一周看Agent怎样实际使用证据</li>
+</ul>
+<p>这一页讲什么：第四周交付：检索配置与有边界的指标。</p>
+<p>通俗讲解与逻辑：本周讲清关键词、向量和排名融合原理，并交付过滤规则、固定参数和初步支持区间Recall。我们不把检索最高排名当事实证明，不把中文结果和英文成绩平均，也不把小开发优势当普遍结论。下一周进入模型行动：读取正确资料后，工具和终止规则是否让它产生可检查的核验报告。</p>
+<p>操作与真实记录出处：让算法主讲用一句话解释三种方法，再由评测负责人说清Recall分母和未完成审核。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：进入第五周：单Agent核验与受控表格计算。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/retrieval.md">retrieval.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>第11页：为什么不使用RAPTOR或GraphRAG</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>论文保留学习用途</li>
+<li>当前问题先解决原文、范围与预算</li>
+<li>没有实现就不写已应用</li>
+</ul>
+<p>这一页讲什么：为什么不使用RAPTOR或GraphRAG。</p>
+<p>通俗讲解与逻辑：RAPTOR讨论树组织摘要，GraphRAG讨论图结构和摘要；当前项目没有接入它们。我们目前的小表和财务关键事实更需要准确保留单位、列和证据位置。引入新架构不能自动解决这些错误，所以保留论文学习材料，不为了凑术语重建整个系统。</p>
+<p>操作与真实记录出处：查看论文应用说明的未采用表，不展示虚构图索引。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/pb-v2-paper-methods.md">pb-v2-paper-methods.md</a></li>
+</ul>
+<h2>第12页：RAGAs能不能替代全部评分</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>模型评分可以辅助找疑点</li>
+<li>财务数字与官方标签直接核验</li>
+<li>解释与引用无标签处仍待核</li>
+</ul>
+<p>这一页讲什么：RAGAs能不能替代全部评分。</p>
+<p>通俗讲解与逻辑：RAGAs类模型指标可用于辅助检查，但不能代替官方TabFact标签或确定性财务计算。模型觉得答案faithful不等于每个数字、单位和条件都正确。如果标签没有覆盖方法语义采用，就保留待核，不能用同一个模型自评把pending变成通过。</p>
+<p>操作与真实记录出处：指验收报告的未评分项目；说明当前没有新RAGAs正式成绩。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/pb-v2-paper-methods.md">pb-v2-paper-methods.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+</ul>
+<h2>本周可能提问与回答</h2>
+<p><strong>问：RRF都100%为什么不一律用RRF？</strong></p>
+<p>这是14个初步支持区间、3个底层事实组的开发结果，不能推到全部任务；不同语言和证据范围需独立配置。</p>
+<p><strong>问：BGE比较低是不是512截断导致？</strong></p>
+<p>截断有风险，但开发每个目标至少有一个完整支持候选，不足以把所有失败都归因截断。</p>
+<p><strong>问：英文公开Recall是多少？</strong></p>
+<p>没有官方行级支持标签，因此本轮不计算或伪造这个指标。</p>
+<h2>组员课前准备清单</h2>
+<ul>
+<li>算法负责人能够口述BM25饱和、BGE相似度与RRF排名融合。</li>
+<li>评测负责人牢记中文Recall14区间/3事实组且待人审。</li>
+<li>演示员准备相同条件下三路查询与英文完整表记录，禁止混表。</li>
+</ul>
+<p>课堂出现故障时：使用已经保存的原始记录或PPT证据表回放；不要将预设内容冒充现场真实Agent运行，不删除历史输出绕过保护。</p>
+</main></html>

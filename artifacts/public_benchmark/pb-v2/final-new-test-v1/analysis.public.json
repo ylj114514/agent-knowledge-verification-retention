@@ -1,0 +1,5453 @@
+{
+  "schema_version": "public-final-posthoc-analysis-v1",
+  "round_id": "final-new-test-v1",
+  "created_at": "2026-10-05T16:45:52.918781+00:00",
+  "execution": "Read-only posthoc audit. No API calls, source edits, data edits, card edits or score corrections.",
+  "research_conclusion": {
+    "V_correct": 7,
+    "K_P_correct": 6,
+    "denominator_each": 8,
+    "V_accuracy": 0.875,
+    "K_P_accuracy": 0.75,
+    "difference_K_minus_V_percentage_points": -12.5,
+    "memory_improvement_supported": false,
+    "boundary": "One fewer correct K answer in this small single-run official-test subset; neither proves improvement nor general harm from memory."
+  },
+  "protocol": {
+    "benchmark": "TabFact",
+    "official_repository": "https://github.com/wenhuchen/Table-Fact-Checking",
+    "upstream_commit": "2ab782ba42b5808076ac91fec846473aa5315a79",
+    "sampling": {
+      "seed": 20261005,
+      "requested_counts": {
+        "train": 2,
+        "dev": 8,
+        "test": 10
+      },
+      "maximum_data_rows": 30,
+      "table_order": "ascending SHA256(seed|official_split|original_table_id)",
+      "statement_order": "minimum SHA256(seed|table_id|annotation_path|statement_offset)",
+      "one_statement_per_table": true,
+      "labels_used_for_selection": false,
+      "eligibility": "original rectangular CSV with 1..maximum_data_rows data rows; full table retained",
+      "scope": "exploratory official split subset of small tables; not the complete TabFact benchmark"
+    },
+    "profile": {
+      "profile_version": "public-iteration-profile-v2",
+      "context_mode": "compact_v2",
+      "tool_contract": "v2",
+      "progress_feedback": false,
+      "finalize_last_call": true,
+      "finalize_after_calls": 2
+    },
+    "per_run": {
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "max_total_tokens": 25000,
+      "max_output_tokens": 900,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30
+    },
+    "model": {
+      "model_name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+      "temperature": 0.0,
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30,
+      "max_output_tokens": 900,
+      "thinking_mode": "disabled"
+    },
+    "scorer_version": "tabfact-official-binary-adapter-v1",
+    "freeze_id": "7d7667d2b6c902cf9f8c0927fd126bdf8d1304662fb72cf97a30d876f4776125",
+    "official_test_table_membership_confirmed": 8,
+    "split_boundary": "Official data/test_id.json defines test tables; annotation filenames r1_training_all/r2_training_all do not define table split.",
+    "count_boundary": "Eight distinct small-table tasks, sixteen group runs. Not sixteen independent questions or a full benchmark score."
+  },
+  "freeze_verification": {
+    "manifest_self_hash_matches": true,
+    "files_verified": 83,
+    "files_matches": 83,
+    "file_details": [
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\__init__.py",
+        "expected": "2df5a299b7b03e22f2a6071f8b66bb2646a24aced6437f93c633824f007c5ca0",
+        "actual": "2df5a299b7b03e22f2a6071f8b66bb2646a24aced6437f93c633824f007c5ca0",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\agent.py",
+        "expected": "66deae306720fda2c3d2c465603ecbf7f2269c9a034a19ab2915c3598137837b",
+        "actual": "66deae306720fda2c3d2c465603ecbf7f2269c9a034a19ab2915c3598137837b",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\audit.py",
+        "expected": "405df1eb55a6f6bf15be485bea7edad6046d83b72a20405f61a28d906f32d6f0",
+        "actual": "405df1eb55a6f6bf15be485bea7edad6046d83b72a20405f61a28d906f32d6f0",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\benchmark_tools.py",
+        "expected": "8e9d9464b723168fc99fe84908f18c04f95b5b14b3eb6390e87cc8b78e4c9df7",
+        "actual": "8e9d9464b723168fc99fe84908f18c04f95b5b14b3eb6390e87cc8b78e4c9df7",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\catalog.py",
+        "expected": "7881bc2ae5b70a7e0c933d5e5b597bbfcb7f50a2edd4058b83f6c5e9e2a1e301",
+        "actual": "7881bc2ae5b70a7e0c933d5e5b597bbfcb7f50a2edd4058b83f6c5e9e2a1e301",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\chunking.py",
+        "expected": "110c7361e34fb9664bcbb805294efd219c104d5631ae4b67f95af6031cb7cf27",
+        "actual": "110c7361e34fb9664bcbb805294efd219c104d5631ae4b67f95af6031cb7cf27",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\config.py",
+        "expected": "2f0b91f0affda5c6623c18d904c3262e1317b6033189fe4687a04abf4262a90c",
+        "actual": "2f0b91f0affda5c6623c18d904c3262e1317b6033189fe4687a04abf4262a90c",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\context_projection.py",
+        "expected": "3a05c738297afa29a3e475166dd617aee6b2ec24485fe375143673cd581ae391",
+        "actual": "3a05c738297afa29a3e475166dd617aee6b2ec24485fe375143673cd581ae391",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\embedding.py",
+        "expected": "020f760c9c1b18c89a6a645bc8b73e98febf2cd4b4339f127eaf98603bb45057",
+        "actual": "020f760c9c1b18c89a6a645bc8b73e98febf2cd4b4339f127eaf98603bb45057",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\evaluate.py",
+        "expected": "91065091224b805bf308825cb0b310f475f578f2c0cbe527a5acf8ab997bb2bb",
+        "actual": "91065091224b805bf308825cb0b310f475f578f2c0cbe527a5acf8ab997bb2bb",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_prefetch.py",
+        "expected": "614ceafc9a140a0522d9548c14bc5d3d4a1091ee92d68758e43f459b446258d2",
+        "actual": "614ceafc9a140a0522d9548c14bc5d3d4a1091ee92d68758e43f459b446258d2",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_store.py",
+        "expected": "fa325f5c000571b6da77a6fe58ccc3bf3ada25dd109ecf97b4777adae5abe964",
+        "actual": "fa325f5c000571b6da77a6fe58ccc3bf3ada25dd109ecf97b4777adae5abe964",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_tools.py",
+        "expected": "a70cc97f0980a63c94962f545c10d132426812cab6ad0ced7477850c77d0d017",
+        "actual": "a70cc97f0980a63c94962f545c10d132426812cab6ad0ced7477850c77d0d017",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_ui.py",
+        "expected": "155bdfd166abdaa0e58a3a5725efa782e0aad256ca074be54b75d893ab75397c",
+        "actual": "155bdfd166abdaa0e58a3a5725efa782e0aad256ca074be54b75d893ab75397c",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_usage.py",
+        "expected": "cae9d369be6be33c2d9d2299bb9d3e7facf4a13d740e8b3a870fb7bbae3962cd",
+        "actual": "cae9d369be6be33c2d9d2299bb9d3e7facf4a13d740e8b3a870fb7bbae3962cd",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_usage_v2.py",
+        "expected": "979b1029abb6f5e4b03406f69b1d1c79c82be2d9c7774d9336edc06a69ca2a9d",
+        "actual": "979b1029abb6f5e4b03406f69b1d1c79c82be2d9c7774d9336edc06a69ca2a9d",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_usage_v3.py",
+        "expected": "dcace84c62ec5d79f9c105a891cfc59c8d9ae9a937242f66db10874562c152b6",
+        "actual": "dcace84c62ec5d79f9c105a891cfc59c8d9ae9a937242f66db10874562c152b6",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\knowledge_validation.py",
+        "expected": "b3507b2a1cdb42413f1bab2aa697bdc13d2026e8d901ccda53af27a68960ddcf",
+        "actual": "b3507b2a1cdb42413f1bab2aa697bdc13d2026e8d901ccda53af27a68960ddcf",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_data.py",
+        "expected": "882e0e505adda6c04c25f70d074e24f4b9cf9ca74ae80201ed88a119d0c610dc",
+        "actual": "882e0e505adda6c04c25f70d074e24f4b9cf9ca74ae80201ed88a119d0c610dc",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_experiment.py",
+        "expected": "6fa7cfd4d1f399c711bad83319e3f0e747c3920a8bafa828724ab94856889357",
+        "actual": "6fa7cfd4d1f399c711bad83319e3f0e747c3920a8bafa828724ab94856889357",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_iteration.py",
+        "expected": "83fec5e929f5986888264dba9599dc9df308e43b9cfa7546882cadaa341ce83c",
+        "actual": "83fec5e929f5986888264dba9599dc9df308e43b9cfa7546882cadaa341ce83c",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_review.py",
+        "expected": "6f5f73af5bb26ab633a8e9c5a0aea0231a6fdc2229f969007368aa914b43df9b",
+        "actual": "6f5f73af5bb26ab633a8e9c5a0aea0231a6fdc2229f969007368aa914b43df9b",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_benchmark_ui.py",
+        "expected": "5badb19718a4530b9ae9f18560a68d47a474013d3d531890f6639cd5a6105620",
+        "actual": "5badb19718a4530b9ae9f18560a68d47a474013d3d531890f6639cd5a6105620",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\public_iteration_ui.py",
+        "expected": "702ceaab044073c93e27e87e78c4f69aac02f4b8a7a6a7098e95db5bdeb0a6cf",
+        "actual": "702ceaab044073c93e27e87e78c4f69aac02f4b8a7a6a7098e95db5bdeb0a6cf",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_calculation_review.py",
+        "expected": "9ad6d68841045b0db4a5f9a12bcdab299e10f92a2aa7d025a36d312e6effa326",
+        "actual": "9ad6d68841045b0db4a5f9a12bcdab299e10f92a2aa7d025a36d312e6effa326",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_corpus.py",
+        "expected": "6fe643078559d0d28fe764c72258f16ea9600efd01347a4221f306ef90657d85",
+        "actual": "6fe643078559d0d28fe764c72258f16ea9600efd01347a4221f306ef90657d85",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_evaluation.py",
+        "expected": "aa84415bc78c1fa1f486669f708652cd18b7c5c867e93716c2a770e100bdb623",
+        "actual": "aa84415bc78c1fa1f486669f708652cd18b7c5c867e93716c2a770e100bdb623",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_feedback.py",
+        "expected": "a424655fbddba8ff0206f8c4e204190b427c85b5eabf5ec49f1a68ac56bb9905",
+        "actual": "a424655fbddba8ff0206f8c4e204190b427c85b5eabf5ec49f1a68ac56bb9905",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_ui.py",
+        "expected": "d9012eb2a18763eb5be3b840b0d164bbd32c8785ff2cf2c4ac41554a296e0829",
+        "actual": "d9012eb2a18763eb5be3b840b0d164bbd32c8785ff2cf2c4ac41554a296e0829",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\quality_versions.py",
+        "expected": "160deb1702d0548cee608fefaa04c2d72de1f33ccecb1dcca6b625f57b476028",
+        "actual": "160deb1702d0548cee608fefaa04c2d72de1f33ccecb1dcca6b625f57b476028",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\rag_tools.py",
+        "expected": "1f070817d0b1cdcebedf2d98a02819b57d3ff18a91ad5ee763ce0864a94f043f",
+        "actual": "1f070817d0b1cdcebedf2d98a02819b57d3ff18a91ad5ee763ce0864a94f043f",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\report.py",
+        "expected": "29e085346d63c48a750c7b9a98cd098b37377c33b4697297716449e4ec69bdd0",
+        "actual": "29e085346d63c48a750c7b9a98cd098b37377c33b4697297716449e4ec69bdd0",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_corpus.py",
+        "expected": "af8a54fd447a903bf0c971f7cf99706f709482fa7b043af3c1553ebbd801ef33",
+        "actual": "af8a54fd447a903bf0c971f7cf99706f709482fa7b043af3c1553ebbd801ef33",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_dataset.py",
+        "expected": "0c817ea6d8cad287576978842b226e3e78526fb65bd3de14d04389f04d96735c",
+        "actual": "0c817ea6d8cad287576978842b226e3e78526fb65bd3de14d04389f04d96735c",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_experiment.py",
+        "expected": "810f11668b63e1b4d16c18a09ed5625f9443689ef327c47d9a48c2e07cebf56c",
+        "actual": "810f11668b63e1b4d16c18a09ed5625f9443689ef327c47d9a48c2e07cebf56c",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_review.py",
+        "expected": "9df3448aa7f48dff87162e62d9d43ebf7191d25b9269fc3377bc003a46044ab7",
+        "actual": "9df3448aa7f48dff87162e62d9d43ebf7191d25b9269fc3377bc003a46044ab7",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_scoring.py",
+        "expected": "d8fa3b8a4755573f0476d3a472488c0ee90da7fb29cf797651c6d4da69d92f18",
+        "actual": "d8fa3b8a4755573f0476d3a472488c0ee90da7fb29cf797651c6d4da69d92f18",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_ui.py",
+        "expected": "bd7bd09ea5989deb36ec33ccd5795ea4a5acf86aa4a408b80b4867cdde25e570",
+        "actual": "bd7bd09ea5989deb36ec33ccd5795ea4a5acf86aa4a408b80b4867cdde25e570",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\research_updates.py",
+        "expected": "ca9eb110d884c208477be10dff6d1cc1af9c87c8b5fa449adbc11ad91e51efea",
+        "actual": "ca9eb110d884c208477be10dff6d1cc1af9c87c8b5fa449adbc11ad91e51efea",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\retrieval.py",
+        "expected": "ddb42ed1c38ceff9418d1c169ef1f953b6780637f674b95342e0991f94092130",
+        "actual": "ddb42ed1c38ceff9418d1c169ef1f953b6780637f674b95342e0991f94092130",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\retrieval_eval.py",
+        "expected": "9c8bd623926db3db6ca3bf11368494718f33ceef30c3a5eacc2c7ca4d6a4dc3a",
+        "actual": "9c8bd623926db3db6ca3bf11368494718f33ceef30c3a5eacc2c7ca4d6a4dc3a",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\tools.py",
+        "expected": "c24ab89742901552b935c0465078b31452bfd2936b7de3e8745e7b48c62e8679",
+        "actual": "c24ab89742901552b935c0465078b31452bfd2936b7de3e8745e7b48c62e8679",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification.py",
+        "expected": "10998eb0ca5f2a649799323cbf5a379500a967638933c175dbb7d92f504e5b5a",
+        "actual": "10998eb0ca5f2a649799323cbf5a379500a967638933c175dbb7d92f504e5b5a",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_examples.py",
+        "expected": "8d86273e1f24924dea991eac49be90fc53e14cba7367f60732f9fb99d83d82cd",
+        "actual": "8d86273e1f24924dea991eac49be90fc53e14cba7367f60732f9fb99d83d82cd",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_store.py",
+        "expected": "52c20d047a28afd5952ce2341cc51f8798ad39785d5fc3608cb42ad0e32655fa",
+        "actual": "52c20d047a28afd5952ce2341cc51f8798ad39785d5fc3608cb42ad0e32655fa",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_tools.py",
+        "expected": "b2ba5dcdb41fa6eff617589e3ffa0db886eb19acb318c9de24afbc6f30e979c8",
+        "actual": "b2ba5dcdb41fa6eff617589e3ffa0db886eb19acb318c9de24afbc6f30e979c8",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\src\\enterprise_agent\\verification_ui.py",
+        "expected": "ea7a0b93b5c76e463e5b19650298f424c40e8692bc86a19fc69b627ff99b326b",
+        "actual": "ea7a0b93b5c76e463e5b19650298f424c40e8692bc86a19fc69b627ff99b326b",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\prompts\\system_public_knowledge_addendum.txt",
+        "expected": "9336e9528abfec45c12b8512323560a66c9207966b46baf8d6211fd0dccd7bad",
+        "actual": "9336e9528abfec45c12b8512323560a66c9207966b46baf8d6211fd0dccd7bad",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\prompts\\system_public_verification.txt",
+        "expected": "d94fb0bb6722696cf92840c7e5e6d9cea677c7a953414bffa3d6e65830cde837",
+        "actual": "d94fb0bb6722696cf92840c7e5e6d9cea677c7a953414bffa3d6e65830cde837",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\app.py",
+        "expected": "88febfd5febdeda0113258d94b2a50736495a87dd438abd3b9c1a85428d691dc",
+        "actual": "88febfd5febdeda0113258d94b2a50736495a87dd438abd3b9c1a85428d691dc",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\scripts\\run_public_iteration.py",
+        "expected": "cdaa528a60a06d7c80f19a5bb4ba3c30e6e9661a21e12262c0f4682c68b7ca23",
+        "actual": "cdaa528a60a06d7c80f19a5bb4ba3c30e6e9661a21e12262c0f4682c68b7ca23",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\scripts\\collect_public_benchmark.py",
+        "expected": "17dac3dc87d6ea7885a47a4856ef12facd45122a46a58e6b325f444fae2865fe",
+        "actual": "17dac3dc87d6ea7885a47a4856ef12facd45122a46a58e6b325f444fae2865fe",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-11715748-2.html.csv.json",
+        "expected": "5144733788ba701d4d1fe981ffa575cfc0cf3ec070e330f8be7edb8cc83f2ee4",
+        "actual": "5144733788ba701d4d1fe981ffa575cfc0cf3ec070e330f8be7edb8cc83f2ee4",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-14312471-1.html.csv.json",
+        "expected": "3655cfc1a112a4cb6d3a67d16afd8db8c7aa5041ef35069857a6540eb24162d1",
+        "actual": "3655cfc1a112a4cb6d3a67d16afd8db8c7aa5041ef35069857a6540eb24162d1",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-20361783-1.html.csv.json",
+        "expected": "5d9316c87721184953480c4774ecf479729f53da42431b0a0332d79b5491e540",
+        "actual": "5d9316c87721184953480c4774ecf479729f53da42431b0a0332d79b5491e540",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\1-26493520-1.html.csv.json",
+        "expected": "7656ec4f55e95977b0dc114134ee35988dec1d518ae1b805aed975f05f6101d5",
+        "actual": "7656ec4f55e95977b0dc114134ee35988dec1d518ae1b805aed975f05f6101d5",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-10361426-2.html.csv.json",
+        "expected": "7e19fc22e19c66db980aaf8740be0b840dafb82c670c13e74dcc54e421f12e11",
+        "actual": "7e19fc22e19c66db980aaf8740be0b840dafb82c670c13e74dcc54e421f12e11",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-11611293-10.html.csv.json",
+        "expected": "3e21f25f6cc3632be30ca8f7b1e0556b927f44467ede5ad7a360fd083b1759eb",
+        "actual": "3e21f25f6cc3632be30ca8f7b1e0556b927f44467ede5ad7a360fd083b1759eb",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-12383208-6.html.csv.json",
+        "expected": "7bdcec661404d9c52d515bd0cd6622b699d936fa0271c4b24b433c4b6c168ad7",
+        "actual": "7bdcec661404d9c52d515bd0cd6622b699d936fa0271c4b24b433c4b6c168ad7",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-12552861-1.html.csv.json",
+        "expected": "c728906338fb2b86e45d3be43f8a123fba5937c95171b71512dfcfb2fa83ca78",
+        "actual": "c728906338fb2b86e45d3be43f8a123fba5937c95171b71512dfcfb2fa83ca78",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-14407512-14.html.csv.json",
+        "expected": "f0a3391a81c7b2fa189e4f806fc89323d5bddd280d550256821feee74611ee87",
+        "actual": "f0a3391a81c7b2fa189e4f806fc89323d5bddd280d550256821feee74611ee87",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-14420686-3.html.csv.json",
+        "expected": "b35a704ccf5e99bf14b3bf772fb28301c6f28987590bad0161d3f4fe8592924d",
+        "actual": "b35a704ccf5e99bf14b3bf772fb28301c6f28987590bad0161d3f4fe8592924d",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-14473419-6.html.csv.json",
+        "expected": "8d1443d4043d4e34abc8e613e94147477ae7f20373eedc078e50d7cbc4a640f4",
+        "actual": "8d1443d4043d4e34abc8e613e94147477ae7f20373eedc078e50d7cbc4a640f4",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-15179071-3.html.csv.json",
+        "expected": "b908c48dbceaf4a1e9a6d97d3f451e3142b9a75fb5d3b7d07f0903bef83e63e9",
+        "actual": "b908c48dbceaf4a1e9a6d97d3f451e3142b9a75fb5d3b7d07f0903bef83e63e9",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-15198842-19.html.csv.json",
+        "expected": "95ceedc7dc9a9f46e65ff9379c5d935a665c80800490341961e15e49b0e1acba",
+        "actual": "95ceedc7dc9a9f46e65ff9379c5d935a665c80800490341961e15e49b0e1acba",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-16013858-13.html.csv.json",
+        "expected": "edd860e3a1537031233f560322d05bdc5ce274679e8eb991b2415b3f96ad7e80",
+        "actual": "edd860e3a1537031233f560322d05bdc5ce274679e8eb991b2415b3f96ad7e80",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-1612222-2.html.csv.json",
+        "expected": "bf5329492e92758e53815b55aa237d661e12e8e46c098badd992cacaab453644",
+        "actual": "bf5329492e92758e53815b55aa237d661e12e8e46c098badd992cacaab453644",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-167638-3.html.csv.json",
+        "expected": "386503aedd99ccc30e32e74c7752b06902f842df1628f84048e5d3b5e2cd8bbb",
+        "actual": "386503aedd99ccc30e32e74c7752b06902f842df1628f84048e5d3b5e2cd8bbb",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-17100961-8.html.csv.json",
+        "expected": "cf2cb0682e98cdcd90ed578dce84217b41160d80d3f16cc38817f82b3c06181b",
+        "actual": "cf2cb0682e98cdcd90ed578dce84217b41160d80d3f16cc38817f82b3c06181b",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-17277703-2.html.csv.json",
+        "expected": "9d1b6347e97561a290df890c90288aa151c0a4cb7e3f2051df94cebc7f14dd55",
+        "actual": "9d1b6347e97561a290df890c90288aa151c0a4cb7e3f2051df94cebc7f14dd55",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-17337904-12.html.csv.json",
+        "expected": "4d2a9cb179cb22dc23c06951951ce5d4d8b756d1b5360042e9ed0fa529f07402",
+        "actual": "4d2a9cb179cb22dc23c06951951ce5d4d8b756d1b5360042e9ed0fa529f07402",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\corpus\\tables\\2-184806-4.html.csv.json",
+        "expected": "94c5da15bd388d145fce4376cbeddd191b6e906ee38fdc2d7290df664d796f5e",
+        "actual": "94c5da15bd388d145fce4376cbeddd191b6e906ee38fdc2d7290df664d796f5e",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\tasks\\dev.jsonl",
+        "expected": "0b82b1522e785064a2c7fa493c41808664ccced27ff5585fde40b167f5367741",
+        "actual": "0b82b1522e785064a2c7fa493c41808664ccced27ff5585fde40b167f5367741",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\tasks\\test.jsonl",
+        "expected": "81ff5ed3219a7a70c258f4450b46c4cc0778e262e9183e1c9721ef57c4f8c33c",
+        "actual": "81ff5ed3219a7a70c258f4450b46c4cc0778e262e9183e1c9721ef57c4f8c33c",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\tasks\\train.jsonl",
+        "expected": "34dda88d6f6682d024ca90346927e7d662d45c183ca6010b8bec1729ccb6064b",
+        "actual": "34dda88d6f6682d024ca90346927e7d662d45c183ca6010b8bec1729ccb6064b",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\evaluator\\dev.jsonl",
+        "expected": "d3d7a54992840b6d4b04f7f6852fde3d3ed58cd67a4e66f59f695341e5483f7d",
+        "actual": "d3d7a54992840b6d4b04f7f6852fde3d3ed58cd67a4e66f59f695341e5483f7d",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\evaluator\\test.jsonl",
+        "expected": "5ef2f79cde079e23ad2bf2ce5436d91923e247a20fbd953bd894125b837c7ba4",
+        "actual": "5ef2f79cde079e23ad2bf2ce5436d91923e247a20fbd953bd894125b837c7ba4",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\evaluator\\train.jsonl",
+        "expected": "e1c4acf28045fe2dfff16b3dcc2903b9c1653a55fb57b7f4dda8b5969b9e454b",
+        "actual": "e1c4acf28045fe2dfff16b3dcc2903b9c1653a55fb57b7f4dda8b5969b9e454b",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\data\\public_benchmark\\pb-v2\\manifest.json",
+        "expected": "0bdd39564dea22158fff5a055f9cfcc3475f393cb9e26420cd425de1d8953464",
+        "actual": "0bdd39564dea22158fff5a055f9cfcc3475f393cb9e26420cd425de1d8953464",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\selection.public.json",
+        "expected": "214319ec71b7353854d0655e643652382211299b1ec3189ad6baf8e1ddb13d51",
+        "actual": "214319ec71b7353854d0655e643652382211299b1ec3189ad6baf8e1ddb13d51",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\training\\initial-knowledge.sqlite3",
+        "expected": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+        "actual": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\training\\contracts-reviewed-v1.json",
+        "expected": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce",
+        "actual": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce",
+        "matches": true
+      },
+      {
+        "path": "D:\\大四上实验课\\config\\knowledge_policy.example.json",
+        "expected": "b4a8a4cf5bb355fd445c8a00d4a88dd32f21cb56e75f80c5a9abe614054147a3",
+        "actual": "b4a8a4cf5bb355fd445c8a00d4a88dd32f21cb56e75f80c5a9abe614054147a3",
+        "matches": true
+      }
+    ],
+    "summary_freeze_id_matches": true,
+    "summary_profile_matches": true,
+    "summary_model_matches": true,
+    "summary_per_run_matches": true,
+    "K_initial_snapshots_match": 8,
+    "K_snapshot_denominator": 8,
+    "unique_sessions": 16,
+    "session_denominator": 16,
+    "frozen_at": "2026-10-05T16:33:13.161247+00:00",
+    "first_test_event": "2026-10-05T16:33:56.299770+00:00",
+    "started_after_freeze": true,
+    "boundary": "Artifact hashes preserve saved state; third-party model alias does not guarantee immutable weights."
+  },
+  "class_distribution_and_baselines": {
+    "official_labels": {
+      "entailed": 5,
+      "refuted": 3
+    },
+    "constant_refuted": {
+      "correct": 3,
+      "denominator": 8,
+      "accuracy": 0.375,
+      "execution": "offline label-count baseline, no model"
+    },
+    "dev_majority": {
+      "development_scope": "Actual four old_dev tasks used for C1-C5 tuning",
+      "development_labels": {
+        "entailed": 0,
+        "refuted": 4
+      },
+      "prediction": 0,
+      "chosen_on_dev_only": true,
+      "test_correct": 3,
+      "denominator": 8,
+      "accuracy": 0.375,
+      "execution": "offline majority baseline, no model"
+    },
+    "test_majority_description_only": {
+      "class": "entailed",
+      "count": 5,
+      "not_preregistered_baseline": true
+    },
+    "boundary": "All-refuted development regression success was vulnerable to class skew. Beating constant refuted does not identify memory benefit."
+  },
+  "paired_quadrants": {
+    "both_correct": 6,
+    "V_correct_K_wrong": 1,
+    "V_wrong_K_correct": 0,
+    "both_wrong": 1,
+    "denominator": 8,
+    "records": [
+      {
+        "index": 0,
+        "sample_id": "tabfact:r2_training_all:2-167638-3.html.csv:5",
+        "claim": "france opened a carrefour store after italy",
+        "official_label": 0,
+        "quadrant": "both_correct",
+        "V_prediction": "refuted",
+        "K_prediction": "refuted",
+        "V_tokens": 6978,
+        "K_tokens": 9526,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/0-V.json",
+            "task_id": "task_47eaa30a74e742f3b3b60763cb054836",
+            "event_ids": [
+              9,
+              16,
+              22
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/0-K_P.json",
+            "task_id": "task_96946b9933054e5181726ff5d778bac5",
+            "event_ids": [
+              7,
+              12,
+              19,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "sample_id": "tabfact:r2_training_all:2-17337904-12.html.csv:3",
+        "claim": "wu is not the duke of either chen or lu",
+        "official_label": 1,
+        "quadrant": "both_correct",
+        "V_prediction": "entailed",
+        "K_prediction": "entailed",
+        "V_tokens": 8017,
+        "K_tokens": 10479,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/1-V.json",
+            "task_id": "task_a0c2bf093d01431598d903e8e37398e3",
+            "event_ids": [
+              9,
+              16,
+              18,
+              20,
+              26
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/1-K_P.json",
+            "task_id": "task_db5c1bfc548a4abc919414a3af828c45",
+            "event_ids": [
+              7,
+              12,
+              19,
+              21,
+              23,
+              29
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "sample_id": "tabfact:r1_training_all:1-14312471-1.html.csv:0",
+        "claim": "sydney was the away team at the game where carlton was the home team",
+        "official_label": 1,
+        "quadrant": "both_correct",
+        "V_prediction": "entailed",
+        "K_prediction": "entailed",
+        "V_tokens": 6759,
+        "K_tokens": 9516,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/2-V.json",
+            "task_id": "task_6ed1f2cf94704ff9ad5df0a8d763d41b",
+            "event_ids": [
+              9,
+              16,
+              22
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/2-K_P.json",
+            "task_id": "task_27389748710a43c3b41205ec173334eb",
+            "event_ids": [
+              7,
+              12,
+              19,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "sample_id": "tabfact:r1_training_all:2-14473419-6.html.csv:0",
+        "claim": "the boston bruins record on march 12 is 27 - 11 - 9",
+        "official_label": 1,
+        "quadrant": "both_correct",
+        "V_prediction": "entailed",
+        "K_prediction": "entailed",
+        "V_tokens": 6510,
+        "K_tokens": 9274,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/3-V.json",
+            "task_id": "task_06e5587b7ad149138dec890144ff818d",
+            "event_ids": [
+              9,
+              16,
+              22
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/3-K_P.json",
+            "task_id": "task_366a40598d534ba8a8b324c5e727a341",
+            "event_ids": [
+              7,
+              12,
+              19,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "sample_id": "tabfact:r1_training_all:2-17100961-8.html.csv:0",
+        "claim": "when the overall pick number was 38 , the lowest pick number was 8.0",
+        "official_label": 1,
+        "quadrant": "V_correct_K_wrong",
+        "V_prediction": "entailed",
+        "K_prediction": "refuted",
+        "V_tokens": 7724,
+        "K_tokens": 10472,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/4-V.json",
+            "task_id": "task_4032d8efbd054d78a1c5dcebe6268cc9",
+            "event_ids": [
+              9,
+              16,
+              18,
+              24
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/4-K_P.json",
+            "task_id": "task_a8a7a24c200d498cbfa9307938fd8b53",
+            "event_ids": [
+              7,
+              12,
+              19,
+              21,
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "sample_id": "tabfact:r1_training_all:2-11611293-10.html.csv:1",
+        "claim": "m kaif had 4 catches vs sri lanka",
+        "official_label": 1,
+        "quadrant": "both_correct",
+        "V_prediction": "entailed",
+        "K_prediction": "entailed",
+        "V_tokens": 6702,
+        "K_tokens": 9334,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/5-V.json",
+            "task_id": "task_1dbd36e5b027477d8c860f64f5b76bb5",
+            "event_ids": [
+              9,
+              16,
+              22
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/5-K_P.json",
+            "task_id": "task_f2d68d8e80ea4f81a6eb794b6c30fb72",
+            "event_ids": [
+              7,
+              12,
+              19,
+              25
+            ]
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "sample_id": "tabfact:r2_training_all:2-1612222-2.html.csv:5",
+        "claim": "alexandra stevenson had 1 less ace in 2013 than serena williams had in 2012",
+        "official_label": 0,
+        "quadrant": "both_wrong",
+        "V_prediction": "insufficient_evidence",
+        "K_prediction": "entailed",
+        "V_tokens": 8303,
+        "K_tokens": 11338,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/6-V.json",
+            "task_id": "task_930781f6e0fa4285a32fee4ccc660c8d",
+            "event_ids": [
+              9,
+              16,
+              22
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/6-K_P.json",
+            "task_id": "task_1c27de24f5384580a8d0b53357505d06",
+            "event_ids": [
+              7,
+              12,
+              19,
+              21,
+              27
+            ]
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "sample_id": "tabfact:r2_training_all:2-10361426-2.html.csv:9",
+        "claim": "the smallest attendance was 56438",
+        "official_label": 0,
+        "quadrant": "both_correct",
+        "V_prediction": "refuted",
+        "K_prediction": "refuted",
+        "V_tokens": 7529,
+        "K_tokens": 10178,
+        "same_index_version": true,
+        "same_public_task": true,
+        "same_common_retrieval": true,
+        "evidence": [
+          {
+            "record": "final-new-test-v1/records/7-V.json",
+            "task_id": "task_072d6f65428144f98bc21481898556f6",
+            "event_ids": [
+              9,
+              16,
+              22
+            ]
+          },
+          {
+            "record": "final-new-test-v1/records/7-K_P.json",
+            "task_id": "task_e7759ab97da94f91882b342055798d6e",
+            "event_ids": [
+              7,
+              12,
+              19,
+              25
+            ]
+          }
+        ]
+      }
+    ],
+    "replications_per_group_per_task": 1,
+    "causal_effect": "not_established",
+    "variance": "not_estimated"
+  },
+  "official_metrics_and_coverage": {
+    "V": {
+      "correct": 7,
+      "denominator": 8,
+      "accuracy": 0.875,
+      "official_accuracy_reportable": 0.875,
+      "prediction_coverage": 7,
+      "unanswered_or_failed": 1,
+      "not_run": 0,
+      "live_runs": 8,
+      "model_calls": 24,
+      "tool_calls": 19,
+      "elapsed_seconds": 36.874,
+      "reported_tokens": 58522,
+      "knowledge_states": {
+        "not_enabled": 8
+      },
+      "citation_semantic_unscored": 8,
+      "monetary_cost": null
+    },
+    "K_P": {
+      "correct": 6,
+      "denominator": 8,
+      "accuracy": 0.75,
+      "official_accuracy_reportable": 0.75,
+      "prediction_coverage": 8,
+      "unanswered_or_failed": 0,
+      "not_run": 0,
+      "live_runs": 8,
+      "model_calls": 24,
+      "tool_calls": 20,
+      "elapsed_seconds": 39.982,
+      "reported_tokens": 80117,
+      "knowledge_states": {
+        "needs_human_review": 8
+      },
+      "citation_semantic_unscored": 8,
+      "monetary_cost": null
+    },
+    "all_runs_completed": 16,
+    "completed_does_not_equal_correct": true,
+    "V_binary_prediction_coverage": "7/8",
+    "V_insufficient_evidence_in_failure_denominator": 1,
+    "K_binary_prediction_coverage": "8/8",
+    "model_failures": 0,
+    "tool_failures": 0,
+    "citation_semantic_unscored": {
+      "V": 8,
+      "K_P": 8,
+      "total": 16
+    },
+    "method_semantic_pending": 8,
+    "method_semantic_denominator": 8,
+    "evidence_recall": "not_scored: official binary annotations have no supporting-row labels",
+    "units_and_report_period": "Not universally applicable to generic tables; no fabricated enterprise fields."
+  },
+  "failure_analysis": [
+    {
+      "index": 4,
+      "sample_id": "tabfact:r1_training_all:2-17100961-8.html.csv:0",
+      "claim": "when the overall pick number was 38 , the lowest pick number was 8.0",
+      "official_label": "entailed",
+      "source": {
+        "table_id": "2-17100961-8.html.csv",
+        "caption": "washington redskins draft history",
+        "headers": [
+          "round",
+          "pick",
+          "overall",
+          "name",
+          "position",
+          "college"
+        ],
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-17100961-8.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "original_csv_sha256": "b9a570033e07854650fe81faa9f023023b6bab0ac475d21bb00f8ab936a6e7b7",
+        "conditional_rows": [
+          {
+            "row_id": 3,
+            "csv_line": 4,
+            "cells": [
+              "5",
+              "8",
+              "38",
+              "dick todd",
+              "rb",
+              "texas a&m"
+            ]
+          }
+        ],
+        "global_min_rows": [
+          {
+            "row_id": 19,
+            "csv_line": 20,
+            "cells": [
+              "21",
+              "3",
+              "193",
+              "matt kuber",
+              "g",
+              "villanova"
+            ]
+          },
+          {
+            "row_id": 20,
+            "csv_line": 21,
+            "cells": [
+              "22",
+              "3",
+              "198",
+              "al cruver",
+              "rb",
+              "washington state"
+            ]
+          }
+        ]
+      },
+      "deterministic_posthoc_check": {
+        "role": "developer_check only, not independent review or fabricated Agent execution",
+        "condition": "overall == 38",
+        "conditional_min_pick": "8",
+        "global_min_pick": "3",
+        "numeric_8_equals_8_point_0": true
+      },
+      "actual_tool_comparison": "Both groups use identical filter(overall=38) and unfiltered min(pick), receive row3/pick8 and global min3, with matching calculation IDs. Neither executes conditional min(row_ids=[3]).",
+      "V": {
+        "prediction": "entailed",
+        "official_correct": true,
+        "evidence": {
+          "record": "final-new-test-v1/records/4-V.json",
+          "task_id": "task_4032d8efbd054d78a1c5dcebe6268cc9",
+          "event_ids": [
+            9,
+            16,
+            18,
+            21,
+            24
+          ]
+        },
+        "explanation_issue": "Claims first20 rows uniformly pick8. Original table has20 rows, first18 pick8 and last2 pick3. Official correctness is not full explanation correctness."
+      },
+      "K_P": {
+        "prediction": "refuted",
+        "official_correct": false,
+        "evidence": {
+          "record": "final-new-test-v1/records/4-K_P.json",
+          "task_id": "task_a8a7a24c200d498cbfa9307938fd8b53",
+          "event_ids": [
+            5,
+            7,
+            12,
+            19,
+            21,
+            24,
+            27
+          ]
+        },
+        "confirmed_issues": [
+          "Applies whole-table min3 to overall38 conditional claim although filtered row3 gives pick8.",
+          "Treats string formatting8 versus8.0 as a distinction; numerical values are equal.",
+          "Final r1/r3 citations do not directly show minimum3; cited real min calculation does cover all20 rows, so do not label every citation unsupported."
+        ],
+        "observable_contract": "3/3 matched, semantic adoption still pending"
+      },
+      "confirmed_location": "Successful source reading and identical deterministic results, then differing scope/format interpretation; not a retrieval miss or calculator failure.",
+      "unproven_hypotheses": [
+        "Helper method content influenced interpretation of lowest.",
+        "One temperature0 trajectory differed because of provider nondeterminism."
+      ],
+      "not_claimed": "The card encoded this test answer or caused the error."
+    },
+    {
+      "index": 6,
+      "sample_id": "tabfact:r2_training_all:2-1612222-2.html.csv:5",
+      "claim": "alexandra stevenson had 1 less ace in 2013 than serena williams had in 2012",
+      "official_label": "refuted",
+      "source": {
+        "table_id": "2-1612222-2.html.csv",
+        "caption": "ace (tennis)",
+        "headers": [
+          "aces",
+          "player",
+          "opponent",
+          "year",
+          "event",
+          "sets",
+          "result"
+        ],
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-1612222-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "original_csv_sha256": "c86df05a21b7e23841979a51cceb1b9751b17c6ffdbe1eb2f126bcc7cbc250c6",
+        "alexandra2013": [
+          {
+            "row_id": 1,
+            "csv_line": 2,
+            "cells": [
+              "25",
+              "alexandra stevenson",
+              "alexandra mueller",
+              "2013",
+              "quebec city",
+              "3",
+              "7 - 6 (9 - 7) , 6 - 7 (3 - 7) , 6 - 7 (9 - 11)"
+            ]
+          }
+        ],
+        "serena2012": [
+          {
+            "row_id": 2,
+            "csv_line": 3,
+            "cells": [
+              "24",
+              "serena williams",
+              "victoria azarenka",
+              "2012",
+              "wimbledon",
+              "2",
+              "6 - 3 , 7 - 6 (6)"
+            ]
+          },
+          {
+            "row_id": 4,
+            "csv_line": 5,
+            "cells": [
+              "23",
+              "serena williams (2)",
+              "zheng jie",
+              "2012",
+              "wimbledon",
+              "3",
+              "6 - 7 (5 - 7) , 6 - 2 , 9 - 7"
+            ]
+          },
+          {
+            "row_id": 10,
+            "csv_line": 11,
+            "cells": [
+              "20",
+              "serena williams (4)",
+              "samantha stosur",
+              "2012",
+              "miami",
+              "2",
+              "7 - 5 , 6 - 3"
+            ]
+          }
+        ],
+        "serena2009_extra": [
+          {
+            "row_id": 9,
+            "csv_line": 10,
+            "cells": [
+              "20",
+              "serena williams (3)",
+              "elena dementieva",
+              "2009",
+              "wimbledon",
+              "3",
+              "6 - 7 (4 - 7) , 7 - 5 , 8 - 6"
+            ]
+          }
+        ]
+      },
+      "deterministic_posthoc_check": {
+        "role": "developer_check only; neither Agent actually executes numerical compare here",
+        "one_less_relation": "Alexandra2013 == Serena2012 - 1",
+        "alexandra_aces": "25",
+        "required_serena_aces": "26",
+        "differences": [
+          {
+            "serena_row_id": 2,
+            "serena_aces": "24",
+            "alexandra_minus_serena": "1",
+            "one_less_holds": false
+          },
+          {
+            "serena_row_id": 4,
+            "serena_aces": "23",
+            "alexandra_minus_serena": "2",
+            "one_less_holds": false
+          },
+          {
+            "serena_row_id": 10,
+            "serena_aces": "20",
+            "alexandra_minus_serena": "5",
+            "one_less_holds": false
+          }
+        ]
+      },
+      "V": {
+        "prediction": "insufficient_evidence",
+        "official_correct": false,
+        "coverage": 0,
+        "evidence": {
+          "record": "final-new-test-v1/records/6-V.json",
+          "task_id": "task_930781f6e0fa4285a32fee4ccc660c8d",
+          "event_ids": [
+            9,
+            16,
+            19,
+            22
+          ]
+        },
+        "actual_filter": "player contains serena williams AND year eq2012 -> rows2/4/10, values24/23/20",
+        "confirmed_issues": [
+          "Full source and all relevant rows available; no retrieval failure.",
+          "Explanation says row2/24 would make25 one less, reversing direction;25 is one more than24.",
+          "Abstains on multiple rows though every returned row fails the literal one-less relation. Official binary protocol counts abstention as incorrect."
+        ]
+      },
+      "K_P": {
+        "prediction": "entailed",
+        "official_correct": false,
+        "evidence": {
+          "record": "final-new-test-v1/records/6-K_P.json",
+          "task_id": "task_1c27de24f5384580a8d0b53357505d06",
+          "event_ids": [
+            5,
+            7,
+            12,
+            19,
+            21,
+            24,
+            27
+          ]
+        },
+        "actual_filters": [
+          "player contains alexandra stevenson -> row1",
+          "player contains serena williams without year -> rows2/4/9/10"
+        ],
+        "confirmed_issues": [
+          "Explanation correctly lists2012 values24/23/20, requires26, and explicitly ends claim is therefore refuted, while structured prediction remainsentailed.",
+          "Scorer correctly follows prediction; do not rewrite score by extracting explanation.",
+          "2009 row9 is retrieved/cited, but explanation explicitly excludes it from2012 values. Wider scope alone is not proof of mixing its value into2012."
+        ],
+        "observable_contract": "3/3 matched, semantic adoption still pending"
+      },
+      "confirmed_location": "V direction/decision mistake and K prediction/explanation inconsistency with preserved source fields.",
+      "unproven_hypotheses": [
+        "A future consistency gate could catch K contradiction.",
+        "A future explicit compare could help direction errors.",
+        "Early final leaves less opportunity for checking, but was fixed in both groups."
+      ],
+      "not_claimed": "The method caused either error or missing year predicate alone caused year mixing."
+    }
+  ],
+  "label_correct_semantic_pending_case": {
+    "index": 3,
+    "official_correct_both": true,
+    "observation": "Caption is New York Rangers season while statement says Boston Bruins record. K itself calls that a loose reading. Preserve official label score; subject/metric semantics need separate review.",
+    "evidence": [
+      {
+        "record": "final-new-test-v1/records/3-V.json",
+        "task_id": "task_06e5587b7ad149138dec890144ff818d",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      },
+      {
+        "record": "final-new-test-v1/records/3-K_P.json",
+        "task_id": "task_366a40598d534ba8a8b324c5e727a341",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    ]
+  },
+  "knowledge_delivery": {
+    "program_prefetch_queries": 8,
+    "autonomous_queries": 0,
+    "query_failures": 0,
+    "cards_found": 8,
+    "unique_card_count": 1,
+    "actual_provisions": 8,
+    "actual_model_requests_with_exact_packet": 24,
+    "packet_role": "human scoped auxiliary content, not replacement system instruction or test answer",
+    "delivery_details": [
+      {
+        "record": "0-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2189
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2189
+          },
+          {
+            "model_input_event_id": 22,
+            "role": "human",
+            "characters": 2189
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-167638-3.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "1-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2192
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2192
+          },
+          {
+            "model_input_event_id": 26,
+            "role": "human",
+            "characters": 2192
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-17337904-12.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "2-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 22,
+            "role": "human",
+            "characters": 2191
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "1-14312471-1.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "3-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 22,
+            "role": "human",
+            "characters": 2191
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-14473419-6.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "4-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 24,
+            "role": "human",
+            "characters": 2191
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-17100961-8.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "5-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2192
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2192
+          },
+          {
+            "model_input_event_id": 22,
+            "role": "human",
+            "characters": 2192
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-11611293-10.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "6-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2190
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2190
+          },
+          {
+            "model_input_event_id": 24,
+            "role": "human",
+            "characters": 2190
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-1612222-2.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      },
+      {
+        "record": "7-K_P",
+        "mode": "program_prefetch",
+        "query_event_id": 5,
+        "provision_event_id": 7,
+        "actual_requests_with_exact_packet": [
+          {
+            "model_input_event_id": 8,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 15,
+            "role": "human",
+            "characters": 2191
+          },
+          {
+            "model_input_event_id": 22,
+            "role": "human",
+            "characters": 2191
+          }
+        ],
+        "initial_snapshot_matches": true,
+        "cards": [
+          {
+            "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+            "version": 2,
+            "status": "published",
+            "body": "Read the current original table with its headers. Map claim conditions to exact columns, then examine all rows matching those conditions. A highly ranked row is not proof. For numeric/count claims use a named source-bound table operation. Verify each conjunct separately; unclear entity/date mapping requires review.",
+            "steps": [
+              "Read the current complete original table and exact column headers.",
+              "Bind the claim's conditions to exact column headers; inspect all matching rows with table_operation filter.",
+              "Use source-bound count/sum/min/max/compare only if the claim requires it.",
+              "Check every conjunct; cite current evidence and retain uncertainty when meaning is ambiguous."
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "exceptions": [
+              "Do not infer an alias or time relation that the table does not establish.",
+              "No application to enterprise financial PDFs without a separate reviewed scope.",
+              "Empty results or ambiguous column meaning require more evidence or review."
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-16013858-13.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-16013858-13.html.csv:94bdea3b26fcc69a:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "applicability": {
+              "applicable": true,
+              "reasons": [],
+              "context": {
+                "companies": [],
+                "report_periods": [],
+                "task_types": [
+                  "tabfact_verification"
+                ],
+                "metrics": [],
+                "doc_ids": [
+                  "2-10361426-2.html.csv"
+                ],
+                "available_on": null
+              },
+              "disclose_card": true
+            }
+          }
+        ]
+      }
+    ],
+    "contract_details": [
+      {
+        "record": "0-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 1,
+          "ratio": 0.3333333333333333
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-167638-3.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": false,
+            "observation": null,
+            "reason": "missing_method_specific_observation"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": false,
+            "observation": null,
+            "reason": "missing_predecessor"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "1-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-17337904-12.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-17337904-12.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": null,
+              "selected_row_ids": [
+                3
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 0,
+                  "header": "state",
+                  "operator": "eq",
+                  "value": "chen"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-17337904-12.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": null,
+              "selected_row_ids": [
+                3
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 0,
+                  "header": "state",
+                  "operator": "eq",
+                  "value": "chen"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "2-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "1-14312471-1.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "1-14312471-1.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": null,
+              "selected_row_ids": [
+                6
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 0,
+                  "header": "home team",
+                  "operator": "eq",
+                  "value": "carlton"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "1-14312471-1.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": null,
+              "selected_row_ids": [
+                6
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 0,
+                  "header": "home team",
+                  "operator": "eq",
+                  "value": "carlton"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "3-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 1,
+          "ratio": 0.3333333333333333
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-14473419-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": false,
+            "observation": null,
+            "reason": "missing_method_specific_observation"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": false,
+            "observation": null,
+            "reason": "missing_predecessor"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "4-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-17100961-8.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-17100961-8.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": {
+                "column_index": 2,
+                "header": "overall"
+              },
+              "selected_row_ids": [
+                3
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 2,
+                  "header": "overall",
+                  "operator": "eq",
+                  "value": "38"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-17100961-8.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": {
+                "column_index": 2,
+                "header": "overall"
+              },
+              "selected_row_ids": [
+                3
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 2,
+                  "header": "overall",
+                  "operator": "eq",
+                  "value": "38"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "5-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-11611293-10.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-11611293-10.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": null,
+              "selected_row_ids": [
+                1
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 1,
+                  "header": "player",
+                  "operator": "eq",
+                  "value": "m kaif"
+                },
+                {
+                  "column_index": 2,
+                  "header": "versus",
+                  "operator": "eq",
+                  "value": "sri lanka"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-11611293-10.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": null,
+              "selected_row_ids": [
+                1
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 1,
+                  "header": "player",
+                  "operator": "eq",
+                  "value": "m kaif"
+                },
+                {
+                  "column_index": 2,
+                  "header": "versus",
+                  "operator": "eq",
+                  "value": "sri lanka"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "6-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 3,
+          "ratio": 1.0
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-1612222-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-1612222-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": {
+                "column_index": 1,
+                "header": "player"
+              },
+              "selected_row_ids": [
+                1
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 1,
+                  "header": "player",
+                  "operator": "contains",
+                  "value": "alexandra stevenson"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12,
+                19
+              ],
+              "completion_event_id": 19,
+              "table_id": "2-1612222-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "header_binding": {
+                "column_index": 1,
+                "header": "player"
+              },
+              "selected_row_ids": [
+                1
+              ],
+              "filter_predicates": [
+                {
+                  "column_index": 1,
+                  "header": "player",
+                  "operator": "contains",
+                  "value": "alexandra stevenson"
+                }
+              ],
+              "operation": "filter",
+              "fields": [
+                "current_original_csv",
+                "source_version",
+                "headers",
+                "selected_row_ids",
+                "named_source_bound_operation"
+              ]
+            },
+            "reason": "matched_method_specific_source_binding"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      },
+      {
+        "record": "7-K_P",
+        "outcome": "needs_human_review",
+        "contract_id": "table-source-header-filter-pb-v1",
+        "coverage": {
+          "required_steps": 3,
+          "matched_steps": 1,
+          "ratio": 0.3333333333333333
+        },
+        "steps": [
+          {
+            "step_id": "original",
+            "kind": "read_original_table",
+            "matched": true,
+            "observation": {
+              "event_ids": [
+                12
+              ],
+              "completion_event_id": 12,
+              "fields": [
+                "source_hash_verified",
+                "current_original_table"
+              ],
+              "table_id": "2-10361426-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79"
+            },
+            "reason": "matched_method_specific_source_binding"
+          },
+          {
+            "step_id": "headers",
+            "kind": "bind_headers",
+            "matched": false,
+            "observation": null,
+            "reason": "missing_method_specific_observation"
+          },
+          {
+            "step_id": "rows",
+            "kind": "select_rows",
+            "matched": false,
+            "observation": null,
+            "reason": "missing_predecessor"
+          }
+        ],
+        "contract_review": {
+          "status": "reviewed",
+          "mode": "developer_check",
+          "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+        },
+        "independent_human_review": "pending",
+        "causal_attribution": "not_established"
+      }
+    ],
+    "full_three_step_matches": 5,
+    "one_of_three_matches": 3,
+    "matched_steps": 18,
+    "step_denominator": 24,
+    "semantic_adoption_pending": 8,
+    "boundary": "Wrong K tasks4/6 both match3/3. Minimal source/header/filter observations do not check all qualifiers, min scope, numeric direction or final-field consistency."
+  },
+  "context_and_provenance": {
+    "projection_count": 39,
+    "protected_checks_passed": 39,
+    "projection_checks": [
+      {
+        "record": "0-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "0-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "0-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "0-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 22,
+        "raw_tool_event_id": 21,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-K_P",
+        "projection_event_id": 24,
+        "raw_tool_event_id": 23,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 19,
+        "raw_tool_event_id": 18,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "1-V",
+        "projection_event_id": 21,
+        "raw_tool_event_id": 20,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "2-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "2-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "2-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "2-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "3-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "3-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "3-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "3-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "4-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "4-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "4-K_P",
+        "projection_event_id": 22,
+        "raw_tool_event_id": 21,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "4-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "4-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "4-V",
+        "projection_event_id": 19,
+        "raw_tool_event_id": 18,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "5-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "5-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "5-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "5-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "6-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "6-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "6-K_P",
+        "projection_event_id": 22,
+        "raw_tool_event_id": 21,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "6-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "6-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "7-K_P",
+        "projection_event_id": 13,
+        "raw_tool_event_id": 12,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "7-K_P",
+        "projection_event_id": 20,
+        "raw_tool_event_id": 19,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "7-V",
+        "projection_event_id": 10,
+        "raw_tool_event_id": 9,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "caption",
+          "headers",
+          "rows",
+          "row_ids",
+          "row_count",
+          "original_position",
+          "total_rows",
+          "has_more",
+          "next_start_row",
+          "evidence_ids",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      },
+      {
+        "record": "7-V",
+        "projection_event_id": 17,
+        "raw_tool_event_id": 16,
+        "fields_compared": [
+          "table_id",
+          "source_version",
+          "original_csv_sha256",
+          "source_hash_verified",
+          "row_count",
+          "candidate_row_ids",
+          "selected_row_ids",
+          "dependency_row_ids",
+          "header_binding",
+          "filter_predicates",
+          "filter_groups",
+          "filter_logic",
+          "result",
+          "evidence_ids",
+          "calculation_id",
+          "operation",
+          "column",
+          "ok"
+        ],
+        "mismatches": [],
+        "hash_matches": true,
+        "length_matches": true
+      }
+    ],
+    "original_characters": 77634,
+    "supplied_characters": 49532,
+    "saved_characters": 28102,
+    "saved_ratio": 0.3619805755210346,
+    "identical_repeats": 0,
+    "reservation_message_matches": 48,
+    "request_denominator": 48,
+    "all_admitted": true,
+    "pending_reserve_nonzero": 0,
+    "guard_checks": [
+      {
+        "record": "0-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "0-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "0-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "0-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "0-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "0-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "1-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "1-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "1-K_P",
+        "model_input_event_id": 26,
+        "budget_event_id": 25,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "1-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "1-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "1-V",
+        "model_input_event_id": 23,
+        "budget_event_id": 22,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "2-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "2-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "2-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "2-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "2-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "2-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "3-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "3-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "3-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "3-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "3-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "3-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "4-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "4-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "4-K_P",
+        "model_input_event_id": 24,
+        "budget_event_id": 23,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "4-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "4-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "4-V",
+        "model_input_event_id": 21,
+        "budget_event_id": 20,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "5-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "5-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "5-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "5-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "5-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "5-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "6-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "6-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "6-K_P",
+        "model_input_event_id": 24,
+        "budget_event_id": 23,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "6-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "6-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "6-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "7-K_P",
+        "model_input_event_id": 8,
+        "budget_event_id": 6,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "7-K_P",
+        "model_input_event_id": 15,
+        "budget_event_id": 14,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "7-K_P",
+        "model_input_event_id": 22,
+        "budget_event_id": 21,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      },
+      {
+        "record": "7-V",
+        "model_input_event_id": 5,
+        "budget_event_id": 4,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "7-V",
+        "model_input_event_id": 12,
+        "budget_event_id": 11,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": false
+      },
+      {
+        "record": "7-V",
+        "model_input_event_id": 19,
+        "budget_event_id": 18,
+        "message_characters_match": true,
+        "admitted": true,
+        "pending_knowledge_reserve": 0,
+        "final_without_tools": true
+      }
+    ],
+    "report_id_membership_passed": 16,
+    "report_denominator": 16,
+    "declared_calculation_membership_passed": 16,
+    "nonempty_calculation_reports": 13,
+    "boundary": "Protected field restoration is lossless; omitted duplicate presentation text is not compared. IDs resolving does not establish semantic support or upgrade failures."
+  },
+  "retrieval": {
+    "configuration": {
+      "mode": "english_bm25",
+      "top_k": 5,
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "actual_search_evidence_calls": 0,
+    "full_table_read_runs": 16,
+    "same_index_each_pair": true,
+    "all_first_reads_complete": true,
+    "operations": {
+      "compare": 2,
+      "filter": 14,
+      "min": 4
+    },
+    "boundary": "Given-table source/operation/evidence-use test; no BM25/BGE/RRF ranking or cross-document retrieval Recall claim."
+  },
+  "cost": {
+    "agent_runs": 16,
+    "model_invocations": 48,
+    "provider_usage_requests": 48,
+    "unknown_usage_requests": 0,
+    "known_tokens": {
+      "V": 58522,
+      "K_P": 80117,
+      "total": 138639
+    },
+    "unknown_provider_tokens": 0,
+    "K_extra_known_tokens": 21595,
+    "K_token_overhead_ratio": 0.3690065274597587,
+    "tools": {
+      "V": 19,
+      "K_P": 20,
+      "extra_program_prefetch_queries": 8
+    },
+    "elapsed_seconds": {
+      "V": 36.874,
+      "K_P": 39.982
+    },
+    "money": null,
+    "money_reason": "No verified price configured",
+    "provider_models": [
+      "deepseek-flash"
+    ],
+    "provider_fingerprints": [
+      "aeb56401ca74e127821c4f9126dcb669"
+    ],
+    "budget_summary_cumulative_not_this_round": {
+      "allocation": "base",
+      "limits": {
+        "agent_runs": 48,
+        "model_calls": 240,
+        "tokens": 1200000
+      },
+      "reserved": {
+        "agent_runs": 48,
+        "model_calls": 240,
+        "tokens": 1200000
+      },
+      "observed_or_conservatively_charged": {
+        "model_calls": 166,
+        "tokens": 523290
+      },
+      "retry_policy": "No release; failed or unknown runs remain charged"
+    },
+    "boundary": "Summary523290 tokens/166 requests include previous rounds. This round138639 tokens/48 requests are all reported. C5 timeout unknown cost is historical. K overhead includes addendum/schema/context and changed trajectories, not isolated packet-only cost."
+  },
+  "per_run": [
+    {
+      "record": "0-K_P",
+      "task_id": "task_96946b9933054e5181726ff5d778bac5",
+      "sample_id": "tabfact:r2_training_all:2-167638-3.html.csv:5",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "refuted",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 9526,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.281,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-167638-3.html.csv:06568ed5091411de:r5",
+        "tabfact:2-167638-3.html.csv:06568ed5091411de:r8"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_d9791a5fcc2c52df7d0542dc"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/0-K_P.json",
+        "task_id": "task_96946b9933054e5181726ff5d778bac5",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "record": "0-V",
+      "task_id": "task_47eaa30a74e742f3b3b60763cb054836",
+      "sample_id": "tabfact:r2_training_all:2-167638-3.html.csv:5",
+      "group": "V",
+      "status": "completed",
+      "prediction": "refuted",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 6978,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.797,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-167638-3.html.csv:06568ed5091411de:r5",
+        "tabfact:2-167638-3.html.csv:06568ed5091411de:r8"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_d9791a5fcc2c52df7d0542dc"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/0-V.json",
+        "task_id": "task_47eaa30a74e742f3b3b60763cb054836",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "record": "1-K_P",
+      "task_id": "task_db5c1bfc548a4abc919414a3af828c45",
+      "sample_id": "tabfact:r2_training_all:2-17337904-12.html.csv:3",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "reported_tokens": 10479,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 6.0,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 26,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r3",
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r8",
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r1",
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r9"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_b43afd3b79a781771b956a90",
+        "tablecalc_091d40c2b9f208c31c8b9726",
+        "tablecalc_167d6fa22006a1544c9ad41f"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/1-K_P.json",
+        "task_id": "task_db5c1bfc548a4abc919414a3af828c45",
+        "event_ids": [
+          12,
+          19,
+          21,
+          23,
+          29
+        ]
+      }
+    },
+    {
+      "record": "1-V",
+      "task_id": "task_a0c2bf093d01431598d903e8e37398e3",
+      "sample_id": "tabfact:r2_training_all:2-17337904-12.html.csv:3",
+      "group": "V",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 4,
+      "reported_tokens": 8017,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.203,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 23,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r1",
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r3",
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r8",
+        "tabfact:2-17337904-12.html.csv:d423bf4baa428ae7:r9"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_167d6fa22006a1544c9ad41f",
+        "tablecalc_b43afd3b79a781771b956a90",
+        "tablecalc_091d40c2b9f208c31c8b9726"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/1-V.json",
+        "task_id": "task_a0c2bf093d01431598d903e8e37398e3",
+        "event_ids": [
+          9,
+          16,
+          18,
+          20,
+          26
+        ]
+      }
+    },
+    {
+      "record": "2-K_P",
+      "task_id": "task_27389748710a43c3b41205ec173334eb",
+      "sample_id": "tabfact:r1_training_all:1-14312471-1.html.csv:0",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 9516,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.609,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:1-14312471-1.html.csv:5e083d0b5a608164:r6"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_12d66a0b78243afd2a293024"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/2-K_P.json",
+        "task_id": "task_27389748710a43c3b41205ec173334eb",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "record": "2-V",
+      "task_id": "task_6ed1f2cf94704ff9ad5df0a8d763d41b",
+      "sample_id": "tabfact:r1_training_all:1-14312471-1.html.csv:0",
+      "group": "V",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 6759,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 3.609,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:1-14312471-1.html.csv:5e083d0b5a608164:r6"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/2-V.json",
+        "task_id": "task_6ed1f2cf94704ff9ad5df0a8d763d41b",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "record": "3-K_P",
+      "task_id": "task_366a40598d534ba8a8b324c5e727a341",
+      "sample_id": "tabfact:r1_training_all:2-14473419-6.html.csv:0",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 9274,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.015,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-14473419-6.html.csv:2e9079e6815b3de3:r4"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/3-K_P.json",
+        "task_id": "task_366a40598d534ba8a8b324c5e727a341",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "record": "3-V",
+      "task_id": "task_06e5587b7ad149138dec890144ff818d",
+      "sample_id": "tabfact:r1_training_all:2-14473419-6.html.csv:0",
+      "group": "V",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 6510,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 3.953,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-14473419-6.html.csv:2e9079e6815b3de3:r4"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/3-V.json",
+        "task_id": "task_06e5587b7ad149138dec890144ff818d",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "record": "4-K_P",
+      "task_id": "task_a8a7a24c200d498cbfa9307938fd8b53",
+      "sample_id": "tabfact:r1_training_all:2-17100961-8.html.csv:0",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "refuted",
+      "official_correct": false,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 10472,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.281,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 24,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-17100961-8.html.csv:b9a570033e078546:r3",
+        "tabfact:2-17100961-8.html.csv:b9a570033e078546:r1"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_bccbe238688502e9db9361a1",
+        "tablecalc_e1158dda87bcacb42553ad2e"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/4-K_P.json",
+        "task_id": "task_a8a7a24c200d498cbfa9307938fd8b53",
+        "event_ids": [
+          12,
+          19,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "record": "4-V",
+      "task_id": "task_4032d8efbd054d78a1c5dcebe6268cc9",
+      "sample_id": "tabfact:r1_training_all:2-17100961-8.html.csv:0",
+      "group": "V",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 7724,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.015,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 21,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-17100961-8.html.csv:b9a570033e078546:r3"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_bccbe238688502e9db9361a1",
+        "tablecalc_e1158dda87bcacb42553ad2e"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/4-V.json",
+        "task_id": "task_4032d8efbd054d78a1c5dcebe6268cc9",
+        "event_ids": [
+          9,
+          16,
+          18,
+          24
+        ]
+      }
+    },
+    {
+      "record": "5-K_P",
+      "task_id": "task_f2d68d8e80ea4f81a6eb794b6c30fb72",
+      "sample_id": "tabfact:r1_training_all:2-11611293-10.html.csv:1",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 9334,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.406,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-11611293-10.html.csv:2fd4493ec7077c40:r1"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_75fc368be96107f4c166b493"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/5-K_P.json",
+        "task_id": "task_f2d68d8e80ea4f81a6eb794b6c30fb72",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "record": "5-V",
+      "task_id": "task_1dbd36e5b027477d8c860f64f5b76bb5",
+      "sample_id": "tabfact:r1_training_all:2-11611293-10.html.csv:1",
+      "group": "V",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 6702,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.156,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-11611293-10.html.csv:2fd4493ec7077c40:r1"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_75fc368be96107f4c166b493"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/5-V.json",
+        "task_id": "task_1dbd36e5b027477d8c860f64f5b76bb5",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "record": "6-K_P",
+      "task_id": "task_1c27de24f5384580a8d0b53357505d06",
+      "sample_id": "tabfact:r2_training_all:2-1612222-2.html.csv:5",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "entailed",
+      "official_correct": false,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 3,
+      "reported_tokens": 11338,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.609,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 24,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r1",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r2",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r4",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r9",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r10"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_cb189f6c6fa4ce28bff843ca",
+        "tablecalc_8d57c0502f2b7d4a07c8c795"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/6-K_P.json",
+        "task_id": "task_1c27de24f5384580a8d0b53357505d06",
+        "event_ids": [
+          12,
+          19,
+          21,
+          27
+        ]
+      }
+    },
+    {
+      "record": "6-V",
+      "task_id": "task_930781f6e0fa4285a32fee4ccc660c8d",
+      "sample_id": "tabfact:r2_training_all:2-1612222-2.html.csv:5",
+      "group": "V",
+      "status": "completed",
+      "prediction": "insufficient_evidence",
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 8303,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.125,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r1",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r2",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r4",
+        "tabfact:2-1612222-2.html.csv:c86df05a21b7e238:r10"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_d3c0d5d13bfd8edcbcbcea70"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/6-V.json",
+        "task_id": "task_930781f6e0fa4285a32fee4ccc660c8d",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    },
+    {
+      "record": "7-K_P",
+      "task_id": "task_e7759ab97da94f91882b342055798d6e",
+      "sample_id": "tabfact:r2_training_all:2-10361426-2.html.csv:9",
+      "group": "K_P",
+      "status": "completed",
+      "prediction": "refuted",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 10178,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 4.781,
+      "requests": [
+        {
+          "event_id": 8,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 15,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 22,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r1",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r2",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r3",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r4",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r5",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r6",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r7",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r8",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r9",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r10",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r11",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r12",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r13",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r14"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_b7db755267fe06174e1a10da"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/7-K_P.json",
+        "task_id": "task_e7759ab97da94f91882b342055798d6e",
+        "event_ids": [
+          12,
+          19,
+          25
+        ]
+      }
+    },
+    {
+      "record": "7-V",
+      "task_id": "task_072d6f65428144f98bc21481898556f6",
+      "sample_id": "tabfact:r2_training_all:2-10361426-2.html.csv:9",
+      "group": "V",
+      "status": "completed",
+      "prediction": "refuted",
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "reported_tokens": 7529,
+      "unknown_usage_requests": 0,
+      "elapsed_seconds": 5.016,
+      "requests": [
+        {
+          "event_id": 5,
+          "call_number": 1,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 12,
+          "call_number": 2,
+          "tools_enabled": true
+        },
+        {
+          "event_id": 19,
+          "call_number": 3,
+          "tools_enabled": false
+        }
+      ],
+      "tool_failures": [],
+      "evidence_ids": [
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r1",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r2",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r3",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r4",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r5",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r6",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r7",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r8",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r9",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r10",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r11",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r12",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r13",
+        "tabfact:2-10361426-2.html.csv:77ad2877a334813e:r14"
+      ],
+      "all_evidence_ids_registered": true,
+      "calculation_ids": [
+        "tablecalc_b7db755267fe06174e1a10da"
+      ],
+      "all_declared_calculation_ids_executed": true,
+      "semantic_citation_support": "not_scored_requires_independent_review",
+      "evidence": {
+        "record": "final-new-test-v1/records/7-V.json",
+        "task_id": "task_072d6f65428144f98bc21481898556f6",
+        "event_ids": [
+          9,
+          16,
+          22
+        ]
+      }
+    }
+  ],
+  "source_data_checks": [
+    {
+      "index": 0,
+      "table_id": "2-167638-3.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-167638-3.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "06568ed5091411de8c899336d1f08b4376d01f6d72400deb2d20b473142aed04",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 18,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/0-V.json",
+          "task_id": "task_47eaa30a74e742f3b3b60763cb054836",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/0-K_P.json",
+          "task_id": "task_96946b9933054e5181726ff5d778bac5",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "table_id": "2-17337904-12.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-17337904-12.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "d423bf4baa428ae73a27997e154ae3e0162ac5691917a7b70d228a6ab3695928",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 15,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/1-V.json",
+          "task_id": "task_a0c2bf093d01431598d903e8e37398e3",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/1-K_P.json",
+          "task_id": "task_db5c1bfc548a4abc919414a3af828c45",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "table_id": "1-14312471-1.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-14312471-1.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "5e083d0b5a60816481559d86ccaf856479be6eb6e798be3be9b7342fe55f7847",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 7,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/2-V.json",
+          "task_id": "task_6ed1f2cf94704ff9ad5df0a8d763d41b",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/2-K_P.json",
+          "task_id": "task_27389748710a43c3b41205ec173334eb",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "table_id": "2-14473419-6.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14473419-6.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "2e9079e6815b3de3b11aa3f743504bee665c0ee8869bec63dba074062b0a4748",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 5,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/3-V.json",
+          "task_id": "task_06e5587b7ad149138dec890144ff818d",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/3-K_P.json",
+          "task_id": "task_366a40598d534ba8a8b324c5e727a341",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "table_id": "2-17100961-8.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-17100961-8.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "b9a570033e07854650fe81faa9f023023b6bab0ac475d21bb00f8ab936a6e7b7",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 20,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/4-V.json",
+          "task_id": "task_4032d8efbd054d78a1c5dcebe6268cc9",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/4-K_P.json",
+          "task_id": "task_a8a7a24c200d498cbfa9307938fd8b53",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "table_id": "2-11611293-10.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11611293-10.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "2fd4493ec7077c40a7c740a4e7c67d53a09e0cca1014bf2206df54fee1acfed9",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 8,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/5-V.json",
+          "task_id": "task_1dbd36e5b027477d8c860f64f5b76bb5",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/5-K_P.json",
+          "task_id": "task_f2d68d8e80ea4f81a6eb794b6c30fb72",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "table_id": "2-1612222-2.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-1612222-2.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "c86df05a21b7e23841979a51cceb1b9751b17c6ffdbe1eb2f126bcc7cbc250c6",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 15,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/6-V.json",
+          "task_id": "task_930781f6e0fa4285a32fee4ccc660c8d",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/6-K_P.json",
+          "task_id": "task_1c27de24f5384580a8d0b53357505d06",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "table_id": "2-10361426-2.html.csv",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-10361426-2.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "raw_csv_sha256": "77ad2877a334813e18809d38b93cccfa3465e9a08b81a77099c9d033925b720c",
+      "registered_raw_hash_matches": true,
+      "raw_hash_table_matches": true,
+      "original_headers_match": true,
+      "original_rows_match": true,
+      "original_statement_matches": true,
+      "original_label_matches": true,
+      "original_caption_matches": true,
+      "official_split_membership": {
+        "train": false,
+        "dev": false,
+        "test": true
+      },
+      "row_count": 14,
+      "evidence": [
+        {
+          "record": "final-new-test-v1/records/7-V.json",
+          "task_id": "task_072d6f65428144f98bc21481898556f6",
+          "event_ids": [
+            9
+          ]
+        },
+        {
+          "record": "final-new-test-v1/records/7-K_P.json",
+          "task_id": "task_e7759ab97da94f91882b342055798d6e",
+          "event_ids": [
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "raw_registry_checks": [
+    {
+      "path": "raw/data/train_id.json",
+      "expected": "8ed3f935e955e35a2ca26c2f16efc11b6299ef676a0cc2f806092fcb9c4bbded",
+      "actual": "8ed3f935e955e35a2ca26c2f16efc11b6299ef676a0cc2f806092fcb9c4bbded"
+    },
+    {
+      "path": "raw/data/val_id.json",
+      "expected": "b1ff48860fee016b0a5cdea093c2046d8333038ed6dff04a58a135b8719a6f7f",
+      "actual": "b1ff48860fee016b0a5cdea093c2046d8333038ed6dff04a58a135b8719a6f7f"
+    },
+    {
+      "path": "raw/data/test_id.json",
+      "expected": "b5dca25799d982cf87d4d8eca80051e577f1a03874b6ea8413074c1cf0101624",
+      "actual": "b5dca25799d982cf87d4d8eca80051e577f1a03874b6ea8413074c1cf0101624"
+    },
+    {
+      "path": "raw/collected_data/r1_training_all.json",
+      "expected": "fd005b4d107d576d7183330a2fb70c64303c6cad8ba486516310f14d1a7ac56e",
+      "actual": "fd005b4d107d576d7183330a2fb70c64303c6cad8ba486516310f14d1a7ac56e"
+    },
+    {
+      "path": "raw/collected_data/r2_training_all.json",
+      "expected": "7b8f19b0d082171ab00a2e81fa31b3910391f5fef24a6c5bedbe8733d742d240",
+      "actual": "7b8f19b0d082171ab00a2e81fa31b3910391f5fef24a6c5bedbe8733d742d240"
+    }
+  ],
+  "log_supported_vs_hypotheses": {
+    "confirmed": [
+      "All16 completed with3 real requests and request3 tools disabled.",
+      "All48 provider usages available, no model/tool failure in this round.",
+      "Published scoped methodv2 actually provided from same frozen snapshot to8 K tasks.",
+      "Task4 same tools/results, different interpretation.",
+      "Task6 V direction error/abstention; K final field contradicts explanation."
+    ],
+    "unproven": [
+      "Method card caused a specific outcome.",
+      "Stronger semantic contract/consistency checks would improve fresh test scores.",
+      "These small tables generalize to enterprise PDFs, source updates, approval or permissions."
+    ]
+  },
+  "post_test_boundary": {
+    "source_data_cards_scores_unchanged": true,
+    "corrective_knowledge_published": false,
+    "later_same_eight_tasks": "regression only",
+    "future_independent_test": "fresh untouched official tasks after new development/freeze"
+  },
+  "input_provenance": {
+    "summary_sha256": "9270b7a9f1d2afc17cff10207ddc3276b2de3fb9b87a3f8f91e47b329e744f71",
+    "freeze_sha256": "42bd6ee67583f5eeaf9a5cef5b34ee85773f26360f3aaaaa13a6ba4466f6559b",
+    "records_sha256": {
+      "0-K_P.json": "331a1e412550e142996559f134f76aca8785d076130c94d51b788705471059af",
+      "0-V.json": "aac8f58278c2fc08f5635e66f08b89e1aa2534d426828abeb0841805218a3ea8",
+      "1-K_P.json": "2487da56a34f0f4db7931b2c5d00e1652f6e5b2b3f9f4735e355dbf5a2fd9efa",
+      "1-V.json": "b2e49767ac3aa5ce8440195389caf4ddf4d714e95f76ac2312bc237f13cef589",
+      "2-K_P.json": "9051eb93975f7541663f2647986ea802f44154b0d39c0eb73af2fcbb2bd125db",
+      "2-V.json": "54f26447f4a8e2946ec6b52b3e74e5d9893581069a0bef196fddc853b7bae35c",
+      "3-K_P.json": "9f58632c7ad4d4e65e3aa1754c7b4f53db7634193d0236546f0714172948a4da",
+      "3-V.json": "d6a77770d534f0ae45001fc001cf94f26241d9e849b40f5fb92a124c00db7e45",
+      "4-K_P.json": "77684aec6b5879e9b34ef812724f3ae1abbfd8fbf8b986881b49a5281e334a6e",
+      "4-V.json": "3d37dcde70a2e97f3f5ddfa53e671fa451ba892155af024610c2cda54271dbdf",
+      "5-K_P.json": "c388763ba4cd0419aa6b320d35fe0ed09ed5283b01bdebe8450f27772c5e110b",
+      "5-V.json": "a2d7d88682646e8bfd02d5453908920aa370f794fca98b75aa492c3e39a1788c",
+      "6-K_P.json": "571d2400014d35bdc13702b98c535222d1808a49d9411bc95570086952d5920c",
+      "6-V.json": "5687b30d3317fc4a4e1370d1e6a12f6c7549eee35cb5c49f51b4a13ff65aa34f",
+      "7-K_P.json": "2a67124481f12b3283a6517f27f43402aed84a52f08362912e4b99d920665607",
+      "7-V.json": "8969afea4ea8014157a5a4fba609878d5ce45acc90c02952b4a7a5aacd73c548"
+    }
+  }
+}

@@ -1,0 +1,3084 @@
+{
+  "schema_version": "public-iteration-posthoc-analysis-v1",
+  "analysis_date_client": "2026-10-06",
+  "analyst": "development_assistant",
+  "independent_human_review": "not_completed",
+  "round": "dev-c3-source-packet",
+  "baseline_round": "dev-c2-finalize",
+  "boundaries": {
+    "model_calls_for_analysis": 0,
+    "source_data_prompt_database_edits": false,
+    "new_test_files_or_labels_read": false,
+    "evaluator_label_files_read": false,
+    "existing_dev_score_fields_used": [
+      "official_binary_correct",
+      "prediction_coverage"
+    ],
+    "source_mapping_checks_are_engineering_checks_not_added_benchmark_scores": true
+  },
+  "source_files": [
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/configuration.public.json",
+      "sha256": "71b1e3227da22cec6044051868e2c7755c2c8ec18d991eb9c1afd69728ae63ad"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/summary.public.json",
+      "sha256": "276a2da64cbb11675bec27ee91e9d9fc4d7d9ac6b7f96bcca693078ee18d7eff"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/configuration.public.json",
+      "sha256": "580a22aa35ce8fb957dfa1ff14c6329bc841cd28cc147a57c56a84cbba6ac836"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/summary.public.json",
+      "sha256": "a06fa2e8ff00f8ead085a761e6068d47dd01fc8dbb574a9351c5616c0812f570"
+    }
+  ],
+  "configuration": {
+    "version": "pb-v2",
+    "round_id": "dev-c3-source-packet",
+    "split": "dev",
+    "subset": "old_dev",
+    "profile": {
+      "profile_version": "public-iteration-profile-v1",
+      "context_mode": "compact_v2",
+      "tool_contract": "v1",
+      "progress_feedback": false,
+      "finalize_last_call": true
+    },
+    "per_run": {
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "max_total_tokens": 25000,
+      "max_output_tokens": 900,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30
+    },
+    "model": {
+      "model_name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+      "temperature": 0.0,
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30,
+      "max_output_tokens": 900,
+      "thinking_mode": "disabled"
+    },
+    "major_change": "Lossless source dictionary and evidence-ID encoding; admission sizes the actual eligible knowledge packet once",
+    "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+    "contracts_sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce"
+  },
+  "configuration_comparison": {
+    "profiles": {
+      "before": {
+        "profile_version": "public-iteration-profile-v1",
+        "context_mode": "compact_v1",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true
+      },
+      "after": {
+        "profile_version": "public-iteration-profile-v1",
+        "context_mode": "compact_v2",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true
+      }
+    },
+    "same_model": true,
+    "same_budget": true,
+    "same_retrieval": true,
+    "same_knowledge_snapshot": true,
+    "same_contracts": true,
+    "same_tasks": true
+  },
+  "aggregate": {
+    "runs": 8,
+    "by_group": {
+      "K_P": {
+        "correct": 0,
+        "denominator": 4,
+        "accuracy": 0.0,
+        "official_accuracy_reportable": 0.0,
+        "prediction_coverage": 0,
+        "unanswered_or_failed": 4,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 14,
+        "tool_calls": 23,
+        "elapsed_seconds": 18.626,
+        "reported_tokens": 49976,
+        "knowledge_states": {
+          "needs_human_review": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 2,
+        "denominator": 4,
+        "accuracy": 0.5,
+        "official_accuracy_reportable": 0.5,
+        "prediction_coverage": 2,
+        "unanswered_or_failed": 2,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 18,
+        "tool_calls": 22,
+        "elapsed_seconds": 28.813,
+        "reported_tokens": 52531,
+        "knowledge_states": {
+          "not_enabled": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      }
+    },
+    "same_group_transitions": {
+      "failure_retained": 6,
+      "correct_retained": 2
+    },
+    "same_group_transitions_by_group": {
+      "V": {
+        "failure_retained": 2,
+        "correct_retained": 2
+      },
+      "K_P": {
+        "failure_retained": 4
+      }
+    },
+    "baseline_calls": 31,
+    "model_calls": 32,
+    "baseline_tokens": 105354,
+    "tokens": 102507,
+    "token_change": -2847,
+    "baseline_tools": 40,
+    "tools": 45,
+    "actual_no_tools_requests": 2,
+    "failed_final_admissions": 6,
+    "projection_checks": 44,
+    "projection_checks_passed": 44,
+    "raw_tool_result_characters": 65693,
+    "projected_tool_characters": 42132,
+    "saved_tool_characters": 23561,
+    "saved_tool_percent": 35.865313,
+    "identical_repeat_hits": 1,
+    "actual_message_budget_matches": 32,
+    "actual_message_budget_denominator": 32,
+    "all_pending_reservations_zero": true,
+    "unique_knowledge_provisions": 4,
+    "knowledge_carried_in_actual_model_requests": 14,
+    "monetary_cost": null,
+    "price_boundary": "No verified price configured; only provider tokens, calls and elapsed seconds reported"
+  },
+  "per_task": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+      "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-K_P.json",
+      "baseline_task_id": "task_d94a74a6b38c4757900e522e86e94f7c",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "status": "budget_exhausted",
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "baseline_official_correct": false,
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "prediction": null,
+      "baseline_model_calls": 3,
+      "model_calls": 3,
+      "baseline_tool_calls": 4,
+      "tool_calls": 4,
+      "baseline_tokens": 11750,
+      "tokens": 11202,
+      "baseline_seconds": 4.453,
+      "seconds": 3.907,
+      "actual_final_requests": [],
+      "final_report_events": [],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+          "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+          "event_id": 30
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 13514,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 14416,
+        "reported_tokens_used": 11202,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 25618,
+        "over_limit_by": 618
+      },
+      "rejected_reports": [],
+      "projection_observations": 4,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": null,
+        "all_report_calculation_ids_executed": null,
+        "report_evidence_ids": [],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": null,
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+      "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/0-V.json",
+      "baseline_task_id": "task_fa0b7898e4ca4ad39359b5bc6f107a6e",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "status": "budget_exhausted",
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "baseline_official_correct": false,
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "prediction": null,
+      "baseline_model_calls": 4,
+      "model_calls": 4,
+      "baseline_tool_calls": 6,
+      "tool_calls": 4,
+      "baseline_tokens": 14610,
+      "tokens": 12642,
+      "baseline_seconds": 8.281,
+      "seconds": 9.141,
+      "actual_final_requests": [],
+      "final_report_events": [],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+          "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+          "event_id": 33
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 12580,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 13482,
+        "reported_tokens_used": 12642,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 26124,
+        "over_limit_by": 1124
+      },
+      "rejected_reports": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+            "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+            "event_id": 31
+          },
+          "validation_code": "public_report_schema_invalid",
+          "repair_attempt": 0
+        }
+      ],
+      "projection_observations": 4,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": null,
+        "all_report_calculation_ids_executed": null,
+        "report_evidence_ids": [],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": null,
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+      "task_id": "task_5f89310512de4268a6f567300c97140b",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-K_P.json",
+      "baseline_task_id": "task_33ef4e0602cf4396a38406af942bfac5",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "status": "budget_exhausted",
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "baseline_official_correct": false,
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "prediction": null,
+      "baseline_model_calls": 3,
+      "model_calls": 3,
+      "baseline_tool_calls": 4,
+      "tool_calls": 9,
+      "baseline_tokens": 11353,
+      "tokens": 11098,
+      "baseline_seconds": 4.359,
+      "seconds": 5.157,
+      "actual_final_requests": [],
+      "final_report_events": [],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 40
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 17792,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 18694,
+        "reported_tokens_used": 11098,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 29792,
+        "over_limit_by": 4792
+      },
+      "rejected_reports": [],
+      "projection_observations": 9,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": null,
+        "all_report_calculation_ids_executed": null,
+        "report_evidence_ids": [],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": null,
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+      "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/1-V.json",
+      "baseline_task_id": "task_90b68a812f934a6999e255bb3087d698",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "status": "budget_exhausted",
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "baseline_official_correct": false,
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "prediction": null,
+      "baseline_model_calls": 3,
+      "model_calls": 4,
+      "baseline_tool_calls": 9,
+      "tool_calls": 9,
+      "baseline_tokens": 11574,
+      "tokens": 13484,
+      "baseline_seconds": 6.109,
+      "seconds": 7.25,
+      "actual_final_requests": [],
+      "final_report_events": [],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+          "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+          "event_id": 42
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 15495,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 16397,
+        "reported_tokens_used": 13484,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 29881,
+        "over_limit_by": 4881
+      },
+      "rejected_reports": [],
+      "projection_observations": 9,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": null,
+        "all_report_calculation_ids_executed": null,
+        "report_evidence_ids": [],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": null,
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+      "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-K_P.json",
+      "baseline_task_id": "task_032579fd243045dc974b2430f75291c9",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "status": "budget_exhausted",
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "baseline_official_correct": false,
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "prediction": null,
+      "baseline_model_calls": 4,
+      "model_calls": 4,
+      "baseline_tool_calls": 4,
+      "tool_calls": 4,
+      "baseline_tokens": 14061,
+      "tokens": 13819,
+      "baseline_seconds": 5.25,
+      "seconds": 4.359,
+      "actual_final_requests": [],
+      "final_report_events": [],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+          "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+          "event_id": 35
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 14334,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 15236,
+        "reported_tokens_used": 13819,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 29055,
+        "over_limit_by": 4055
+      },
+      "rejected_reports": [],
+      "projection_observations": 3,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": null,
+        "all_report_calculation_ids_executed": null,
+        "report_evidence_ids": [],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": null,
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+      "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/2-V.json",
+      "baseline_task_id": "task_d092ce74c4d6449dacbf02db2d12f835",
+      "transition": "correct_retained",
+      "baseline_status": "completed",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": true,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 5,
+      "model_calls": 5,
+      "baseline_tool_calls": 4,
+      "tool_calls": 4,
+      "baseline_tokens": 13890,
+      "tokens": 12997,
+      "baseline_seconds": 6.671,
+      "seconds": 6.797,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+            "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+            "event_id": 33
+          },
+          "call_number": 5,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+          "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+          "event_id": 36
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+          "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+          "event_id": 32
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 9171,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 10073,
+        "reported_tokens_used": 10197,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 20270,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 4,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_7e8fa0c86a539098f144123e"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_7e8fa0c86a539098f144123e",
+            "operation": "filter",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+              "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+              "event_id": 16
+            },
+            "result": {
+              "row_ids": [
+                1
+              ],
+              "rows": [
+                [
+                  "torino",
+                  "italy",
+                  "torino grand prix",
+                  "15 meters",
+                  "15 - 22 june 2008"
+                ]
+              ]
+            }
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims that when the country is Italy, the class is 18 meters. Filtering the table on country = 'italy' returns exactly one row (row 1: torino, italy, torino grand prix, class '15 meters', 15 - 22 june 2008). The class for the Italy row is '15 meters', not '18 meters'. The '18 meters' class appears only for Slovakia (row 4) and Australia (row 5). Therefore the statement is refuted.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+      "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-K_P.json",
+      "baseline_task_id": "task_d888b421a487460884e92a49fa38a14c",
+      "transition": "failure_retained",
+      "baseline_status": "budget_exhausted",
+      "status": "budget_exhausted",
+      "termination_reason": "experiment_token_reservation_exhausted",
+      "baseline_official_correct": false,
+      "official_correct": false,
+      "prediction_coverage": 0,
+      "prediction": null,
+      "baseline_model_calls": 4,
+      "model_calls": 4,
+      "baseline_tool_calls": 4,
+      "tool_calls": 6,
+      "baseline_tokens": 14091,
+      "tokens": 13857,
+      "baseline_seconds": 4.922,
+      "seconds": 5.203,
+      "actual_final_requests": [],
+      "final_report_events": [],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+          "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+          "event_id": 39
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 13470,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 14372,
+        "reported_tokens_used": 13857,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 28229,
+        "over_limit_by": 3229
+      },
+      "rejected_reports": [],
+      "projection_observations": 6,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": null,
+        "all_report_calculation_ids_executed": null,
+        "report_evidence_ids": [],
+        "report_calculation_ids": [],
+        "referenced_calculation_operations": [],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": null,
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+      "task_id": "task_e88472df51c543988f846db1e7e4070c",
+      "baseline_record": "artifacts/public_benchmark/pb-v2/dev-c2-finalize/records/3-V.json",
+      "baseline_task_id": "task_e0657b46c5e442f2a1657b7635c250da",
+      "transition": "correct_retained",
+      "baseline_status": "completed",
+      "status": "completed",
+      "termination_reason": "model_final_report",
+      "baseline_official_correct": true,
+      "official_correct": true,
+      "prediction_coverage": 1,
+      "prediction": "refuted",
+      "baseline_model_calls": 5,
+      "model_calls": 5,
+      "baseline_tool_calls": 5,
+      "tool_calls": 5,
+      "baseline_tokens": 14025,
+      "tokens": 13408,
+      "baseline_seconds": 6.766,
+      "seconds": 5.625,
+      "actual_final_requests": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+            "task_id": "task_e88472df51c543988f846db1e7e4070c",
+            "event_id": 35
+          },
+          "call_number": 5,
+          "tools_enabled": false
+        }
+      ],
+      "final_report_events": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+          "task_id": "task_e88472df51c543988f846db1e7e4070c",
+          "event_id": 38
+        }
+      ],
+      "last_guard": {
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+          "task_id": "task_e88472df51c543988f846db1e7e4070c",
+          "event_id": 34
+        },
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 9256,
+        "schema_characters": 2,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 10158,
+        "reported_tokens_used": 10423,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": true,
+        "used_plus_reserved": 20581,
+        "over_limit_by": 0
+      },
+      "rejected_reports": [],
+      "projection_observations": 5,
+      "actual_program_provenance": {
+        "all_report_evidence_ids_read": true,
+        "all_report_calculation_ids_executed": true,
+        "report_evidence_ids": [
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+          "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6"
+        ],
+        "report_calculation_ids": [
+          "tablecalc_f0ceaefc706f4240f1645c82"
+        ],
+        "referenced_calculation_operations": [
+          {
+            "calculation_id": "tablecalc_f0ceaefc706f4240f1645c82",
+            "operation": "compare",
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+              "task_id": "task_e88472df51c543988f846db1e7e4070c",
+              "event_id": 32
+            },
+            "result": {
+              "left": "11",
+              "right": "7",
+              "relation": "gt",
+              "difference": "4",
+              "row_ids": [
+                4,
+                6
+              ]
+            }
+          }
+        ],
+        "semantic_support": "not_proven_by_id_membership",
+        "method_adoption": "not_proven_by_returned_knowledge_or_any_tool_call"
+      },
+      "explanation": "The statement claims Puerto Rico and Colombia both won eleven total medals. Row 4 (puerto rico) shows a total of 11, matching the claim. However, row 6 (colombia) shows a total of 7, not 11. The comparison operation (tablecalc_f0ceaefc706f4240f1645c82) confirms Puerto Rico's total (11) is greater than Colombia's total (7), with a difference of 4. Since Colombia did not win eleven total medals, the statement is refuted.",
+      "monetary_cost": {
+        "amount": null,
+        "currency": null,
+        "reason": "No verified price configured; token usage is separate"
+      }
+    }
+  ],
+  "lossless_reconstruction_checks": [
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 5515,
+      "supplied_characters": 2669
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 843,
+      "supplied_characters": 883
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 22
+      },
+      "tool_event_id": 21,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1099,
+      "supplied_characters": 1028
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 29
+      },
+      "tool_event_id": 28,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": null,
+      "identical_repeat": false,
+      "raw_characters": 118,
+      "supplied_characters": 166
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 5514,
+      "supplied_characters": 2667
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 843,
+      "supplied_characters": 883
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 19
+      },
+      "tool_event_id": 18,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r",
+        "row_ids": [
+          23,
+          24,
+          25
+        ],
+        "example": "tabfact:2-184806-4.html.csv:3a8f25654c99ad87:r23",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1099,
+      "supplied_characters": 1028
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 26
+      },
+      "tool_event_id": 25,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": null,
+      "identical_repeat": false,
+      "raw_characters": 118,
+      "supplied_characters": 166
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 4865,
+      "supplied_characters": 2586
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1017,
+      "supplied_characters": 772
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 27
+      },
+      "tool_event_id": 26,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1177,
+      "supplied_characters": 740
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 29
+      },
+      "tool_event_id": 28,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          2
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1233,
+      "supplied_characters": 768
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 31
+      },
+      "tool_event_id": 30,
+      "observation": 5,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          3
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1189,
+      "supplied_characters": 746
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 33
+      },
+      "tool_event_id": 32,
+      "observation": 6,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          5
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r5",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1199,
+      "supplied_characters": 751
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 35
+      },
+      "tool_event_id": 34,
+      "observation": 7,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          6
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r6",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1193,
+      "supplied_characters": 748
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 37
+      },
+      "tool_event_id": 36,
+      "observation": 8,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          7
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1163,
+      "supplied_characters": 733
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 39
+      },
+      "tool_event_id": 38,
+      "observation": 9,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1171,
+      "supplied_characters": 740
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 4864,
+      "supplied_characters": 2584
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1038,
+      "supplied_characters": 787
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 19
+      },
+      "tool_event_id": 18,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 780,
+      "supplied_characters": 833
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 26
+      },
+      "tool_event_id": 25,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1171,
+      "supplied_characters": 740
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 28
+      },
+      "tool_event_id": 27,
+      "observation": 5,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          7
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1163,
+      "supplied_characters": 733
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 35
+      },
+      "tool_event_id": 34,
+      "observation": 6,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          2
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r2",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 780,
+      "supplied_characters": 833
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 37
+      },
+      "tool_event_id": 36,
+      "observation": 7,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          3,
+          5,
+          6
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r3",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 892,
+      "supplied_characters": 841
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 39
+      },
+      "tool_event_id": 38,
+      "observation": 8,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          7
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r7",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 780,
+      "supplied_characters": 833
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 41
+      },
+      "tool_event_id": 40,
+      "observation": 9,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r",
+        "row_ids": [
+          10
+        ],
+        "example": "tabfact:2-15179071-3.html.csv:66bf6be272739d2c:r10",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 782,
+      "supplied_characters": 836
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2775,
+      "supplied_characters": 1670
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 774,
+      "supplied_characters": 834
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 27
+      },
+      "tool_event_id": 26,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1042,
+      "supplied_characters": 690
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2774,
+      "supplied_characters": 1668
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 774,
+      "supplied_characters": 834
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 24
+      },
+      "tool_event_id": 23,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1042,
+      "supplied_characters": 690
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 31
+      },
+      "tool_event_id": 30,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "example": "tabfact:2-17277703-2.html.csv:25e515706abc4752:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": true,
+      "raw_characters": 2775,
+      "supplied_characters": 437
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 13
+      },
+      "tool_event_id": 12,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2474,
+      "supplied_characters": 1421
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 20
+      },
+      "tool_event_id": 19,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": null,
+      "identical_repeat": false,
+      "raw_characters": 118,
+      "supplied_characters": 166
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 27
+      },
+      "tool_event_id": 26,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          4
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 761,
+      "supplied_characters": 815
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 29
+      },
+      "tool_event_id": 28,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          6
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 754,
+      "supplied_characters": 808
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 36
+      },
+      "tool_event_id": 35,
+      "observation": 5,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          4
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1033,
+      "supplied_characters": 656
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 38
+      },
+      "tool_event_id": 37,
+      "observation": 6,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          6
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1025,
+      "supplied_characters": 652
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 10
+      },
+      "tool_event_id": 9,
+      "observation": 1,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 2473,
+      "supplied_characters": 1419
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 17
+      },
+      "tool_event_id": 16,
+      "observation": 2,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          4
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r4",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1033,
+      "supplied_characters": 656
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 19
+      },
+      "tool_event_id": 18,
+      "observation": 3,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "source_url",
+          "original_csv_sha256",
+          "caption",
+          "headers",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          6
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r6",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1025,
+      "supplied_characters": 652
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 26
+      },
+      "tool_event_id": 25,
+      "observation": 4,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": null,
+      "evidence_ref": null,
+      "identical_repeat": false,
+      "raw_characters": 118,
+      "supplied_characters": 166
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 33
+      },
+      "tool_event_id": 32,
+      "observation": 5,
+      "protected_fields_restored": true,
+      "mismatched_fields": [],
+      "payload_hash_valid": true,
+      "payload_length_valid": true,
+      "source_ref": {
+        "observation": 1,
+        "metadata_keys": [
+          "source_version",
+          "original_csv_sha256",
+          "row_count"
+        ]
+      },
+      "evidence_ref": {
+        "prefix": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r",
+        "row_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "example": "tabfact:2-14420686-3.html.csv:74a85981233e584b:r1",
+        "expansion": "prefix + decimal row_id"
+      },
+      "identical_repeat": false,
+      "raw_characters": 1317,
+      "supplied_characters": 804
+    }
+  ],
+  "actual_budget_payload_checks": [
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7503,
+      "guard_message_characters": 7503,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 10365,
+      "guard_message_characters": 10365,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 24
+      },
+      "budget_event_id": 23,
+      "actual_message_characters_including_overhead": 12598,
+      "guard_message_characters": 12598,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4140,
+      "guard_message_characters": 4140,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 6995,
+      "guard_message_characters": 6995,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 21
+      },
+      "budget_event_id": 20,
+      "actual_message_characters_including_overhead": 9299,
+      "guard_message_characters": 9299,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+        "event_id": 28
+      },
+      "budget_event_id": 27,
+      "actual_message_characters_including_overhead": 9770,
+      "guard_message_characters": 9770,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7526,
+      "guard_message_characters": 7526,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 10305,
+      "guard_message_characters": 10305,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 22
+      },
+      "budget_event_id": 21,
+      "actual_message_characters_including_overhead": 11374,
+      "guard_message_characters": 11374,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4159,
+      "guard_message_characters": 4159,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 6943,
+      "guard_message_characters": 6943,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 21
+      },
+      "budget_event_id": 20,
+      "actual_message_characters_including_overhead": 8917,
+      "guard_message_characters": 8917,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+        "event_id": 30
+      },
+      "budget_event_id": 29,
+      "actual_message_characters_including_overhead": 10987,
+      "guard_message_characters": 10987,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7492,
+      "guard_message_characters": 7492,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 9350,
+      "guard_message_characters": 9350,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 22
+      },
+      "budget_event_id": 21,
+      "actual_message_characters_including_overhead": 10483,
+      "guard_message_characters": 10483,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 29
+      },
+      "budget_event_id": 28,
+      "actual_message_characters_including_overhead": 11393,
+      "guard_message_characters": 11393,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4125,
+      "guard_message_characters": 4125,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 5981,
+      "guard_message_characters": 5981,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 19
+      },
+      "budget_event_id": 18,
+      "actual_message_characters_including_overhead": 7092,
+      "guard_message_characters": 7092,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 26
+      },
+      "budget_event_id": 25,
+      "actual_message_characters_including_overhead": 8002,
+      "guard_message_characters": 8002,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+        "event_id": 33
+      },
+      "budget_event_id": 32,
+      "actual_message_characters_including_overhead": 9171,
+      "guard_message_characters": 9171,
+      "exact_match": true,
+      "tools_enabled": false
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 8
+      },
+      "budget_event_id": 6,
+      "actual_message_characters_including_overhead": 7495,
+      "guard_message_characters": 7495,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 15
+      },
+      "budget_event_id": 14,
+      "actual_message_characters_including_overhead": 9109,
+      "guard_message_characters": 9109,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 22
+      },
+      "budget_event_id": 21,
+      "actual_message_characters_including_overhead": 9522,
+      "guard_message_characters": 9522,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 31
+      },
+      "budget_event_id": 30,
+      "actual_message_characters_including_overhead": 11337,
+      "guard_message_characters": 11337,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 5
+      },
+      "budget_event_id": 4,
+      "actual_message_characters_including_overhead": 4128,
+      "guard_message_characters": 4128,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 12
+      },
+      "budget_event_id": 11,
+      "actual_message_characters_including_overhead": 5747,
+      "guard_message_characters": 5747,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 21
+      },
+      "budget_event_id": 20,
+      "actual_message_characters_including_overhead": 7367,
+      "guard_message_characters": 7367,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 28
+      },
+      "budget_event_id": 27,
+      "actual_message_characters_including_overhead": 7834,
+      "guard_message_characters": 7834,
+      "exact_match": true,
+      "tools_enabled": true
+    },
+    {
+      "evidence": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json",
+        "task_id": "task_e88472df51c543988f846db1e7e4070c",
+        "event_id": 35
+      },
+      "budget_event_id": 34,
+      "actual_message_characters_including_overhead": 9256,
+      "guard_message_characters": 9256,
+      "exact_match": true,
+      "tools_enabled": false
+    }
+  ],
+  "actual_knowledge_packets": [
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+            "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2189
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+            "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2189
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+            "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+            "event_id": 24
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2189
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    },
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "task_id": "task_5f89310512de4268a6f567300c97140b",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+            "task_id": "task_5f89310512de4268a6f567300c97140b",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+            "task_id": "task_5f89310512de4268a6f567300c97140b",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+            "task_id": "task_5f89310512de4268a6f567300c97140b",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2191
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    },
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+            "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+            "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+            "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+            "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+            "event_id": 29
+          },
+          "call_number": 4,
+          "actual_packet_characters": 2191
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    },
+    {
+      "provision_event": {
+        "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+        "event_id": 7
+      },
+      "query_event_id": 5,
+      "published_cards": [
+        {
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "status": "published"
+        }
+      ],
+      "actual_request_payload_matches": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+            "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+            "event_id": 8
+          },
+          "call_number": 1,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+            "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+            "event_id": 15
+          },
+          "call_number": 2,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+            "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+            "event_id": 22
+          },
+          "call_number": 3,
+          "actual_packet_characters": 2191
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+            "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+            "event_id": 31
+          },
+          "call_number": 4,
+          "actual_packet_characters": 2191
+        }
+      ],
+      "unique_provision_not_context_repeats": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "C3-O1",
+      "type": "observed_engineering_reconstruction",
+      "claim": "44/44实际投影的原始保护字段可以通过已提供的source_ref、evidence_ref和先前观察精确恢复，序列化长度/哈希也匹配。全轮65693→42132字符，节省23561（35.865313%）；1次Italy V重复全表读取真实命中。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+          "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+          "event_id": 10
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+          "task_id": "task_fef9c76bd29d4577b551d12e1d7ad9a8",
+          "event_id": 31
+        }
+      ],
+      "all_checks": "lossless_reconstruction_checks"
+    },
+    {
+      "id": "C3-O2",
+      "type": "observed",
+      "claim": "4个K各实际提供一次同一已发布v2方法。实际模型字符串2189–2191字符，与provision记录按JSON结构一致；总14次真实请求携带该上下文，不能算成14次独立知识检索或正确采用。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+          "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+          "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+          "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+          "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+          "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+          "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+          "event_id": 8
+        }
+      ]
+    },
+    {
+      "id": "C3-O3",
+      "type": "observed",
+      "claim": "所有pending额外预留为0，且32/32实际模型请求的消息字符与入场计算精确一致。消除了重复预留，不是消除了所有预算失败；6题最终总仍25618、26124、29792、29881、29055、28229，均超过25k。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+          "task_id": "task_041d9f6287094ccc943845473e5cb90d",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+          "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+          "event_id": 33
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 40
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+          "task_id": "task_c92e06eefcf447ca86e32d225b275c40",
+          "event_id": 42
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+          "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+          "task_id": "task_7ea1ab24f96a429db86075304c9d46a9",
+          "event_id": 39
+        }
+      ]
+    },
+    {
+      "id": "C3-O4",
+      "type": "observed",
+      "claim": "0-V第4次产生带英文前言的refuted候选，event31 public_report_schema_invalid；event32要求修复，event33最终请求入场失败。候选没有通过规定JSON，不计有效回答，不能摘取其中预测抬高成绩。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+          "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+          "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+          "event_id": 31
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+          "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+          "event_id": 32
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+          "task_id": "task_c81d4aca0048420dabd58c0a5208e335",
+          "event_id": 33
+        }
+      ]
+    },
+    {
+      "id": "C3-O5",
+      "type": "observed",
+      "claim": "C2→C3 V2题正确保留、2题继续失败；K4题继续失败。总token105354→102507，模型调用31→32，工具40→45。后续工具选择不同，不能把全轮差异当纯序列化成本消融。",
+      "evidence": [
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/0-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-V.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-K_P.json",
+        "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/3-V.json"
+      ]
+    },
+    {
+      "id": "C3-O6",
+      "type": "observed",
+      "claim": "K亚军第3次读取7条已经由完整表提供的行，event26/28/30/32/34/36/38使消息膨胀；Italy K仍在第4次重复search，最后因实际packet/context累计停止。没有日志支持“重复pending是唯一原因”。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 32
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 36
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 38
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/1-K_P.json",
+          "task_id": "task_5f89310512de4268a6f567300c97140b",
+          "event_id": 40
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+          "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c3-source-packet/records/2-K_P.json",
+          "task_id": "task_605b1a6a4a634d1098a9bda862592eea",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "C3-O7",
+      "type": "experiment_boundary",
+      "claim": "compact_v2同时包含来源字典/证据ID压缩和实际辅助packet预算，并增加两组共同的协议解释；两个子变化一起使用，不能将结果归因给某一项。工具合同仍v1，未进行v2线上提升实验。",
+      "configuration": {
+        "profiles": {
+          "before": {
+            "profile_version": "public-iteration-profile-v1",
+            "context_mode": "compact_v1",
+            "tool_contract": "v1",
+            "progress_feedback": false,
+            "finalize_last_call": true
+          },
+          "after": {
+            "profile_version": "public-iteration-profile-v1",
+            "context_mode": "compact_v2",
+            "tool_contract": "v1",
+            "progress_feedback": false,
+            "finalize_last_call": true
+          }
+        },
+        "same_model": true,
+        "same_budget": true,
+        "same_retrieval": true,
+        "same_knowledge_snapshot": true,
+        "same_contracts": true,
+        "same_tasks": true
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "claim": "提前最终化可能避免重复查证和修复前的预算耗尽。",
+      "basis": [
+        "C3-O3",
+        "C3-O4",
+        "C3-O6"
+      ],
+      "next_candidate": "C4仅增加finalize_after_calls=2，两次工具模型请求后进行第3次真实无工具请求；max5/token25k不增加。",
+      "status": "This C3 report makes no prediction of C4 outcomes."
+    }
+  ],
+  "limitations": [
+    "Only four fixed historical official-development tasks; not unseen test or full benchmark.",
+    "Single run per group; no measured variance or significance.",
+    "Official binary labels do not score citation support, tool method compliance or managed knowledge adoption."
+  ]
+}

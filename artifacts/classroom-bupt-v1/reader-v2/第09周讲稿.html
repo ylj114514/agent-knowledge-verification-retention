@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第09周讲稿</title><style>body{margin:0;background:#f6f8fc;color:#18334c;font:17px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:40px;background:white}h1,h2,h3{color:#003399;line-height:1.4}h1{font-size:32px}h2{margin-top:38px;font-size:25px}a{color:#003399}nav{margin-bottom:24px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border:1px solid #d6deea;padding:12px;text-align:left}th{background:#edf2fc}pre{background:#f3f5f8;overflow:auto;padding:20px;font:14px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}img{max-width:100%}li{margin:9px 0}@media(max-width:700px){main{padding:20px;margin:0}table{display:block;overflow:auto}}</style><main><nav><a href="开始阅读.html">返回材料入口</a>　<a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/docs/classroom-bupt-v1/weekly/第09周-来源更正如何影响已发布知识-逐页讲稿.md">在GitHub阅读原文与流程图</a></nav><h1>第9周：来源更正如何影响已发布知识</h1>
+<p>依赖定位、复核、历史事实和时间隔离</p>
+<p>这是一份依据当前真实成果组织的课堂讲解稿，不表示该周真实发生了全部开发。每份PPT12页：第1—10页主讲各90秒，共15分钟；第11—12页为备份，不计主讲。讲述时把程序检查、真实模型运行、历史回放、模拟案例和未完成项目分开。</p>
+<p>先读本周组员准备清单，再按逐页稿练习。屏幕只保留短句，以下讲解供讲者使用；不要把备注全部贴上PPT。</p>
+<h2>第1页：来源更新是独立机制，不能混进准确率</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>定位相关卡，不让全部失效</li>
+<li>待复核不作正式依据</li>
+<li>修订保留旧版本与理由</li>
+</ul>
+<p>这一页讲什么：来源更新是独立机制，不能混进准确率。</p>
+<p>通俗讲解与逻辑：已经发布的事实也可能因更正公告而不再可靠。维护任务先登记哪份来源的哪个版本变了，再沿依赖找相关卡标待复核，审核后修订或撤销。新年度资料不自动推翻上一年度历史事实。本周展示已有工程更正过程，是明确模拟案例，模型调用为0；它证明程序维护规则可运行，不是公开基准上的真实更正能力成绩。</p>
+<p>操作与真实记录出处：打开rn-v1 updates-v3 summary的mode、is_synthetic与real_correction_cases字段。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：先看依赖究竟保存到什么粒度。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/research_next/rn-v1/updates-v3/summary.public.json">summary.public.json</a></li>
+</ul>
+<h2>第2页：知识依赖绑定文档、片段和来源版本</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>不是只存来源链接</li>
+<li>确切source_version与evidence_id</li>
+<li>每版依赖都保留</li>
+</ul>
+<p>这一页讲什么：知识依赖绑定文档、片段和来源版本。</p>
+<p>通俗讲解与逻辑：同一个网址可能换文件，所以来源链接不足以定位影响。每个卡片版本保存文档ID、证据ID和确切文件哈希，还区分事实、必要和示例依赖。更正事件记录旧文档旧版本与新文档新版本，才能只找关联的当前知识。旧版依赖也保留，方便后来解释为什么某条曾经发布，不能修订后把原依据抹掉。</p>
+<p>操作与真实记录出处：查看knowledge_dependencies表说明与notify_source_change参数。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：事实更正、解析修正和新年度要分开。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+</ul>
+<h2>第3页：四种变化对应不同处理理由</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>fact_correction：事实更正</li>
+<li>parse_correction：解析修正</li>
+<li>method_update：方法更新</li>
+<li>new_annual_report：新年度</li>
+</ul>
+<p>这一页讲什么：四种变化对应不同处理理由。</p>
+<p>通俗讲解与逻辑：解析修正改变入库表示，事实更正来自同对象同期间的新来源，方法更新改变检查步骤，新年度只是增加一个时期。程序对事实更正要求公司和报告期匹配，避免把新一年误当旧一年更正。变更类型保存到事件，因为后续复核必须知道是原事实被改了，还是解析或方法被修订。不同事件不能为了演示混一个“自动更新”按钮。</p>
+<p>操作与真实记录出处：指notify_source_change的change_kind枚举及对象期间检查，不实际修改冻结数据库。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：遇到相关旧来源的正式知识时怎么暂时隔离？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第4页：定向待复核：只处理相关依赖</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>按旧来源ID与版本查当前卡</li>
+<li>相关正式卡生成待复核新版本</li>
+<li>无关卡保持原状态</li>
+</ul>
+<p>这一页讲什么：定向待复核：只处理相关依赖。</p>
+<p>通俗讲解与逻辑：更正发生后，程序查询当前卡依赖是否与旧来源ID和版本一致。真正相关的已发布卡新增pending_review版，旧发布版可在历史看，但不再作为当前正式结果返回。不相关的公司或年度不受影响。仅示例依赖的事实金额变更，不自动否定方法步骤；引用完整性和时间仍需检查。这里的目标是精准维护，而不是全部撤销最安全。</p>
+<p>操作与真实记录出处：查看source_change_events与更新案例的affected/unaffected，指程序筛选依据。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：用已有模拟例走完整版本过程。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第5页：模拟事实更正：v1到v5保留全过程</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>v1草稿，v2发布旧事实</li>
+<li>v3待复核，v4修订候选</li>
+<li>v5发布更正事实</li>
+</ul>
+<p>这一页讲什么：模拟事实更正：v1到v5保留全过程。</p>
+<p>通俗讲解与逻辑：历史模拟事实卡从草稿v1，到发布0.18亿元v2，再因模拟更正进入待复核v3，修订候选v4，最后发布0.20亿元v5。卡片依赖随版本从原模拟报告转向更正公告，旧文件和旧内容均保留。这些数字属于虚构演示，不指控真实公司。程序审批标program_demo，不能当真实专家审核或公开测试分数。</p>
+<p>操作与真实记录出处：按demo-stage3.md选择knowledge_791d03e680954798aa70edc862ce5947，比较v2/v5和审核理由。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：更正之后查询要按当时能拿到的资料运行。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/demo-stage3.md">demo-stage3.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-retention-acceptance.md">knowledge-retention-acceptance.md</a></li>
+</ul>
+<h2>第6页：按时间顺序提供资料，不提前给更正</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>旧资料 → 发布 → 更正事件 → 后续查询</li>
+<li>每个案例从同一初始快照开始</li>
+<li>未来证据不能泄漏</li>
+</ul>
+<p>这一页讲什么：按时间顺序提供资料，不提前给更正。</p>
+<p>通俗讲解与逻辑：如果一开始就把更正公告放进旧时间任务，系统不会经历真实的旧知识维护过程。工程更新案例从同一个初始快照开始，按时间加入资料和变更事件，再检查更正前后查询。截止时间要同时作用于来源可用性和知识适用时间，不只过滤关键词。不同案例恢复隔离状态，防止上一案例更新偷偷影响下一例。</p>
+<p>操作与真实记录出处：看rn-v1 updates-v3的same_initial_snapshot与future_source_not_provided检查；这些为程序示例。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：新年度是否也要让旧事实失效？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/research_next/rn-v1/updates-v3/summary.public.json">summary.public.json</a></li>
+</ul>
+<h2>第7页：新年度增加事实，不删除旧年度历史</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>2025资料不是2024更正</li>
+<li>旧年度卡仍保留适用历史范围</li>
+<li>当前任务需要正确期间</li>
+</ul>
+<p>这一页讲什么：新年度增加事实，不删除旧年度历史。</p>
+<p>通俗讲解与逻辑：上一年度的已核实金额，在新年报告发布后仍是历史事实，不能无差别标过期。查询2023时应能读2023依据；查询2024不能用2023代替。项目把新年度事件单独处理，模拟年报新增案例验证历史卡保留。知识时间适用和事实所属期间分别检查，不是只设一个更新时间就一刀切全部撤销。</p>
+<p>操作与真实记录出处：指更新摘要new_annual_report与historical_fact_retained，再看知识条件report_periods。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：本轮工程检查真正运行了多少项？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第8页：实际模拟工程检查：14/14适用项</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>更正案例8项</li>
+<li>新年度案例6项、2项不适用</li>
+<li>真实来源更正：未运行</li>
+</ul>
+<p>这一页讲什么：实际模拟工程检查：14/14适用项。</p>
+<p>通俗讲解与逻辑：更新摘要有2个模拟案例。事实更正8项检查，新年度有6项适用检查，另2项没有意义，标null而不是通过。总共14个适用检查都通过，模型调用0。这是程序机制验收，可以说明相关知识定向识别、待复核隔离和旧版保留；不能称100%真实更新准确率。真实更正案例明确not_run，不用模拟填分母。</p>
+<p>操作与真实记录出处：打开updates-v3/summary.public.json，指出scored_checks与not_applicable_checks。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：来源更新结果和固定记忆主实验必须分开。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/artifacts/research_next/rn-v1/updates-v3/summary.public.json">summary.public.json</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第9页：固定记忆对照与来源更新分成两个实验</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>V/K正式测试只读冻结知识</li>
+<li>更新实验按事件修改状态</li>
+<li>不能共同平均或归因</li>
+</ul>
+<p>这一页讲什么：固定记忆对照与来源更新分成两个实验。</p>
+<p>通俗讲解与逻辑：主实验考察固定方案对同一任务的V/K差异，测试期间不发布或修订卡。来源更新实验则专门考察维护过程，需要明确事件顺序和初始快照。如果混一起，K可边测试边看评分修改知识，结果就无法公平比较。我们因此分别展示公开固定记忆成绩与模拟维护检查，还没有公开真实更新基准成绩。</p>
+<p>操作与真实记录出处：指pb-v2冻结约束与rn-v1更新运行mode，说明不混一个准确率。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：第九周留给后续的真正研究缺口是什么？</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第10页：第九周交付：可追溯维护与真实更新缺口</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>相关影响、隔离和旧版保留可演示</li>
+<li>公开真实更新能力尚未验证</li>
+<li>下一周汇总开发、测试与局限</li>
+</ul>
+<p>这一页讲什么：第九周交付：可追溯维护与真实更新缺口。</p>
+<p>通俗讲解与逻辑：本周证明来源依赖、版本与状态维护有可运行流程，并诚实保留模拟标签。后续可选择具有官方可追溯更正事件或记忆更新任务的数据，沿时间运行再评分；现在不能填不存在的LongMemEval或真实企业更正分数。下一周把五轮开发和冻结测试完整展示，包括未提升、失败和成本，形成可复现课程结论。</p>
+<p>操作与真实记录出处：治理负责人回到依赖图/版本页，明确这不是官方能力分数。</p>
+<p>停留用时：90秒。先说问题，再指证据，最后说明边界；不要逐字读屏。</p>
+<p>转场：进入第十周：从改动证据到最终冻结成绩。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/public-iteration-acceptance.md">public-iteration-acceptance.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/research-next-acceptance.md">research-next-acceptance.md</a></li>
+</ul>
+<h2>第11页：方法示例金额更正，方法一定失效吗</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>illustrative不直接绑定结论</li>
+<li>必要或事实依赖仍定向复核</li>
+<li>来源完整性与权限继续检查</li>
+</ul>
+<p>这一页讲什么：方法示例金额更正，方法一定失效吗。</p>
+<p>通俗讲解与逻辑：如果方法只是从某个案例得到，示例金额更正未必使“核对表头单位”这个步骤错误。程序不把仅illustrative事实更正自动当方法失效，但来源版本、时间、权限和适用条件仍检查。不是说示例依赖可以永久无视，而是更正的影响取决于依赖类型。</p>
+<p>操作与真实记录出处：查看notify_source_change illustrative_dependency_does_not_bind_corrected_fact分支。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/src/enterprise_agent/knowledge_store.py">knowledge_store.py</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/knowledge-card-format.md">knowledge-card-format.md</a></li>
+</ul>
+<h2>第12页：能不能现场点击更正来提高分数</h2>
+<p>PPT上展示：</p>
+<ul>
+<li>课堂回放已有真实程序事件</li>
+<li>不要更改冻结实验快照</li>
+<li>新维护演示需独立版本</li>
+</ul>
+<p>这一页讲什么：能不能现场点击更正来提高分数。</p>
+<p>通俗讲解与逻辑：课堂可以查看过去程序生成的版本和事件，但不要在最终实验数据库里临时点击更正或审批，再把新结果当原冻结成绩。若必须现场操作，用独立模拟数据库与新版本并标工程演示。历史回放本身不花模型额度，失败时打开实际JSON或PPT证据表，不伪造页面。</p>
+<p>操作与真实记录出处：按照demo-stage3与public-iteration演示边界运行。</p>
+<p>停留用时：备份页，不计15分钟主讲；有提问时使用约60—90秒。</p>
+<p>转场：回答完问题后返回本周主讲结束页。</p>
+<p>可复查依据：</p>
+<ul>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/demo-stage3.md">demo-stage3.md</a></li>
+<li><a href="https://github.com/ylj114514/agent-knowledge-verification-retention/blob/main/../%E5%A4%A7%E5%9B%9B%E4%B8%8A%E5%AE%9E%E9%AA%8C%E8%AF%BE/docs/demo-public-iteration.md">demo-public-iteration.md</a></li>
+</ul>
+<h2>本周可能提问与回答</h2>
+<p><strong>问：14/14是不是公开更新正确率？</strong></p>
+<p>不是。它是两个明确模拟案例14个适用工程检查，真实更正未运行、模型调用0。</p>
+<p><strong>问：新年报告出来旧知识都要撤销吗？</strong></p>
+<p>不需要。新年度不自动推翻旧年度历史事实，任务按期间和可用日期选择依据。</p>
+<p><strong>问：来源更正后Agent直接改正文吗？</strong></p>
+<p>不直接覆盖。程序识别相关知识标待复核，审核后新增修订版本并保留旧版理由。</p>
+<h2>组员课前准备清单</h2>
+<ul>
+<li>治理负责人准备模拟卡v1—v5与无关旧年度卡。</li>
+<li>评测负责人会解释14适用项与2不适用项，不报16/16。</li>
+<li>演示不碰冻结快照，不把模型调用0的程序事件说成真实API实验。</li>
+</ul>
+<p>课堂出现故障时：使用已经保存的原始记录或PPT证据表回放；不要将预设内容冒充现场真实Agent运行，不删除历史输出绕过保护。</p>
+</main></html>

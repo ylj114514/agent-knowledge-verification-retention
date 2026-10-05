@@ -1,0 +1,3331 @@
+{
+  "schema_version": "public-context-failure-analysis-v2",
+  "analysis_id": "pb-v2-dev-c1-compact-posthoc-v2",
+  "analysis_date_client": "2026-10-06",
+  "analyst": "development_assistant",
+  "independent_human_review": "not_completed",
+  "scope": "Read-only analysis of actual fixed historical official development tasks; writes only this new report",
+  "boundaries": {
+    "model_calls_made_for_analysis": 0,
+    "source_or_prompt_changes": false,
+    "databases_changed": false,
+    "new_test_files_or_labels_read": false,
+    "evaluator_label_files_read": false,
+    "dev_embedded_score_fields_used": [
+      "official_binary_correct",
+      "prediction_coverage"
+    ],
+    "raw_development_records_loaded": "Records contain evaluator output, but no answers/labels were sent to a model and this analysis does not read new_test"
+  },
+  "source_files": [
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c1-compact/configuration.public.json",
+      "sha256": "435fa333b96bcc7a2c7ea28a045831dd8aa423f2f137c5719822da2bd6c6bfd2"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v2/dev-c1-compact/summary.public.json",
+      "sha256": "65dacf07efdef9f377e4c9698e921653c10cead84336376d008fcbd08149bae6"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/summary.public.json",
+      "sha256": "8c43375e6b1fc424feb32b0a9166dac8907bc828b90d2db206c13b0b2501ad7e"
+    },
+    {
+      "path": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/summary.public.json",
+      "sha256": "d1b55b39dc1087c8c8fca7263b8a5e917bda2063c38372f0091e99578aab527c"
+    }
+  ],
+  "configuration": {
+    "version": "pb-v2",
+    "round_id": "dev-c1-compact",
+    "split": "dev",
+    "subset": "old_dev",
+    "profile": {
+      "profile_version": "public-iteration-profile-v1",
+      "context_mode": "compact_v1",
+      "tool_contract": "v1",
+      "progress_feedback": false,
+      "finalize_last_call": false
+    },
+    "per_run": {
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "max_total_tokens": 25000,
+      "max_output_tokens": 900,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30
+    },
+    "model": {
+      "model_name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+      "temperature": 0.0,
+      "max_model_calls": 5,
+      "max_tool_calls": 18,
+      "timeout_seconds": 120,
+      "request_timeout_seconds": 30,
+      "max_output_tokens": 900,
+      "thinking_mode": "disabled"
+    },
+    "major_change": "source-preserving-observation-compaction-only",
+    "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+    "contracts_sha256": "50572a5e949fa25c0346efd28afac38f8f6b126b80a36b38122cab68b57308ce"
+  },
+  "aggregate": {
+    "actual_agent_runs": 8,
+    "projected_tool_observations": 40,
+    "original_tool_result_characters": 60990,
+    "supplied_tool_result_characters": 49286,
+    "saved_characters": 11704,
+    "saved_percent": 19.190031,
+    "identical_repeat_hits": 0,
+    "by_tool": {
+      "read_table": {
+        "observations": 8,
+        "raw_characters": 31254,
+        "supplied_characters": 21016,
+        "identical_repeats": 0
+      },
+      "table_operation": {
+        "observations": 24,
+        "raw_characters": 19884,
+        "supplied_characters": 19776,
+        "identical_repeats": 0
+      },
+      "read_evidence": {
+        "observations": 7,
+        "raw_characters": 7281,
+        "supplied_characters": 6016,
+        "identical_repeats": 0
+      },
+      "search_evidence": {
+        "observations": 1,
+        "raw_characters": 2571,
+        "supplied_characters": 2478,
+        "identical_repeats": 0
+      }
+    },
+    "projection_checks_passed": 40,
+    "projection_checks_denominator": 40,
+    "termination_reasons": {
+      "experiment_token_reservation_exhausted": 6,
+      "model_call_budget_exhausted": 2
+    },
+    "baseline_total_model_calls": 26,
+    "candidate_total_model_calls": 31,
+    "baseline_total_reported_tokens": 93812,
+    "candidate_total_reported_tokens": 107034,
+    "candidate_tool_calls": 41,
+    "final_report_count": 0,
+    "valid_prediction_coverage": 0,
+    "accuracy_by_group": {
+      "K_P": {
+        "correct": 0,
+        "denominator": 4,
+        "accuracy": 0.0,
+        "official_accuracy_reportable": 0.0,
+        "prediction_coverage": 0,
+        "unanswered_or_failed": 4,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 14,
+        "tool_calls": 15,
+        "elapsed_seconds": 20.953,
+        "reported_tokens": 51135,
+        "knowledge_states": {
+          "needs_human_review": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      },
+      "V": {
+        "correct": 0,
+        "denominator": 4,
+        "accuracy": 0.0,
+        "official_accuracy_reportable": 0.0,
+        "prediction_coverage": 0,
+        "unanswered_or_failed": 4,
+        "not_run": 0,
+        "live_runs": 4,
+        "model_calls": 17,
+        "tool_calls": 26,
+        "elapsed_seconds": 27.671,
+        "reported_tokens": 55899,
+        "knowledge_states": {
+          "not_enabled": 4
+        },
+        "citation_semantic_unscored": 4,
+        "monetary_cost": null
+      }
+    },
+    "semantic_valid_answer_accuracy": null,
+    "semantic_valid_answer_denominator": 0,
+    "whole_run_comparison_boundary": "Later tool choices and stopping opportunities differ; do not treat aggregate cost as a pure compaction counterfactual"
+  },
+  "findings": [
+    {
+      "id": "O1",
+      "status": "observed",
+      "claim": "C1的40条工具投影保存原始结果；模型侧序列化减少11704字符（19.190031%）。全部40条保护字段一致、长度和哈希可复算。0次identical_repeat，因此本轮节省主要来自精确重复text/冗余doc_id/空白移除，不能说重复调用缓存已经改善了表现。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 13
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 20
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 29
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 10
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 13
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 20
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 10
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 21
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 23
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 25
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 29
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 36
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 13
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 20
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 10
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 24
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 31
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 38
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 13
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 20
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 27
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 10
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 33
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 40
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "status": "observed",
+      "claim": "8次运行仍全部无最终或被拒报告；6次因字符预留停止，2次因第5次仍选择工具后达到模型次数上限。0/4 V及0/4 K是含失败的管线成绩，不是8个完整核验结论全部错误。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 36
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 37
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 39
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 41
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "status": "observed",
+      "claim": "可比较的第二次请求（首次完整表格读取之后）输入全部下降，单题下降333至779 provider tokens；但完整运行调用由26增至31、token由93812增至107034，之后的工具选择不同且更晚停止。不能将紧凑投影视为整轮成本降低或准确率提升。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/0-K_P.json",
+          "task_id": "task_a70a104cb0da474a8eb33a0184c1c78f",
+          "event_id": 11
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/0-V.json",
+          "task_id": "task_f7db2a838bef40898ee3f29d3436fc2d",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 14
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/1-K_P.json",
+          "task_id": "task_e0932eef7fcf422cb28c0fcb0aabbfec",
+          "event_id": 11
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/1-V.json",
+          "task_id": "task_b29cac05104446719e2c615f70896a56",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 14
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/2-K_P.json",
+          "task_id": "task_3761e46790ae4f688d715e7150f2010b",
+          "event_id": 11
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/2-V.json",
+          "task_id": "task_2f4302298c6d433fae4edb64f42fee6a",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 14
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/3-K_P.json",
+          "task_id": "task_1622708aa1674d2e9f8816be9f0d3096",
+          "event_id": 11
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 17
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/3-V.json",
+          "task_id": "task_876b6ac15a5c4c96970751aeb278a3c6",
+          "event_id": 8
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 14
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "status": "observed",
+      "claim": "计数结果仍包含完整来源/版本/哈希、过滤绑定、候选行、选中行、逐行长证据ID和calculation_id。例V亚军题8次计数均真实执行，但有大量重复元数据；两个K计数结果均为7却候选行范围不同，不能简单按相同结果值合并为同一运算。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 16
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 18
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 20
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 22
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 24
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 26
+        }
+      ]
+    },
+    {
+      "id": "O5",
+      "status": "observed",
+      "claim": "每个K实际提供同一已发布v2方法，模型侧知识JSON为2265至2267字符。首次入场同时把搜索结果放messages并额外预留4285至4287字符，属于保守的重复预留负担。Italy K在第4次再次搜索同卡，event35额外预留4298且未形成第二个provide事件；已有首次提供不等于后续再次提供。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 6
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 7
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O6",
+      "status": "observed",
+      "claim": "两国K event19用country=netherlands AND country=switzerland，得到空行后又分开查询；V亚军event35用2005至2010六个contains同时AND，得到0。工具确实按声明的逐次收窄计算，但模型对并列对象/年份区间误用了逻辑。当前没有最终结论，不能据此单独评分它已经输出了错误答案。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O7",
+      "status": "observed",
+      "claim": "本轮仍有3次operation=compare_row_ids错误；奖牌V/K随后合法compare结果均已给出11与7、差4，仍未结束。合法compare只比较两行，却返回全12行证据ID，来源引用负担未被本轮text移除解决。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 25
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 32
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 39
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 41
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 19
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 26
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 33
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O8",
+      "status": "observed",
+      "claim": "V Italy到第5次仍filter其他18 meters行，K Italy到第4次仍search_knowledge；预算中没有一轮成功最终化。本轮只在Italy V发生一次search_evidence，其余7个任务没有检索调用。因此仍不能把失败统一解释为BM25质量问题。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 37
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 39
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 34
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 35
+        }
+      ]
+    },
+    {
+      "id": "O9",
+      "status": "observed_static_recalculation",
+      "claim": "对本轮6个被token预留拦截的同一最终状态，单独删除工具Schema、保持原消息/输出预留/待提供知识，仍全超过25k；因此在已经耗到这些状态后仅关闭工具不足以保证收尾。该计算没有调用模型，不是R2真实结果。",
+      "evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 30
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 36
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 28
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 37
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 35
+        },
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 35
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "hypothesis": "共享的提前最终化可能提高有效答案覆盖率；需要在最后机会或预算风险前进行无工具真实最终请求，而不是只在实际已被拒的状态添加请求。",
+      "basis": [
+        "O2",
+        "O8",
+        "O9"
+      ],
+      "verification": "R2仅改变finalize_last_call，记录入场、无工具真实请求、有效报告及官方二分类成绩；本文件没有读取R2结果。",
+      "not_proven": "不能保证最终化后的判断正确，也不能把完成率改善当记忆收益。"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "进一步紧凑化来源绑定元数据和同版本知识重复查询，可能改善预算余量。",
+      "basis": [
+        "O4",
+        "O5",
+        "O7"
+      ],
+      "verification": "新独立版本先验证可恢复原始证据、来源身份、计算选择条件及实际提供记录；再在同一固定公开开发题单因素比较。",
+      "not_proven": "不能按结果值7相同删掉不同候选范围，不能删适用条件/例外或伪造知识读取。"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "枚举工具Schema及明确filters AND可减少已观察的操作名称和逻辑错误。",
+      "basis": [
+        "O6",
+        "O7"
+      ],
+      "verification": "独立开发版本，明确类型和错误信息；用真实公开开发日志及下一轮实际调用观察错误数和最终成绩。",
+      "not_proven": "Schema不证明模型正确理解英文，也不替代当前源证据。"
+    }
+  ],
+  "per_task": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+      "task_id": "task_c81d4802705e4b949197869cc01c0715",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/0-K_P.json",
+      "historical_task_id": "task_a70a104cb0da474a8eb33a0184c1c78f",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 3
+      },
+      "baseline_reported_tokens": 12841,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 4
+      },
+      "candidate_reported_tokens": 11712,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 8309,
+        "supplied_characters": 6427,
+        "saved_characters": 1882,
+        "saved_percent": 22.650138,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+              "task_id": "task_c81d4802705e4b949197869cc01c0715",
+              "event_id": 13
+            },
+            "tool_event_id": 12,
+            "tool": "read_table",
+            "original_characters": 5515,
+            "supplied_characters": 3701,
+            "saved_characters": 1814,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+              "task_id": "task_c81d4802705e4b949197869cc01c0715",
+              "event_id": 20
+            },
+            "tool_event_id": 19,
+            "tool": "table_operation",
+            "original_characters": 852,
+            "supplied_characters": 832,
+            "saved_characters": 20,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+              "task_id": "task_c81d4802705e4b949197869cc01c0715",
+              "event_id": 27
+            },
+            "tool_event_id": 26,
+            "tool": "table_operation",
+            "original_characters": 843,
+            "supplied_characters": 827,
+            "saved_characters": 16,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+              "task_id": "task_c81d4802705e4b949197869cc01c0715",
+              "event_id": 29
+            },
+            "tool_event_id": 28,
+            "tool": "table_operation",
+            "original_characters": 1099,
+            "supplied_characters": 1067,
+            "saved_characters": 32,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 4900,
+        "candidate_input_tokens": 4165,
+        "difference": -735,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/0-K_P.json",
+          "task_id": "task_a70a104cb0da474a8eb33a0184c1c78f",
+          "event_id": 11
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 17
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+            "task_id": "task_c81d4802705e4b949197869cc01c0715",
+            "event_id": 6
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7201,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 4285,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15147,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+            "task_id": "task_c81d4802705e4b949197869cc01c0715",
+            "event_id": 14
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 11042,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 14703,
+          "reported_tokens_used": 2615,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+            "task_id": "task_c81d4802705e4b949197869cc01c0715",
+            "event_id": 21
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 12107,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15768,
+          "reported_tokens_used": 6912,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+            "task_id": "task_c81d4802705e4b949197869cc01c0715",
+            "event_id": 30
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 14267,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 17928,
+          "reported_tokens_used": 11712,
+          "token_limit": 25000,
+          "admitted": false,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 14267,
+        "schema_characters": 2761,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 17928,
+        "reported_tokens_used": 11712,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 29640,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 30
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+          "task_id": "task_c81d4802705e4b949197869cc01c0715",
+          "event_id": 30
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 11712,
+        "message_characters": 14267,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 26881,
+        "would_pass_same_guard": false
+      },
+      "count_result_identifier_burden": [],
+      "compare_result_identifier_burden": [],
+      "knowledge_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-K_P.json",
+            "task_id": "task_c81d4802705e4b949197869cc01c0715",
+            "event_id": 7
+          },
+          "query_event_id": 5,
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "actual_supplied_json_characters": 2265,
+          "card_field_compact_characters": {
+            "kind": 8,
+            "title": 64,
+            "body": 318,
+            "exceptions": 235,
+            "steps": 352,
+            "conditions": 121,
+            "supporting_evidence": 164,
+            "dependencies": 200,
+            "knowledge_id": 44,
+            "status": 11,
+            "version": 1,
+            "applicability": 205
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/0-V.json",
+      "historical_task_id": "task_f7db2a838bef40898ee3f29d3436fc2d",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 4
+      },
+      "baseline_reported_tokens": 11076,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 4,
+        "tool_calls": 6
+      },
+      "candidate_reported_tokens": 14560,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 9688,
+        "supplied_characters": 7493,
+        "saved_characters": 2195,
+        "saved_percent": 22.656895,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+              "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+              "event_id": 10
+            },
+            "tool_event_id": 9,
+            "tool": "read_table",
+            "original_characters": 5514,
+            "supplied_characters": 3699,
+            "saved_characters": 1815,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+              "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+              "event_id": 17
+            },
+            "tool_event_id": 16,
+            "tool": "table_operation",
+            "original_characters": 843,
+            "supplied_characters": 827,
+            "saved_characters": 16,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+              "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+              "event_id": 19
+            },
+            "tool_event_id": 18,
+            "tool": "table_operation",
+            "original_characters": 1099,
+            "supplied_characters": 1067,
+            "saved_characters": 32,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+              "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+              "event_id": 26
+            },
+            "tool_event_id": 25,
+            "tool": "read_evidence",
+            "original_characters": 1059,
+            "supplied_characters": 867,
+            "saved_characters": 192,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+              "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+              "event_id": 28
+            },
+            "tool_event_id": 27,
+            "tool": "read_evidence",
+            "original_characters": 1055,
+            "supplied_characters": 867,
+            "saved_characters": 188,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+              "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+              "event_id": 35
+            },
+            "tool_event_id": 34,
+            "tool": "table_operation",
+            "original_characters": 118,
+            "supplied_characters": 166,
+            "saved_characters": -48,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 3973,
+        "candidate_input_tokens": 3240,
+        "difference": -733,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/0-V.json",
+          "task_id": "task_f7db2a838bef40898ee3f29d3436fc2d",
+          "event_id": 8
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 14
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+            "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+            "event_id": 4
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 3709,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 6944,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+            "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+            "event_id": 11
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7608,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 10843,
+          "reported_tokens_used": 1690,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+            "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+            "event_id": 20
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 9852,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 13087,
+          "reported_tokens_used": 5133,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+            "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+            "event_id": 29
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 11991,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15226,
+          "reported_tokens_used": 9475,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+            "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+            "event_id": 36
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 12434,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15669,
+          "reported_tokens_used": 14560,
+          "token_limit": 25000,
+          "admitted": false,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 12434,
+        "schema_characters": 2335,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 15669,
+        "reported_tokens_used": 14560,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 30229,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 36
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/0-V.json",
+          "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+          "event_id": 36
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 14560,
+        "message_characters": 12434,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 27896,
+        "would_pass_same_guard": false
+      },
+      "count_result_identifier_burden": [],
+      "compare_result_identifier_burden": [],
+      "knowledge_provisions": []
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+      "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/1-K_P.json",
+      "historical_task_id": "task_e0932eef7fcf422cb28c0fcb0aabbfec",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 2,
+        "tool_calls": 8
+      },
+      "baseline_reported_tokens": 8045,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 3
+      },
+      "candidate_reported_tokens": 11301,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 6920,
+        "supplied_characters": 5107,
+        "saved_characters": 1813,
+        "saved_percent": 26.199422,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+              "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+              "event_id": 13
+            },
+            "tool_event_id": 12,
+            "tool": "read_table",
+            "original_characters": 4865,
+            "supplied_characters": 3064,
+            "saved_characters": 1801,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+              "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+              "event_id": 20
+            },
+            "tool_event_id": 19,
+            "tool": "table_operation",
+            "original_characters": 1017,
+            "supplied_characters": 1014,
+            "saved_characters": 3,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+              "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+              "event_id": 27
+            },
+            "tool_event_id": 26,
+            "tool": "table_operation",
+            "original_characters": 1038,
+            "supplied_characters": 1029,
+            "saved_characters": 9,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 4655,
+        "candidate_input_tokens": 3876,
+        "difference": -779,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/1-K_P.json",
+          "task_id": "task_e0932eef7fcf422cb28c0fcb0aabbfec",
+          "event_id": 11
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 17
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 6
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7224,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 4287,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15172,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 14
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 10428,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 14089,
+          "reported_tokens_used": 2628,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 21
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 11716,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15377,
+          "reported_tokens_used": 6673,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 28
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 13047,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 16708,
+          "reported_tokens_used": 11301,
+          "token_limit": 25000,
+          "admitted": false,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 13047,
+        "schema_characters": 2761,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 16708,
+        "reported_tokens_used": 11301,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 28009,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 28
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+          "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+          "event_id": 28
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 11301,
+        "message_characters": 13047,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 25250,
+        "would_pass_same_guard": false
+      },
+      "count_result_identifier_burden": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 19
+          },
+          "operation": "count",
+          "candidate_rows": 7,
+          "selected_rows": 7,
+          "returned_evidence_ids": 7,
+          "evidence_id_json_characters": 366,
+          "calculation_id": "tablecalc_9d797cf2248d19cda6a0265c",
+          "result": "7"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 26
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 7,
+          "returned_evidence_ids": 7,
+          "evidence_id_json_characters": 366,
+          "calculation_id": "tablecalc_9d797cf2248d19cda6a0265c",
+          "result": "7"
+        }
+      ],
+      "compare_result_identifier_burden": [],
+      "knowledge_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-K_P.json",
+            "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+            "event_id": 7
+          },
+          "query_event_id": 5,
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "actual_supplied_json_characters": 2267,
+          "card_field_compact_characters": {
+            "kind": 8,
+            "title": 64,
+            "body": 318,
+            "exceptions": 235,
+            "steps": 352,
+            "conditions": 121,
+            "supporting_evidence": 164,
+            "dependencies": 200,
+            "knowledge_id": 44,
+            "status": 11,
+            "version": 1,
+            "applicability": 207
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/1-V.json",
+      "historical_task_id": "task_b29cac05104446719e2c615f70896a56",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 9
+      },
+      "baseline_reported_tokens": 13129,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 9
+      },
+      "candidate_reported_tokens": 11427,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 11610,
+        "supplied_characters": 9744,
+        "saved_characters": 1866,
+        "saved_percent": 16.072351,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 10
+            },
+            "tool_event_id": 9,
+            "tool": "read_table",
+            "original_characters": 4864,
+            "supplied_characters": 3062,
+            "saved_characters": 1802,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 17
+            },
+            "tool_event_id": 16,
+            "tool": "table_operation",
+            "original_characters": 1005,
+            "supplied_characters": 999,
+            "saved_characters": 6,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 19
+            },
+            "tool_event_id": 18,
+            "tool": "table_operation",
+            "original_characters": 747,
+            "supplied_characters": 745,
+            "saved_characters": 2,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 21
+            },
+            "tool_event_id": 20,
+            "tool": "table_operation",
+            "original_characters": 747,
+            "supplied_characters": 745,
+            "saved_characters": 2,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 23
+            },
+            "tool_event_id": 22,
+            "tool": "table_operation",
+            "original_characters": 859,
+            "supplied_characters": 853,
+            "saved_characters": 6,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 25
+            },
+            "tool_event_id": 24,
+            "tool": "table_operation",
+            "original_characters": 747,
+            "supplied_characters": 745,
+            "saved_characters": 2,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 27
+            },
+            "tool_event_id": 26,
+            "tool": "table_operation",
+            "original_characters": 746,
+            "supplied_characters": 744,
+            "saved_characters": 2,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 29
+            },
+            "tool_event_id": 28,
+            "tool": "table_operation",
+            "original_characters": 749,
+            "supplied_characters": 747,
+            "saved_characters": 2,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+              "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+              "event_id": 36
+            },
+            "tool_event_id": 35,
+            "tool": "table_operation",
+            "original_characters": 1146,
+            "supplied_characters": 1104,
+            "saved_characters": 42,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 3726,
+        "candidate_input_tokens": 2949,
+        "difference": -777,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/1-V.json",
+          "task_id": "task_b29cac05104446719e2c615f70896a56",
+          "event_id": 8
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 14
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 4
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 3728,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 6963,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 11
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 6990,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 10225,
+          "reported_tokens_used": 1701,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 30
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 13425,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 16660,
+          "reported_tokens_used": 5361,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 37
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 14824,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 18059,
+          "reported_tokens_used": 11427,
+          "token_limit": 25000,
+          "admitted": false,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 14824,
+        "schema_characters": 2335,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 18059,
+        "reported_tokens_used": 11427,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 29486,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 37
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+          "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+          "event_id": 37
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 11427,
+        "message_characters": 14824,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 27153,
+        "would_pass_same_guard": false
+      },
+      "count_result_identifier_burden": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 16
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 7,
+          "returned_evidence_ids": 7,
+          "evidence_id_json_characters": 366,
+          "calculation_id": "tablecalc_3f7d4159e36d2d209e938082",
+          "result": "7"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 18
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 1,
+          "returned_evidence_ids": 1,
+          "evidence_id_json_characters": 53,
+          "calculation_id": "tablecalc_8b97bd1ad7b7cc3f8dea8ca9",
+          "result": "1"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 20
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 1,
+          "returned_evidence_ids": 1,
+          "evidence_id_json_characters": 53,
+          "calculation_id": "tablecalc_c732d7540469162d9127cb24",
+          "result": "1"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 22
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 3,
+          "returned_evidence_ids": 3,
+          "evidence_id_json_characters": 157,
+          "calculation_id": "tablecalc_8f0508de793de38da0fabdd8",
+          "result": "3"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 24
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 1,
+          "returned_evidence_ids": 1,
+          "evidence_id_json_characters": 53,
+          "calculation_id": "tablecalc_350e8d2d0934208acf2ed04d",
+          "result": "1"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 26
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 0,
+          "returned_evidence_ids": 1,
+          "evidence_id_json_characters": 53,
+          "calculation_id": "tablecalc_65f1cc5e93fae3a579caf3ff",
+          "result": "0"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 28
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 1,
+          "returned_evidence_ids": 1,
+          "evidence_id_json_characters": 54,
+          "calculation_id": "tablecalc_bb325b7c79d3692588f450a4",
+          "result": "1"
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/1-V.json",
+            "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+            "event_id": 35
+          },
+          "operation": "count",
+          "candidate_rows": 13,
+          "selected_rows": 0,
+          "returned_evidence_ids": 1,
+          "evidence_id_json_characters": 53,
+          "calculation_id": "tablecalc_7c68fda084e7685115d37003",
+          "result": "0"
+        }
+      ],
+      "compare_result_identifier_burden": [],
+      "knowledge_provisions": []
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+      "task_id": "task_0f9229a6ea904a8594799b6419469483",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/2-K_P.json",
+      "historical_task_id": "task_3761e46790ae4f688d715e7150f2010b",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 3
+      },
+      "baseline_reported_tokens": 10555,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 4,
+        "tool_calls": 4
+      },
+      "candidate_reported_tokens": 14041,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 4591,
+        "supplied_characters": 3534,
+        "saved_characters": 1057,
+        "saved_percent": 23.023306,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+              "task_id": "task_0f9229a6ea904a8594799b6419469483",
+              "event_id": 13
+            },
+            "tool_event_id": 12,
+            "tool": "read_table",
+            "original_characters": 2775,
+            "supplied_characters": 1898,
+            "saved_characters": 877,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+              "task_id": "task_0f9229a6ea904a8594799b6419469483",
+              "event_id": 20
+            },
+            "tool_event_id": 19,
+            "tool": "table_operation",
+            "original_characters": 774,
+            "supplied_characters": 775,
+            "saved_characters": -1,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+              "task_id": "task_0f9229a6ea904a8594799b6419469483",
+              "event_id": 27
+            },
+            "tool_event_id": 26,
+            "tool": "read_evidence",
+            "original_characters": 1042,
+            "supplied_characters": 861,
+            "saved_characters": 181,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 3644,
+        "candidate_input_tokens": 3311,
+        "difference": -333,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/2-K_P.json",
+          "task_id": "task_3761e46790ae4f688d715e7150f2010b",
+          "event_id": 11
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 17
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+            "task_id": "task_0f9229a6ea904a8594799b6419469483",
+            "event_id": 6
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7190,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 4287,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15138,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+            "task_id": "task_0f9229a6ea904a8594799b6419469483",
+            "event_id": 14
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 9228,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 12889,
+          "reported_tokens_used": 2620,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+            "task_id": "task_0f9229a6ea904a8594799b6419469483",
+            "event_id": 21
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 10249,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 13910,
+          "reported_tokens_used": 6051,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+            "task_id": "task_0f9229a6ea904a8594799b6419469483",
+            "event_id": 28
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 11330,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 14991,
+          "reported_tokens_used": 9850,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+            "task_id": "task_0f9229a6ea904a8594799b6419469483",
+            "event_id": 35
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 13894,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 4298,
+          "max_output_tokens": 900,
+          "reserved_tokens": 21853,
+          "reported_tokens_used": 14041,
+          "token_limit": 25000,
+          "admitted": false,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 13894,
+        "schema_characters": 2761,
+        "pending_knowledge_reserve": 4298,
+        "max_output_tokens": 900,
+        "reserved_tokens": 21853,
+        "reported_tokens_used": 14041,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 35894,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 35
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+          "task_id": "task_0f9229a6ea904a8594799b6419469483",
+          "event_id": 35
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 14041,
+        "message_characters": 13894,
+        "pending_reserve": 4298,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 33135,
+        "would_pass_same_guard": false
+      },
+      "count_result_identifier_burden": [],
+      "compare_result_identifier_burden": [],
+      "knowledge_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-K_P.json",
+            "task_id": "task_0f9229a6ea904a8594799b6419469483",
+            "event_id": 7
+          },
+          "query_event_id": 5,
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "actual_supplied_json_characters": 2267,
+          "card_field_compact_characters": {
+            "kind": 8,
+            "title": 64,
+            "body": 318,
+            "exceptions": 235,
+            "steps": 352,
+            "conditions": 121,
+            "supporting_evidence": 164,
+            "dependencies": 200,
+            "knowledge_id": 44,
+            "status": 11,
+            "version": 1,
+            "applicability": 207
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+      "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/2-V.json",
+      "historical_task_id": "task_2f4302298c6d433fae4edb64f42fee6a",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 4,
+        "tool_calls": 4
+      },
+      "baseline_reported_tokens": 11543,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "model_call_budget_exhausted",
+        "model_calls": 5,
+        "tool_calls": 5
+      },
+      "candidate_reported_tokens": 14592,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 8122,
+        "supplied_characters": 6964,
+        "saved_characters": 1158,
+        "saved_percent": 14.257572,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+              "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+              "event_id": 10
+            },
+            "tool_event_id": 9,
+            "tool": "read_table",
+            "original_characters": 2774,
+            "supplied_characters": 1896,
+            "saved_characters": 878,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+              "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+              "event_id": 17
+            },
+            "tool_event_id": 16,
+            "tool": "table_operation",
+            "original_characters": 774,
+            "supplied_characters": 775,
+            "saved_characters": -1,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+              "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+              "event_id": 24
+            },
+            "tool_event_id": 23,
+            "tool": "read_evidence",
+            "original_characters": 1042,
+            "supplied_characters": 861,
+            "saved_characters": 181,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+              "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+              "event_id": 31
+            },
+            "tool_event_id": 30,
+            "tool": "search_evidence",
+            "original_characters": 2571,
+            "supplied_characters": 2478,
+            "saved_characters": 93,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+              "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+              "event_id": 38
+            },
+            "tool_event_id": 37,
+            "tool": "table_operation",
+            "original_characters": 961,
+            "supplied_characters": 954,
+            "saved_characters": 7,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 2717,
+        "candidate_input_tokens": 2365,
+        "difference": -352,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/2-V.json",
+          "task_id": "task_2f4302298c6d433fae4edb64f42fee6a",
+          "event_id": 8
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 14
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+            "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+            "event_id": 4
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 3694,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 6929,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+            "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+            "event_id": 11
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 5778,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 9013,
+          "reported_tokens_used": 1674,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+            "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+            "event_id": 18
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 6831,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 10066,
+          "reported_tokens_used": 4169,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+            "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+            "event_id": 25
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7927,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 11162,
+          "reported_tokens_used": 7037,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+            "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+            "event_id": 32
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 10681,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 13916,
+          "reported_tokens_used": 10312,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 10681,
+        "schema_characters": 2335,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 13916,
+        "reported_tokens_used": 10312,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 24228,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 32
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/2-V.json",
+          "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+          "event_id": 39
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 10312,
+        "message_characters": 10681,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 21895,
+        "would_pass_same_guard": true
+      },
+      "count_result_identifier_burden": [],
+      "compare_result_identifier_burden": [],
+      "knowledge_provisions": []
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "K_P",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+      "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/3-K_P.json",
+      "historical_task_id": "task_1622708aa1674d2e9f8816be9f0d3096",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 3,
+        "tool_calls": 3
+      },
+      "baseline_reported_tokens": 10492,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "experiment_token_reservation_exhausted",
+        "model_calls": 4,
+        "tool_calls": 4
+      },
+      "candidate_reported_tokens": 14081,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 4934,
+        "supplied_characters": 4163,
+        "saved_characters": 771,
+        "saved_percent": 15.626267,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+              "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+              "event_id": 13
+            },
+            "tool_event_id": 12,
+            "tool": "read_table",
+            "original_characters": 2474,
+            "supplied_characters": 1849,
+            "saved_characters": 625,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+              "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+              "event_id": 20
+            },
+            "tool_event_id": 19,
+            "tool": "table_operation",
+            "original_characters": 118,
+            "supplied_characters": 166,
+            "saved_characters": -48,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+              "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+              "event_id": 27
+            },
+            "tool_event_id": 26,
+            "tool": "table_operation",
+            "original_characters": 1317,
+            "supplied_characters": 1296,
+            "saved_characters": 21,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+              "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+              "event_id": 34
+            },
+            "tool_event_id": 33,
+            "tool": "read_evidence",
+            "original_characters": 1025,
+            "supplied_characters": 852,
+            "saved_characters": 173,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 3767,
+        "candidate_input_tokens": 3400,
+        "difference": -367,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-prefetch-v1/records/3-K_P.json",
+          "task_id": "task_1622708aa1674d2e9f8816be9f0d3096",
+          "event_id": 11
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 17
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 6
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7193,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 4287,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15141,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 14
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 9182,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 12843,
+          "reported_tokens_used": 2620,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 21
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 9604,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 13265,
+          "reported_tokens_used": 6133,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 28
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 11028,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 14689,
+          "reported_tokens_used": 9776,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 35
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 12188,
+          "schema_characters": 2761,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 15849,
+          "reported_tokens_used": 14081,
+          "token_limit": 25000,
+          "admitted": false,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 12188,
+        "schema_characters": 2761,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 15849,
+        "reported_tokens_used": 14081,
+        "token_limit": 25000,
+        "admitted": false,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 29930,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 35
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+          "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+          "event_id": 35
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 14081,
+        "message_characters": 12188,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 27171,
+        "would_pass_same_guard": false
+      },
+      "count_result_identifier_burden": [],
+      "compare_result_identifier_burden": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 26
+          },
+          "operation": "compare",
+          "candidate_rows": 12,
+          "selected_rows": 12,
+          "returned_evidence_ids": 12,
+          "evidence_id_json_characters": 628,
+          "calculation_id": "tablecalc_f0ceaefc706f4240f1645c82",
+          "compared_rows": [
+            4,
+            6
+          ]
+        }
+      ],
+      "knowledge_provisions": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-K_P.json",
+            "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+            "event_id": 7
+          },
+          "query_event_id": 5,
+          "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+          "version": 2,
+          "actual_supplied_json_characters": 2267,
+          "card_field_compact_characters": {
+            "kind": 8,
+            "title": 64,
+            "body": 318,
+            "exceptions": 235,
+            "steps": 352,
+            "conditions": 121,
+            "supporting_evidence": 164,
+            "dependencies": 200,
+            "knowledge_id": 44,
+            "status": 11,
+            "version": 1,
+            "applicability": 207
+          }
+        }
+      ]
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8",
+      "group": "V",
+      "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "historical_baseline_record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/3-V.json",
+      "historical_task_id": "task_876b6ac15a5c4c96970751aeb278a3c6",
+      "baseline": {
+        "status": "budget_exhausted",
+        "termination_reason": "model_call_budget_exhausted",
+        "model_calls": 5,
+        "tool_calls": 6
+      },
+      "baseline_reported_tokens": 16131,
+      "candidate": {
+        "status": "budget_exhausted",
+        "termination_reason": "model_call_budget_exhausted",
+        "model_calls": 5,
+        "tool_calls": 6
+      },
+      "candidate_reported_tokens": 15320,
+      "score_transition": "both_unanswered_or_failed",
+      "final_report_events": 0,
+      "rejected_report_events": 0,
+      "projection": {
+        "original_characters": 6816,
+        "supplied_characters": 5854,
+        "saved_characters": 962,
+        "saved_percent": 14.11385,
+        "identical_repeats": 0,
+        "observations": [
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+              "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+              "event_id": 10
+            },
+            "tool_event_id": 9,
+            "tool": "read_table",
+            "original_characters": 2473,
+            "supplied_characters": 1847,
+            "saved_characters": 626,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+              "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+              "event_id": 17
+            },
+            "tool_event_id": 16,
+            "tool": "read_evidence",
+            "original_characters": 1033,
+            "supplied_characters": 856,
+            "saved_characters": 177,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+              "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+              "event_id": 19
+            },
+            "tool_event_id": 18,
+            "tool": "read_evidence",
+            "original_characters": 1025,
+            "supplied_characters": 852,
+            "saved_characters": 173,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+              "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+              "event_id": 26
+            },
+            "tool_event_id": 25,
+            "tool": "table_operation",
+            "original_characters": 118,
+            "supplied_characters": 166,
+            "saved_characters": -48,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+              "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+              "event_id": 33
+            },
+            "tool_event_id": 32,
+            "tool": "table_operation",
+            "original_characters": 1317,
+            "supplied_characters": 1296,
+            "saved_characters": 21,
+            "identical_repeat": false
+          },
+          {
+            "evidence": {
+              "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+              "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+              "event_id": 40
+            },
+            "tool_event_id": 39,
+            "tool": "table_operation",
+            "original_characters": 850,
+            "supplied_characters": 837,
+            "saved_characters": 13,
+            "identical_repeat": false
+          }
+        ]
+      },
+      "second_request_after_full_table_read": {
+        "baseline_input_tokens": 2838,
+        "candidate_input_tokens": 2473,
+        "difference": -365,
+        "baseline_event": {
+          "record": "artifacts/public_benchmark/pb-v1/dev-autonomous-v1/records/3-V.json",
+          "task_id": "task_876b6ac15a5c4c96970751aeb278a3c6",
+          "event_id": 8
+        },
+        "candidate_event": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 14
+        },
+        "interpretation": "Observed lower input for the comparable initial full-table-read stage; subsequent tool choices diverge, so whole-run token changes are not pure serialization effects"
+      },
+      "budget_events": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+            "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+            "event_id": 4
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 3697,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 6932,
+          "reported_tokens_used": 0,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+            "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+            "event_id": 11
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 5744,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 8979,
+          "reported_tokens_used": 1693,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+            "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+            "event_id": 20
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 7764,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 10999,
+          "reported_tokens_used": 4314,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+            "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+            "event_id": 27
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 8233,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 11468,
+          "reported_tokens_used": 7665,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        },
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+            "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+            "event_id": 34
+          },
+          "estimator": "existing_character_upper_reservation_v1",
+          "message_characters": 9657,
+          "schema_characters": 2335,
+          "pending_knowledge_reserve": 0,
+          "max_output_tokens": 900,
+          "reserved_tokens": 12892,
+          "reported_tokens_used": 11146,
+          "token_limit": 25000,
+          "admitted": true,
+          "final_request_without_tools": false
+        }
+      ],
+      "last_budget_admission": {
+        "estimator": "existing_character_upper_reservation_v1",
+        "message_characters": 9657,
+        "schema_characters": 2335,
+        "pending_knowledge_reserve": 0,
+        "max_output_tokens": 900,
+        "reserved_tokens": 12892,
+        "reported_tokens_used": 11146,
+        "token_limit": 25000,
+        "admitted": true,
+        "final_request_without_tools": false,
+        "sum_used_and_reserve": 24038,
+        "evidence": {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 34
+        }
+      },
+      "termination_evidence": [
+        {
+          "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+          "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+          "event_id": 41
+        }
+      ],
+      "same_state_no_tools_counterfactual": {
+        "meaning": "Static no-tools recalculation at the SAME blocked state; not an actual model run or R2 prediction",
+        "reported_used": 11146,
+        "message_characters": 9657,
+        "pending_reserve": 0,
+        "empty_schema_characters": 2,
+        "max_output_tokens": 900,
+        "used_plus_reserve": 21705,
+        "would_pass_same_guard": true
+      },
+      "count_result_identifier_burden": [],
+      "compare_result_identifier_burden": [
+        {
+          "evidence": {
+            "record": "artifacts/public_benchmark/pb-v2/dev-c1-compact/records/3-V.json",
+            "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+            "event_id": 32
+          },
+          "operation": "compare",
+          "candidate_rows": 12,
+          "selected_rows": 12,
+          "returned_evidence_ids": 12,
+          "evidence_id_json_characters": 628,
+          "calculation_id": "tablecalc_f0ceaefc706f4240f1645c82",
+          "compared_rows": [
+            4,
+            6
+          ]
+        }
+      ],
+      "knowledge_provisions": []
+    }
+  ],
+  "projection_invariant_checks": [
+    {
+      "task_id": "task_c81d4802705e4b949197869cc01c0715",
+      "projection_event_id": 13,
+      "tool_event_id": 12,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_c81d4802705e4b949197869cc01c0715",
+      "projection_event_id": 20,
+      "tool_event_id": 19,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_c81d4802705e4b949197869cc01c0715",
+      "projection_event_id": 27,
+      "tool_event_id": 26,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_c81d4802705e4b949197869cc01c0715",
+      "projection_event_id": 29,
+      "tool_event_id": 28,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "projection_event_id": 10,
+      "tool_event_id": 9,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "projection_event_id": 17,
+      "tool_event_id": 16,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "projection_event_id": 19,
+      "tool_event_id": 18,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "projection_event_id": 26,
+      "tool_event_id": 25,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "projection_event_id": 28,
+      "tool_event_id": 27,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_7957484002cc47cdae040ba08c391ffd",
+      "projection_event_id": 35,
+      "tool_event_id": 34,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+      "projection_event_id": 13,
+      "tool_event_id": 12,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+      "projection_event_id": 20,
+      "tool_event_id": 19,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_39afea03985549e3b714ab79ea4c1f27",
+      "projection_event_id": 27,
+      "tool_event_id": 26,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 10,
+      "tool_event_id": 9,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 17,
+      "tool_event_id": 16,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 19,
+      "tool_event_id": 18,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 21,
+      "tool_event_id": 20,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 23,
+      "tool_event_id": 22,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 25,
+      "tool_event_id": 24,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 27,
+      "tool_event_id": 26,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 29,
+      "tool_event_id": 28,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_b4029f2b2a144f32b3f2c03c05f026ff",
+      "projection_event_id": 36,
+      "tool_event_id": 35,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_0f9229a6ea904a8594799b6419469483",
+      "projection_event_id": 13,
+      "tool_event_id": 12,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_0f9229a6ea904a8594799b6419469483",
+      "projection_event_id": 20,
+      "tool_event_id": 19,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_0f9229a6ea904a8594799b6419469483",
+      "projection_event_id": 27,
+      "tool_event_id": 26,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "projection_event_id": 10,
+      "tool_event_id": 9,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "projection_event_id": 17,
+      "tool_event_id": 16,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "projection_event_id": 24,
+      "tool_event_id": 23,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "projection_event_id": 31,
+      "tool_event_id": 30,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_57b169ccaadd420882c46384df8c5bc4",
+      "projection_event_id": 38,
+      "tool_event_id": 37,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+      "projection_event_id": 13,
+      "tool_event_id": 12,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+      "projection_event_id": 20,
+      "tool_event_id": 19,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+      "projection_event_id": 27,
+      "tool_event_id": 26,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_09c2eab55e8d4659849a4daf52a22f08",
+      "projection_event_id": 34,
+      "tool_event_id": 33,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "projection_event_id": 10,
+      "tool_event_id": 9,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "projection_event_id": 17,
+      "tool_event_id": 16,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "projection_event_id": 19,
+      "tool_event_id": 18,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "projection_event_id": 26,
+      "tool_event_id": 25,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "projection_event_id": 33,
+      "tool_event_id": 32,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    },
+    {
+      "task_id": "task_3dc3c5ac05274e9898347034d07fd8b2",
+      "projection_event_id": 40,
+      "tool_event_id": 39,
+      "content_hash_matches": true,
+      "supplied_length_matches": true,
+      "original_length_matches": true,
+      "protected_fields_equal": true
+    }
+  ],
+  "next_iteration_risks": [
+    "R2仅最终化保留为单因素真实实验，不声称解决全部token拦截。",
+    "待知识提供预留不得通过伪造提供事件削减；同ID/version重查与再次实际提供分开记录。",
+    "计数0的r0表头ID本身不证明无匹配行；必须保留全表访问与确定性候选/条件计算记录。",
+    "不要把修改后原4dev回归题当新未见测试；正式未见测试保持未读取、冻结后运行。",
+    "模型temperature=0仍可能出现不同工具选择；单次小样本没有方差或显著性结论。"
+  ],
+  "supersedes": {
+    "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\pb-v2\\dev-c1-compact\\analysis.public.json",
+    "sha256": "272178dc3918611980f686a23093c6f4d8617d7e87cdc79777f2cea0630dcf9b",
+    "reason": "O1文字分母勘误：40条投影；41次Agent工具调用包含绕过投影的search_knowledge。aggregate及实际校验原已正确为40。旧文件保留。"
+  }
+}

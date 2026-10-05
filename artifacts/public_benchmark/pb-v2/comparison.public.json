@@ -1,0 +1,472 @@
+{
+  "schema_version": "public-iteration-comparison-v1",
+  "rounds": [
+    {
+      "round_id": "dev-c1-compact",
+      "profile": {
+        "profile_version": "public-iteration-profile-v1",
+        "context_mode": "compact_v1",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": false
+      },
+      "major_change": "source-preserving-observation-compaction-only",
+      "split": "dev",
+      "by_group": {
+        "K_P": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0.0,
+          "official_accuracy_reportable": 0.0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 14,
+          "tool_calls": 15,
+          "elapsed_seconds": 20.953,
+          "reported_tokens": 51135,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0.0,
+          "official_accuracy_reportable": 0.0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 17,
+          "tool_calls": 26,
+          "elapsed_seconds": 27.671,
+          "reported_tokens": 55899,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round_id": "dev-c2-finalize",
+      "profile": {
+        "profile_version": "public-iteration-profile-v1",
+        "context_mode": "compact_v1",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true
+      },
+      "major_change": "reserve-a-real-final-request-only",
+      "split": "dev",
+      "by_group": {
+        "K_P": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0.0,
+          "official_accuracy_reportable": 0.0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 14,
+          "tool_calls": 16,
+          "elapsed_seconds": 18.984,
+          "reported_tokens": 51255,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 2,
+          "denominator": 4,
+          "accuracy": 0.5,
+          "official_accuracy_reportable": 0.5,
+          "prediction_coverage": 2,
+          "unanswered_or_failed": 2,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 17,
+          "tool_calls": 24,
+          "elapsed_seconds": 27.827,
+          "reported_tokens": 54099,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round_id": "dev-c3-source-packet",
+      "profile": {
+        "profile_version": "public-iteration-profile-v1",
+        "context_mode": "compact_v2",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true
+      },
+      "major_change": "Lossless source dictionary and evidence-ID encoding; admission sizes the actual eligible knowledge packet once",
+      "split": "dev",
+      "by_group": {
+        "K_P": {
+          "correct": 0,
+          "denominator": 4,
+          "accuracy": 0.0,
+          "official_accuracy_reportable": 0.0,
+          "prediction_coverage": 0,
+          "unanswered_or_failed": 4,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 14,
+          "tool_calls": 23,
+          "elapsed_seconds": 18.626,
+          "reported_tokens": 49976,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 2,
+          "denominator": 4,
+          "accuracy": 0.5,
+          "official_accuracy_reportable": 0.5,
+          "prediction_coverage": 2,
+          "unanswered_or_failed": 2,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 18,
+          "tool_calls": 22,
+          "elapsed_seconds": 28.813,
+          "reported_tokens": 52531,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round_id": "dev-c4-early-final",
+      "profile": {
+        "profile_version": "public-iteration-profile-v2",
+        "context_mode": "compact_v2",
+        "tool_contract": "v1",
+        "progress_feedback": false,
+        "finalize_last_call": true,
+        "finalize_after_calls": 2
+      },
+      "major_change": "Only close after two exploration requests: third request asks real model for final JSON without tools; same five-call ceiling and same 25k allowance in V and K",
+      "split": "dev",
+      "by_group": {
+        "K_P": {
+          "correct": 4,
+          "denominator": 4,
+          "accuracy": 1.0,
+          "official_accuracy_reportable": 1.0,
+          "prediction_coverage": 4,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 12,
+          "tool_calls": 10,
+          "elapsed_seconds": 19.172,
+          "reported_tokens": 39347,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 4,
+          "denominator": 4,
+          "accuracy": 1.0,
+          "official_accuracy_reportable": 1.0,
+          "prediction_coverage": 4,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 12,
+          "tool_calls": 14,
+          "elapsed_seconds": 19.14,
+          "reported_tokens": 30409,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round_id": "dev-c5-table-contract",
+      "profile": {
+        "profile_version": "public-iteration-profile-v2",
+        "context_mode": "compact_v2",
+        "tool_contract": "v2",
+        "progress_feedback": false,
+        "finalize_last_call": true,
+        "finalize_after_calls": 2
+      },
+      "major_change": "Only tool contract v1 to v2: enumerated operation names, explicit AND/OR and original comparison-row dependencies; same early closing, model and per-run budget",
+      "split": "dev",
+      "by_group": {
+        "K_P": {
+          "correct": 4,
+          "denominator": 4,
+          "accuracy": 1.0,
+          "official_accuracy_reportable": 1.0,
+          "prediction_coverage": 4,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 12,
+          "tool_calls": 10,
+          "elapsed_seconds": 18.36,
+          "reported_tokens": 40756,
+          "knowledge_states": {
+            "needs_human_review": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 3,
+          "denominator": 4,
+          "accuracy": 0.75,
+          "official_accuracy_reportable": 0.75,
+          "prediction_coverage": 3,
+          "unanswered_or_failed": 1,
+          "not_run": 0,
+          "live_runs": 4,
+          "model_calls": 10,
+          "tool_calls": 8,
+          "elapsed_seconds": 43.72,
+          "reported_tokens": 22543,
+          "knowledge_states": {
+            "not_enabled": 4
+          },
+          "citation_semantic_unscored": 4,
+          "monetary_cost": null
+        }
+      }
+    },
+    {
+      "round_id": "final-new-test-v1",
+      "profile": {
+        "profile_version": "public-iteration-profile-v2",
+        "context_mode": "compact_v2",
+        "tool_contract": "v2",
+        "progress_feedback": false,
+        "finalize_last_call": true,
+        "finalize_after_calls": 2
+      },
+      "major_change": "Frozen C5 profile on eight predeclared previously unused official test statements; no feedback-driven changes",
+      "split": "test",
+      "by_group": {
+        "K_P": {
+          "correct": 6,
+          "denominator": 8,
+          "accuracy": 0.75,
+          "official_accuracy_reportable": 0.75,
+          "prediction_coverage": 8,
+          "unanswered_or_failed": 0,
+          "not_run": 0,
+          "live_runs": 8,
+          "model_calls": 24,
+          "tool_calls": 20,
+          "elapsed_seconds": 39.982,
+          "reported_tokens": 80117,
+          "knowledge_states": {
+            "needs_human_review": 8
+          },
+          "citation_semantic_unscored": 8,
+          "monetary_cost": null
+        },
+        "V": {
+          "correct": 7,
+          "denominator": 8,
+          "accuracy": 0.875,
+          "official_accuracy_reportable": 0.875,
+          "prediction_coverage": 7,
+          "unanswered_or_failed": 1,
+          "not_run": 0,
+          "live_runs": 8,
+          "model_calls": 24,
+          "tool_calls": 19,
+          "elapsed_seconds": 36.874,
+          "reported_tokens": 58522,
+          "knowledge_states": {
+            "not_enabled": 8
+          },
+          "citation_semantic_unscored": 8,
+          "monetary_cost": null
+        }
+      }
+    }
+  ],
+  "final_paired": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-167638-3.html.csv:5",
+      "table_id": "2-167638-3.html.csv",
+      "V_prediction": "refuted",
+      "K_prediction": "refuted",
+      "V_correct": true,
+      "K_correct": true,
+      "official_label": 0,
+      "V_tokens": 6978,
+      "K_tokens": 9526,
+      "V_record": "task_47eaa30a74e742f3b3b60763cb054836",
+      "K_record": "task_96946b9933054e5181726ff5d778bac5"
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17337904-12.html.csv:3",
+      "table_id": "2-17337904-12.html.csv",
+      "V_prediction": "entailed",
+      "K_prediction": "entailed",
+      "V_correct": true,
+      "K_correct": true,
+      "official_label": 1,
+      "V_tokens": 8017,
+      "K_tokens": 10479,
+      "V_record": "task_a0c2bf093d01431598d903e8e37398e3",
+      "K_record": "task_db5c1bfc548a4abc919414a3af828c45"
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:1-14312471-1.html.csv:0",
+      "table_id": "1-14312471-1.html.csv",
+      "V_prediction": "entailed",
+      "K_prediction": "entailed",
+      "V_correct": true,
+      "K_correct": true,
+      "official_label": 1,
+      "V_tokens": 6759,
+      "K_tokens": 9516,
+      "V_record": "task_6ed1f2cf94704ff9ad5df0a8d763d41b",
+      "K_record": "task_27389748710a43c3b41205ec173334eb"
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-14473419-6.html.csv:0",
+      "table_id": "2-14473419-6.html.csv",
+      "V_prediction": "entailed",
+      "K_prediction": "entailed",
+      "V_correct": true,
+      "K_correct": true,
+      "official_label": 1,
+      "V_tokens": 6510,
+      "K_tokens": 9274,
+      "V_record": "task_06e5587b7ad149138dec890144ff818d",
+      "K_record": "task_366a40598d534ba8a8b324c5e727a341"
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17100961-8.html.csv:0",
+      "table_id": "2-17100961-8.html.csv",
+      "V_prediction": "entailed",
+      "K_prediction": "refuted",
+      "V_correct": true,
+      "K_correct": false,
+      "official_label": 1,
+      "V_tokens": 7724,
+      "K_tokens": 10472,
+      "V_record": "task_4032d8efbd054d78a1c5dcebe6268cc9",
+      "K_record": "task_a8a7a24c200d498cbfa9307938fd8b53"
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-11611293-10.html.csv:1",
+      "table_id": "2-11611293-10.html.csv",
+      "V_prediction": "entailed",
+      "K_prediction": "entailed",
+      "V_correct": true,
+      "K_correct": true,
+      "official_label": 1,
+      "V_tokens": 6702,
+      "K_tokens": 9334,
+      "V_record": "task_1dbd36e5b027477d8c860f64f5b76bb5",
+      "K_record": "task_f2d68d8e80ea4f81a6eb794b6c30fb72"
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-1612222-2.html.csv:5",
+      "table_id": "2-1612222-2.html.csv",
+      "V_prediction": "insufficient_evidence",
+      "K_prediction": "entailed",
+      "V_correct": false,
+      "K_correct": false,
+      "official_label": 0,
+      "V_tokens": 8303,
+      "K_tokens": 11338,
+      "V_record": "task_930781f6e0fa4285a32fee4ccc660c8d",
+      "K_record": "task_1c27de24f5384580a8d0b53357505d06"
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-10361426-2.html.csv:9",
+      "table_id": "2-10361426-2.html.csv",
+      "V_prediction": "refuted",
+      "K_prediction": "refuted",
+      "V_correct": true,
+      "K_correct": true,
+      "official_label": 0,
+      "V_tokens": 7529,
+      "K_tokens": 10178,
+      "V_record": "task_072d6f65428144f98bc21481898556f6",
+      "K_record": "task_e7759ab97da94f91882b342055798d6e"
+    }
+  ],
+  "final_class_distribution": {
+    "0": 3,
+    "1": 5
+  },
+  "constant_refuted_baseline": {
+    "correct": 3,
+    "denominator": 8,
+    "source": "Development majority class, evaluated after test freeze only"
+  },
+  "totals": {
+    "agent_runs": 56,
+    "model_requests": 188,
+    "reported_provider_tokens": 586589,
+    "requests_without_usage": [
+      {
+        "round": "dev-c5-table-contract",
+        "group": "V",
+        "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6",
+        "requests_without_usage": 1,
+        "status": "model_error"
+      }
+    ],
+    "monetary_cost": null,
+    "full_reserved_allowance": {
+      "agent_runs": 56,
+      "model_calls": 280,
+      "tokens": 1400000
+    }
+  },
+  "knowledge": {
+    "final_K_provided": 8,
+    "full_observable_contract": 5,
+    "matched_steps": 18,
+    "required_steps": 24,
+    "semantic_pending": 8,
+    "causal_improvement": "not_established",
+    "calling_mode": "program_prefetch"
+  },
+  "metrics_not_available": {
+    "row_Recall_at_k": "Official TabFact labels lack row-support annotations; not invented",
+    "semantic_citation_accuracy": "16 final reports not independently reviewed",
+    "financial_unit_or_period_accuracy": "Not applicable to these general tables",
+    "update_effect": "Existing controlled engineering checks only; no public update benchmark run",
+    "repeated_run_variance": "Not run"
+  },
+  "boundary": "Limited fixed full-small-table subset, not full benchmark or enterprise reliability; no source/prompt/card/score edits during final test"
+}

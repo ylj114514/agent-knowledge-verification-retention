@@ -1,0 +1,37 @@
+{
+  "knowledge_c72af0e14ab844839f1dbe7db14d4e3e:1": {
+    "schema_version": "knowledge-delivery-v3",
+    "contract_id": "table-source-header-filter-pb-v1",
+    "knowledge_id": "knowledge_c72af0e14ab844839f1dbe7db14d4e3e",
+    "knowledge_version": 1,
+    "review": {
+      "status": "reviewed",
+      "mode": "developer_check",
+      "reason": "Observable source/hash/header/filter contract checked in engineering tests; not independent semantic review."
+    },
+    "steps": [
+      {
+        "step_id": "original",
+        "kind": "read_original_table",
+        "requires_full_table": true
+      },
+      {
+        "step_id": "headers",
+        "kind": "bind_headers",
+        "after": [
+          "original"
+        ],
+        "require_filter": true
+      },
+      {
+        "step_id": "rows",
+        "kind": "select_rows",
+        "after": [
+          "headers"
+        ],
+        "require_filter": true
+      }
+    ],
+    "semantic_review_required": true
+  }
+}

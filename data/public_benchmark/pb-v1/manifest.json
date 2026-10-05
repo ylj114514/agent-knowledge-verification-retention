@@ -1,0 +1,335 @@
+{
+  "manifest_version": "tabfact-public-v1",
+  "data_version": "pb-v1",
+  "benchmark": "TabFact",
+  "official_repository": "https://github.com/wenhuchen/Table-Fact-Checking",
+  "upstream_commit": "2ab782ba42b5808076ac91fec846473aa5315a79",
+  "created_at": "2026-10-05T14:58:04.774303+00:00",
+  "language": "en",
+  "source_annotation_paths": [
+    "collected_data/r1_training_all.json",
+    "collected_data/r2_training_all.json"
+  ],
+  "official_label_mapping": "1=entailed; 0=refuted; labels evaluator-only",
+  "sample_identity": "source annotation path + original table ID + zero-based statement offset; upstream raw format has no scalar statement ID",
+  "sampling": {
+    "seed": 20261005,
+    "requested_counts": {
+      "train": 2,
+      "dev": 4,
+      "test": 2
+    },
+    "maximum_data_rows": 30,
+    "table_order": "ascending SHA256(seed|official_split|original_table_id)",
+    "statement_order": "minimum SHA256(seed|table_id|annotation_path|statement_offset)",
+    "one_statement_per_table": true,
+    "labels_used_for_selection": false,
+    "eligibility": "original rectangular CSV with 1..maximum_data_rows data rows; full table retained",
+    "scope": "exploratory official split subset of small tables; not the complete TabFact benchmark"
+  },
+  "official_split_table_counts": {
+    "train": 13182,
+    "dev": 1696,
+    "test": 1695
+  },
+  "selected_counts": {
+    "train": 2,
+    "dev": 4,
+    "test": 2
+  },
+  "selected_sample_ids": {
+    "train": [
+      "tabfact:r1_training_all:2-16013858-13.html.csv:6",
+      "tabfact:r1_training_all:2-12552861-1.html.csv:3"
+    ],
+    "dev": [
+      "tabfact:r2_training_all:2-184806-4.html.csv:6",
+      "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+      "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+      "tabfact:r2_training_all:2-14420686-3.html.csv:8"
+    ],
+    "test": [
+      "tabfact:r1_training_all:1-11715748-2.html.csv:1",
+      "tabfact:r1_training_all:2-14407512-14.html.csv:2"
+    ]
+  },
+  "selection_log": [
+    {
+      "split": "train",
+      "table_id": "2-16013858-13.html.csv",
+      "selection_status": "selected",
+      "row_count": 6,
+      "sample_id": "tabfact:r1_training_all:2-16013858-13.html.csv:6"
+    },
+    {
+      "split": "train",
+      "table_id": "2-12552861-1.html.csv",
+      "selection_status": "selected",
+      "row_count": 5,
+      "sample_id": "tabfact:r1_training_all:2-12552861-1.html.csv:3"
+    },
+    {
+      "split": "dev",
+      "table_id": "2-184806-4.html.csv",
+      "selection_status": "selected",
+      "row_count": 25,
+      "sample_id": "tabfact:r2_training_all:2-184806-4.html.csv:6"
+    },
+    {
+      "split": "dev",
+      "table_id": "2-15179071-3.html.csv",
+      "selection_status": "selected",
+      "row_count": 13,
+      "sample_id": "tabfact:r2_training_all:2-15179071-3.html.csv:6"
+    },
+    {
+      "split": "dev",
+      "table_id": "2-17277703-2.html.csv",
+      "selection_status": "selected",
+      "row_count": 8,
+      "sample_id": "tabfact:r1_training_all:2-17277703-2.html.csv:6"
+    },
+    {
+      "split": "dev",
+      "table_id": "2-14420686-3.html.csv",
+      "selection_status": "selected",
+      "row_count": 12,
+      "sample_id": "tabfact:r2_training_all:2-14420686-3.html.csv:8"
+    },
+    {
+      "split": "test",
+      "table_id": "1-11715748-2.html.csv",
+      "selection_status": "selected",
+      "row_count": 21,
+      "sample_id": "tabfact:r1_training_all:1-11715748-2.html.csv:1"
+    },
+    {
+      "split": "test",
+      "table_id": "2-14407512-14.html.csv",
+      "selection_status": "selected",
+      "row_count": 5,
+      "sample_id": "tabfact:r1_training_all:2-14407512-14.html.csv:2"
+    }
+  ],
+  "files": [
+    {
+      "path": "raw/collected_data/r1_training_all.json",
+      "sha256": "fd005b4d107d576d7183330a2fb70c64303c6cad8ba486516310f14d1a7ac56e",
+      "bytes": 5122143,
+      "role": "raw_annotation_evaluator_only",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/collected_data/r1_training_all.json",
+      "downloaded_at": "2026-10-05T14:57:50.926195+00:00"
+    },
+    {
+      "path": "raw/collected_data/r2_training_all.json",
+      "sha256": "7b8f19b0d082171ab00a2e81fa31b3910391f5fef24a6c5bedbe8733d742d240",
+      "bytes": 7123496,
+      "role": "raw_annotation_evaluator_only",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/collected_data/r2_training_all.json",
+      "downloaded_at": "2026-10-05T14:57:51.588101+00:00"
+    },
+    {
+      "path": "raw/data/train_id.json",
+      "sha256": "8ed3f935e955e35a2ca26c2f16efc11b6299ef676a0cc2f806092fcb9c4bbded",
+      "bytes": 354104,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/train_id.json",
+      "downloaded_at": "2026-10-05T14:57:41.950119+00:00"
+    },
+    {
+      "path": "raw/data/val_id.json",
+      "sha256": "b1ff48860fee016b0a5cdea093c2046d8333038ed6dff04a58a135b8719a6f7f",
+      "bytes": 45608,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/val_id.json",
+      "downloaded_at": "2026-10-05T14:57:46.736667+00:00"
+    },
+    {
+      "path": "raw/data/test_id.json",
+      "sha256": "b5dca25799d982cf87d4d8eca80051e577f1a03874b6ea8413074c1cf0101624",
+      "bytes": 45533,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/test_id.json",
+      "downloaded_at": "2026-10-05T14:57:48.199715+00:00"
+    },
+    {
+      "path": "raw/README.md",
+      "sha256": "67251c8699429292427d0b76776853cef6b93ff892d75d2b7f2c1573a9d262d8",
+      "bytes": 11858,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/README.md",
+      "downloaded_at": "2026-10-05T14:57:50.482720+00:00"
+    },
+    {
+      "path": "raw/LICENSE",
+      "sha256": "2b53353b6008c8f69e879eb6433c438467cbc16f2f84f30ba6c11c9f1f951563",
+      "bytes": 1067,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/LICENSE",
+      "downloaded_at": "2026-10-05T14:57:51.752791+00:00"
+    },
+    {
+      "path": "raw/data/all_csv/2-16013858-13.html.csv",
+      "sha256": "94bdea3b26fcc69a15240d8457eae9d8d9cdfab0a561c0214f9f6ba9431ddf94",
+      "bytes": 400,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-16013858-13.html.csv",
+      "downloaded_at": "2026-10-05T14:57:52.610787+00:00"
+    },
+    {
+      "path": "corpus/tables/2-16013858-13.html.csv.json",
+      "sha256": "edd860e3a1537031233f560322d05bdc5ce274679e8eb991b2415b3f96ad7e80",
+      "bytes": 1553,
+      "role": "public_evidence"
+    },
+    {
+      "path": "raw/data/all_csv/2-12552861-1.html.csv",
+      "sha256": "d14ccd8ea6778f3a02ea1c20e03be7631fa9268423724b725712f71c23d499a8",
+      "bytes": 669,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-12552861-1.html.csv",
+      "downloaded_at": "2026-10-05T14:57:53.387457+00:00"
+    },
+    {
+      "path": "corpus/tables/2-12552861-1.html.csv.json",
+      "sha256": "c728906338fb2b86e45d3be43f8a123fba5937c95171b71512dfcfb2fa83ca78",
+      "bytes": 1623,
+      "role": "public_evidence"
+    },
+    {
+      "path": "tasks/train.jsonl",
+      "sha256": "8fa838ff11a6208d32237324252a3cf1d10187120d4bc5a907070a1eeb539df5",
+      "bytes": 957,
+      "role": "public_task"
+    },
+    {
+      "path": "evaluator/train.jsonl",
+      "sha256": "e1c4acf28045fe2dfff16b3dcc2903b9c1653a55fb57b7f4dda8b5969b9e454b",
+      "bytes": 786,
+      "role": "evaluator_label_only"
+    },
+    {
+      "path": "raw/data/all_csv/2-184806-4.html.csv",
+      "sha256": "3a8f25654c99ad876af985024f1317a07aed547e836f4b124102f89ad0a3c13b",
+      "bytes": 1367,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-184806-4.html.csv",
+      "downloaded_at": "2026-10-05T14:57:57.407522+00:00"
+    },
+    {
+      "path": "corpus/tables/2-184806-4.html.csv.json",
+      "sha256": "94c5da15bd388d145fce4376cbeddd191b6e906ee38fdc2d7290df664d796f5e",
+      "bytes": 3385,
+      "role": "public_evidence"
+    },
+    {
+      "path": "raw/data/all_csv/2-15179071-3.html.csv",
+      "sha256": "66bf6be272739d2c6ee06d1988b000aaefc7cb4806b0e0ea258afc458e6d1a1b",
+      "bytes": 1459,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-15179071-3.html.csv",
+      "downloaded_at": "2026-10-05T14:57:58.170111+00:00"
+    },
+    {
+      "path": "corpus/tables/2-15179071-3.html.csv.json",
+      "sha256": "b908c48dbceaf4a1e9a6d97d3f451e3142b9a75fb5d3b7d07f0903bef83e63e9",
+      "bytes": 3048,
+      "role": "public_evidence"
+    },
+    {
+      "path": "raw/data/all_csv/2-17277703-2.html.csv",
+      "sha256": "25e515706abc4752e60aace029ec772b755de875208a38d144fece6bad3de1fd",
+      "bytes": 689,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-17277703-2.html.csv",
+      "downloaded_at": "2026-10-05T14:57:58.962302+00:00"
+    },
+    {
+      "path": "corpus/tables/2-17277703-2.html.csv.json",
+      "sha256": "9d1b6347e97561a290df890c90288aa151c0a4cb7e3f2051df94cebc7f14dd55",
+      "bytes": 1759,
+      "role": "public_evidence"
+    },
+    {
+      "path": "raw/data/all_csv/2-14420686-3.html.csv",
+      "sha256": "74a85981233e584ba499fd8820da03780e5f3bf39b41b5c6353946cacdfb7ff7",
+      "bytes": 297,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14420686-3.html.csv",
+      "downloaded_at": "2026-10-05T14:58:00.725023+00:00"
+    },
+    {
+      "path": "corpus/tables/2-14420686-3.html.csv.json",
+      "sha256": "b35a704ccf5e99bf14b3bf772fb28301c6f28987590bad0161d3f4fe8592924d",
+      "bytes": 1744,
+      "role": "public_evidence"
+    },
+    {
+      "path": "tasks/dev.jsonl",
+      "sha256": "1e62025b545827473374c72af24d3a2de778f2279d6cc012e97bb5d850f9a462",
+      "bytes": 1850,
+      "role": "public_task"
+    },
+    {
+      "path": "evaluator/dev.jsonl",
+      "sha256": "50338947814734ae6bfcae19ef318923abda70d094d704d52aa53d312f96125c",
+      "bytes": 1556,
+      "role": "evaluator_label_only"
+    },
+    {
+      "path": "raw/data/all_csv/1-11715748-2.html.csv",
+      "sha256": "52ca44521ce698821252ad567aa19c750e5c077947786c4046248f32ac5cee58",
+      "bytes": 1643,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-11715748-2.html.csv",
+      "downloaded_at": "2026-10-05T14:58:01.972814+00:00"
+    },
+    {
+      "path": "corpus/tables/1-11715748-2.html.csv.json",
+      "sha256": "5144733788ba701d4d1fe981ffa575cfc0cf3ec070e330f8be7edb8cc83f2ee4",
+      "bytes": 3650,
+      "role": "public_evidence"
+    },
+    {
+      "path": "raw/data/all_csv/2-14407512-14.html.csv",
+      "sha256": "7e2eae2c76074f93369c30a69787effd4fcb05da6ab881d4ed41423d3d499114",
+      "bytes": 276,
+      "role": "raw_source",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-14407512-14.html.csv",
+      "downloaded_at": "2026-10-05T14:58:04.749245+00:00"
+    },
+    {
+      "path": "corpus/tables/2-14407512-14.html.csv.json",
+      "sha256": "f0a3391a81c7b2fa189e4f806fc89323d5bddd280d550256821feee74611ee87",
+      "bytes": 1244,
+      "role": "public_evidence"
+    },
+    {
+      "path": "tasks/test.jsonl",
+      "sha256": "df325bbf75ba1f3f31a21610b5d06ff721e27d988615b87e6fad1ebea47c24ef",
+      "bytes": 935,
+      "role": "public_task"
+    },
+    {
+      "path": "evaluator/test.jsonl",
+      "sha256": "30bdbc1649db039b1189dff723d1cf2f8b23b4244d1896f927f5ee236d6901e3",
+      "bytes": 784,
+      "role": "evaluator_label_only"
+    }
+  ],
+  "transformations": [
+    "decode original CSV as UTF-8; # delimiter; preserve all cell strings",
+    "move official labels into evaluator-only files; keep tasks/evidence label-free"
+  ],
+  "not_claimed": [
+    "complete benchmark score",
+    "source updates",
+    "review/ACL capability score",
+    "retrieval recall against human support labels: TabFact labels no support spans"
+  ],
+  "corpus_does_not_include": [
+    "annotation JSON",
+    "official labels",
+    "scoring rules"
+  ]
+}

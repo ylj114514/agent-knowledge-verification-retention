@@ -1,0 +1,51 @@
+{
+  "version": "pb-v1",
+  "round_id": "dev-prefetch-v1",
+  "split": "dev",
+  "groups": [
+    "K_P"
+  ],
+  "purpose": "public_fixed_development_subset",
+  "model": {
+    "model_name": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+    "temperature": 0.0,
+    "max_model_calls": 8,
+    "max_tool_calls": 18,
+    "timeout_seconds": 120.0,
+    "request_timeout_seconds": 30.0,
+    "max_output_tokens": 3000,
+    "thinking_mode": "disabled"
+  },
+  "actual_model_budget": {
+    "model_name": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+    "temperature": 0.0,
+    "max_model_calls": 5,
+    "max_tool_calls": 18,
+    "timeout_seconds": 120,
+    "request_timeout_seconds": 30,
+    "max_output_tokens": 900,
+    "thinking_mode": "disabled"
+  },
+  "knowledge_snapshot_sha256": "a35585e1b9359bab364ab188bb082c8937c795bc712fb8a8778f0024dab8c4f2",
+  "tasks": [
+    "tabfact:r2_training_all:2-184806-4.html.csv:6",
+    "tabfact:r2_training_all:2-15179071-3.html.csv:6",
+    "tabfact:r1_training_all:2-17277703-2.html.csv:6",
+    "tabfact:r2_training_all:2-14420686-3.html.csv:8"
+  ],
+  "labels_boundary": "Evaluator only; no answers/labels passed to Agent or tools",
+  "memory_strategy": "program_prefetch",
+  "major_change": "knowledge_delivery_only",
+  "repeats": 1,
+  "retrieval": {
+    "mode": "english_bm25",
+    "top_k": 5,
+    "k1": 1.5,
+    "b": 0.75
+  },
+  "execution_mode": "live_agent"
+}
