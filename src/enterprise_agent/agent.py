@@ -1,4 +1,4 @@
-"""One bounded, model-driven LangGraph agent; no checkpoint or long-term memory."""
+"""One bounded graph: A/B/V have no memory; K reads managed published knowledge."""
 
 from __future__ import annotations
 
@@ -68,12 +68,15 @@ def run_agent(
     variant: str = "A",
     retrieval_options: dict | None = None,
     claims: list[Any] | None = None,
+    knowledge_context: dict | None = None,
+    knowledge_options: dict | None = None,
 ) -> dict:
     """Run tools chosen by the supplied tool-calling model.
 
     Injected models are labelled ``contract_test`` and cannot be logged as live
     experiments. Missing real connection configuration yields no preset answer.
-    Only the current question and this run's tool messages enter the model.
+    Only the current question and this run's tool messages enter the model. K
+    knowledge access uses trusted program context, never model-supplied roles.
     """
     from enterprise_agent.audit import AuditStore
     from enterprise_agent.catalog import DataCatalog
@@ -116,6 +119,7 @@ def run_agent(
         "needs_report_repair": False,
         "start_time": time.monotonic(),
     }
+    knowledge_service: dict = {}
 
     def event(event_type: str, name: str, **kwargs: Any) -> None:
         store.record_event(task_id, session_id, event_type, name, **kwargs)
@@ -126,6 +130,17 @@ def run_agent(
             event("run_error", reason, error=error)
 
     def finish() -> dict:
+        if variant == "K" and knowledge_service:
+            service = knowledge_service["service"]
+            try:
+                knowledge = service.finalize_knowledge_usage()
+            except Exception as exc:
+                knowledge = {**service.knowledge_summary(), "usage_logging_status": "failed",
+                             "error": _safe_error("knowledge_usage_logging_failed", exc)}
+                event("run_error", "knowledge_usage_logging_failed", error=knowledge["error"])
+            context["knowledge"] = knowledge
+            if context["report"] is not None:
+                context["report"]["knowledge"] = knowledge
         store.finish_run(
             task_id,
             status=context["status"],
@@ -143,6 +158,7 @@ def run_agent(
             "retrieval_configuration": context["retrieval_configuration"],
             "index_version": context["index_version"],
             "report_repair_attempts": context["report_repairs"],
+            **({"knowledge": context.get("knowledge")} if variant == "K" else {}),
             **{key: context[key] for key in (
                 "status", "report", "model_calls", "tool_calls", "termination_reason", "error"
             )},
@@ -159,16 +175,19 @@ def run_agent(
             "code": "configuration_missing", "missing": missing
         })
         return finish()
-    if variant not in {"A", "B", "V"}:
-        stop("invalid_task", "invalid_variant", _safe_error("variant_must_be_A_B_or_V"))
+    if variant not in {"A", "B", "V", "K"}:
+        stop("invalid_task", "invalid_variant", _safe_error("variant_must_be_A_B_V_or_K"))
         return finish()
     if variant == "A" and retrieval_options is not None:
         stop("invalid_task", "retrieval_options_require_B", _safe_error(
             "retrieval_options_require_B"
         ))
         return finish()
-    if variant != "V" and claims is not None:
+    if variant not in {"V", "K"} and claims is not None:
         stop("invalid_task", "claims_require_V", _safe_error("claims_require_V"))
+        return finish()
+    if variant != "K" and (knowledge_context is not None or knowledge_options is not None):
+        stop("invalid_task", "knowledge_options_require_K", _safe_error("knowledge_options_require_K"))
         return finish()
     if not question.strip() or not doc_ids or len(doc_ids) != len(set(doc_ids)):
         stop("invalid_task", "invalid_task", _safe_error("nonempty_question_unique_docs_required"))
@@ -178,7 +197,7 @@ def run_agent(
         catalog = DataCatalog(root)
         verification_claims = None
         verification_error_type = ReportValidationError
-        if variant == "V":
+        if variant in {"V", "K"}:
             from enterprise_agent.verification import normalize_claims
 
             try:
@@ -188,12 +207,12 @@ def run_agent(
                     "invalid_verification_claims", exc
                 ))
                 return finish()
-        if variant in {"B", "V"}:
+        if variant in {"B", "V", "K"}:
             from enterprise_agent.rag_tools import RAGToolService
             from enterprise_agent.retrieval import EvidenceIndex
 
             index = EvidenceIndex(root)
-            if variant == "V":
+            if variant in {"V", "K"}:
                 from enterprise_agent.verification import (
                     VerificationReport,
                     VerificationValidationError,
@@ -202,14 +221,30 @@ def run_agent(
                 from enterprise_agent.verification_tools import VerificationToolService
 
                 verification_error_type = VerificationValidationError
-                service = VerificationToolService(
-                    catalog, list(doc_ids), store, task_id, session_id, index,
-                    claims=verification_claims, retrieval_options=retrieval_options,
-                )
+                if variant == "K":
+                    from enterprise_agent.knowledge_tools import KnowledgeToolService
+                    service = KnowledgeToolService(
+                        catalog, list(doc_ids), store, task_id, session_id, index,
+                        claims=verification_claims, retrieval_options=retrieval_options,
+                        knowledge_context=knowledge_context, knowledge_options=knowledge_options,
+                        execution_mode=mode,
+                    )
+                    knowledge_service["service"] = service
+                    event("configuration", "managed_knowledge", result={
+                        "actor_id": service.actor_id, "context": service.knowledge_context,
+                        "read_policy": "published_applicable_permission_checked_only",
+                        "agent_write_policy": "draft_or_issue_only_no_review_or_publication",
+                    })
+                else:
+                    service = VerificationToolService(
+                        catalog, list(doc_ids), store, task_id, session_id, index,
+                        claims=verification_claims, retrieval_options=retrieval_options,
+                    )
                 event("configuration", "verification_claims", result={
                     "claims": [item.model_dump(mode="json") for item in verification_claims],
                     "allowed_doc_ids": list(service.allowed_doc_ids),
-                    "record_policy": "candidate_only_no_source_overwrite_no_long_term_memory",
+                    "record_policy": "candidate_only_no_source_overwrite_no_long_term_memory"
+                    if variant == "V" else "verification_candidate_only_managed_published_knowledge_separate",
                 })
             else:
                 service = RAGToolService(
@@ -222,15 +257,15 @@ def run_agent(
             service = ToolService(catalog, list(doc_ids), store, task_id, session_id)
         tools = service.as_langchain_tools()
         prompt_name = {"A": "system.txt", "B": "system_rag.txt",
-                       "V": "system_verification.txt"}[variant]
+                       "V": "system_verification.txt", "K": "system_retention.txt"}[variant]
         prompt = (root / "prompts" / prompt_name).read_text(encoding="utf-8-sig")
-        schema_model = VerificationReport if variant == "V" else AnalysisReport
-        report_schema = schema_model.model_json_schema() if variant in {"B", "V"} else None
+        schema_model = VerificationReport if variant in {"V", "K"} else AnalysisReport
+        report_schema = schema_model.model_json_schema() if variant in {"B", "V", "K"} else None
         if report_schema is not None:
             schema_instruction = (
                 "最终结果只提交实际 save_verification_record 返回的 record_ids 和简短 summary。"
                 "逐条说法的结果、来源、原文和位置由已执行工具记录生成，禁止自行编造或覆盖。"
-            ) if variant == "V" else (
+            ) if variant in {"V", "K"} else (
                 "数值 value 必须是数字字符串，不能是 JSON 数字；calculations 不能增加 company、report_period、"
                 "formula、operands 等 schema 未定义字段。需要说明公司或年份时写 statement。"
             )
@@ -306,7 +341,7 @@ def run_agent(
         try:
             if not context["tool_observations"]:
                 raise ReportValidationError("no_tool_observation")
-            if variant == "V":
+            if variant in {"V", "K"}:
                 report = validate_verification_report(_final_text(response), service)
             else:
                 report = validate_report(
@@ -318,7 +353,7 @@ def run_agent(
             stop("completed", "model_final_report")
         except (ReportValidationError, verification_error_type) as exc:
             error = {"code": "report_validation_failed", "validation_code": str(exc)}
-            if variant in {"B", "V"}:
+            if variant in {"B", "V", "K"}:
                 # Save only the candidate's public text, not provider reasoning fields.
                 # AuditStore redacts configured credentials before persistence.
                 event("model_response", "rejected_report", result={
@@ -335,7 +370,7 @@ def run_agent(
                         "修正最终JSON的record_ids和summary；每条输入说法都必须有本任务实际保存的候选记录。"
                         "缺少记录时调用核验及保存工具，不能编造记录ID、证据位置、状态或原文。"
                         "工具仅给出证据不足或待人工复核时保留其状态，不凭自评升级为支持。"
-                    ) if variant == "V" else (
+                    ) if variant in {"V", "K"} else (
                         "修正你上一份公开报告，使其严格满足schema与已读证据校验。禁止额外字段；"
                         "value为数字字符串，calculations不能加company/report_period。"
                         "仅引用本任务实际读取的证据和实际运算；缺证据时补充调用工具或具体拒答。"
@@ -437,11 +472,14 @@ def run_agent(
                     HumanMessage(content=json.dumps({
                         "question": question,
                         "allowed_doc_ids": list(service.allowed_doc_ids)
-                        if variant in {"B", "V"} else list(doc_ids),
+                        if variant in {"B", "V", "K"} else list(doc_ids),
                         "variant": variant,
                         "retrieval": context["retrieval_configuration"],
                         **({"claims": [item.model_dump(mode="json") for item in
-                                       verification_claims]} if variant == "V" else {}),
+                                       verification_claims]} if variant in {"V", "K"} else {}),
+                        **({"knowledge_context": service.knowledge_context,
+                            "knowledge_policy": "published_only_draft_submit_no_agent_review"}
+                           if variant == "K" else {}),
                         "budgets": {
                             "model_calls": settings.max_model_calls,
                             "tool_calls": settings.max_tool_calls,
