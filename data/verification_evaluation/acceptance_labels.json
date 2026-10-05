@@ -1,0 +1,13 @@
+{
+  "purpose": "Evaluator-only acceptance labels. Never index or expose to Agent/UI.",
+  "label_authority": "Existing registered original text, deterministic comparison rules, and a recorded visual reading of one real PDF page; no model-generated gold answers. Independent human review remains pending.",
+  "labels": [
+    {"example_id": "correct_content", "allowed_statuses": ["supported"], "required_issue_types": [], "basis": "syn_yunfan_2023 original text: company/year/unit万元/研发投入总额1500 and 合并范围/费用化和资本化部分."},
+    {"example_id": "wrong_unit", "allowed_statuses": ["contradicted"], "required_issue_types": ["unit_or_metric_mismatch"], "basis": "Original single value table declares 万元; submitted claim changes to 亿元, explicitly simulated."},
+    {"example_id": "wrong_period", "allowed_statuses": ["contradicted"], "required_issue_types": ["company_or_period_mismatch"], "basis": "Registered report period and original header are 2023; submitted 2024 is simulated and refers to the unchanged 2023 source."},
+    {"example_id": "context_omission", "allowed_statuses": ["contradicted"], "required_issue_types": ["context_omission"], "basis": "Original fixture explicitly contains 合并范围 and 费用化和资本化部分; candidate fragment deliberately omits these lines."},
+    {"example_id": "unsupported_citation", "allowed_statuses": ["insufficient_evidence"], "required_issue_types": ["unsupported_citation"], "basis": "Cited fixture's R&D table contains no 净利润 row. Lack of this evidence cannot disprove a profit fact."},
+    {"example_id": "insufficient_evidence", "allowed_statuses": ["insufficient_evidence"], "required_issue_types": ["unsupported_citation"], "basis": "syn_lumen_2024 original explicitly does not disclose R&D amount. Absence cannot support the simulated zero-value claim."},
+    {"example_id": "real_haier_2024", "allowed_statuses": ["supported", "needs_human_review"], "required_issue_types": [], "basis": "Real 2024 Haier report PDF/printed page44 single-current-period R&D total row 11,288,444,271.91, unit元; original page image inspected and logged separately. Conservative human review is also acceptable if automated column/unit evidence is incomplete."}
+  ]
+}

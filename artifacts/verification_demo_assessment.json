@@ -1,0 +1,281 @@
+{
+  "generated_at": "2026-10-05T05:37:16.270439+00:00",
+  "denominator": "Each recorded attempt is counted, including failures and retries. Modes are separate; repeated examples are not independent test facts.",
+  "boundary": "Small source-derived acceptance cases, not a held-out accuracy experiment or evidence that long-term memory works. No model generated the scoring labels.",
+  "by_mode": {
+    "tool_demo": {
+      "attempts": 14,
+      "completed": 14,
+      "passed_acceptance": 14
+    },
+    "live_agent": {
+      "attempts": 7,
+      "completed": 7,
+      "passed_acceptance": 7
+    }
+  },
+  "coverage": {
+    "tool_demo": {
+      "required_examples": [
+        "context_omission",
+        "correct_content",
+        "insufficient_evidence",
+        "real_haier_2024",
+        "unsupported_citation",
+        "wrong_period",
+        "wrong_unit"
+      ],
+      "missing_completed_examples": []
+    },
+    "live_agent": {
+      "required_examples": [
+        "correct_content",
+        "insufficient_evidence",
+        "wrong_unit"
+      ],
+      "missing_completed_examples": []
+    }
+  },
+  "details": [
+    {
+      "example_id": "correct_content",
+      "task_id": "task_29ed388820f347af88e32289558762dd",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "supported",
+      "observed_issue_types": [],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_yunfan_2023 original text: company/year/unit万元/研发投入总额1500 and 合并范围/费用化和资本化部分."
+    },
+    {
+      "example_id": "wrong_unit",
+      "task_id": "task_011eaded97834b3f8c361b482faf7be7",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "unit_or_metric_mismatch"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Original single value table declares 万元; submitted claim changes to 亿元, explicitly simulated."
+    },
+    {
+      "example_id": "wrong_period",
+      "task_id": "task_5aa2058b6ce9401a9b6eaa5849e32a2f",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "company_or_period_mismatch"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Registered report period and original header are 2023; submitted 2024 is simulated and refers to the unchanged 2023 source."
+    },
+    {
+      "example_id": "context_omission",
+      "task_id": "task_d268a539f6de4d22bd87522963ecdb1f",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "context_omission"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Original fixture explicitly contains 合并范围 and 费用化和资本化部分; candidate fragment deliberately omits these lines."
+    },
+    {
+      "example_id": "unsupported_citation",
+      "task_id": "task_49d0e667cca54d61a03710043b74d913",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "insufficient_evidence",
+      "observed_issue_types": [
+        "unsupported_citation"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Cited fixture's R&D table contains no 净利润 row. Lack of this evidence cannot disprove a profit fact."
+    },
+    {
+      "example_id": "insufficient_evidence",
+      "task_id": "task_8d37e56d2d524c50a985f74cb308a7cc",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "insufficient_evidence",
+      "observed_issue_types": [
+        "unsupported_citation"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_lumen_2024 original explicitly does not disclose R&D amount. Absence cannot support the simulated zero-value claim."
+    },
+    {
+      "example_id": "real_haier_2024",
+      "task_id": "task_1b46822d1ac5465fa6a0984de7f67d2b",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "needs_human_review",
+      "observed_issue_types": [
+        "parse_error"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Real 2024 Haier report PDF/printed page44 single-current-period R&D total row 11,288,444,271.91, unit元; original page image inspected and logged separately. Conservative human review is also acceptable if automated column/unit evidence is incomplete."
+    },
+    {
+      "example_id": "correct_content",
+      "task_id": "task_ec26a5dc326948e8a2c43a1ebe66e418",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "supported",
+      "observed_issue_types": [],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_yunfan_2023 original text: company/year/unit万元/研发投入总额1500 and 合并范围/费用化和资本化部分."
+    },
+    {
+      "example_id": "wrong_unit",
+      "task_id": "task_8496e1e7322142b79dbf56434df37f1b",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "unit_or_metric_mismatch"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Original single value table declares 万元; submitted claim changes to 亿元, explicitly simulated."
+    },
+    {
+      "example_id": "insufficient_evidence",
+      "task_id": "task_144c12322ea44690955f883e77905805",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "insufficient_evidence",
+      "observed_issue_types": [
+        "unsupported_citation"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_lumen_2024 original explicitly does not disclose R&D amount. Absence cannot support the simulated zero-value claim."
+    },
+    {
+      "example_id": "correct_content",
+      "task_id": "task_a3ab8c58289e4180890fb064f93cad1d",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "supported",
+      "observed_issue_types": [],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_yunfan_2023 original text: company/year/unit万元/研发投入总额1500 and 合并范围/费用化和资本化部分."
+    },
+    {
+      "example_id": "wrong_unit",
+      "task_id": "task_f3dad552fd37494ab588b3d9595c2eaf",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "unit_or_metric_mismatch"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Original single value table declares 万元; submitted claim changes to 亿元, explicitly simulated."
+    },
+    {
+      "example_id": "wrong_period",
+      "task_id": "task_87d71ec7f3264c10b762f5e8cc7dfe25",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "company_or_period_mismatch"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Registered report period and original header are 2023; submitted 2024 is simulated and refers to the unchanged 2023 source."
+    },
+    {
+      "example_id": "context_omission",
+      "task_id": "task_05069351c46f4bc7a5c05141de6d0c0f",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "context_omission"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Original fixture explicitly contains 合并范围 and 费用化和资本化部分; candidate fragment deliberately omits these lines."
+    },
+    {
+      "example_id": "unsupported_citation",
+      "task_id": "task_999c37d155394f3b96fe9519b3da1330",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "insufficient_evidence",
+      "observed_issue_types": [
+        "unsupported_citation"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Cited fixture's R&D table contains no 净利润 row. Lack of this evidence cannot disprove a profit fact."
+    },
+    {
+      "example_id": "insufficient_evidence",
+      "task_id": "task_79c49bde78334425ac8c129c892d2ef3",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "insufficient_evidence",
+      "observed_issue_types": [
+        "unsupported_citation"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_lumen_2024 original explicitly does not disclose R&D amount. Absence cannot support the simulated zero-value claim."
+    },
+    {
+      "example_id": "real_haier_2024",
+      "task_id": "task_d2993c81fc1e42818b813b0182828862",
+      "mode": "tool_demo",
+      "task_status": "completed",
+      "observed_status": "supported",
+      "observed_issue_types": [],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Real 2024 Haier report PDF/printed page44 single-current-period R&D total row 11,288,444,271.91, unit元; original page image inspected and logged separately. Conservative human review is also acceptable if automated column/unit evidence is incomplete."
+    },
+    {
+      "example_id": "correct_content",
+      "task_id": "task_81e6d12d76dc433ea29aac311f38c06b",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "supported",
+      "observed_issue_types": [],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_yunfan_2023 original text: company/year/unit万元/研发投入总额1500 and 合并范围/费用化和资本化部分."
+    },
+    {
+      "example_id": "wrong_unit",
+      "task_id": "task_2d827a46aae94674af868d91ec3776ad",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "contradicted",
+      "observed_issue_types": [
+        "unit_or_metric_mismatch"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Original single value table declares 万元; submitted claim changes to 亿元, explicitly simulated."
+    },
+    {
+      "example_id": "insufficient_evidence",
+      "task_id": "task_80ff603dee38493ea1005a9796a58f32",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "insufficient_evidence",
+      "observed_issue_types": [
+        "unsupported_citation"
+      ],
+      "passed_acceptance": true,
+      "source_of_expected_status": "syn_lumen_2024 original explicitly does not disclose R&D amount. Absence cannot support the simulated zero-value claim."
+    },
+    {
+      "example_id": "real_haier_2024",
+      "task_id": "task_59f88a22a2c74ca0bb0d5c719ead9e43",
+      "mode": "live_agent",
+      "task_status": "completed",
+      "observed_status": "supported",
+      "observed_issue_types": [],
+      "passed_acceptance": true,
+      "source_of_expected_status": "Real 2024 Haier report PDF/printed page44 single-current-period R&D total row 11,288,444,271.91, unit元; original page image inspected and logged separately. Conservative human review is also acceptable if automated column/unit evidence is incomplete."
+    }
+  ]
+}

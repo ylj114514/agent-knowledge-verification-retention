@@ -368,6 +368,10 @@ def display_report(report):
     if not isinstance(report, dict):
         st.write(report)
         return
+    if report.get("report_kind") == "knowledge_verification":
+        from enterprise_agent.verification_ui import display_verification_report
+        display_verification_report(report)
+        return
     if "tool_output" in report:
         st.markdown("**本次实际工具返回**")
         if report.get("note"):
@@ -417,10 +421,10 @@ def tool_demo(catalog, store, ids, name, arguments):
 
 
 def main():
-    st.set_page_config(page_title="企业情报分析实验", page_icon="📄", layout="wide")
-    st.title("企业情报分析实验 · A / B 对照")
-    st.caption("指定资料分析 · 有出处的事实与计算 · 可复核的运行记录")
-    st.info("A：指定资料基础 Agent；B：RAG Agent，无长期记忆。运行记录用于复核，不作为 Agent 记忆。")
+    st.set_page_config(page_title="企业情报知识库核验与沉淀研究", page_icon="📄", layout="wide")
+    st.title("企业情报知识库核验与沉淀研究")
+    st.caption("核对供 Agent 使用的知识 · 定位原文证据 · 保存问题和候选修订建议")
+    st.info("V：知识核验与维护 Agent；企业分析保留为 A / B 测试场景。B / V 无长期记忆，候选建议尚未发布。")
     st.session_state.setdefault("ui_session_id", f"ui-{uuid.uuid4().hex}")
     catalog = DataCatalog(PROJECT_ROOT)
     store = AuditStore(PROJECT_ROOT / "runtime" / "audit.sqlite3")
@@ -435,9 +439,16 @@ def main():
         config = ModelConfig()
         missing = ["config/model.json 无法读取或未通过校验"]
         st.error("请检查模型配置文件。密钥应只放在环境变量中；资料与工具演示仍可使用。")
-    tabs = st.tabs(["任务工作台", "来源目录", "资料与工具演示", "运行记录", "数据评测规范"])
+    tabs = st.tabs(["知识核验", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范"])
 
     with tabs[0]:
+        from enterprise_agent.verification_ui import display_verification_workspace
+        display_verification_workspace(
+            PROJECT_ROOT, documents, catalog, store, config, missing,
+            retrieval_config, retrieval_error, display_tool_result, display_run_events,
+        )
+
+    with tabs[1]:
         variant = st.selectbox(
             "Agent 版本", ["A", "B"], index=1, key="agent_variant",
             format_func=lambda value: {
@@ -533,7 +544,7 @@ def main():
             if result.get("error"):
                 st.error(result["error"])
 
-    with tabs[1]:
+    with tabs[2]:
         st.write("每份资料保留来源、哈希和页内位置。模拟资料不代表真实企业信息。")
         if not ids:
             st.warning("尚无资料。请先按运行说明准备数据。")
@@ -561,7 +572,7 @@ def main():
                 st.json(document)
             st.caption("PDF 页码与印刷页码不同；引用时同时保留二者。页内读取结果保留表头与单位。")
 
-    with tabs[2]:
+    with tabs[3]:
         display_retrieval_workspace(documents, store, retrieval_config, retrieval_error)
         st.divider()
         st.markdown("**A：原有资料与计算工具**")
@@ -621,7 +632,7 @@ def main():
             st.write("任务编号：", st.session_state.last_tool_result["task_id"])
             display_tool_result(st.session_state.last_tool_result["result"])
 
-    with tabs[3]:
+    with tabs[4]:
         runs = store.list_runs(limit=30)
         st.caption("只记录可观察行为和最终报告；不生成内部思考记录。")
         if not runs:
@@ -650,7 +661,7 @@ def main():
                 file_name=f"{selected_run}.json", mime="application/json",
             )
 
-    with tabs[4]:
+    with tabs[5]:
         st.markdown("**BM25 / BGE / RRF 检索对照**")
         display_retrieval_summary()
         st.divider()

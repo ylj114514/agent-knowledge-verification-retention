@@ -1,0 +1,14 @@
+{
+  "review_date": "2026-10-05",
+  "mode": "contract_probe_and_local_source_inspection",
+  "not_a_live_model_experiment": true,
+  "findings": [
+    {"issue": "Synthetic sources legitimately have no public URL", "observation": "First UI tool check retained needs_human_review due to missing metadata; original candidate is preserved.", "resolution": "Explicit synthetic source uses registered local raw path and hash; real public source still requires URL."},
+    {"issue": "Directory report period cannot prove data-row period", "observation": "Isolated fixture with 2024 report header, 2023 R&D table and value5000 was incorrectly supported for 2024 by the initial rule.", "resolution": "Bind actual table/row period; clear conflict or ambiguous years must not auto-support."},
+    {"issue": "Supplementary evidence could replace an unchecked original citation", "observation": "Initial API allowed overriding claim evidence IDs and finding a value elsewhere while omitting the original unsupported citation.", "resolution": "Check original citations separately and preserve omitted or unsupported-citation issues."},
+    {"issue": "Arithmetic branch overstated source checks", "observation": "Calculation branch recorded a source-scope method before actually validating source metadata.", "resolution": "Record arithmetic-only scope and unverified input provenance."},
+    {"issue": "PDF layout whitespace differs from existing extraction", "observation": "Haier page44 initial source reread caused needs_human_review; all45 line contents and numeric characters matched except horizontal whitespace.", "resolution": "Retain layout mismatch; use explicit per-line horizontal-space normalization only for supported numeric comparisons, never join digits or lines."},
+    {"issue": "Page could show an old result after input changed", "observation": "Selecting wrong-unit input temporarily left the previous supported result visible.", "resolution": "Clear displayed result on sample change, warn on manually changed inputs; saved audit and candidate records remain unchanged."}
+  ],
+  "boundary": "These are engineering checks of bounded tools and UI. They are not independent human adjudication, production accuracy measurements or evidence that long-term memory improves results. Final regression and actual model attempts are stored separately."
+}

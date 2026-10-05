@@ -1,8 +1,10 @@
 # Project rules
 
-- Scope: preserve A (phase-one basic Agent) and add B (RAG Agent without long-term memory). Python, LangGraph, SQLite and Streamlit; one model-driven agent.
+- Scope: knowledge-base content verification and managed knowledge-retention research. V verifies claims and saves unpublished candidates. Enterprise analysis is a test scenario; preserve A and B (RAG without long-term memory). Continue Python, LangGraph, SQLite and Streamlit with one model-driven agent.
 - Never expose evaluation answers, supporting-evidence labels or scoring metadata to tools/model.
 - Original public documents remain immutable. Corrections are separate records with provenance.
+- Verification candidates are append-only, pending review, and never loaded as approved long-term memory. Do not implement automatic publication or source replacement in this phase.
+- A retrieval miss is insufficient evidence, not proof of a false fact. Complex tables and interpretation must retain human-review uncertainty. Matching extracted text does not prove original PDF visual correctness.
 - Secrets come only from the configured environment variable; do not commit or log secrets.
 - Tool execution accepts named, bounded operations only. Never use eval or exec for calculations.
 - Record observable tool calls and final reports, not fabricated private reasoning.

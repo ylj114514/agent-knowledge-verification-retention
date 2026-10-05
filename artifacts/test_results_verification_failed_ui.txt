@@ -1,0 +1,640 @@
+........................................................................ [ 43%]
+......................................FFFFF............................. [ 87%]
+...............FFFF.                                                     [100%]
+================================== FAILURES ===================================
+___________________________ test_page_without_model ___________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD158F20>
+
+    def test_page_without_model(monkeypatch):
+        monkeypatch.delenv("ENTERPRISE_AGENT_API_KEY", raising=False)
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+        at = AppTest.from_file(str(APP), default_timeout=20).run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=20,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_ui.py:16: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:07.263 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:07.812 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+_____________________ test_select_document_and_calculate ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD275790>
+
+    def test_select_document_and_calculate(monkeypatch):
+        monkeypatch.delenv("ENTERPRISE_AGENT_API_KEY", raising=False)
+        monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+        at = AppTest.from_file(str(APP), default_timeout=20).run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=20,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_ui.py:28: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:07.822 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:08.100 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+_______________ test_real_fragment_is_visible_before_raw_record _______________
+
+    def test_real_fragment_is_visible_before_raw_record():
+        from enterprise_agent import PROJECT_ROOT
+        from enterprise_agent.catalog import DataCatalog
+    
+        catalog = DataCatalog(PROJECT_ROOT)
+        match = catalog.find_pages("midea_2023", "�з�Ͷ����", 1)["matches"][0]
+        at = AppTest.from_file(str(APP), default_timeout=20).run()
+>       selector = at.selectbox(key="tool_doc_id")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_ui.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WidgetList(_list=[Selectbox(key='verification_example', _value=InitialValue(), label='��������', options=['������дһ������˵��', '��...8179ae7079020204', 'verification_4940588714424d7ea5117b05cf261027', 'verification_f88a90c933da4ac99f814593d63c58f6'])])
+key = 'tool_doc_id'
+
+    def __call__(self, key: str) -> El_co:
+        """Return the first element in this collection with the given user key.
+    
+        The same key can appear on different element types, so this returns the
+        first match in this collection. Use ``get_by_key`` when an ambiguous
+        key should raise.
+        """
+        for e in self._list:
+            if getattr(e, "key", None) == key:
+                return e
+>       raise KeyError(key)
+E       KeyError: 'tool_doc_id'
+
+.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py:379: KeyError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:08.114 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:08.350 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+__________________ test_ui_runs_without_access_to_evaluation __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD243BF0>
+
+    def test_ui_runs_without_access_to_evaluation(monkeypatch):
+        original_open = Path.open
+    
+        def deny_evaluation(path, *args, **kwargs):
+            if "evaluation" in path.parts:
+                raise PermissionError("Evaluation labels must not enter the UI")
+            return original_open(path, *args, **kwargs)
+    
+        monkeypatch.setattr(Path, "open", deny_evaluation)
+        at = AppTest.from_file(str(APP), default_timeout=20).run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=20,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_ui.py:75: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:08.400 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:08.630 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+_____________ test_invalid_config_preserves_tools_and_hides_input _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD052600>
+
+    def test_invalid_config_preserves_tools_and_hides_input(monkeypatch):
+        import enterprise_agent.config as model_config
+    
+        def invalid_config(*args, **kwargs):
+            raise ValueError("invalid_secret_input_that_must_not_be_displayed")
+    
+        monkeypatch.setattr(model_config, "load_config", invalid_config)
+        at = AppTest.from_file(str(APP), default_timeout=20).run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=20,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_ui.py:86: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:08.639 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:08.892 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+________ test_verification_is_primary_and_live_execution_is_not_faked _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD256F00>
+
+    def test_verification_is_primary_and_live_execution_is_not_faked(monkeypatch):
+        at = _page(monkeypatch)
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=30,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_verification_ui.py:18: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:20.065 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:20.310 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+__________ test_simulated_claim_does_not_change_registered_evidence ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFCFD01D0>
+
+    def test_simulated_claim_does_not_change_registered_evidence(monkeypatch):
+        at = _page(monkeypatch)
+        original_id = at.text_area(key="verification_evidence_ids").value
+        original_version = at.text_input(key="verification_source_version").value
+        at.selectbox(key="verification_example").set_value("wrong_unit").run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=30,\n    _session_state={$$ID-e5767e4a06746b4bd06d0...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_verification_ui.py:33: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:20.318 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:20.548 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+2026-10-05 13:32:20.597 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+_________________ test_invalid_numeric_input_prevents_checks __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD1581A0>
+
+    def test_invalid_numeric_input_prevents_checks(monkeypatch):
+        at = _page(monkeypatch)
+        at.text_input(key="verification_value").set_value("NaN").run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=30,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_verification_ui.py:46: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:20.606 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:20.839 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+2026-10-05 13:32:20.887 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+_____ test_changed_input_is_flagged_and_sample_switch_keeps_saved_history _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DAFD8E4AD0>
+
+    def test_changed_input_is_flagged_and_sample_switch_keeps_saved_history(monkeypatch):
+        from enterprise_agent import PROJECT_ROOT
+        from enterprise_agent.audit import AuditStore
+        from enterprise_agent.verification_store import VerificationStore
+    
+        at = _page(monkeypatch)
+        at.button(key="run_verification_tool_demo").click().run()
+>       assert not at.exception
+E       assert not ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])])
+E        +  where ElementList(_list=[Exception(message='sequence item 0: expected str instance, dict found', stack_trace=['File "D:\\������...                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^'])]) = AppTest(\n    _script_path='D:\\������ʵ���\\app.py',\n    default_timeout=30,\n    _session_state={$$ID-f6759b1af9810fc58ee0f...SpecialBlock(\n            type='sidebar'\n        ),\n        2: SpecialBlock(\n            type='event'\n        )\n    }\n).exception
+
+tests\test_verification_ui.py:58: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-10-05 13:32:20.893 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-10-05 13:32:21.117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+2026-10-05 13:32:21.725 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 280, in display_verification_workspace
+    display_verification_report(result["report"])
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 90, in display_verification_report
+    display_verification_record(record)
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:483 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 294, in display_verification_workspace
+    display_verification_record(next(record for record in records if record["record_id"] == record_id))
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+ERROR    streamlit.error_util:error_util.py:117 Uncaught app execution
+Traceback (most recent call last):
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\exec_code.py", line 136, in exec_func_with_error_handling
+    result = func()
+             ^^^^^^
+  File "D:\������ʵ���\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 924, in code_to_exec
+    exec(code, module.__dict__)  # noqa: S102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\������ʵ���\app.py", line 689, in <module>
+    main()
+  File "D:\������ʵ���\app.py", line 446, in main
+    display_verification_workspace(
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 280, in display_verification_workspace
+    display_verification_report(result["report"])
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 90, in display_verification_report
+    display_verification_record(record)
+  File "D:\������ʵ���\src\enterprise_agent\verification_ui.py", line 53, in display_verification_record
+    st.caption(f"��������ֵ�����ڣ�{record['value_period']}���������ϸ����ڣ�{'��'.join(record.get('source_cover_periods', [])) or 'δȷ��'}")
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, dict found
+============================== warnings summary ===============================
+tests/test_rag_agent.py::test_changed_real_page_refuses_b_read_navigation_and_search[False]
+  D:\������ʵ���\.venv\Lib\site-packages\jieba\_compat.py:18: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_ui.py::test_page_without_model - assert not ElementList(_li...
+FAILED tests/test_ui.py::test_select_document_and_calculate - assert not Elem...
+FAILED tests/test_ui.py::test_real_fragment_is_visible_before_raw_record - Ke...
+FAILED tests/test_ui.py::test_ui_runs_without_access_to_evaluation - assert n...
+FAILED tests/test_ui.py::test_invalid_config_preserves_tools_and_hides_input
+FAILED tests/test_verification_ui.py::test_verification_is_primary_and_live_execution_is_not_faked
+FAILED tests/test_verification_ui.py::test_simulated_claim_does_not_change_registered_evidence
+FAILED tests/test_verification_ui.py::test_invalid_numeric_input_prevents_checks
+FAILED tests/test_verification_ui.py::test_changed_input_is_flagged_and_sample_switch_keeps_saved_history
+9 failed, 155 passed, 1 warning in 26.82s

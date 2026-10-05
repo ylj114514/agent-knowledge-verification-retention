@@ -40,14 +40,14 @@ def _final_text(message: AIMessage) -> str:
     return ""
 
 
-def _report_diagnostics(content: str) -> dict:
+def _report_diagnostics(content: str, schema_model: Any = AnalysisReport) -> dict:
     """Return parser/schema locations and types, never echo candidate input values."""
     try:
         payload = json.loads(content)
     except (ValueError, TypeError):
         return {"code": "json_parse_failed_without_echo"}
     try:
-        AnalysisReport.model_validate(payload)
+        schema_model.model_validate(payload)
     except ValidationError as exc:
         return {
             "code": "schema_validation_failed_without_echo",
@@ -67,6 +67,7 @@ def run_agent(
     model: Any = None,
     variant: str = "A",
     retrieval_options: dict | None = None,
+    claims: list[Any] | None = None,
 ) -> dict:
     """Run tools chosen by the supplied tool-calling model.
 
@@ -158,13 +159,16 @@ def run_agent(
             "code": "configuration_missing", "missing": missing
         })
         return finish()
-    if variant not in {"A", "B"}:
-        stop("invalid_task", "invalid_variant", _safe_error("variant_must_be_A_or_B"))
+    if variant not in {"A", "B", "V"}:
+        stop("invalid_task", "invalid_variant", _safe_error("variant_must_be_A_B_or_V"))
         return finish()
     if variant == "A" and retrieval_options is not None:
         stop("invalid_task", "retrieval_options_require_B", _safe_error(
             "retrieval_options_require_B"
         ))
+        return finish()
+    if variant != "V" and claims is not None:
+        stop("invalid_task", "claims_require_V", _safe_error("claims_require_V"))
         return finish()
     if not question.strip() or not doc_ids or len(doc_ids) != len(set(doc_ids)):
         stop("invalid_task", "invalid_task", _safe_error("nonempty_question_unique_docs_required"))
@@ -172,29 +176,68 @@ def run_agent(
 
     try:
         catalog = DataCatalog(root)
-        if variant == "B":
+        verification_claims = None
+        verification_error_type = ReportValidationError
+        if variant == "V":
+            from enterprise_agent.verification import normalize_claims
+
+            try:
+                verification_claims = list(normalize_claims(claims).values())
+            except (ValueError, TypeError) as exc:
+                stop("invalid_task", "invalid_verification_claims", _safe_error(
+                    "invalid_verification_claims", exc
+                ))
+                return finish()
+        if variant in {"B", "V"}:
             from enterprise_agent.rag_tools import RAGToolService
             from enterprise_agent.retrieval import EvidenceIndex
 
             index = EvidenceIndex(root)
-            service = RAGToolService(
-                catalog, list(doc_ids), store, task_id, session_id, index,
-                retrieval_options=retrieval_options,
-            )
+            if variant == "V":
+                from enterprise_agent.verification import (
+                    VerificationReport,
+                    VerificationValidationError,
+                    validate_verification_report,
+                )
+                from enterprise_agent.verification_tools import VerificationToolService
+
+                verification_error_type = VerificationValidationError
+                service = VerificationToolService(
+                    catalog, list(doc_ids), store, task_id, session_id, index,
+                    claims=verification_claims, retrieval_options=retrieval_options,
+                )
+                event("configuration", "verification_claims", result={
+                    "claims": [item.model_dump(mode="json") for item in verification_claims],
+                    "allowed_doc_ids": list(service.allowed_doc_ids),
+                    "record_policy": "candidate_only_no_source_overwrite_no_long_term_memory",
+                })
+            else:
+                service = RAGToolService(
+                    catalog, list(doc_ids), store, task_id, session_id, index,
+                    retrieval_options=retrieval_options,
+                )
             context["retrieval_configuration"] = service.retrieval_configuration
             context["index_version"] = service.index_version
         else:
             service = ToolService(catalog, list(doc_ids), store, task_id, session_id)
         tools = service.as_langchain_tools()
-        prompt_name = "system_rag.txt" if variant == "B" else "system.txt"
+        prompt_name = {"A": "system.txt", "B": "system_rag.txt",
+                       "V": "system_verification.txt"}[variant]
         prompt = (root / "prompts" / prompt_name).read_text(encoding="utf-8-sig")
-        report_schema = AnalysisReport.model_json_schema() if variant == "B" else None
+        schema_model = VerificationReport if variant == "V" else AnalysisReport
+        report_schema = schema_model.model_json_schema() if variant in {"B", "V"} else None
         if report_schema is not None:
-            prompt += (
-                "\n\n最终公开报告必须严格满足以下机器校验 JSON Schema，所有 additionalProperties=false 的对象禁止额外字段。"
+            schema_instruction = (
+                "最终结果只提交实际 save_verification_record 返回的 record_ids 和简短 summary。"
+                "逐条说法的结果、来源、原文和位置由已执行工具记录生成，禁止自行编造或覆盖。"
+            ) if variant == "V" else (
                 "数值 value 必须是数字字符串，不能是 JSON 数字；calculations 不能增加 company、report_period、"
                 "formula、operands 等 schema 未定义字段。需要说明公司或年份时写 statement。"
-                "\n" + json.dumps(report_schema, ensure_ascii=False, separators=(",", ":"))
+            )
+            prompt += (
+                "\n\n最终公开报告必须严格满足以下机器校验 JSON Schema，所有 additionalProperties=false 的对象禁止额外字段。"
+                + schema_instruction
+                + "\n" + json.dumps(report_schema, ensure_ascii=False, separators=(",", ":"))
             )
         event("configuration", "system_prompt", result={
             "sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
@@ -263,28 +306,40 @@ def run_agent(
         try:
             if not context["tool_observations"]:
                 raise ReportValidationError("no_tool_observation")
-            report = validate_report(
-                _final_text(response), service.evidence, service.calculations,
-                selected_documents=context["selected_documents"],
-            )
+            if variant == "V":
+                report = validate_verification_report(_final_text(response), service)
+            else:
+                report = validate_report(
+                    _final_text(response), service.evidence, service.calculations,
+                    selected_documents=context["selected_documents"],
+                )
             context["report"] = report
             event("model_response", "final_report", result=report)
             stop("completed", "model_final_report")
-        except ReportValidationError as exc:
+        except (ReportValidationError, verification_error_type) as exc:
             error = {"code": "report_validation_failed", "validation_code": str(exc)}
-            if variant == "B":
+            if variant in {"B", "V"}:
                 # Save only the candidate's public text, not provider reasoning fields.
                 # AuditStore redacts configured credentials before persistence.
                 event("model_response", "rejected_report", result={
                     "candidate_text": _final_text(response), "validation_code": str(exc),
                     "repair_attempt": context["report_repairs"],
                 })
-                diagnostics = _report_diagnostics(_final_text(response))
+                diagnostics = _report_diagnostics(_final_text(response), schema_model)
                 if (context["report_repairs"] < 2
                         and context["model_calls"] < settings.max_model_calls
                         and remaining_time() > 0):
                     context["report_repairs"] += 1
                     context["needs_report_repair"] = True
+                    repair_instruction = (
+                        "修正最终JSON的record_ids和summary；每条输入说法都必须有本任务实际保存的候选记录。"
+                        "缺少记录时调用核验及保存工具，不能编造记录ID、证据位置、状态或原文。"
+                        "工具仅给出证据不足或待人工复核时保留其状态，不凭自评升级为支持。"
+                    ) if variant == "V" else (
+                        "修正你上一份公开报告，使其严格满足schema与已读证据校验。禁止额外字段；"
+                        "value为数字字符串，calculations不能加company/report_period。"
+                        "仅引用本任务实际读取的证据和实际运算；缺证据时补充调用工具或具体拒答。"
+                    )
                     repair_request = {
                         "type": "report_validation_feedback",
                         "error": error,
@@ -295,9 +350,7 @@ def run_agent(
                         "instruction": (
                             "整个响应必须只有一个JSON对象，首字符必须是{，末字符必须是}。"
                             "禁止Markdown围栏```、英文前言、道歉、标题或JSON对象前后的任何说明。"
-                            "修正你上一份公开报告，使其严格满足schema与已读证据校验。禁止额外字段；"
-                            "value为数字字符串，calculations不能加company/report_period。"
-                            "仅引用本任务实际读取的证据和实际运算；缺证据时补充调用工具或具体拒答。"
+                            + repair_instruction +
                             "不要新增猜测事实，不输出内部思考。只提交JSON对象。"
                         ),
                     }
@@ -384,9 +437,11 @@ def run_agent(
                     HumanMessage(content=json.dumps({
                         "question": question,
                         "allowed_doc_ids": list(service.allowed_doc_ids)
-                        if variant == "B" else list(doc_ids),
+                        if variant in {"B", "V"} else list(doc_ids),
                         "variant": variant,
                         "retrieval": context["retrieval_configuration"],
+                        **({"claims": [item.model_dump(mode="json") for item in
+                                       verification_claims]} if variant == "V" else {}),
                         "budgets": {
                             "model_calls": settings.max_model_calls,
                             "tool_calls": settings.max_tool_calls,
@@ -403,3 +458,24 @@ def run_agent(
             "graph_ended_without_final_report"
         ))
     return finish()
+
+
+def run_verification(
+    claims: list[Any],
+    doc_ids: list[str],
+    config: ModelConfig | dict | str | Path | None = None,
+    session_id: str | None = None,
+    root: str | Path = PROJECT_ROOT,
+    model: Any = None,
+    retrieval_options: dict | None = None,
+    question: str = "逐条核验待验证说法，保存问题与候选修订建议。",
+) -> dict:
+    """Run the existing bounded graph in knowledge-verification mode.
+
+    This wrapper receives claims, never evaluation labels. It neither approves
+    revisions nor publishes candidates as cross-session memory.
+    """
+    return run_agent(
+        question, doc_ids, config=config, session_id=session_id, root=root,
+        model=model, variant="V", retrieval_options=retrieval_options, claims=claims,
+    )
