@@ -1,0 +1,2024 @@
+{
+  "created_at": "2026-10-05T03:44:34.148566+00:00",
+  "variant": "A",
+  "status": "actual_model_runs",
+  "real_agent_verified": false,
+  "prompt_sha256": "efed4be50850f7a8adbed42ad962c799e85ba5cd93aca6dbfe70a3d45b16c3fe",
+  "runs": [
+    {
+      "id": "haier_2024_rd_fact",
+      "case": "fact_query",
+      "run": {
+        "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+        "session_id": "session_f904e280810443eea287f878342a32fd",
+        "created_at": "2026-10-05T03:44:23.866938+00:00",
+        "finished_at": "2026-10-05T03:44:34.131522+00:00",
+        "question": "查询海尔智家2024年年报中的研发投入总额，说明单位和指标口径，并引用原文。",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "mode": "live_agent",
+        "model_info": {
+          "model_name": "deepseek-flash",
+          "base_url": "https://api.deepseek.com",
+          "api_key_env": "[REDACTED]",
+          "temperature": 0.0,
+          "max_model_calls": 8,
+          "max_tool_calls": 18,
+          "timeout_seconds": 120.0,
+          "request_timeout_seconds": 30.0,
+          "max_output_tokens": 3000,
+          "thinking_mode": "disabled",
+          "adapter": "ChatOpenAI",
+          "variant": "A"
+        },
+        "status": "invalid_report",
+        "report": null,
+        "termination_reason": "report_validation_failed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "error": {
+          "code": "report_validation_failed",
+          "validation_code": "numeric_judgment_requires_evidence_bearing_record"
+        }
+      },
+      "events": [
+        {
+          "event_id": 76,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:23.914645+00:00",
+          "event_type": "configuration",
+          "name": "system_prompt",
+          "arguments": null,
+          "result": {
+            "sha256": "efed4be50850f7a8adbed42ad962c799e85ba5cd93aca6dbfe70a3d45b16c3fe",
+            "mode": "live_agent",
+            "variant": "A",
+            "prompt_file": "system.txt"
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 77,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:25.385265+00:00",
+          "event_type": "model_call",
+          "name": "invoke",
+          "arguments": {
+            "call_number": 1
+          },
+          "result": null,
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 78,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:26.818318+00:00",
+          "event_type": "model_response",
+          "name": "tool_selection",
+          "arguments": null,
+          "result": {
+            "tool_calls": [
+              {
+                "name": "list_documents",
+                "args": {},
+                "id": "call_00_gog3nerRT8LA33tvKDYS6717",
+                "type": "tool_call"
+              }
+            ]
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 79,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:26.834353+00:00",
+          "event_type": "tool",
+          "name": "list_documents",
+          "arguments": {},
+          "result": {
+            "ok": true,
+            "documents": [
+              {
+                "doc_id": "haier_2024",
+                "company": "海尔智家",
+                "company_code": "600690",
+                "report_period": "2024",
+                "publication_date": "2025-03-28",
+                "publication_date_status": "cninfo_disclosure_date",
+                "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+                "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+                "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+                "is_synthetic": false,
+                "source_kind": "public_annual_report",
+                "page_count": 247,
+                "parse_status": "text_extracted_unreviewed",
+                "navigation": [
+                  {
+                    "pdf_page": 4,
+                    "printed_page": "4",
+                    "topics": [
+                      "研发费用",
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 5,
+                    "printed_page": "5",
+                    "topics": [
+                      "研发投入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 10,
+                    "printed_page": "10",
+                    "topics": [
+                      "主要会计数据",
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 11,
+                    "printed_page": "11",
+                    "topics": [
+                      "主要会计数据",
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 20,
+                    "printed_page": "20",
+                    "topics": [
+                      "研发投入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 41,
+                    "printed_page": "41",
+                    "topics": [
+                      "研发费用",
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 42,
+                    "printed_page": "42",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 43,
+                    "printed_page": "43",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 44,
+                    "printed_page": "44",
+                    "topics": [
+                      "研发投入",
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 47,
+                    "printed_page": "47",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 77,
+                    "printed_page": "77",
+                    "topics": [
+                      "研发投入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 121,
+                    "printed_page": "121",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 122,
+                    "printed_page": "122",
+                    "topics": [
+                      "研发费用"
+                    ]
+                  },
+                  {
+                    "pdf_page": 123,
+                    "printed_page": "123",
+                    "topics": [
+                      "研发费用",
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 200,
+                    "printed_page": "200",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 201,
+                    "printed_page": "201",
+                    "topics": [
+                      "研发费用"
+                    ]
+                  },
+                  {
+                    "pdf_page": 204,
+                    "printed_page": "204",
+                    "topics": [
+                      "研发费用"
+                    ]
+                  },
+                  {
+                    "pdf_page": 210,
+                    "printed_page": "210",
+                    "topics": [
+                      "研发费用"
+                    ]
+                  },
+                  {
+                    "pdf_page": 224,
+                    "printed_page": "224",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  },
+                  {
+                    "pdf_page": 246,
+                    "printed_page": "246",
+                    "topics": [
+                      "营业收入"
+                    ]
+                  }
+                ],
+                "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+              }
+            ]
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 80,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:26.856879+00:00",
+          "event_type": "model_call",
+          "name": "invoke",
+          "arguments": {
+            "call_number": 2
+          },
+          "result": null,
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 81,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:28.553798+00:00",
+          "event_type": "model_response",
+          "name": "tool_selection",
+          "arguments": null,
+          "result": {
+            "tool_calls": [
+              {
+                "name": "read_document_fragment",
+                "args": {
+                  "doc_id": "haier_2024",
+                  "pdf_page": 20
+                },
+                "id": "call_00_dNtD4BrbTfikO1mBzUPa7968",
+                "type": "tool_call"
+              },
+              {
+                "name": "read_document_fragment",
+                "args": {
+                  "doc_id": "haier_2024",
+                  "pdf_page": 5
+                },
+                "id": "call_01_RSB78HE6EuR089dMTstx6138",
+                "type": "tool_call"
+              }
+            ]
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 82,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:28.575832+00:00",
+          "event_type": "tool",
+          "name": "read_document_fragment",
+          "arguments": {
+            "doc_id": "haier_2024",
+            "pdf_page": 20
+          },
+          "result": {
+            "ok": true,
+            "evidence_id": "haier_2024:p20:L1-42",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 20,
+            "printed_page": "20",
+            "line_start": 1,
+            "line_end": 42,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                  海尔智家股份有限公司  2024年年度报告\nL2: \nL3:   （一）家用空调产业\nL4:   2024年，家用空调产业通过持续强化产品研发体系与模块技术能力、深化供应链一体化，筑\nL5: 牢长期发展根基；中国市场加速模式变革，打造全网零售能力体系；海外市场深化品牌能力，拓\nL6: 宽产品品类、建设专营网络，实现业务平稳增长。\nL7: \nL8:   基于用户需求洞察研究，持续强化研发投入，保持在节能、健康、智慧等领域的持续领先，\nL9: 打造在全屋智慧空气解决方案的引领竞争力。公司研发出\"制热正循环热流除霜技术\"，实现           24小\nL10: 时持续高效制热，室内温度波动控制在     0.5℃以内，解决长江流域等低温高湿地区冬季空调制热频\nL11: 繁化霜导致温度波动大（5-9℃）等痛点。在智慧创新上，基于       AI技术融合构建智慧空气生态的\nL12: 核心竞争力：首创性研发了声波感人技术，实现风随人动，风避人吹。研发了全链路AI          节能技术，\nL13: 空调一天只需  2度电，AI节能达  46%。\nL14: \nL15:   国内市场\nL16:   推出海尔聪明风、卡萨帝致境等明星产品。如海尔聪明风空调通过双动力机械臂控风，实现\nL17: 270°多种送风方式，全空间不吹人；搭载    AI节能科技，基于专业空气数据库和    AI云端大模型，\nL18: 为用户提供舒适、强劲、省电、节能空气解决方案。\nL19:   面对行业需求低迷、竞争加剧等挑战，公司围绕行业趋势与需求变化，通过模式创新、内容\nL20: 营销转型和多品牌协同等变革举措，实现全链路经营效率提升，进一步提升客户零售转化效率。\nL21: 如在POP店渠道率先实施数字库存项目，助力客户轻资产模式运营，缩短响应链条，加速产品周\nL22: 转速度。依托大数据分析精准预判需求，动态调整生产与物流计划，减少资源浪费。\nL23:   通过强化多品牌协同，满足用户消费分级需求：卡萨帝空调立足高端市场，深化“全铜品质+\nL24: 软风科技”技术标签，持续提升高端市场份额；Leader   空调：聚焦  Z世代以“超省电”系列为核心打\nL25: 造爆款，通过社媒裂变营销创新保持快速增长，强化电商渠道在产品阵容、用户流量获取与转化\nL26: 的竞争力。\nL27:   公司持续深化供应链一体化，提升核心部件自制比例，夯实成本控制与全球供应安全保障能\nL28: 力。 2024年，位于公司郑州空调制造基地的压缩机配套工厂于      2024年4月实现量产，2024 年全\nL29: 年产量达到 224万台；电脑板自制能力上，扩建郑州基地、新建重庆基地，自制产能翻番增长。\nL30: \nL31: \nL32:   海外市场\nL33:   公司通过多品牌布局抢规模，持续推动终端转型、专业渠道拓展及供应链本土化布局，提升\nL34: 海外市场竞争力，实现可持续增长和盈利能力提升。\nL35: \nL36: \nL37: \nL38: \nL39: \nL40: \nL41: \nL42:                          20 / 247",
+            "raw_text": "                 海尔智家股份有限公司  2024年年度报告\n\n  （一）家用空调产业\n  2024年，家用空调产业通过持续强化产品研发体系与模块技术能力、深化供应链一体化，筑\n牢长期发展根基；中国市场加速模式变革，打造全网零售能力体系；海外市场深化品牌能力，拓\n宽产品品类、建设专营网络，实现业务平稳增长。\n\n  基于用户需求洞察研究，持续强化研发投入，保持在节能、健康、智慧等领域的持续领先，\n打造在全屋智慧空气解决方案的引领竞争力。公司研发出\"制热正循环热流除霜技术\"，实现           24小\n时持续高效制热，室内温度波动控制在     0.5℃以内，解决长江流域等低温高湿地区冬季空调制热频\n繁化霜导致温度波动大（5-9℃）等痛点。在智慧创新上，基于       AI技术融合构建智慧空气生态的\n核心竞争力：首创性研发了声波感人技术，实现风随人动，风避人吹。研发了全链路AI          节能技术，\n空调一天只需  2度电，AI节能达  46%。\n\n  国内市场\n  推出海尔聪明风、卡萨帝致境等明星产品。如海尔聪明风空调通过双动力机械臂控风，实现\n270°多种送风方式，全空间不吹人；搭载    AI节能科技，基于专业空气数据库和    AI云端大模型，\n为用户提供舒适、强劲、省电、节能空气解决方案。\n  面对行业需求低迷、竞争加剧等挑战，公司围绕行业趋势与需求变化，通过模式创新、内容\n营销转型和多品牌协同等变革举措，实现全链路经营效率提升，进一步提升客户零售转化效率。\n如在POP店渠道率先实施数字库存项目，助力客户轻资产模式运营，缩短响应链条，加速产品周\n转速度。依托大数据分析精准预判需求，动态调整生产与物流计划，减少资源浪费。\n  通过强化多品牌协同，满足用户消费分级需求：卡萨帝空调立足高端市场，深化“全铜品质+\n软风科技”技术标签，持续提升高端市场份额；Leader   空调：聚焦  Z世代以“超省电”系列为核心打\n造爆款，通过社媒裂变营销创新保持快速增长，强化电商渠道在产品阵容、用户流量获取与转化\n的竞争力。\n  公司持续深化供应链一体化，提升核心部件自制比例，夯实成本控制与全球供应安全保障能\n力。 2024年，位于公司郑州空调制造基地的压缩机配套工厂于      2024年4月实现量产，2024 年全\n年产量达到 224万台；电脑板自制能力上，扩建郑州基地、新建重庆基地，自制产能翻番增长。\n\n\n  海外市场\n  公司通过多品牌布局抢规模，持续推动终端转型、专业渠道拓展及供应链本土化布局，提升\n海外市场竞争力，实现可持续增长和盈利能力提升。\n\n\n\n\n\n\n\n                         20 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "evidence": {
+            "ok": true,
+            "evidence_id": "haier_2024:p20:L1-42",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 20,
+            "printed_page": "20",
+            "line_start": 1,
+            "line_end": 42,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                  海尔智家股份有限公司  2024年年度报告\nL2: \nL3:   （一）家用空调产业\nL4:   2024年，家用空调产业通过持续强化产品研发体系与模块技术能力、深化供应链一体化，筑\nL5: 牢长期发展根基；中国市场加速模式变革，打造全网零售能力体系；海外市场深化品牌能力，拓\nL6: 宽产品品类、建设专营网络，实现业务平稳增长。\nL7: \nL8:   基于用户需求洞察研究，持续强化研发投入，保持在节能、健康、智慧等领域的持续领先，\nL9: 打造在全屋智慧空气解决方案的引领竞争力。公司研发出\"制热正循环热流除霜技术\"，实现           24小\nL10: 时持续高效制热，室内温度波动控制在     0.5℃以内，解决长江流域等低温高湿地区冬季空调制热频\nL11: 繁化霜导致温度波动大（5-9℃）等痛点。在智慧创新上，基于       AI技术融合构建智慧空气生态的\nL12: 核心竞争力：首创性研发了声波感人技术，实现风随人动，风避人吹。研发了全链路AI          节能技术，\nL13: 空调一天只需  2度电，AI节能达  46%。\nL14: \nL15:   国内市场\nL16:   推出海尔聪明风、卡萨帝致境等明星产品。如海尔聪明风空调通过双动力机械臂控风，实现\nL17: 270°多种送风方式，全空间不吹人；搭载    AI节能科技，基于专业空气数据库和    AI云端大模型，\nL18: 为用户提供舒适、强劲、省电、节能空气解决方案。\nL19:   面对行业需求低迷、竞争加剧等挑战，公司围绕行业趋势与需求变化，通过模式创新、内容\nL20: 营销转型和多品牌协同等变革举措，实现全链路经营效率提升，进一步提升客户零售转化效率。\nL21: 如在POP店渠道率先实施数字库存项目，助力客户轻资产模式运营，缩短响应链条，加速产品周\nL22: 转速度。依托大数据分析精准预判需求，动态调整生产与物流计划，减少资源浪费。\nL23:   通过强化多品牌协同，满足用户消费分级需求：卡萨帝空调立足高端市场，深化“全铜品质+\nL24: 软风科技”技术标签，持续提升高端市场份额；Leader   空调：聚焦  Z世代以“超省电”系列为核心打\nL25: 造爆款，通过社媒裂变营销创新保持快速增长，强化电商渠道在产品阵容、用户流量获取与转化\nL26: 的竞争力。\nL27:   公司持续深化供应链一体化，提升核心部件自制比例，夯实成本控制与全球供应安全保障能\nL28: 力。 2024年，位于公司郑州空调制造基地的压缩机配套工厂于      2024年4月实现量产，2024 年全\nL29: 年产量达到 224万台；电脑板自制能力上，扩建郑州基地、新建重庆基地，自制产能翻番增长。\nL30: \nL31: \nL32:   海外市场\nL33:   公司通过多品牌布局抢规模，持续推动终端转型、专业渠道拓展及供应链本土化布局，提升\nL34: 海外市场竞争力，实现可持续增长和盈利能力提升。\nL35: \nL36: \nL37: \nL38: \nL39: \nL40: \nL41: \nL42:                          20 / 247",
+            "raw_text": "                 海尔智家股份有限公司  2024年年度报告\n\n  （一）家用空调产业\n  2024年，家用空调产业通过持续强化产品研发体系与模块技术能力、深化供应链一体化，筑\n牢长期发展根基；中国市场加速模式变革，打造全网零售能力体系；海外市场深化品牌能力，拓\n宽产品品类、建设专营网络，实现业务平稳增长。\n\n  基于用户需求洞察研究，持续强化研发投入，保持在节能、健康、智慧等领域的持续领先，\n打造在全屋智慧空气解决方案的引领竞争力。公司研发出\"制热正循环热流除霜技术\"，实现           24小\n时持续高效制热，室内温度波动控制在     0.5℃以内，解决长江流域等低温高湿地区冬季空调制热频\n繁化霜导致温度波动大（5-9℃）等痛点。在智慧创新上，基于       AI技术融合构建智慧空气生态的\n核心竞争力：首创性研发了声波感人技术，实现风随人动，风避人吹。研发了全链路AI          节能技术，\n空调一天只需  2度电，AI节能达  46%。\n\n  国内市场\n  推出海尔聪明风、卡萨帝致境等明星产品。如海尔聪明风空调通过双动力机械臂控风，实现\n270°多种送风方式，全空间不吹人；搭载    AI节能科技，基于专业空气数据库和    AI云端大模型，\n为用户提供舒适、强劲、省电、节能空气解决方案。\n  面对行业需求低迷、竞争加剧等挑战，公司围绕行业趋势与需求变化，通过模式创新、内容\n营销转型和多品牌协同等变革举措，实现全链路经营效率提升，进一步提升客户零售转化效率。\n如在POP店渠道率先实施数字库存项目，助力客户轻资产模式运营，缩短响应链条，加速产品周\n转速度。依托大数据分析精准预判需求，动态调整生产与物流计划，减少资源浪费。\n  通过强化多品牌协同，满足用户消费分级需求：卡萨帝空调立足高端市场，深化“全铜品质+\n软风科技”技术标签，持续提升高端市场份额；Leader   空调：聚焦  Z世代以“超省电”系列为核心打\n造爆款，通过社媒裂变营销创新保持快速增长，强化电商渠道在产品阵容、用户流量获取与转化\n的竞争力。\n  公司持续深化供应链一体化，提升核心部件自制比例，夯实成本控制与全球供应安全保障能\n力。 2024年，位于公司郑州空调制造基地的压缩机配套工厂于      2024年4月实现量产，2024 年全\n年产量达到 224万台；电脑板自制能力上，扩建郑州基地、新建重庆基地，自制产能翻番增长。\n\n\n  海外市场\n  公司通过多品牌布局抢规模，持续推动终端转型、专业渠道拓展及供应链本土化布局，提升\n海外市场竞争力，实现可持续增长和盈利能力提升。\n\n\n\n\n\n\n\n                         20 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "error": null
+        },
+        {
+          "event_id": 83,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:28.610900+00:00",
+          "event_type": "tool",
+          "name": "read_document_fragment",
+          "arguments": {
+            "doc_id": "haier_2024",
+            "pdf_page": 5
+          },
+          "result": {
+            "ok": true,
+            "evidence_id": "haier_2024:p5:L1-43",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 5,
+            "printed_page": "5",
+            "line_start": 1,
+            "line_end": 43,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                   海尔智家股份有限公司 2024年年度报告\nL2: \nL3: 长期坚守与践行。海尔印度上市的强冷      5星能效空调、大容量滚筒洗衣机等高附加值产品表现突\nL4: 出。\nL5:   此外在中东非市场，公司埃及生态园一期于       2024年5月投产，首年产能突破   20万台。\nL6: \nL7:   在暖通领域，我们不断加强家用空调产业、智慧楼宇产业的核心技术与研发能力的突破，持\nL8: 续深化供应链纵深布局；加速热水产业的国际化进程。\nL9:   家用空调产业持续强化研发投入、完善产品平台和型号能力，夯实模块技术底座，产品性能\nL10: 的质量稳定性实现行业引领：挂机产品      APF值超过 6.3，柜机产品 APF值超过 5.2；2024年质量\nL11: 损失率较同期改善   11%。产品迭代速度加快，2025 年新品占比将超   50%。公司不断深化供应链一\nL12: 体化布局，提升成本竞争力：2024   年，位于公司郑州空调制造基地的合资压缩机配套工厂的产量\nL13: 达到 224万台；公司在郑州制造基地、重庆制造基地的电脑板自制能力合计达到          530万台。\nL14:   智慧楼宇产业凭借长期以来在核心技术的投入与突破、全新产品平台的上市，在地产下行、\nL15: 公建市场萎缩挑战下，2024  年收入增长  15%，规模突破百亿大关。公司在磁悬浮市场保持份额第\nL16: 一；公司推出的气悬浮离心机冷水机组凭借其在高能效的行业口碑成功入选国家发改委等八部门\nL17: 联合发布的《绿色技术推广目录（2024    年版）》。\nL18:   水产业加速拓展海外市场。2024   年 12月，公司收购完成在南非市场具有百年历史、份额领先\nL19: 的热水器制造商-Kwikot公司。公司将通过研发、采购、供应链的全方位协同提升其竞争力，公\nL20: 司也将以此为契机加速水产业全球化进程。\nL21:   2024年10月，公司完成开利商用制冷业务的收购，通过此次收购公司将拓展到零售制冷、冷\nL22: 库制冷等商用制冷领域，创造新的增长点。开利商冷在二氧化碳制冷领域积累了丰富技术经验以\nL23: 及商业应用案例，交割后双方积极推进在全球市场、研发技术、平台能力的协同共享，重构快速\nL24: 响应与服务客户的组织体系，为公司在商用制冷领域的可持续发展奠定坚实基础。\nL25: \nL26:    创新营销模式，以更贴近消费者的方式传递品牌价值、激发品牌活力，深化与用户连接。\nL27:   我们系统性推进在内容创意、IP   矩阵布局等方面的能力提升，孵化出     “海厂总动员”等系列   IP，\nL28: 单月传播量突破  200万。同时，我们加大了对    Leader品牌的投入，通过个性、简约的创新产品设\nL29: 计和营销升级，成功吸引了年轻消费者：2024     年，Leader品牌市场零售额同比增长   26%。\nL30: \nL31:   公司的技术创新得到产业界高度认可，引领行业向智慧化、绿色化的转型升级。\nL32:   2024年，公司“温湿氧磁多维精准控制家用保鲜电器技术创新与产业化”荣获国家科技进步二\nL33: 等奖，成为国家科技进步奖设立    40年来唯一获奖的家用保鲜技术，截止目前公司已累计获得国家\nL34: \nL35: \nL36: \nL37: \nL38: \nL39: \nL40: \nL41: \nL42: \nL43:                           5 / 247",
+            "raw_text": "                  海尔智家股份有限公司 2024年年度报告\n\n长期坚守与践行。海尔印度上市的强冷      5星能效空调、大容量滚筒洗衣机等高附加值产品表现突\n出。\n  此外在中东非市场，公司埃及生态园一期于       2024年5月投产，首年产能突破   20万台。\n\n  在暖通领域，我们不断加强家用空调产业、智慧楼宇产业的核心技术与研发能力的突破，持\n续深化供应链纵深布局；加速热水产业的国际化进程。\n  家用空调产业持续强化研发投入、完善产品平台和型号能力，夯实模块技术底座，产品性能\n的质量稳定性实现行业引领：挂机产品      APF值超过 6.3，柜机产品 APF值超过 5.2；2024年质量\n损失率较同期改善   11%。产品迭代速度加快，2025 年新品占比将超   50%。公司不断深化供应链一\n体化布局，提升成本竞争力：2024   年，位于公司郑州空调制造基地的合资压缩机配套工厂的产量\n达到 224万台；公司在郑州制造基地、重庆制造基地的电脑板自制能力合计达到          530万台。\n  智慧楼宇产业凭借长期以来在核心技术的投入与突破、全新产品平台的上市，在地产下行、\n公建市场萎缩挑战下，2024  年收入增长  15%，规模突破百亿大关。公司在磁悬浮市场保持份额第\n一；公司推出的气悬浮离心机冷水机组凭借其在高能效的行业口碑成功入选国家发改委等八部门\n联合发布的《绿色技术推广目录（2024    年版）》。\n  水产业加速拓展海外市场。2024   年 12月，公司收购完成在南非市场具有百年历史、份额领先\n的热水器制造商-Kwikot公司。公司将通过研发、采购、供应链的全方位协同提升其竞争力，公\n司也将以此为契机加速水产业全球化进程。\n  2024年10月，公司完成开利商用制冷业务的收购，通过此次收购公司将拓展到零售制冷、冷\n库制冷等商用制冷领域，创造新的增长点。开利商冷在二氧化碳制冷领域积累了丰富技术经验以\n及商业应用案例，交割后双方积极推进在全球市场、研发技术、平台能力的协同共享，重构快速\n响应与服务客户的组织体系，为公司在商用制冷领域的可持续发展奠定坚实基础。\n\n   创新营销模式，以更贴近消费者的方式传递品牌价值、激发品牌活力，深化与用户连接。\n  我们系统性推进在内容创意、IP   矩阵布局等方面的能力提升，孵化出     “海厂总动员”等系列   IP，\n单月传播量突破  200万。同时，我们加大了对    Leader品牌的投入，通过个性、简约的创新产品设\n计和营销升级，成功吸引了年轻消费者：2024     年，Leader品牌市场零售额同比增长   26%。\n\n  公司的技术创新得到产业界高度认可，引领行业向智慧化、绿色化的转型升级。\n  2024年，公司“温湿氧磁多维精准控制家用保鲜电器技术创新与产业化”荣获国家科技进步二\n等奖，成为国家科技进步奖设立    40年来唯一获奖的家用保鲜技术，截止目前公司已累计获得国家\n\n\n\n\n\n\n\n\n\n                          5 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "evidence": {
+            "ok": true,
+            "evidence_id": "haier_2024:p5:L1-43",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 5,
+            "printed_page": "5",
+            "line_start": 1,
+            "line_end": 43,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                   海尔智家股份有限公司 2024年年度报告\nL2: \nL3: 长期坚守与践行。海尔印度上市的强冷      5星能效空调、大容量滚筒洗衣机等高附加值产品表现突\nL4: 出。\nL5:   此外在中东非市场，公司埃及生态园一期于       2024年5月投产，首年产能突破   20万台。\nL6: \nL7:   在暖通领域，我们不断加强家用空调产业、智慧楼宇产业的核心技术与研发能力的突破，持\nL8: 续深化供应链纵深布局；加速热水产业的国际化进程。\nL9:   家用空调产业持续强化研发投入、完善产品平台和型号能力，夯实模块技术底座，产品性能\nL10: 的质量稳定性实现行业引领：挂机产品      APF值超过 6.3，柜机产品 APF值超过 5.2；2024年质量\nL11: 损失率较同期改善   11%。产品迭代速度加快，2025 年新品占比将超   50%。公司不断深化供应链一\nL12: 体化布局，提升成本竞争力：2024   年，位于公司郑州空调制造基地的合资压缩机配套工厂的产量\nL13: 达到 224万台；公司在郑州制造基地、重庆制造基地的电脑板自制能力合计达到          530万台。\nL14:   智慧楼宇产业凭借长期以来在核心技术的投入与突破、全新产品平台的上市，在地产下行、\nL15: 公建市场萎缩挑战下，2024  年收入增长  15%，规模突破百亿大关。公司在磁悬浮市场保持份额第\nL16: 一；公司推出的气悬浮离心机冷水机组凭借其在高能效的行业口碑成功入选国家发改委等八部门\nL17: 联合发布的《绿色技术推广目录（2024    年版）》。\nL18:   水产业加速拓展海外市场。2024   年 12月，公司收购完成在南非市场具有百年历史、份额领先\nL19: 的热水器制造商-Kwikot公司。公司将通过研发、采购、供应链的全方位协同提升其竞争力，公\nL20: 司也将以此为契机加速水产业全球化进程。\nL21:   2024年10月，公司完成开利商用制冷业务的收购，通过此次收购公司将拓展到零售制冷、冷\nL22: 库制冷等商用制冷领域，创造新的增长点。开利商冷在二氧化碳制冷领域积累了丰富技术经验以\nL23: 及商业应用案例，交割后双方积极推进在全球市场、研发技术、平台能力的协同共享，重构快速\nL24: 响应与服务客户的组织体系，为公司在商用制冷领域的可持续发展奠定坚实基础。\nL25: \nL26:    创新营销模式，以更贴近消费者的方式传递品牌价值、激发品牌活力，深化与用户连接。\nL27:   我们系统性推进在内容创意、IP   矩阵布局等方面的能力提升，孵化出     “海厂总动员”等系列   IP，\nL28: 单月传播量突破  200万。同时，我们加大了对    Leader品牌的投入，通过个性、简约的创新产品设\nL29: 计和营销升级，成功吸引了年轻消费者：2024     年，Leader品牌市场零售额同比增长   26%。\nL30: \nL31:   公司的技术创新得到产业界高度认可，引领行业向智慧化、绿色化的转型升级。\nL32:   2024年，公司“温湿氧磁多维精准控制家用保鲜电器技术创新与产业化”荣获国家科技进步二\nL33: 等奖，成为国家科技进步奖设立    40年来唯一获奖的家用保鲜技术，截止目前公司已累计获得国家\nL34: \nL35: \nL36: \nL37: \nL38: \nL39: \nL40: \nL41: \nL42: \nL43:                           5 / 247",
+            "raw_text": "                  海尔智家股份有限公司 2024年年度报告\n\n长期坚守与践行。海尔印度上市的强冷      5星能效空调、大容量滚筒洗衣机等高附加值产品表现突\n出。\n  此外在中东非市场，公司埃及生态园一期于       2024年5月投产，首年产能突破   20万台。\n\n  在暖通领域，我们不断加强家用空调产业、智慧楼宇产业的核心技术与研发能力的突破，持\n续深化供应链纵深布局；加速热水产业的国际化进程。\n  家用空调产业持续强化研发投入、完善产品平台和型号能力，夯实模块技术底座，产品性能\n的质量稳定性实现行业引领：挂机产品      APF值超过 6.3，柜机产品 APF值超过 5.2；2024年质量\n损失率较同期改善   11%。产品迭代速度加快，2025 年新品占比将超   50%。公司不断深化供应链一\n体化布局，提升成本竞争力：2024   年，位于公司郑州空调制造基地的合资压缩机配套工厂的产量\n达到 224万台；公司在郑州制造基地、重庆制造基地的电脑板自制能力合计达到          530万台。\n  智慧楼宇产业凭借长期以来在核心技术的投入与突破、全新产品平台的上市，在地产下行、\n公建市场萎缩挑战下，2024  年收入增长  15%，规模突破百亿大关。公司在磁悬浮市场保持份额第\n一；公司推出的气悬浮离心机冷水机组凭借其在高能效的行业口碑成功入选国家发改委等八部门\n联合发布的《绿色技术推广目录（2024    年版）》。\n  水产业加速拓展海外市场。2024   年 12月，公司收购完成在南非市场具有百年历史、份额领先\n的热水器制造商-Kwikot公司。公司将通过研发、采购、供应链的全方位协同提升其竞争力，公\n司也将以此为契机加速水产业全球化进程。\n  2024年10月，公司完成开利商用制冷业务的收购，通过此次收购公司将拓展到零售制冷、冷\n库制冷等商用制冷领域，创造新的增长点。开利商冷在二氧化碳制冷领域积累了丰富技术经验以\n及商业应用案例，交割后双方积极推进在全球市场、研发技术、平台能力的协同共享，重构快速\n响应与服务客户的组织体系，为公司在商用制冷领域的可持续发展奠定坚实基础。\n\n   创新营销模式，以更贴近消费者的方式传递品牌价值、激发品牌活力，深化与用户连接。\n  我们系统性推进在内容创意、IP   矩阵布局等方面的能力提升，孵化出     “海厂总动员”等系列   IP，\n单月传播量突破  200万。同时，我们加大了对    Leader品牌的投入，通过个性、简约的创新产品设\n计和营销升级，成功吸引了年轻消费者：2024     年，Leader品牌市场零售额同比增长   26%。\n\n  公司的技术创新得到产业界高度认可，引领行业向智慧化、绿色化的转型升级。\n  2024年，公司“温湿氧磁多维精准控制家用保鲜电器技术创新与产业化”荣获国家科技进步二\n等奖，成为国家科技进步奖设立    40年来唯一获奖的家用保鲜技术，截止目前公司已累计获得国家\n\n\n\n\n\n\n\n\n\n                          5 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "error": null
+        },
+        {
+          "event_id": 84,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:28.644408+00:00",
+          "event_type": "model_call",
+          "name": "invoke",
+          "arguments": {
+            "call_number": 3
+          },
+          "result": null,
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 85,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:29.776523+00:00",
+          "event_type": "model_response",
+          "name": "tool_selection",
+          "arguments": null,
+          "result": {
+            "tool_calls": [
+              {
+                "name": "read_document_fragment",
+                "args": {
+                  "doc_id": "haier_2024",
+                  "pdf_page": 44
+                },
+                "id": "call_00_3NajBUY5nueAeWznkHs29696",
+                "type": "tool_call"
+              },
+              {
+                "name": "read_document_fragment",
+                "args": {
+                  "doc_id": "haier_2024",
+                  "pdf_page": 77
+                },
+                "id": "call_01_IWPUtf4BR9QJBh2Y7bSr8823",
+                "type": "tool_call"
+              }
+            ]
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 86,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:29.793541+00:00",
+          "event_type": "tool",
+          "name": "read_document_fragment",
+          "arguments": {
+            "doc_id": "haier_2024",
+            "pdf_page": 44
+          },
+          "result": {
+            "ok": true,
+            "evidence_id": "haier_2024:p44:L1-45",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 44,
+            "printed_page": "44",
+            "line_start": 1,
+            "line_end": 45,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                     海尔智家股份有限公司    2024年年度报告\nL2: \nL3: (6). 公司报告期内业务、产品或服务发生重大变化或调整有关情况\nL4:    □适用  √不适用\nL5: \nL6: (7). 主要销售客户及主要供应商情况\nL7: A.公司主要销售客户情况\nL8:    √适用  □不适用\nL9:    前五名客户销售额    5,793,973.07万元，占年度销售总额   20.3%；其中前五名客户销售额中关\nL10: 联方销售额   0万元，占年度销售总额      0% 。\nL11: \nL12: 报告期内向单个客户的销售比例超过总额的          50%、前  5名客户中存在新增客户的或严重依赖于少\nL13: 数客户的情形\nL14:    □适用  √不适用\nL15: \nL16: B.公司主要供应商情况\nL17:    √适用  □不适用\nL18:    前五名供应商采购额     3,345,694.21万元，占年度采购总额  16.8%；其中前五名供应商采购额\nL19: 中关联方采购额    1,133,070.91万元，占年度采购总额  5.7%。\nL20: \nL21: 报告期内向单个供应商的采购比例超过总额的           50%、前 5名供应商中存在新增供应商的或严重依\nL22: 赖于少数供应商的情形\nL23:    □适用  √不适用\nL24: \nL25: 3、 费用\nL26:    □适用  √不适用\nL27: \nL28: 4、 研发投入\nL29: \nL30: (1).研发投入情况表\nL31: √适用   □不适用\nL32:                                                           单位：元\nL33: 本期费用化研发投入                                            10,733,830,471.53\nL34: 本期资本化研发投入                                              554,613,800.38\nL35: 研发投入合计                                               11,288,444,271.91\nL36: 研发投入总额占营业收入比例（%）                                              3.95\nL37: 研发投入资本化的比重（%）                                                4.91\nL38: \nL39: (2).研发人员情况表\nL40: √适用 □不适用\nL41: \nL42: 公司研发人员的数量                                                   22,925\nL43: \nL44: \nL45:                               44 / 247",
+            "raw_text": "                    海尔智家股份有限公司    2024年年度报告\n\n(6). 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n   □适用  √不适用\n\n(7). 主要销售客户及主要供应商情况\nA.公司主要销售客户情况\n   √适用  □不适用\n   前五名客户销售额    5,793,973.07万元，占年度销售总额   20.3%；其中前五名客户销售额中关\n联方销售额   0万元，占年度销售总额      0% 。\n\n报告期内向单个客户的销售比例超过总额的          50%、前  5名客户中存在新增客户的或严重依赖于少\n数客户的情形\n   □适用  √不适用\n\nB.公司主要供应商情况\n   √适用  □不适用\n   前五名供应商采购额     3,345,694.21万元，占年度采购总额  16.8%；其中前五名供应商采购额\n中关联方采购额    1,133,070.91万元，占年度采购总额  5.7%。\n\n报告期内向单个供应商的采购比例超过总额的           50%、前 5名供应商中存在新增供应商的或严重依\n赖于少数供应商的情形\n   □适用  √不适用\n\n3、 费用\n   □适用  √不适用\n\n4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91\n\n(2).研发人员情况表\n√适用 □不适用\n\n公司研发人员的数量                                                   22,925\n\n\n                              44 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "evidence": {
+            "ok": true,
+            "evidence_id": "haier_2024:p44:L1-45",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 44,
+            "printed_page": "44",
+            "line_start": 1,
+            "line_end": 45,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                     海尔智家股份有限公司    2024年年度报告\nL2: \nL3: (6). 公司报告期内业务、产品或服务发生重大变化或调整有关情况\nL4:    □适用  √不适用\nL5: \nL6: (7). 主要销售客户及主要供应商情况\nL7: A.公司主要销售客户情况\nL8:    √适用  □不适用\nL9:    前五名客户销售额    5,793,973.07万元，占年度销售总额   20.3%；其中前五名客户销售额中关\nL10: 联方销售额   0万元，占年度销售总额      0% 。\nL11: \nL12: 报告期内向单个客户的销售比例超过总额的          50%、前  5名客户中存在新增客户的或严重依赖于少\nL13: 数客户的情形\nL14:    □适用  √不适用\nL15: \nL16: B.公司主要供应商情况\nL17:    √适用  □不适用\nL18:    前五名供应商采购额     3,345,694.21万元，占年度采购总额  16.8%；其中前五名供应商采购额\nL19: 中关联方采购额    1,133,070.91万元，占年度采购总额  5.7%。\nL20: \nL21: 报告期内向单个供应商的采购比例超过总额的           50%、前 5名供应商中存在新增供应商的或严重依\nL22: 赖于少数供应商的情形\nL23:    □适用  √不适用\nL24: \nL25: 3、 费用\nL26:    □适用  √不适用\nL27: \nL28: 4、 研发投入\nL29: \nL30: (1).研发投入情况表\nL31: √适用   □不适用\nL32:                                                           单位：元\nL33: 本期费用化研发投入                                            10,733,830,471.53\nL34: 本期资本化研发投入                                              554,613,800.38\nL35: 研发投入合计                                               11,288,444,271.91\nL36: 研发投入总额占营业收入比例（%）                                              3.95\nL37: 研发投入资本化的比重（%）                                                4.91\nL38: \nL39: (2).研发人员情况表\nL40: √适用 □不适用\nL41: \nL42: 公司研发人员的数量                                                   22,925\nL43: \nL44: \nL45:                               44 / 247",
+            "raw_text": "                    海尔智家股份有限公司    2024年年度报告\n\n(6). 公司报告期内业务、产品或服务发生重大变化或调整有关情况\n   □适用  √不适用\n\n(7). 主要销售客户及主要供应商情况\nA.公司主要销售客户情况\n   √适用  □不适用\n   前五名客户销售额    5,793,973.07万元，占年度销售总额   20.3%；其中前五名客户销售额中关\n联方销售额   0万元，占年度销售总额      0% 。\n\n报告期内向单个客户的销售比例超过总额的          50%、前  5名客户中存在新增客户的或严重依赖于少\n数客户的情形\n   □适用  √不适用\n\nB.公司主要供应商情况\n   √适用  □不适用\n   前五名供应商采购额     3,345,694.21万元，占年度采购总额  16.8%；其中前五名供应商采购额\n中关联方采购额    1,133,070.91万元，占年度采购总额  5.7%。\n\n报告期内向单个供应商的采购比例超过总额的           50%、前 5名供应商中存在新增供应商的或严重依\n赖于少数供应商的情形\n   □适用  √不适用\n\n3、 费用\n   □适用  √不适用\n\n4、 研发投入\n\n(1).研发投入情况表\n√适用   □不适用\n                                                          单位：元\n本期费用化研发投入                                            10,733,830,471.53\n本期资本化研发投入                                              554,613,800.38\n研发投入合计                                               11,288,444,271.91\n研发投入总额占营业收入比例（%）                                              3.95\n研发投入资本化的比重（%）                                                4.91\n\n(2).研发人员情况表\n√适用 □不适用\n\n公司研发人员的数量                                                   22,925\n\n\n                              44 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "error": null
+        },
+        {
+          "event_id": 87,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:29.836136+00:00",
+          "event_type": "tool",
+          "name": "read_document_fragment",
+          "arguments": {
+            "doc_id": "haier_2024",
+            "pdf_page": 77
+          },
+          "result": {
+            "ok": true,
+            "evidence_id": "haier_2024:p77:L1-43",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 77,
+            "printed_page": "77",
+            "line_start": 1,
+            "line_end": 43,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                   海尔智家股份有限公司  2024年年度报告\nL2: \nL3: \nL4:   公司一直坚持连续、稳定的利润分配政策。报告期内，公司严格执行公司章程以及公司《未\nL5: 来三年股东回报规划》的规定，在拟订利润分配方案时，充分考虑对投资者的回报，同时兼顾公\nL6: 司的长远利益、全体股东的整体利益及公司的可持续发展，执行稳健的分红政策，为投资者提供\nL7: 分享公司成长价值的机会，使投资者形成稳定的回报预期。公司执行的公司章程及股东回报规划\nL8: 等制度决策程序和机制完备合规，过程公开透明，分红标准和比例明确清晰。政策制定过程中，\nL9: 独立董事的职责明确，能发挥应有的作用，中小股东有充分表达意见和诉求的机会，中小股东的\nL10: 合法权益得到充分维护。\nL11:   公司 2024年度分红方案为：以未来实施分配方案时股权登记日扣除回购专户上已回购股份后\nL12: 的总股本为基数，每   10股分配现金股利   9.65元（含税），分配现金红利   8,996,688,692.76元，留\nL13: 存的未分配利润将主要用于与公司主营业务相关的项目建设、对外投资、研发投入和日常运营，\nL14: 保持公司持续稳定发展，更好的回报投资者。本次分红金额占公司          2024年度归母净利润的比例为\nL15: 48.01%（2024年度，公司以4.7亿元人民币回购  A股，以  0.27亿元港币回购 H股，若将此计入\nL16: 现金分红，则本年度公司现金分红占归属于母公司股东的净利润比例超           50.62%），现金分红在本\nL17: 次分红方案中的比例为    100%。如在本报告披露之日起至实施权益分派股权登记日期间公司总股\nL18: 本发生变动的，公司拟维持分配总额不变，相应调整每股分配比例。\nL19: \nL20: \nL21: (二) 现金分红政策的专项说明\nL22:   √适用  □不适用\nL23: 是否符合公司章程的规定或股东大会决议的要求                            √是  □否\nL24: 分红标准和比例是否明确和清晰                                   √是  □否\nL25: 相关的决策程序和机制是否完备                                   √是  □否\nL26: 独立董事是否履职尽责并发挥了应有的作用                              √是  □否\nL27: 中小股东是否有充分表达意见和诉求的机会，其合法权益是否得到了充分保护               √是  □否\nL28: \nL29: (三) 报告期内盈利且母公司可供股东分配利润为正，但未提出现金利润分配方案预案的，公司应\nL30: 当详细披露原因以及未分配利润的用途和使用计划\nL31:   □适用  √不适用\nL32: \nL33: (四) 本报告期利润分配及资本公积金转增股本预案\nL34:   √适用  □不适用\nL35:                                           单位：元   币种：人民币\nL36: 每10股送红股数（股）                                              0\nL37: 每10股派息数（元）（含税）                                         9.65\nL38: 每10股转增数（股）                                               0\nL39: 现金分红金额（含税）                                      8,996,688,692.76\nL40: 合并报表中归属于上市公司普通股股东的净利润                          18,741,120,122.93\nL41: 现金分红金额占合并报表中归属于上市公司普通股股东的净                            48.01\nL42: 利润的比率（%）\nL43:                           77 / 247",
+            "raw_text": "                  海尔智家股份有限公司  2024年年度报告\n\n\n  公司一直坚持连续、稳定的利润分配政策。报告期内，公司严格执行公司章程以及公司《未\n来三年股东回报规划》的规定，在拟订利润分配方案时，充分考虑对投资者的回报，同时兼顾公\n司的长远利益、全体股东的整体利益及公司的可持续发展，执行稳健的分红政策，为投资者提供\n分享公司成长价值的机会，使投资者形成稳定的回报预期。公司执行的公司章程及股东回报规划\n等制度决策程序和机制完备合规，过程公开透明，分红标准和比例明确清晰。政策制定过程中，\n独立董事的职责明确，能发挥应有的作用，中小股东有充分表达意见和诉求的机会，中小股东的\n合法权益得到充分维护。\n  公司 2024年度分红方案为：以未来实施分配方案时股权登记日扣除回购专户上已回购股份后\n的总股本为基数，每   10股分配现金股利   9.65元（含税），分配现金红利   8,996,688,692.76元，留\n存的未分配利润将主要用于与公司主营业务相关的项目建设、对外投资、研发投入和日常运营，\n保持公司持续稳定发展，更好的回报投资者。本次分红金额占公司          2024年度归母净利润的比例为\n48.01%（2024年度，公司以4.7亿元人民币回购  A股，以  0.27亿元港币回购 H股，若将此计入\n现金分红，则本年度公司现金分红占归属于母公司股东的净利润比例超           50.62%），现金分红在本\n次分红方案中的比例为    100%。如在本报告披露之日起至实施权益分派股权登记日期间公司总股\n本发生变动的，公司拟维持分配总额不变，相应调整每股分配比例。\n\n\n(二) 现金分红政策的专项说明\n  √适用  □不适用\n是否符合公司章程的规定或股东大会决议的要求                            √是  □否\n分红标准和比例是否明确和清晰                                   √是  □否\n相关的决策程序和机制是否完备                                   √是  □否\n独立董事是否履职尽责并发挥了应有的作用                              √是  □否\n中小股东是否有充分表达意见和诉求的机会，其合法权益是否得到了充分保护               √是  □否\n\n(三) 报告期内盈利且母公司可供股东分配利润为正，但未提出现金利润分配方案预案的，公司应\n当详细披露原因以及未分配利润的用途和使用计划\n  □适用  √不适用\n\n(四) 本报告期利润分配及资本公积金转增股本预案\n  √适用  □不适用\n                                          单位：元   币种：人民币\n每10股送红股数（股）                                              0\n每10股派息数（元）（含税）                                         9.65\n每10股转增数（股）                                               0\n现金分红金额（含税）                                      8,996,688,692.76\n合并报表中归属于上市公司普通股股东的净利润                          18,741,120,122.93\n现金分红金额占合并报表中归属于上市公司普通股股东的净                            48.01\n利润的比率（%）\n                          77 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "evidence": {
+            "ok": true,
+            "evidence_id": "haier_2024:p77:L1-43",
+            "doc_id": "haier_2024",
+            "document": {
+              "doc_id": "haier_2024",
+              "company": "海尔智家",
+              "company_code": "600690",
+              "report_period": "2024",
+              "publication_date": "2025-03-28",
+              "publication_date_status": "cninfo_disclosure_date",
+              "title": "海尔智家股份有限公司2024年年度报告（中国会计准则）",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+              "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+              "is_synthetic": false,
+              "source_kind": "public_annual_report",
+              "page_count": 247,
+              "parse_status": "text_extracted_unreviewed",
+              "navigation": [
+                {
+                  "pdf_page": 4,
+                  "printed_page": "4",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 5,
+                  "printed_page": "5",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 10,
+                  "printed_page": "10",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 11,
+                  "printed_page": "11",
+                  "topics": [
+                    "主要会计数据",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 20,
+                  "printed_page": "20",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 41,
+                  "printed_page": "41",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 42,
+                  "printed_page": "42",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 43,
+                  "printed_page": "43",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 44,
+                  "printed_page": "44",
+                  "topics": [
+                    "研发投入",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 47,
+                  "printed_page": "47",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 77,
+                  "printed_page": "77",
+                  "topics": [
+                    "研发投入"
+                  ]
+                },
+                {
+                  "pdf_page": 121,
+                  "printed_page": "121",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 122,
+                  "printed_page": "122",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 123,
+                  "printed_page": "123",
+                  "topics": [
+                    "研发费用",
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 200,
+                  "printed_page": "200",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 201,
+                  "printed_page": "201",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 204,
+                  "printed_page": "204",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 210,
+                  "printed_page": "210",
+                  "topics": [
+                    "研发费用"
+                  ]
+                },
+                {
+                  "pdf_page": 224,
+                  "printed_page": "224",
+                  "topics": [
+                    "营业收入"
+                  ]
+                },
+                {
+                  "pdf_page": 246,
+                  "printed_page": "246",
+                  "topics": [
+                    "营业收入"
+                  ]
+                }
+              ],
+              "reuse_notice": "Public disclosure; no open redistribution license inferred. Original copyright retained; local coursework use; retain official URL."
+            },
+            "company": "海尔智家",
+            "report_period": "2024",
+            "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222926246.PDF",
+            "sha256": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+            "pdf_page": 77,
+            "printed_page": "77",
+            "line_start": 1,
+            "line_end": 43,
+            "parse_status": "text_extracted_unreviewed",
+            "text": "L1:                   海尔智家股份有限公司  2024年年度报告\nL2: \nL3: \nL4:   公司一直坚持连续、稳定的利润分配政策。报告期内，公司严格执行公司章程以及公司《未\nL5: 来三年股东回报规划》的规定，在拟订利润分配方案时，充分考虑对投资者的回报，同时兼顾公\nL6: 司的长远利益、全体股东的整体利益及公司的可持续发展，执行稳健的分红政策，为投资者提供\nL7: 分享公司成长价值的机会，使投资者形成稳定的回报预期。公司执行的公司章程及股东回报规划\nL8: 等制度决策程序和机制完备合规，过程公开透明，分红标准和比例明确清晰。政策制定过程中，\nL9: 独立董事的职责明确，能发挥应有的作用，中小股东有充分表达意见和诉求的机会，中小股东的\nL10: 合法权益得到充分维护。\nL11:   公司 2024年度分红方案为：以未来实施分配方案时股权登记日扣除回购专户上已回购股份后\nL12: 的总股本为基数，每   10股分配现金股利   9.65元（含税），分配现金红利   8,996,688,692.76元，留\nL13: 存的未分配利润将主要用于与公司主营业务相关的项目建设、对外投资、研发投入和日常运营，\nL14: 保持公司持续稳定发展，更好的回报投资者。本次分红金额占公司          2024年度归母净利润的比例为\nL15: 48.01%（2024年度，公司以4.7亿元人民币回购  A股，以  0.27亿元港币回购 H股，若将此计入\nL16: 现金分红，则本年度公司现金分红占归属于母公司股东的净利润比例超           50.62%），现金分红在本\nL17: 次分红方案中的比例为    100%。如在本报告披露之日起至实施权益分派股权登记日期间公司总股\nL18: 本发生变动的，公司拟维持分配总额不变，相应调整每股分配比例。\nL19: \nL20: \nL21: (二) 现金分红政策的专项说明\nL22:   √适用  □不适用\nL23: 是否符合公司章程的规定或股东大会决议的要求                            √是  □否\nL24: 分红标准和比例是否明确和清晰                                   √是  □否\nL25: 相关的决策程序和机制是否完备                                   √是  □否\nL26: 独立董事是否履职尽责并发挥了应有的作用                              √是  □否\nL27: 中小股东是否有充分表达意见和诉求的机会，其合法权益是否得到了充分保护               √是  □否\nL28: \nL29: (三) 报告期内盈利且母公司可供股东分配利润为正，但未提出现金利润分配方案预案的，公司应\nL30: 当详细披露原因以及未分配利润的用途和使用计划\nL31:   □适用  √不适用\nL32: \nL33: (四) 本报告期利润分配及资本公积金转增股本预案\nL34:   √适用  □不适用\nL35:                                           单位：元   币种：人民币\nL36: 每10股送红股数（股）                                              0\nL37: 每10股派息数（元）（含税）                                         9.65\nL38: 每10股转增数（股）                                               0\nL39: 现金分红金额（含税）                                      8,996,688,692.76\nL40: 合并报表中归属于上市公司普通股股东的净利润                          18,741,120,122.93\nL41: 现金分红金额占合并报表中归属于上市公司普通股股东的净                            48.01\nL42: 利润的比率（%）\nL43:                           77 / 247",
+            "raw_text": "                  海尔智家股份有限公司  2024年年度报告\n\n\n  公司一直坚持连续、稳定的利润分配政策。报告期内，公司严格执行公司章程以及公司《未\n来三年股东回报规划》的规定，在拟订利润分配方案时，充分考虑对投资者的回报，同时兼顾公\n司的长远利益、全体股东的整体利益及公司的可持续发展，执行稳健的分红政策，为投资者提供\n分享公司成长价值的机会，使投资者形成稳定的回报预期。公司执行的公司章程及股东回报规划\n等制度决策程序和机制完备合规，过程公开透明，分红标准和比例明确清晰。政策制定过程中，\n独立董事的职责明确，能发挥应有的作用，中小股东有充分表达意见和诉求的机会，中小股东的\n合法权益得到充分维护。\n  公司 2024年度分红方案为：以未来实施分配方案时股权登记日扣除回购专户上已回购股份后\n的总股本为基数，每   10股分配现金股利   9.65元（含税），分配现金红利   8,996,688,692.76元，留\n存的未分配利润将主要用于与公司主营业务相关的项目建设、对外投资、研发投入和日常运营，\n保持公司持续稳定发展，更好的回报投资者。本次分红金额占公司          2024年度归母净利润的比例为\n48.01%（2024年度，公司以4.7亿元人民币回购  A股，以  0.27亿元港币回购 H股，若将此计入\n现金分红，则本年度公司现金分红占归属于母公司股东的净利润比例超           50.62%），现金分红在本\n次分红方案中的比例为    100%。如在本报告披露之日起至实施权益分派股权登记日期间公司总股\n本发生变动的，公司拟维持分配总额不变，相应调整每股分配比例。\n\n\n(二) 现金分红政策的专项说明\n  √适用  □不适用\n是否符合公司章程的规定或股东大会决议的要求                            √是  □否\n分红标准和比例是否明确和清晰                                   √是  □否\n相关的决策程序和机制是否完备                                   √是  □否\n独立董事是否履职尽责并发挥了应有的作用                              √是  □否\n中小股东是否有充分表达意见和诉求的机会，其合法权益是否得到了充分保护               √是  □否\n\n(三) 报告期内盈利且母公司可供股东分配利润为正，但未提出现金利润分配方案预案的，公司应\n当详细披露原因以及未分配利润的用途和使用计划\n  □适用  √不适用\n\n(四) 本报告期利润分配及资本公积金转增股本预案\n  √适用  □不适用\n                                          单位：元   币种：人民币\n每10股送红股数（股）                                              0\n每10股派息数（元）（含税）                                         9.65\n每10股转增数（股）                                               0\n现金分红金额（含税）                                      8,996,688,692.76\n合并报表中归属于上市公司普通股股东的净利润                          18,741,120,122.93\n现金分红金额占合并报表中归属于上市公司普通股股东的净                            48.01\n利润的比率（%）\n                          77 / 247",
+            "truncated": false,
+            "is_synthetic": false
+          },
+          "error": null
+        },
+        {
+          "event_id": 88,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:29.884218+00:00",
+          "event_type": "model_call",
+          "name": "invoke",
+          "arguments": {
+            "call_number": 4
+          },
+          "result": null,
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 89,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:31.216400+00:00",
+          "event_type": "model_response",
+          "name": "tool_selection",
+          "arguments": null,
+          "result": {
+            "tool_calls": [
+              {
+                "name": "convert_unit",
+                "args": {
+                  "value": "11288444271.91",
+                  "from_unit": "元",
+                  "to_unit": "万元",
+                  "evidence_ids": [
+                    "haier_2024:p44:L1-45"
+                  ]
+                },
+                "id": "call_00_0XeHkMogxsxjeS6R1bKg3405",
+                "type": "tool_call"
+              }
+            ]
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 90,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:31.231912+00:00",
+          "event_type": "tool",
+          "name": "convert_unit",
+          "arguments": {
+            "value": "11288444271.91",
+            "from_unit": "元",
+            "to_unit": "万元",
+            "evidence_ids": [
+              "haier_2024:p44:L1-45"
+            ]
+          },
+          "result": {
+            "ok": true,
+            "operation": "convert_unit",
+            "operands": [
+              "11288444271.91"
+            ],
+            "result": "1128844.427191",
+            "unit": "万元",
+            "from_unit": "元",
+            "to_unit": "万元",
+            "evidence_ids": [
+              "haier_2024:p44:L1-45"
+            ],
+            "calculation_id": "calc_957fad081b7c46dcbc2c00e02c36d50b"
+          },
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 91,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:31.247933+00:00",
+          "event_type": "calculation",
+          "name": "convert_unit",
+          "arguments": {
+            "value": "11288444271.91",
+            "from_unit": "元",
+            "to_unit": "万元",
+            "evidence_ids": [
+              "haier_2024:p44:L1-45"
+            ]
+          },
+          "result": {
+            "ok": true,
+            "operation": "convert_unit",
+            "operands": [
+              "11288444271.91"
+            ],
+            "result": "1128844.427191",
+            "unit": "万元",
+            "from_unit": "元",
+            "to_unit": "万元",
+            "evidence_ids": [
+              "haier_2024:p44:L1-45"
+            ],
+            "calculation_id": "calc_957fad081b7c46dcbc2c00e02c36d50b"
+          },
+          "evidence": [
+            "haier_2024:p44:L1-45"
+          ],
+          "error": null
+        },
+        {
+          "event_id": 92,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:31.264500+00:00",
+          "event_type": "model_call",
+          "name": "invoke",
+          "arguments": {
+            "call_number": 5
+          },
+          "result": null,
+          "evidence": null,
+          "error": null
+        },
+        {
+          "event_id": 93,
+          "task_id": "task_6394778ad8624f9587ffd75701875a0f",
+          "session_id": "session_f904e280810443eea287f878342a32fd",
+          "created_at": "2026-10-05T03:44:34.117009+00:00",
+          "event_type": "run_error",
+          "name": "report_validation_failed",
+          "arguments": null,
+          "result": null,
+          "evidence": null,
+          "error": {
+            "code": "report_validation_failed",
+            "validation_code": "numeric_judgment_requires_evidence_bearing_record"
+          }
+        }
+      ],
+      "record_boundary": "observable tool calls and final report; no private reasoning"
+    }
+  ],
+  "boundary": "Demonstrations on development/non-test tasks; not an independent test-set accuracy estimate."
+}

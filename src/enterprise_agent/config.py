@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -24,6 +25,7 @@ class ModelConfig(BaseModel):
     timeout_seconds: float = Field(default=120, ge=1, le=900)
     request_timeout_seconds: float = Field(default=30, ge=1, le=120)
     max_output_tokens: int = Field(default=3000, ge=128, le=16000)
+    thinking_mode: Literal["disabled", "enabled"] | None = None
 
     @field_validator("model_name", "api_key_env")
     @classmethod
@@ -52,7 +54,7 @@ class ModelConfig(BaseModel):
 
     @classmethod
     def from_file(cls, path: str | Path) -> "ModelConfig":
-        return cls.model_validate(json.loads(Path(path).read_text(encoding="utf-8")))
+        return cls.model_validate(json.loads(Path(path).read_text(encoding="utf-8-sig")))
 
     def public_dict(self) -> dict:
         """The connection configuration contains the key's name, never its value."""

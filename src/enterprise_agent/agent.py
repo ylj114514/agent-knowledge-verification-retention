@@ -46,6 +46,8 @@ def run_agent(
     session_id: str | None = None,
     root: str | Path = PROJECT_ROOT,
     model: Any = None,
+    variant: str = "A",
+    retrieval_options: dict | None = None,
 ) -> dict:
     """Run tools chosen by the supplied tool-calling model.
 
@@ -73,6 +75,7 @@ def run_agent(
 
     model_info = settings.public_dict() if settings is not None else {}
     model_info["adapter"] = "injected_contract_model" if model is not None else "ChatOpenAI"
+    model_info["variant"] = variant
     run = store.start_run(
         question, list(doc_ids), session_id=session_id, model_info=model_info, mode=mode
     )
@@ -87,6 +90,8 @@ def run_agent(
         "termination_reason": None,
         "report": None,
         "error": None,
+        "retrieval_configuration": None,
+        "index_version": None,
         "start_time": time.monotonic(),
     }
 
@@ -112,6 +117,9 @@ def run_agent(
             "task_id": task_id,
             "session_id": session_id,
             "mode": mode,
+            "variant": variant,
+            "retrieval_configuration": context["retrieval_configuration"],
+            "index_version": context["index_version"],
             **{key: context[key] for key in (
                 "status", "report", "model_calls", "tool_calls", "termination_reason", "error"
             )},
@@ -128,18 +136,41 @@ def run_agent(
             "code": "configuration_missing", "missing": missing
         })
         return finish()
+    if variant not in {"A", "B"}:
+        stop("invalid_task", "invalid_variant", _safe_error("variant_must_be_A_or_B"))
+        return finish()
+    if variant == "A" and retrieval_options is not None:
+        stop("invalid_task", "retrieval_options_require_B", _safe_error(
+            "retrieval_options_require_B"
+        ))
+        return finish()
     if not question.strip() or not doc_ids or len(doc_ids) != len(set(doc_ids)):
         stop("invalid_task", "invalid_task", _safe_error("nonempty_question_unique_docs_required"))
         return finish()
 
     try:
         catalog = DataCatalog(root)
-        service = ToolService(catalog, list(doc_ids), store, task_id, session_id)
+        if variant == "B":
+            from enterprise_agent.rag_tools import RAGToolService
+            from enterprise_agent.retrieval import EvidenceIndex
+
+            index = EvidenceIndex(root)
+            service = RAGToolService(
+                catalog, list(doc_ids), store, task_id, session_id, index,
+                retrieval_options=retrieval_options,
+            )
+            context["retrieval_configuration"] = service.retrieval_configuration
+            context["index_version"] = service.index_version
+        else:
+            service = ToolService(catalog, list(doc_ids), store, task_id, session_id)
         tools = service.as_langchain_tools()
-        prompt = (root / "prompts" / "system.txt").read_text(encoding="utf-8")
+        prompt_name = "system_rag.txt" if variant == "B" else "system.txt"
+        prompt = (root / "prompts" / prompt_name).read_text(encoding="utf-8-sig")
         event("configuration", "system_prompt", result={
             "sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
             "mode": mode,
+            "variant": variant,
+            "prompt_file": prompt_name,
         })
         if model is None:
             from langchain_openai import ChatOpenAI
@@ -152,6 +183,8 @@ def run_agent(
                 timeout=min(settings.request_timeout_seconds, settings.timeout_seconds),
                 max_retries=0,
                 max_tokens=settings.max_output_tokens,
+                extra_body={"thinking": {"type": settings.thinking_mode}}
+                if settings.thinking_mode else None,
             )
         bound_model = model.bind_tools(tools, tool_choice="auto")
     except Exception as exc:
@@ -276,7 +309,10 @@ def run_agent(
                     SystemMessage(content=prompt),
                     HumanMessage(content=json.dumps({
                         "question": question,
-                        "allowed_doc_ids": list(doc_ids),
+                        "allowed_doc_ids": list(service.allowed_doc_ids)
+                        if variant == "B" else list(doc_ids),
+                        "variant": variant,
+                        "retrieval": context["retrieval_configuration"],
                         "budgets": {
                             "model_calls": settings.max_model_calls,
                             "tool_calls": settings.max_tool_calls,
