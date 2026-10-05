@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-label="第一阶段企业情报分析Agent架构">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#486581"/></marker></defs>
+<style>text{font-family:Microsoft YaHei,Noto Sans CJK SC,sans-serif;fill:#102a43}.title{font-size:26px;font-weight:700}.label{font-size:18px;font-weight:600}.detail{font-size:15px;fill:#486581}.line{fill:none;stroke:#486581;stroke-width:2;marker-end:url(#arrow)}.box{fill:#fff;stroke:#bcccdc;stroke-width:2}.blue{fill:#e6f0ff;stroke:#2f67c8;stroke-width:2}.green{fill:#e5f5ef;stroke:#27866c;stroke-width:2}.orange{fill:#fff5df;stroke:#b88626;stroke-width:2}</style>
+<rect width="1120" height="640" fill="#f4f7fb"/>
+<text x="36" y="48" class="title">第一阶段：指定资料 → 单 Agent → 可核验报告</text>
+<text x="36" y="79" class="detail">不使用向量检索与跨会话记忆；所有运行模式明确区分</text>
+<rect x="35" y="125" width="195" height="120" rx="12" class="box"/>
+<text x="55" y="158" class="label">Streamlit 工作台</text>
+<text x="55" y="190" class="detail">选择公司资料与问题</text>
+<text x="55" y="216" class="detail">设置调用与时间预算</text>
+<rect x="285" y="125" width="265" height="120" rx="12" class="blue"/>
+<text x="305" y="158" class="label">LangGraph 单 Agent</text>
+<text x="305" y="190" class="detail">工具调用模型决定下一步</text>
+<text x="305" y="216" class="detail">程序检查预算与终止条件</text>
+<rect x="610" y="125" width="245" height="120" rx="12" class="green"/>
+<text x="630" y="158" class="label">有范围限制的工具</text>
+<text x="630" y="190" class="detail">列资料、定位、读取片段</text>
+<text x="630" y="216" class="detail">金额换算、白名单计算</text>
+<path d="M230 185 H285" class="line"/><path d="M550 169 H610" class="line"/>
+<path d="M610 223 H568 V238 H550" class="line"/>
+<text x="556" y="106" class="detail">调用 / 返回</text>
+<rect x="610" y="300" width="245" height="125" rx="12" class="box"/>
+<text x="630" y="334" class="label">模型可读语料 corpus</text>
+<text x="630" y="367" class="detail">来源 URL、哈希、报告期</text>
+<text x="630" y="393" class="detail">页码、行号、表头与单位</text>
+<path d="M733 245 V300" class="line"/>
+<rect x="285" y="300" width="265" height="125" rx="12" class="green"/>
+<text x="305" y="334" class="label">最终报告检查</text>
+<text x="305" y="367" class="detail">事实 / 计算 / 判断 / 缺失</text>
+<text x="305" y="393" class="detail">引用须来自本次实际读取</text>
+<path d="M418 245 V300" class="line"/>
+<path d="M285 362 H134 V245" class="line"/>
+<rect x="900" y="125" width="185" height="300" rx="12" class="orange"/>
+<text x="919" y="160" class="label">SQLite 运行记录</text>
+<text x="919" y="201" class="detail">任务与会话编号</text>
+<text x="919" y="235" class="detail">工具参数与结果</text>
+<text x="919" y="269" class="detail">证据位置与计算</text>
+<text x="919" y="303" class="detail">报告、错误、终止</text>
+<text x="919" y="369" class="detail">不保存密钥</text>
+<text x="919" y="398" class="detail">不生成内部思考</text>
+<path d="M855 185 H900" class="line"/>
+<path d="M550 410 H576 V447 H876 V345 H900" class="line"/>
+<rect x="35" y="489" width="1050" height="109" rx="12" class="box"/>
+<text x="55" y="523" class="label">独立评估：标签不进入模型工具</text>
+<text x="55" y="556" class="detail">evaluation 保存训练 / 开发 / 测试标注；同一事实改写同组；留出企业或年份；真实与模拟分别统计</text>
+<text x="55" y="581" class="detail">工具演示与注入模型测试不能作为真实 Agent 正确率；真实模型效果须另行运行验证</text>
+</svg>

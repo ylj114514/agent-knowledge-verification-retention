@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Page-level source text preserving table context",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["pdf_page", "printed_page", "text", "parse_status"],
+    "properties": {
+      "pdf_page": {"type": "integer", "minimum": 1},
+      "printed_page": {"type": ["string", "null"]},
+      "printed_page_status": {"type": "string"},
+      "text": {"type": "string"},
+      "parse_status": {"enum": ["text_extracted_unreviewed", "empty_requires_manual_review", "extraction_failed_requires_manual_review", "human_corrected_with_record", "synthetic_fixture_checked"]},
+      "raw_extracted_text": {"type": "string"},
+      "correction_ids": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

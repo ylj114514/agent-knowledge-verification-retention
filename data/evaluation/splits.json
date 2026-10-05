@@ -1,0 +1,88 @@
+{
+  "version": "1.0.0",
+  "strategy": "deterministic_group_and_company_holdout",
+  "train_companies": [
+    "美的集团"
+  ],
+  "dev_companies": [
+    "海尔智家"
+  ],
+  "test_primary_company": [
+    "格力电器"
+  ],
+  "synthetic_cases_split": "test_only_separate_results",
+  "groups": {
+    "real_midea_2023": "train",
+    "real_midea_2024": "train",
+    "real_haier_2023": "dev",
+    "real_haier_2024": "dev",
+    "real_gree_2023": "test",
+    "real_gree_2024": "test",
+    "real_midea_2023_2024_growth": "train",
+    "real_gree_2023_2024_growth": "test",
+    "real_haier_restated_revenue": "dev",
+    "real_midea_gree_2024_comparison": "test",
+    "real_gree_2025_missing": "test",
+    "synthetic_yunfan_unit_change": "test",
+    "synthetic_yunfan_correction": "test",
+    "synthetic_lumen_missing": "test"
+  },
+  "ids": {
+    "train": [
+      "real_midea_2023_fact_query_1",
+      "real_midea_2023_fact_query_2",
+      "real_midea_2023_rd_intensity_1",
+      "real_midea_2023_rd_intensity_2",
+      "real_midea_2024_fact_query_1",
+      "real_midea_2024_fact_query_2",
+      "real_midea_2024_rd_intensity_1",
+      "real_midea_2024_rd_intensity_2",
+      "real_midea_2023_2024_growth_cross_year_1",
+      "real_midea_2023_2024_growth_cross_year_2"
+    ],
+    "dev": [
+      "real_haier_2023_fact_query_1",
+      "real_haier_2023_fact_query_2",
+      "real_haier_2023_rd_intensity_1",
+      "real_haier_2023_rd_intensity_2",
+      "real_haier_2024_fact_query_1",
+      "real_haier_2024_fact_query_2",
+      "real_haier_2024_rd_intensity_1",
+      "real_haier_2024_rd_intensity_2",
+      "real_haier_restated_revenue_cross_year_1",
+      "real_haier_restated_revenue_cross_year_2"
+    ],
+    "test": [
+      "real_gree_2023_fact_query_1",
+      "real_gree_2023_fact_query_2",
+      "real_gree_2023_rd_intensity_1",
+      "real_gree_2023_rd_intensity_2",
+      "real_gree_2024_fact_query_1",
+      "real_gree_2024_fact_query_2",
+      "real_gree_2024_rd_intensity_1",
+      "real_gree_2024_rd_intensity_2",
+      "real_gree_2023_2024_growth_cross_year_1",
+      "real_gree_2023_2024_growth_cross_year_2",
+      "real_midea_gree_2024_comparison_cross_company_1",
+      "real_midea_gree_2024_comparison_cross_company_2",
+      "real_gree_2025_missing_insufficient_evidence_1",
+      "real_gree_2025_missing_insufficient_evidence_2",
+      "synthetic_yunfan_unit_change_cross_year_1",
+      "synthetic_yunfan_unit_change_cross_year_2",
+      "synthetic_yunfan_correction_fact_query_1",
+      "synthetic_yunfan_correction_fact_query_2",
+      "synthetic_yunfan_correction_rd_intensity_1",
+      "synthetic_yunfan_correction_rd_intensity_2",
+      "synthetic_lumen_missing_insufficient_evidence_1",
+      "synthetic_lumen_missing_insufficient_evidence_2"
+    ]
+  },
+  "leakage_policy": "Paraphrases of a fact/calculation stay within a group and a split. Facts and derived intensity questions for the same company/report share a group. Different comparison tasks may reuse public input facts; this is NOT a disjoint-fact benchmark. Test questions require held-out Gree tasks. No global 2024-year holdout is claimed.",
+  "year_holdout": "2025 missing-report tasks use only 2023/2024 documents; this tests abstention, not unseen-year extraction ability.",
+  "gold_access": "Only evaluator reads labels; agent-side question exports contain only id, question, doc_ids. No gold evidence/page labels are passed as task hints.",
+  "counts": {
+    "train": 10,
+    "dev": 10,
+    "test": 22
+  }
+}

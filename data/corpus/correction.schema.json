@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Append-only full-page extraction correction record",
+  "type": "object",
+  "required": ["id", "doc_id", "pdf_page", "old_text_sha256", "new_text", "reason", "actor", "timestamp", "status"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "doc_id": {"type": "string"},
+    "pdf_page": {"type": "integer", "minimum": 1},
+    "old_text_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "new_text": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "actor": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["pending", "approved", "rejected"]}
+  }
+}

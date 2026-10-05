@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/enterprise-course/annotation.schema.json",
+  "title": "Evaluator-only enterprise intelligence annotation",
+  "type": "object",
+  "required": [
+    "id",
+    "group_id",
+    "split",
+    "question",
+    "doc_ids",
+    "task_type",
+    "source_documents",
+    "supporting_evidence",
+    "raw_values",
+    "calculation_program",
+    "standard_answer",
+    "answerable",
+    "is_synthetic",
+    "review_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "dev",
+        "test"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "doc_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "task_type": {
+      "enum": [
+        "fact_query",
+        "rd_intensity",
+        "cross_year",
+        "cross_company",
+        "insufficient_evidence"
+      ]
+    },
+    "source_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "doc_id",
+          "title",
+          "company",
+          "report_period",
+          "url",
+          "sha256"
+        ]
+      }
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "doc_id",
+          "pdf_page",
+          "printed_page",
+          "line_start",
+          "line_end",
+          "quote"
+        ],
+        "properties": {
+          "doc_id": {
+            "type": "string"
+          },
+          "pdf_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "printed_page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "line_start": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line_end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "raw_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "company",
+          "report_period",
+          "metric",
+          "value",
+          "unit",
+          "scope"
+        ],
+        "properties": {
+          "company": {
+            "type": "string"
+          },
+          "report_period": {
+            "type": "string"
+          },
+          "metric": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+          },
+          "unit": {
+            "enum": [
+              "元",
+              "千元",
+              "万元",
+              "百万元",
+              "亿元",
+              "%"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "calculation_program": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "operation",
+          "result"
+        ],
+        "properties": {
+          "operation": {
+            "enum": [
+              "add",
+              "subtract",
+              "multiply",
+              "divide",
+              "percentage",
+              "growth_rate",
+              "convert_unit"
+            ]
+          },
+          "operands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "value": {
+            "type": "string"
+          },
+          "from_unit": {
+            "type": "string"
+          },
+          "to_unit": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "decimal_places": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 10
+          },
+          "unrounded_result": {
+            "type": "string"
+          },
+          "result_unit": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "convert_unit"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "value",
+                "from_unit",
+                "to_unit"
+              ]
+            },
+            "else": {
+              "required": [
+                "operands",
+                "unit"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "decimal_places"
+              ],
+              "properties": {
+                "decimal_places": {
+                  "type": "integer"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "unrounded_result"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "standard_answer": {
+      "type": "object",
+      "required": [
+        "answerable",
+        "values",
+        "text",
+        "required_explanations"
+      ],
+      "properties": {
+        "answerable": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "report_period": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "text": {
+          "type": "string"
+        },
+        "required_explanations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "review_status": {
+      "enum": [
+        "assistant_source_checked",
+        "synthetic_fixture_checked",
+        "human_reviewed",
+        "needs_review"
+      ]
+    },
+    "numeric_absolute_tolerance": {
+      "type": "string"
+    },
+    "review_note": {
+      "type": "string"
+    }
+  }
+}

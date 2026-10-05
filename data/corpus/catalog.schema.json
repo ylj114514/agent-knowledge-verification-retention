@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent-readable source catalog without gold labels",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["doc_id", "company", "company_code", "report_period", "publication_date", "title", "url", "sha256", "pdf_path", "pages_path", "is_synthetic", "parse_status", "page_count"],
+    "properties": {
+      "doc_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+      "company": {"type": "string"},
+      "company_code": {"type": ["string", "null"]},
+      "report_period": {"type": "string"},
+      "publication_date": {"type": ["string", "null"], "format": "date"},
+      "url": {"type": ["string", "null"]},
+      "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "pdf_path": {"type": ["string", "null"]},
+      "pages_path": {"type": "string"},
+      "is_synthetic": {"type": "boolean"},
+      "source_kind": {"enum": ["public_annual_report", "synthetic_text_fixture"]},
+      "parse_status": {"type": "string"},
+      "page_count": {"type": "integer", "minimum": 1},
+      "navigation": {"type": "array", "items": {"type": "object", "required": ["pdf_page", "printed_page", "topics"]}}
+    }
+  }
+}
