@@ -17,7 +17,7 @@ def test_page_without_model(monkeypatch):
     assert any("真实 Agent 尚未验证" in warning.value for warning in at.warning)
     assert at.button(key="run_live_agent").disabled
     assert [tab.label for tab in at.tabs] == [
-        "知识核验", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范",
+        "知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范",
     ]
 
 

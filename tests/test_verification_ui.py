@@ -18,7 +18,7 @@ def test_verification_is_primary_and_live_execution_is_not_faked(monkeypatch):
     assert not at.exception
     assert at.title[0].value == "企业情报知识库核验与沉淀研究"
     assert at.tabs[0].label == "知识核验"
-    assert at.tabs[1].label == "企业分析测试场景"
+    assert at.tabs[2].label == "企业分析测试场景"
     assert at.button(key="run_verification_agent").disabled
     assert not at.button(key="run_verification_tool_demo").disabled
     assert any("模型调用为零" in caption.value for caption in at.caption)

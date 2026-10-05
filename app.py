@@ -439,7 +439,7 @@ def main():
         config = ModelConfig()
         missing = ["config/model.json 无法读取或未通过校验"]
         st.error("请检查模型配置文件。密钥应只放在环境变量中；资料与工具演示仍可使用。")
-    tabs = st.tabs(["知识核验", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范"])
+    tabs = st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范"])
 
     with tabs[0]:
         from enterprise_agent.verification_ui import display_verification_workspace
@@ -449,6 +449,12 @@ def main():
         )
 
     with tabs[1]:
+        from enterprise_agent.quality_ui import display_quality_workspace
+        display_quality_workspace(
+            PROJECT_ROOT, catalog, store, documents, retrieval_config, retrieval_error,
+        )
+
+    with tabs[2]:
         variant = st.selectbox(
             "Agent 版本", ["A", "B"], index=1, key="agent_variant",
             format_func=lambda value: {
@@ -544,7 +550,7 @@ def main():
             if result.get("error"):
                 st.error(result["error"])
 
-    with tabs[2]:
+    with tabs[3]:
         st.write("每份资料保留来源、哈希和页内位置。模拟资料不代表真实企业信息。")
         if not ids:
             st.warning("尚无资料。请先按运行说明准备数据。")
@@ -572,7 +578,7 @@ def main():
                 st.json(document)
             st.caption("PDF 页码与印刷页码不同；引用时同时保留二者。页内读取结果保留表头与单位。")
 
-    with tabs[3]:
+    with tabs[4]:
         display_retrieval_workspace(documents, store, retrieval_config, retrieval_error)
         st.divider()
         st.markdown("**A：原有资料与计算工具**")
@@ -632,7 +638,7 @@ def main():
             st.write("任务编号：", st.session_state.last_tool_result["task_id"])
             display_tool_result(st.session_state.last_tool_result["result"])
 
-    with tabs[4]:
+    with tabs[5]:
         runs = store.list_runs(limit=30)
         st.caption("只记录可观察行为和最终报告；不生成内部思考记录。")
         if not runs:
@@ -661,7 +667,7 @@ def main():
                 file_name=f"{selected_run}.json", mime="application/json",
             )
 
-    with tabs[5]:
+    with tabs[6]:
         st.markdown("**BM25 / BGE / RRF 检索对照**")
         display_retrieval_summary()
         st.divider()

@@ -1,0 +1,17 @@
+{
+  "schema_version": "rag-quality-process-note-v1",
+  "status": "frozen_source_restored_and_verified",
+  "frozen_at": "2026-10-05T06:23:28.294928+00:00",
+  "temporary_generation": "details-dev-202610050625192329010000.evaluation-only.json",
+  "temporary_generation_status": "not_the_final_frozen_version",
+  "final_frozen_dev_generation": "details-dev-202610050626474466550000.evaluation-only.json",
+  "explanation": "An index-byte fingerprint enhancement was briefly applied before the evaluator worker received the parent freeze notification. It was fully reverted to the frozen source bytes; no Agent, prompt, source data, labels, retrieval settings or index payload was modified. The temporary dev generation is retained and superseded by the final frozen-source dev generation.",
+  "actual_validation": {
+    "assert_freeze_with_actual_index": "passed",
+    "index_version": "7121113f31172d8a8ee5648a",
+    "actual_index_constructor_payload_hash_checks": "passed",
+    "actual_index_source_and_implementation_identity_checks": "passed"
+  },
+  "candidate_only_follow_up": "Optional future evaluation version can duplicate raw index/parsed-source byte hashes in the evaluator fingerprint. Current EvidenceIndex constructor already verifies indexed_artifacts_sha256 before loading chunks/tokens/embeddings and assert_current verifies parsed-source and retrieval implementation identity. This follow-up has not been incorporated into the current frozen evaluation.",
+  "test_boundary": "This evaluator worker has not read or run test labels. Parent live B historical-test execution began after freeze; no baseline behavior changed. All actual attempts must be preserved."
+}

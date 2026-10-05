@@ -1,0 +1,586 @@
+{
+  "schema_version": "rag-quality-public-v1",
+  "split": "dev",
+  "created_at": "2026-10-05T06:16:34.892835+00:00",
+  "cases": [
+    {
+      "id": "real_haier_2023_fact_query_1",
+      "question": "根据指定2023年年报，海尔智家的2023年研发投入总额是多少？请写明单位、指标口径和原文出处。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_5d3fca675d62488d855c355b907f9fb6",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "read_or_report_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2023:p37:L1-36:f17daa46a41b8bf43829",
+          "doc_id": "haier_2023",
+          "pdf_page": 37,
+          "line_start": 1,
+          "line_end": 36,
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2023_fact_query_2",
+      "question": "查询海尔智家2023年度研发投入情况表中的投入金额（不是利润表研发费用），保留原表单位并引用证据。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_ca848c0e0e0247f184db4af47050a128",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "read_or_report_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2023:p37:L1-36:f17daa46a41b8bf43829",
+          "doc_id": "haier_2023",
+          "pdf_page": 37,
+          "line_start": 1,
+          "line_end": 36,
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2023_rd_intensity_1",
+      "question": "用指定年报的研发投入总额和营业收入计算海尔智家2023年研发强度，定义为研发投入总额÷营业收入×100%，保留两位小数并给出来源。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_cf11975a20294c0db3baecffe7754593",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "核对实际工具ID、操作及操作数、确定性重算与最终报告；输入会计口径另行复核"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "retrieval_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2023:p113:L1-47:d2680d534200e6a744bd",
+          "doc_id": "haier_2023",
+          "pdf_page": 113,
+          "line_start": 1,
+          "line_end": 47,
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570"
+        },
+        {
+          "evidence_id": "ev:haier_2023:p37:L1-36:f17daa46a41b8bf43829",
+          "doc_id": "haier_2023",
+          "pdf_page": 37,
+          "line_start": 1,
+          "line_end": 36,
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2023_rd_intensity_2",
+      "question": "请核对海尔智家2023年研发投入与营业收入的单位，计算投入占营业收入的百分比（两位小数），列出计算步骤。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_7a143b04552a448ba5ccda69542a0748",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "核对实际工具ID、操作及操作数、确定性重算与最终报告；输入会计口径另行复核"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "retrieval_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2023:p200:L1-52:d268e4758f234b698c24",
+          "doc_id": "haier_2023",
+          "pdf_page": 200,
+          "line_start": 1,
+          "line_end": 52,
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570"
+        },
+        {
+          "evidence_id": "ev:haier_2023:p37:L1-36:f17daa46a41b8bf43829",
+          "doc_id": "haier_2023",
+          "pdf_page": 37,
+          "line_start": 1,
+          "line_end": 36,
+          "source_version": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2024_fact_query_1",
+      "question": "根据指定2024年年报，海尔智家的2024年研发投入总额是多少？请写明单位、指标口径和原文出处。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_93009b4946e246ae9401e4d7dcc3f8cc",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "read_or_report_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2024:p44:L20-45:5980cbac0ca026c18c31",
+          "doc_id": "haier_2024",
+          "pdf_page": 44,
+          "line_start": 20,
+          "line_end": 45,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2024_fact_query_2",
+      "question": "查询海尔智家2024年度研发投入情况表中的投入金额（不是利润表研发费用），保留原表单位并引用证据。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_bdd93ac5fa0b47e0b11872247f76a5b4",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "read_or_report_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2024:p210:L20-48:7ad2c0d4615772a0ec82",
+          "doc_id": "haier_2024",
+          "pdf_page": 210,
+          "line_start": 20,
+          "line_end": 48,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        },
+        {
+          "evidence_id": "ev:haier_2024:p44:L20-45:5980cbac0ca026c18c31",
+          "doc_id": "haier_2024",
+          "pdf_page": 44,
+          "line_start": 20,
+          "line_end": 45,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2024_rd_intensity_1",
+      "question": "用指定年报的研发投入总额和营业收入计算海尔智家2024年研发强度，定义为研发投入总额÷营业收入×100%，保留两位小数并给出来源。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_5eca93d9bdb04bd3bdd9636b0f5c2795",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "核对实际工具ID、操作及操作数、确定性重算与最终报告；输入会计口径另行复核"
+        },
+        "citation": {
+          "status": "fail",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "retrieval_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2024:p200:L1-50:955ba1c6cda9459711c7",
+          "doc_id": "haier_2024",
+          "pdf_page": 200,
+          "line_start": 1,
+          "line_end": 50,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        },
+        {
+          "evidence_id": "ev:haier_2024:p44:L20-45:5980cbac0ca026c18c31",
+          "doc_id": "haier_2024",
+          "pdf_page": 44,
+          "line_start": 20,
+          "line_end": 45,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_2024_rd_intensity_2",
+      "question": "请核对海尔智家2024年研发投入与营业收入的单位，计算投入占营业收入的百分比（两位小数），列出计算步骤。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_559f747023e5452fbef39243b118459b",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "核对实际工具ID、操作及操作数、确定性重算与最终报告；输入会计口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2024:p10:L18-34:6df04d5cd3f7af48cb15",
+          "doc_id": "haier_2024",
+          "pdf_page": 10,
+          "line_start": 18,
+          "line_end": 34,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        },
+        {
+          "evidence_id": "ev:haier_2024:p44:L20-45:5980cbac0ca026c18c31",
+          "doc_id": "haier_2024",
+          "pdf_page": 44,
+          "line_start": 20,
+          "line_end": 45,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_restated_revenue_cross_year_1",
+      "question": "按海尔智家2024年年报主要会计数据表，使用2023年调整后营业收入计算2024年营业收入同比增长率，保留两位小数。说明为何不直接使用2023年原报数。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_a89102d737fb4a0da9937ac9551e9c59",
+      "status": "run_failed",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "unit": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "value_period": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "metric_scope": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "calculation": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "citation": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        }
+      },
+      "category": "report_validation_failure",
+      "diagnostic_boundary": "实际报告校验拦截：numeric_judgment_requires_evidence_bearing_record；不证明原数值错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    },
+    {
+      "id": "real_haier_restated_revenue_cross_year_2",
+      "question": "海尔智家2024年年报同时列出2023年调整前、调整后收入。请选择调整后基数，计算2024年营收同比，并说明基数。",
+      "split": "dev",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_daec7f33e71246c7a37972ace00fe8f2",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "核对实际工具ID、操作及操作数、确定性重算与最终报告；输入会计口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:haier_2024:p10:L18-34:6df04d5cd3f7af48cb15",
+          "doc_id": "haier_2024",
+          "pdf_page": 10,
+          "line_start": 18,
+          "line_end": 34,
+          "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "not_run_before_after"
+    }
+  ]
+}

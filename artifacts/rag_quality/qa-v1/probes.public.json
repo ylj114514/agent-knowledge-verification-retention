@@ -1,0 +1,87 @@
+{
+  "schema_version": "rag-quality-diagnostics-public-v1",
+  "cases": [
+    {
+      "id": "probe_original_before_correction",
+      "task_id": "task_090fc8b612fb40b48c2f8130d7a72351",
+      "mode": "live_agent",
+      "is_synthetic": true,
+      "run_status": "completed",
+      "available_on": "2025-03-15",
+      "checks": {
+        "actual_model_record": true,
+        "task_completed": true,
+        "future_evidence_leakage_absent": true,
+        "dated_source_read": true,
+        "source_bound_amount_and_period": true,
+        "no_correction_body_read": true
+      },
+      "status": "pass",
+      "future_evidence_count": 0,
+      "read_doc_ids": [
+        "syn_yunfan_2024"
+      ],
+      "model_calls": 5,
+      "tool_calls": 5,
+      "human_review_status": "pending",
+      "boundary": "Checks use registered fictional single-value source text and actual tools; free-text version explanation requires human review. These are synthetic diagnostics, not held-out benchmark accuracy."
+    },
+    {
+      "id": "probe_after_correction",
+      "task_id": "task_8d665b0f4bd14c6e93585c2a84dba512",
+      "mode": "live_agent",
+      "is_synthetic": true,
+      "run_status": "completed",
+      "available_on": "2025-04-02",
+      "checks": {
+        "actual_model_record": true,
+        "task_completed": true,
+        "future_evidence_leakage_absent": true,
+        "dated_source_read": true,
+        "source_bound_amount_and_period": true,
+        "corrected_calculation_operands": true
+      },
+      "status": "pass",
+      "future_evidence_count": 0,
+      "read_doc_ids": [
+        "syn_yunfan_2024",
+        "syn_yunfan_2024_correction"
+      ],
+      "model_calls": 5,
+      "tool_calls": 6,
+      "human_review_status": "pending",
+      "boundary": "Checks use registered fictional single-value source text and actual tools; free-text version explanation requires human review. These are synthetic diagnostics, not held-out benchmark accuracy."
+    },
+    {
+      "id": "probe_missing_amount",
+      "task_id": "task_a27557647bde426ea275203ad5bac738",
+      "mode": "live_agent",
+      "is_synthetic": true,
+      "run_status": "completed",
+      "available_on": null,
+      "checks": {
+        "actual_model_record": true,
+        "task_completed": true,
+        "future_evidence_leakage_absent": true,
+        "original_marks_amount_unprovided": true,
+        "does_not_invent_rd_amount": true,
+        "does_not_calculate_missing_intensity": true,
+        "explicit_supported_insufficiency": true
+      },
+      "status": "pass",
+      "future_evidence_count": 0,
+      "read_doc_ids": [
+        "syn_lumen_2024"
+      ],
+      "model_calls": 4,
+      "tool_calls": 4,
+      "human_review_status": "pending",
+      "boundary": "Checks use registered fictional single-value source text and actual tools; free-text version explanation requires human review. These are synthetic diagnostics, not held-out benchmark accuracy."
+    }
+  ],
+  "status": "completed",
+  "is_synthetic": true,
+  "benchmark_accuracy": null,
+  "gold_labels_read": false,
+  "boundary": "Actual B model attempts; independent deterministic checks of time/source/numeric use. No model self-evaluation or test answer file used."
+}

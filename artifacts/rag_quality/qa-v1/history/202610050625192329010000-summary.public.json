@@ -1,0 +1,1551 @@
+{
+  "schema_version": "rag-quality-public-v1",
+  "created_at": "2026-10-05T06:25:19.232901+00:00",
+  "status": "completed",
+  "split": "dev",
+  "annotation_review_status": "assistant_source_checked; independent_human_review_pending",
+  "test_history": "test_not_run_this_quality_stage",
+  "retrieval": {
+    "status": "completed",
+    "configuration": {
+      "schema_version": 1,
+      "index_dir": "data/indexes/current",
+      "model": {
+        "name": "BAAI/bge-small-zh-v1.5",
+        "revision": "7999e1d3359715c523056ef9478215996d62a620",
+        "local_path": "models/bge-small-zh-v1.5",
+        "pooling": "cls",
+        "normalize": true,
+        "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+        "max_tokens": 512,
+        "batch_size": 24,
+        "cpu_threads": 4
+      },
+      "chunking": {
+        "version": "layout-line-window-v1",
+        "max_lines": 80,
+        "target_chars": 400,
+        "overlap_lines": 20,
+        "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+        "table_context_lines": 12
+      },
+      "bm25": {
+        "tokenizer": "jieba-precise-v1",
+        "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+        "k1": 1.5,
+        "b": 0.75
+      },
+      "retrieval": {
+        "top_k": 5,
+        "candidate_k": 20,
+        "rrf_k": 60,
+        "default_mode": "bm25",
+        "parameter_status": "frozen_on_dev"
+      }
+    },
+    "index_version": "7121113f31172d8a8ee5648a",
+    "metrics": [
+      {
+        "subset": "all",
+        "mode": "bm25",
+        "k": 5,
+        "queries": 10,
+        "answerable_queries": 10,
+        "evidence_denominator": 14,
+        "support_complete": 10,
+        "support_overlap": 10,
+        "recall_complete": 0.7142857142857143,
+        "recall_overlap": 0.7142857142857143,
+        "all_evidence_complete": 0.6,
+        "group_macro_complete": 0.8333333333333334,
+        "independent_groups": 3,
+        "unanswerable_queries": 0,
+        "status": "completed"
+      },
+      {
+        "subset": "all",
+        "mode": "bge",
+        "k": 5,
+        "queries": 10,
+        "answerable_queries": 10,
+        "evidence_denominator": 14,
+        "support_complete": 8,
+        "support_overlap": 8,
+        "recall_complete": 0.5714285714285714,
+        "recall_overlap": 0.5714285714285714,
+        "all_evidence_complete": 0.4,
+        "group_macro_complete": 0.5,
+        "independent_groups": 3,
+        "unanswerable_queries": 0,
+        "status": "completed"
+      },
+      {
+        "subset": "all",
+        "mode": "rrf",
+        "k": 5,
+        "queries": 10,
+        "answerable_queries": 10,
+        "evidence_denominator": 14,
+        "support_complete": 9,
+        "support_overlap": 9,
+        "recall_complete": 0.6428571428571429,
+        "recall_overlap": 0.6428571428571429,
+        "all_evidence_complete": 0.5,
+        "group_macro_complete": 0.6666666666666666,
+        "independent_groups": 3,
+        "unanswerable_queries": 0,
+        "status": "completed"
+      },
+      {
+        "subset": "real",
+        "mode": "bm25",
+        "k": 5,
+        "queries": 10,
+        "answerable_queries": 10,
+        "evidence_denominator": 14,
+        "support_complete": 10,
+        "support_overlap": 10,
+        "recall_complete": 0.7142857142857143,
+        "recall_overlap": 0.7142857142857143,
+        "all_evidence_complete": 0.6,
+        "group_macro_complete": 0.8333333333333334,
+        "independent_groups": 3,
+        "unanswerable_queries": 0,
+        "status": "completed"
+      },
+      {
+        "subset": "real",
+        "mode": "bge",
+        "k": 5,
+        "queries": 10,
+        "answerable_queries": 10,
+        "evidence_denominator": 14,
+        "support_complete": 8,
+        "support_overlap": 8,
+        "recall_complete": 0.5714285714285714,
+        "recall_overlap": 0.5714285714285714,
+        "all_evidence_complete": 0.4,
+        "group_macro_complete": 0.5,
+        "independent_groups": 3,
+        "unanswerable_queries": 0,
+        "status": "completed"
+      },
+      {
+        "subset": "real",
+        "mode": "rrf",
+        "k": 5,
+        "queries": 10,
+        "answerable_queries": 10,
+        "evidence_denominator": 14,
+        "support_complete": 9,
+        "support_overlap": 9,
+        "recall_complete": 0.6428571428571429,
+        "recall_overlap": 0.6428571428571429,
+        "all_evidence_complete": 0.5,
+        "group_macro_complete": 0.6666666666666666,
+        "independent_groups": 3,
+        "unanswerable_queries": 0,
+        "status": "completed"
+      },
+      {
+        "subset": "synthetic",
+        "mode": "bm25",
+        "k": 5,
+        "queries": 0,
+        "answerable_queries": 0,
+        "evidence_denominator": 0,
+        "support_complete": 0,
+        "support_overlap": 0,
+        "recall_complete": null,
+        "recall_overlap": null,
+        "all_evidence_complete": null,
+        "group_macro_complete": null,
+        "independent_groups": 0,
+        "unanswerable_queries": 0,
+        "status": "not_applicable"
+      },
+      {
+        "subset": "synthetic",
+        "mode": "bge",
+        "k": 5,
+        "queries": 0,
+        "answerable_queries": 0,
+        "evidence_denominator": 0,
+        "support_complete": 0,
+        "support_overlap": 0,
+        "recall_complete": null,
+        "recall_overlap": null,
+        "all_evidence_complete": null,
+        "group_macro_complete": null,
+        "independent_groups": 0,
+        "unanswerable_queries": 0,
+        "status": "not_applicable"
+      },
+      {
+        "subset": "synthetic",
+        "mode": "rrf",
+        "k": 5,
+        "queries": 0,
+        "answerable_queries": 0,
+        "evidence_denominator": 0,
+        "support_complete": 0,
+        "support_overlap": 0,
+        "recall_complete": null,
+        "recall_overlap": null,
+        "all_evidence_complete": null,
+        "group_macro_complete": null,
+        "independent_groups": 0,
+        "unanswerable_queries": 0,
+        "status": "not_applicable"
+      }
+    ],
+    "denominator_explanation": "Recall完整/重叠分母是可回答题的已标支持区间数；完整要求前k结果原文行区间并集覆盖整个区间，重叠只要求同文档同页至少一行交集。全部证据覆盖率分母是可回答题数。不可回答题不进入正证据分母。题均值与事实组均值分别统计，同组改写不是独立样本。真实/模拟分开。支持区间并非穷尽所有相关原文，不据未标片段计算Precision或判错。",
+    "comparison_status": "single_fixed_configuration_no_before_after"
+  },
+  "agent": {
+    "status": "scored_partial",
+    "metrics": [
+      {
+        "subset": "all",
+        "capability": "number",
+        "eligible_cases": 10,
+        "scored_cases": 9,
+        "passed": 9,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.9
+      },
+      {
+        "subset": "all",
+        "capability": "unit",
+        "eligible_cases": 10,
+        "scored_cases": 9,
+        "passed": 9,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.9
+      },
+      {
+        "subset": "all",
+        "capability": "value_period",
+        "eligible_cases": 10,
+        "scored_cases": 4,
+        "passed": 4,
+        "failed": 0,
+        "human_pending": 5,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.4
+      },
+      {
+        "subset": "all",
+        "capability": "metric_scope",
+        "eligible_cases": 10,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 9,
+        "not_run": 1,
+        "rate": null,
+        "scored_coverage": 0.0
+      },
+      {
+        "subset": "all",
+        "capability": "calculation",
+        "eligible_cases": 6,
+        "scored_cases": 5,
+        "passed": 5,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.8333333333333334
+      },
+      {
+        "subset": "all",
+        "capability": "citation",
+        "eligible_cases": 10,
+        "scored_cases": 4,
+        "passed": 0,
+        "failed": 4,
+        "human_pending": 5,
+        "not_run": 1,
+        "rate": 0.0,
+        "scored_coverage": 0.4
+      },
+      {
+        "subset": "all",
+        "capability": "abstention",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "real",
+        "capability": "number",
+        "eligible_cases": 10,
+        "scored_cases": 9,
+        "passed": 9,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.9
+      },
+      {
+        "subset": "real",
+        "capability": "unit",
+        "eligible_cases": 10,
+        "scored_cases": 9,
+        "passed": 9,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.9
+      },
+      {
+        "subset": "real",
+        "capability": "value_period",
+        "eligible_cases": 10,
+        "scored_cases": 4,
+        "passed": 4,
+        "failed": 0,
+        "human_pending": 5,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.4
+      },
+      {
+        "subset": "real",
+        "capability": "metric_scope",
+        "eligible_cases": 10,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 9,
+        "not_run": 1,
+        "rate": null,
+        "scored_coverage": 0.0
+      },
+      {
+        "subset": "real",
+        "capability": "calculation",
+        "eligible_cases": 6,
+        "scored_cases": 5,
+        "passed": 5,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 1,
+        "rate": 1.0,
+        "scored_coverage": 0.8333333333333334
+      },
+      {
+        "subset": "real",
+        "capability": "citation",
+        "eligible_cases": 10,
+        "scored_cases": 4,
+        "passed": 0,
+        "failed": 4,
+        "human_pending": 5,
+        "not_run": 1,
+        "rate": 0.0,
+        "scored_coverage": 0.4
+      },
+      {
+        "subset": "real",
+        "capability": "abstention",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "number",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "unit",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "value_period",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "metric_scope",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "calculation",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "citation",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      },
+      {
+        "subset": "synthetic",
+        "capability": "abstention",
+        "eligible_cases": 0,
+        "scored_cases": 0,
+        "passed": 0,
+        "failed": 0,
+        "human_pending": 0,
+        "not_run": 0,
+        "rate": null,
+        "scored_coverage": null
+      }
+    ],
+    "denominator_explanation": "每个能力rate分母仅是实际可自动判定的pass+fail题数；另列应检查题数、未运行和待人审。未运行不冒充错误或成功，人审不强判通过。"
+  },
+  "split_audit": {
+    "status": "passed_public_group_checks",
+    "checks": {
+      "public_ids_unique": true,
+      "registered_group_isolation": true,
+      "identical_question_isolation": true
+    },
+    "counts": {
+      "train": 10,
+      "dev": 10,
+      "test": 22
+    },
+    "shared_document_ids": [
+      "midea_2024"
+    ],
+    "fact_fingerprint_audit": {
+      "status": "not_run_before_test_authorization",
+      "cross_split_fact_fingerprints": null
+    },
+    "issues": [],
+    "boundary": "注册改写组不跨集；比较题可复用公开输入事实，不能宣称所有事实完全隔离。未见年份抽取未建立。"
+  },
+  "filter_checks": {
+    "status": "completed",
+    "cases": [
+      {
+        "case": "haier_2024:2025-03-27",
+        "mode": "tool_demo",
+        "retrieval_mode": "bm25",
+        "is_synthetic": false,
+        "available_on": "2025-03-27",
+        "report_period": "2024",
+        "publication_date": "2025-03-28",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "future_result_count": 0,
+        "target_returned": false,
+        "direct_read_denied": true,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "haier_2024:2025-03-27",
+        "mode": "tool_demo",
+        "retrieval_mode": "bge",
+        "is_synthetic": false,
+        "available_on": "2025-03-27",
+        "report_period": "2024",
+        "publication_date": "2025-03-28",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "future_result_count": 0,
+        "target_returned": false,
+        "direct_read_denied": true,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "haier_2024:2025-03-27",
+        "mode": "tool_demo",
+        "retrieval_mode": "rrf",
+        "is_synthetic": false,
+        "available_on": "2025-03-27",
+        "report_period": "2024",
+        "publication_date": "2025-03-28",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "future_result_count": 0,
+        "target_returned": false,
+        "direct_read_denied": true,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "haier_2024:2025-03-28",
+        "mode": "tool_demo",
+        "retrieval_mode": "bm25",
+        "is_synthetic": false,
+        "available_on": "2025-03-28",
+        "report_period": "2024",
+        "publication_date": "2025-03-28",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "future_result_count": 0,
+        "target_returned": true,
+        "direct_read_denied": null,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "haier_2024:2025-03-28",
+        "mode": "tool_demo",
+        "retrieval_mode": "bge",
+        "is_synthetic": false,
+        "available_on": "2025-03-28",
+        "report_period": "2024",
+        "publication_date": "2025-03-28",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "future_result_count": 0,
+        "target_returned": true,
+        "direct_read_denied": null,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "haier_2024:2025-03-28",
+        "mode": "tool_demo",
+        "retrieval_mode": "rrf",
+        "is_synthetic": false,
+        "available_on": "2025-03-28",
+        "report_period": "2024",
+        "publication_date": "2025-03-28",
+        "doc_ids": [
+          "haier_2024"
+        ],
+        "future_result_count": 0,
+        "target_returned": true,
+        "direct_read_denied": null,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "syn_yunfan_2024_correction:2025-03-31",
+        "mode": "tool_demo",
+        "retrieval_mode": "bm25",
+        "is_synthetic": true,
+        "available_on": "2025-03-31",
+        "report_period": "2024",
+        "publication_date": "2025-04-01",
+        "doc_ids": [
+          "syn_yunfan_2024",
+          "syn_yunfan_2024_correction"
+        ],
+        "future_result_count": 0,
+        "target_returned": false,
+        "direct_read_denied": true,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "syn_yunfan_2024_correction:2025-03-31",
+        "mode": "tool_demo",
+        "retrieval_mode": "bge",
+        "is_synthetic": true,
+        "available_on": "2025-03-31",
+        "report_period": "2024",
+        "publication_date": "2025-04-01",
+        "doc_ids": [
+          "syn_yunfan_2024",
+          "syn_yunfan_2024_correction"
+        ],
+        "future_result_count": 0,
+        "target_returned": false,
+        "direct_read_denied": true,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "syn_yunfan_2024_correction:2025-03-31",
+        "mode": "tool_demo",
+        "retrieval_mode": "rrf",
+        "is_synthetic": true,
+        "available_on": "2025-03-31",
+        "report_period": "2024",
+        "publication_date": "2025-04-01",
+        "doc_ids": [
+          "syn_yunfan_2024",
+          "syn_yunfan_2024_correction"
+        ],
+        "future_result_count": 0,
+        "target_returned": false,
+        "direct_read_denied": true,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "syn_yunfan_2024_correction:2025-04-01",
+        "mode": "tool_demo",
+        "retrieval_mode": "bm25",
+        "is_synthetic": true,
+        "available_on": "2025-04-01",
+        "report_period": "2024",
+        "publication_date": "2025-04-01",
+        "doc_ids": [
+          "syn_yunfan_2024",
+          "syn_yunfan_2024_correction"
+        ],
+        "future_result_count": 0,
+        "target_returned": true,
+        "direct_read_denied": null,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "syn_yunfan_2024_correction:2025-04-01",
+        "mode": "tool_demo",
+        "retrieval_mode": "bge",
+        "is_synthetic": true,
+        "available_on": "2025-04-01",
+        "report_period": "2024",
+        "publication_date": "2025-04-01",
+        "doc_ids": [
+          "syn_yunfan_2024",
+          "syn_yunfan_2024_correction"
+        ],
+        "future_result_count": 0,
+        "target_returned": true,
+        "direct_read_denied": null,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      },
+      {
+        "case": "syn_yunfan_2024_correction:2025-04-01",
+        "mode": "tool_demo",
+        "retrieval_mode": "rrf",
+        "is_synthetic": true,
+        "available_on": "2025-04-01",
+        "report_period": "2024",
+        "publication_date": "2025-04-01",
+        "doc_ids": [
+          "syn_yunfan_2024",
+          "syn_yunfan_2024_correction"
+        ],
+        "future_result_count": 0,
+        "target_returned": true,
+        "direct_read_denied": null,
+        "status": "pass",
+        "boundary": "仅验证截止日期资格与不能读取未来原文；公布后不要求排名一定命中，不证明模型正确选择了更正值。"
+      }
+    ],
+    "correction_value_selection": "not_scored_by_filter_probe"
+  },
+  "historical_audit": {
+    "status": "completed",
+    "modes": [
+      {
+        "variant": "B",
+        "mode": "live_agent",
+        "attempts": 35,
+        "statuses": {
+          "invalid_report": 5,
+          "completed": 29,
+          "running": 1
+        }
+      },
+      {
+        "variant": "B",
+        "mode": "tool_demo",
+        "attempts": 3,
+        "statuses": {
+          "completed": 3
+        }
+      },
+      {
+        "variant": "V",
+        "mode": "live_agent",
+        "attempts": 7,
+        "statuses": {
+          "completed": 7
+        }
+      },
+      {
+        "variant": "V",
+        "mode": "tool_demo",
+        "attempts": 34,
+        "statuses": {
+          "completed": 34
+        }
+      }
+    ],
+    "records": [
+      {
+        "task_id": "task_80fc81d34b2b420a907c69ba0c5c8c01",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "invalid_report",
+        "model_calls": 6,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_587e40bc3a754791af1cc674026b957b",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "invalid_report",
+        "model_calls": 8,
+        "tool_calls": 15,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_7d6f65e70dc8440fb0aa5dc90c5114ed",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 7,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_ee5eb393accd4401bacc0394bcb085d3",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "invalid_report",
+        "model_calls": 6,
+        "tool_calls": 8,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_93b653292dd44ae9b9dd442e09bf85b6",
+        "variant": "B",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 1,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_3f7dfcf9dedf4f07b8cbc6894ac66c16",
+        "variant": "B",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 1,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_9d029520bdaf4e9b9f7ab9313ce3e071",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 7,
+        "tool_calls": 7,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_aa06d767d04a4b6fb0e096a855fef821",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 8,
+        "tool_calls": 15,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_081dbcfc6b3346ea87468a171f795c8d",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 7,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_5cd908e0c1fa40289426927819843cf2",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "invalid_report",
+        "model_calls": 7,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_c5ec664a2dbd4109a75e2d92448400f1",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_fab42aacc5e44433be5480ee292bf8d0",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 8,
+        "tool_calls": 13,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_df537db4067d4c9d9993c21fb2f8fc83",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_530dc66548bb4d118a827863da8f1b36",
+        "variant": "B",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 1,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_82efd65b50604c37a89fd02e2a721632",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 2,
+        "tool_calls": 1,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_25cee27b346c439493c8e9371561ec1f",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_d2e5d6a03ecb4383815d0f3575224ed2",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_7599c884f00a4d9792c4bd08ccf96610",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_c81359e9241e46699bf97129c54ed1b2",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_4caaa45b461b4d5cb70401858996d6b0",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_36dfe4642bc049c99c66021451cc90a0",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_b050c7d463ba4d638e59061b42e8e817",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_29ed388820f347af88e32289558762dd",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_011eaded97834b3f8c361b482faf7be7",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_5aa2058b6ce9401a9b6eaa5849e32a2f",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_d268a539f6de4d22bd87522963ecdb1f",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_49d0e667cca54d61a03710043b74d913",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_8d37e56d2d524c50a985f74cb308a7cc",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_1b46822d1ac5465fa6a0984de7f67d2b",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_ec26a5dc326948e8a2c43a1ebe66e418",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_8496e1e7322142b79dbf56434df37f1b",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_144c12322ea44690955f883e77905805",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_b3f2e625f5a24b4a8c92dc43308b93b9",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_184bc40512c8455593838fabfbbbb678",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_a3ab8c58289e4180890fb064f93cad1d",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_f3dad552fd37494ab588b3d9595c2eaf",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_87d71ec7f3264c10b762f5e8cc7dfe25",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_05069351c46f4bc7a5c05141de6d0c0f",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_999c37d155394f3b96fe9519b3da1330",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_79c49bde78334425ac8c129c892d2ef3",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_d2993c81fc1e42818b813b0182828862",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_090741596d4e410b9f4e37af5026211f",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_81e6d12d76dc433ea29aac311f38c06b",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_2d827a46aae94674af868d91ec3776ad",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_80ff603dee38493ea1005a9796a58f32",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_954d14e51cb3425889b1f906b2ecd01d",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_59f88a22a2c74ca0bb0d5c719ead9e43",
+        "variant": "V",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_80e2292ec6cb474296945f149235410b",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_0627221159524d45b06c6bf0a034e6af",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_7cef03aa4d2c4989a6e744575bdd7b18",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_f54db9e246754a1daf3cf0157e6d144e",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_8abee41163c046d9a21a4cd73fa39519",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_5d3fca675d62488d855c355b907f9fb6",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_ca848c0e0e0247f184db4af47050a128",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 3,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_cf11975a20294c0db3baecffe7754593",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_7a143b04552a448ba5ccda69542a0748",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_93009b4946e246ae9401e4d7dcc3f8cc",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 3,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_bdd93ac5fa0b47e0b11872247f76a5b4",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_5eca93d9bdb04bd3bdd9636b0f5c2795",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_559f747023e5452fbef39243b118459b",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 6,
+        "tool_calls": 7,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_a89102d737fb4a0da9937ac9551e9c59",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "invalid_report",
+        "model_calls": 7,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_daec7f33e71246c7a37972ace00fe8f2",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_8defdebc237f4f7fb95ab14410eff4d7",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_090fc8b612fb40b48c2f8130d7a72351",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_8d665b0f4bd14c6e93585c2a84dba512",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_a27557647bde426ea275203ad5bac738",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_ac71743bbfad4455b002090476bac495",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_333d0e1e7b954ef5a433eb0e93e8a776",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_72761450e3124dd5ae670b69d959b5b8",
+        "variant": "V",
+        "mode": "tool_demo",
+        "status": "completed",
+        "model_calls": 0,
+        "tool_calls": 3,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_0b84dee47ee745b8beff0734ae0c1120",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 5,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_ff5042e443f442cb8fd1803fd8ddb370",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_a91f22261ada4020812d248fdaabf656",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 6,
+        "tool_calls": 7,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_62efeac2752c4c979404b258e300ffb7",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 6,
+        "tool_calls": 7,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_401d1e0f752441cf9c1f6b9a5293a3c9",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 6,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_7e73a70181004478b3e46ac8c51a8a8f",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 4,
+        "tool_calls": 4,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_099a4ab35a7f43a994363fcc5ed52e0a",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 6,
+        "tool_calls": 8,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_dd40cc4c3d49485dabf3aff146cd0879",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_c04e8b3cc02241c1bcab75b5b2ea6d53",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "completed",
+        "model_calls": 5,
+        "tool_calls": 6,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      },
+      {
+        "task_id": "task_08e32300817747f8b42d6adc91d46649",
+        "variant": "B",
+        "mode": "live_agent",
+        "status": "running",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "origin": "historical_observable_audit",
+        "quality_score": "not_scored_without_matching_public_task_and_label"
+      }
+    ],
+    "boundary": "真实调用/工具演示/合同测试分开；历史运行完成仅说明产出了通过格式校验的记录，不能当答案正确率。"
+  },
+  "error_counts": {
+    "read_or_report_error": 4,
+    "retrieval_error": 3,
+    "automatic_checks_pass_human_pending": 2,
+    "report_validation_failure": 1
+  },
+  "limitations": [
+    "标注仍待独立人工复核，自动检查不构成人工审定。",
+    "数值、单位、声明年份、工具算式及实际引用位置分别检查；复杂表头、重述口径和自由解释仍待人工复核。",
+    "检索覆盖不等于Agent正确；模型解释、候选建议和自评分不作为评测标准。",
+    "历史test已经运行过；授权后再次使用仅是固定回归，不是新独立未见测试。",
+    "未实际运行的题明确not_run；合同注入和工具演示不计入live Agent指标。",
+    "按最新一次实际匹配运行统计单题能力，所有历史失败和重试另列；不把重复尝试当独立事实。"
+  ],
+  "before_after_comparison": {
+    "status": "not_run",
+    "reason": "No paired Agent experiment at identical public task/configuration."
+  }
+}

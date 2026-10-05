@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "mode": "tool_demo",
+  "model_calls": 0,
+  "simulation_notice": "错误内容只存在于独立候选版本，不是原知识库已发现的真实错误。",
+  "revisions": [
+    {
+      "schema_version": 1,
+      "revision_id": "revision_2f74e4f3a33a4077b77441842f06f53e",
+      "content_id": "simulated_candidate:unit_error",
+      "created_at": "2026-10-05T05:58:01.054774+00:00",
+      "scenario_kind": "simulated_error",
+      "parent_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+      "before_sha256": "57a588e040836fe50b6aa592985626d0402a8330555cb3f56c2a879ee2cfd87f",
+      "after_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+      "before_file": "data\\content_versions\\revision_2f74e4f3a33a4077b77441842f06f53e\\before.txt",
+      "after_file": "data\\content_versions\\revision_2f74e4f3a33a4077b77441842f06f53e\\after.txt",
+      "reason": "模拟入库单位错误：万元被写成亿元。",
+      "evidence": [
+        {
+          "doc_id": "syn_yunfan_2023",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "source_hash_verified": true,
+          "is_synthetic": true,
+          "raw_text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币万元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+          "source_path": "data/raw/syn_yunfan_2023.txt"
+        }
+      ],
+      "actual_validation": {
+        "executed": true,
+        "before": {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": false,
+          "candidate_units": [
+            "亿元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": false,
+          "missing_required_context": [],
+          "context_complete": true,
+          "passed": false,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "57a588e040836fe50b6aa592985626d0402a8330555cb3f56c2a879ee2cfd87f",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        },
+        "after": {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": true,
+          "candidate_units": [
+            "万元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": true,
+          "missing_required_context": [],
+          "context_complete": true,
+          "passed": true,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        },
+        "no_retrieval_or_model_improvement_claimed": true
+      },
+      "review_status": "pending",
+      "publication_status": "candidate_only",
+      "corpus_modified": false,
+      "index_modified": false,
+      "formal_memory_published": false,
+      "active_content_version_changed": false,
+      "before": {
+        "text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币亿元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+        "sha256": "57a588e040836fe50b6aa592985626d0402a8330555cb3f56c2a879ee2cfd87f",
+        "file": "data\\content_versions\\revision_2f74e4f3a33a4077b77441842f06f53e\\before.txt"
+      },
+      "after": {
+        "text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币万元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+        "sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "file": "data\\content_versions\\revision_2f74e4f3a33a4077b77441842f06f53e\\after.txt"
+      },
+      "actual_validations": [
+        {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": false,
+          "candidate_units": [
+            "亿元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": false,
+          "missing_required_context": [],
+          "context_complete": true,
+          "passed": false,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "57a588e040836fe50b6aa592985626d0402a8330555cb3f56c2a879ee2cfd87f",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        },
+        {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": true,
+          "candidate_units": [
+            "万元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": true,
+          "missing_required_context": [],
+          "context_complete": true,
+          "passed": true,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        }
+      ],
+      "candidate_feedback": {
+        "candidate_id": "feedback_4a358846a7d64e15a69dbca22be32241",
+        "created_at": "2026-10-05T05:58:01.067888+00:00",
+        "kind": "reusable_method",
+        "method": "核对来源哈希和公司/期次后，补读单位表头及限定条件；修订片段按原文重新验证并提交审核。",
+        "basis": [
+          {
+            "doc_id": "syn_yunfan_2023",
+            "pdf_page": 1,
+            "line_start": 1,
+            "line_end": 11,
+            "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+            "source_hash_verified": true,
+            "is_synthetic": true,
+            "raw_text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币万元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+            "source_path": "data/raw/syn_yunfan_2023.txt"
+          }
+        ],
+        "conditions": [
+          "明确单值、明确原文单位的表格片段",
+          "有指定版本原文可复读",
+          "修订仅为候选，不自动发布"
+        ],
+        "limitations": [
+          "多列、跨页表和解释性财务口径需人工核对",
+          "本实验不能证明检索或回答正确率提高"
+        ],
+        "origin_revision_id": "revision_2f74e4f3a33a4077b77441842f06f53e",
+        "review_status": "pending",
+        "publication_status": "candidate_only",
+        "eligible_for_agent_memory": false,
+        "indexed": false
+      }
+    },
+    {
+      "schema_version": 1,
+      "revision_id": "revision_0ce1c1dcaacb403aa14f1fa366ef9c50",
+      "content_id": "simulated_candidate:context_omission",
+      "created_at": "2026-10-05T05:58:01.082684+00:00",
+      "scenario_kind": "simulated_error",
+      "parent_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+      "before_sha256": "077a3975bcfd5b981a3c61074941c4d0edefcd92d09d814e6afa09bf4a6b5a91",
+      "after_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+      "before_file": "data\\content_versions\\revision_0ce1c1dcaacb403aa14f1fa366ef9c50\\before.txt",
+      "after_file": "data\\content_versions\\revision_0ce1c1dcaacb403aa14f1fa366ef9c50\\after.txt",
+      "reason": "模拟切分遗漏：删除口径和研发投入包含范围，尚未写入现有索引。",
+      "evidence": [
+        {
+          "doc_id": "syn_yunfan_2023",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "source_hash_verified": true,
+          "is_synthetic": true,
+          "raw_text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币万元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+          "source_path": "data/raw/syn_yunfan_2023.txt"
+        }
+      ],
+      "actual_validation": {
+        "executed": true,
+        "before": {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": false,
+          "candidate_units": [
+            "万元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": true,
+          "missing_required_context": [
+            "合并范围",
+            "费用化和资本化部分"
+          ],
+          "context_complete": false,
+          "passed": false,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "077a3975bcfd5b981a3c61074941c4d0edefcd92d09d814e6afa09bf4a6b5a91",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        },
+        "after": {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": true,
+          "candidate_units": [
+            "万元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": true,
+          "missing_required_context": [],
+          "context_complete": true,
+          "passed": true,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        },
+        "no_retrieval_or_model_improvement_claimed": true
+      },
+      "review_status": "pending",
+      "publication_status": "candidate_only",
+      "corpus_modified": false,
+      "index_modified": false,
+      "formal_memory_published": false,
+      "active_content_version_changed": false,
+      "before": {
+        "text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000",
+        "sha256": "077a3975bcfd5b981a3c61074941c4d0edefcd92d09d814e6afa09bf4a6b5a91",
+        "file": "data\\content_versions\\revision_0ce1c1dcaacb403aa14f1fa366ef9c50\\before.txt"
+      },
+      "after": {
+        "text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币万元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+        "sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "file": "data\\content_versions\\revision_0ce1c1dcaacb403aa14f1fa366ef9c50\\after.txt"
+      },
+      "actual_validations": [
+        {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": false,
+          "candidate_units": [
+            "万元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": true,
+          "missing_required_context": [
+            "合并范围",
+            "费用化和资本化部分"
+          ],
+          "context_complete": false,
+          "passed": false,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "077a3975bcfd5b981a3c61074941c4d0edefcd92d09d814e6afa09bf4a6b5a91",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        },
+        {
+          "executed": true,
+          "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+          "exact_reference_match": true,
+          "candidate_units": [
+            "万元"
+          ],
+          "reference_units": [
+            "万元"
+          ],
+          "unit_match": true,
+          "missing_required_context": [],
+          "context_complete": true,
+          "passed": true,
+          "reference_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "candidate_text_sha256": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+        }
+      ],
+      "candidate_feedback": {
+        "candidate_id": "feedback_6e376894f91948a7b7143376e509291c",
+        "created_at": "2026-10-05T05:58:01.086191+00:00",
+        "kind": "reusable_method",
+        "method": "核对来源哈希和公司/期次后，补读单位表头及限定条件；修订片段按原文重新验证并提交审核。",
+        "basis": [
+          {
+            "doc_id": "syn_yunfan_2023",
+            "pdf_page": 1,
+            "line_start": 1,
+            "line_end": 11,
+            "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+            "source_hash_verified": true,
+            "is_synthetic": true,
+            "raw_text": "【模拟资料：虚构企业与虚构数值，不是真实披露】\r\n企业：虚构云帆科技\r\n报告期：2023-01-01 至 2023-12-31\r\n标题：2023年度模拟报告\r\n模拟发布日期：2024-03-01\r\n指标口径：合并范围研发投入总额及营业收入。\r\n表格单位：人民币万元\r\n指标 | 本报告期数值\r\n研发投入总额 | 1500\r\n营业收入 | 100000\r\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。\r\n",
+            "source_path": "data/raw/syn_yunfan_2023.txt"
+          }
+        ],
+        "conditions": [
+          "明确单值、明确原文单位的表格片段",
+          "有指定版本原文可复读",
+          "修订仅为候选，不自动发布"
+        ],
+        "limitations": [
+          "多列、跨页表和解释性财务口径需人工核对",
+          "本实验不能证明检索或回答正确率提高"
+        ],
+        "origin_revision_id": "revision_0ce1c1dcaacb403aa14f1fa366ef9c50",
+        "review_status": "pending",
+        "publication_status": "candidate_only",
+        "eligible_for_agent_memory": false,
+        "indexed": false
+      }
+    }
+  ],
+  "development_same_type_checks": [
+    {
+      "case_id": "dev_unit",
+      "split": "new_simulated_development",
+      "is_synthetic": true,
+      "reference": "【独立模拟开发资料，不是真实披露】\n企业：虚构星辰试验公司\n报告期：2024\n指标口径：合并范围研发投入总额。\n单位：万元\n研发投入总额 | 250\n说明：研发投入包括费用化和资本化部分。",
+      "before": "【独立模拟开发资料，不是真实披露】\n企业：虚构星辰试验公司\n报告期：2024\n指标口径：合并范围研发投入总额。\n单位：亿元\n研发投入总额 | 250\n说明：研发投入包括费用化和资本化部分。",
+      "after": "【独立模拟开发资料，不是真实披露】\n企业：虚构星辰试验公司\n报告期：2024\n指标口径：合并范围研发投入总额。\n单位：万元\n研发投入总额 | 250\n说明：研发投入包括费用化和资本化部分。",
+      "before_result": {
+        "executed": true,
+        "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+        "exact_reference_match": false,
+        "candidate_units": [
+          "亿元"
+        ],
+        "reference_units": [
+          "万元"
+        ],
+        "unit_match": false,
+        "missing_required_context": [],
+        "context_complete": true,
+        "passed": false,
+        "reference_text_sha256": "411de9610324af52ee1cd6847e1e897b32c05cfccb2d17abfefb54019a6a6cef",
+        "candidate_text_sha256": "a35e3e140f857be6951bd8731f73c707cb513fb58ac19563b17d547f5f8c44f7",
+        "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+      },
+      "after_result": {
+        "executed": true,
+        "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+        "exact_reference_match": true,
+        "candidate_units": [
+          "万元"
+        ],
+        "reference_units": [
+          "万元"
+        ],
+        "unit_match": true,
+        "missing_required_context": [],
+        "context_complete": true,
+        "passed": true,
+        "reference_text_sha256": "411de9610324af52ee1cd6847e1e897b32c05cfccb2d17abfefb54019a6a6cef",
+        "candidate_text_sha256": "411de9610324af52ee1cd6847e1e897b32c05cfccb2d17abfefb54019a6a6cef",
+        "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+      },
+      "validation_basis": "controlled_explicit_source_text_and_deterministic_comparison_not_model_answers"
+    },
+    {
+      "case_id": "dev_context",
+      "split": "new_simulated_development",
+      "is_synthetic": true,
+      "reference": "【独立模拟开发资料，不是真实披露】\n企业：虚构星辰试验公司\n报告期：2024\n指标口径：合并范围研发投入总额。\n单位：万元\n研发投入总额 | 250\n说明：研发投入包括费用化和资本化部分。",
+      "before": "【独立模拟开发资料，不是真实披露】\n企业：虚构星辰试验公司\n报告期：2024\n单位：万元\n研发投入总额 | 250",
+      "after": "【独立模拟开发资料，不是真实披露】\n企业：虚构星辰试验公司\n报告期：2024\n指标口径：合并范围研发投入总额。\n单位：万元\n研发投入总额 | 250\n说明：研发投入包括费用化和资本化部分。",
+      "before_result": {
+        "executed": true,
+        "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+        "exact_reference_match": false,
+        "candidate_units": [
+          "万元"
+        ],
+        "reference_units": [
+          "万元"
+        ],
+        "unit_match": true,
+        "missing_required_context": [
+          "合并范围",
+          "费用化和资本化部分"
+        ],
+        "context_complete": false,
+        "passed": false,
+        "reference_text_sha256": "411de9610324af52ee1cd6847e1e897b32c05cfccb2d17abfefb54019a6a6cef",
+        "candidate_text_sha256": "22455e8e1174204f1d3102805b71c26a7b9b3c27ae6d3f069b3996f1559bc382",
+        "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+      },
+      "after_result": {
+        "executed": true,
+        "method": "original_text_exact_compare_and_explicit_unit_context_checks",
+        "exact_reference_match": true,
+        "candidate_units": [
+          "万元"
+        ],
+        "reference_units": [
+          "万元"
+        ],
+        "unit_match": true,
+        "missing_required_context": [],
+        "context_complete": true,
+        "passed": true,
+        "reference_text_sha256": "411de9610324af52ee1cd6847e1e897b32c05cfccb2d17abfefb54019a6a6cef",
+        "candidate_text_sha256": "411de9610324af52ee1cd6847e1e897b32c05cfccb2d17abfefb54019a6a6cef",
+        "boundary": "只证明该模拟片段与指定原文及字面限定一致；不证明真实财务语义或RAG提升。"
+      },
+      "validation_basis": "controlled_explicit_source_text_and_deterministic_comparison_not_model_answers"
+    }
+  ],
+  "corpus_modified": false,
+  "index_modified": false,
+  "formal_memory_published": false,
+  "review_status": "pending",
+  "boundary": "校正后同类开发示例通过仅说明局部检查流程可执行，不能据此宣称RAG效果提升。"
+}

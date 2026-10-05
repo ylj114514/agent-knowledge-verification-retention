@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "reviewer": "assistant_visual_inspection",
+  "review_date": "2026-10-05",
+  "independent_human_review_status": "pending",
+  "mode": "source_image_review",
+  "model_self_evaluation_used": false,
+  "cases": [
+    {
+      "doc_id": "haier_2024",
+      "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+      "pdf_page": 44,
+      "printed_page": 44,
+      "image": "data/source_checks/haier_2024_page44.png",
+      "observed_header": "研发投入情况表；单位：元",
+      "observed_rows": [
+        "本期费用化研发投入：10,733,830,471.53",
+        "本期资本化研发投入：554,613,800.38",
+        "研发投入合计：11,288,444,271.91",
+        "研发投入总额占营业收入比例（%）：3.95"
+      ],
+      "check": "该页可见的单值研发表头、单位、行名与对应金额一致。",
+      "boundary": "仅抽查该页；不能推出其他5086片段的视觉表格关系均正确。"
+    },
+    {
+      "doc_id": "haier_2024",
+      "source_version": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+      "pdf_page": 10,
+      "printed_page": 10,
+      "image": "data/source_checks/haier_2024_page10.png",
+      "observed_header": "单位：元；币种：人民币；2024年；2023年调整后/调整前；本期比上年同期增减（%）；2022年",
+      "observed_revenue_row": ["285,981,225,203.93", "274,204,520,847.97", "261,427,783,050.10", "4.29", "243,578,924,958.47"],
+      "check": "该页确为多年份及调整前后列，列名不能省略；重新抽取文本的空白差异本身不证明财务数值出错。",
+      "boundary": "对应年份/调整口径解释仍需逐说法核验，完整页与支持片段覆盖不等同于引用必然正确。"
+    }
+  ]
+}
