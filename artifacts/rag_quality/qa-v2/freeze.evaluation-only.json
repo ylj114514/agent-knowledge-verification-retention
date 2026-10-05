@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-10-05T06:40:01.890547+00:00",
+  "fingerprint": {
+    "experiment_version": "QA-v2-calculation-interface-correction",
+    "parent_qa1_fingerprint": {
+      "index_version": "7121113f31172d8a8ee5648a",
+      "retrieval_configuration": {
+        "schema_version": 1,
+        "index_dir": "data/indexes/current",
+        "model": {
+          "name": "BAAI/bge-small-zh-v1.5",
+          "revision": "7999e1d3359715c523056ef9478215996d62a620",
+          "local_path": "models/bge-small-zh-v1.5",
+          "pooling": "cls",
+          "normalize": true,
+          "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+          "max_tokens": 512,
+          "batch_size": 24,
+          "cpu_threads": 4
+        },
+        "chunking": {
+          "version": "layout-line-window-v1",
+          "max_lines": 80,
+          "target_chars": 400,
+          "overlap_lines": 20,
+          "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+          "table_context_lines": 12
+        },
+        "bm25": {
+          "tokenizer": "jieba-precise-v1",
+          "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "retrieval": {
+          "top_k": 5,
+          "candidate_k": 20,
+          "rrf_k": 60,
+          "default_mode": "bm25",
+          "parameter_status": "frozen_on_dev"
+        }
+      },
+      "source_sha256": {
+        "src/enterprise_agent/quality_evaluation.py": "aa84415bc78c1fa1f486669f708652cd18b7c5c867e93716c2a770e100bdb623",
+        "scripts/evaluate_rag_quality.py": "1f676d94f443e8415b41716586131aebfd07b68ae0c9f841311319eab1709451",
+        "scripts/run_quality_agent_cases.py": "83cc6ebde8c603c95526897cd895b90d23ea2e4f6fd0fac41a6c94d5416d6174",
+        "scripts/assess_quality_probes.py": "e4573609c7beab7ce4f59140b945c8bea980940176096cbe0e710782e5852829",
+        "scripts/check_quality_hygiene.py": "3fd1a804c29e91ff7036b251561068447bb7dfa416b82305764293a286c720d8",
+        "src/enterprise_agent/quality_corpus.py": "6fe643078559d0d28fe764c72258f16ea9600efd01347a4221f306ef90657d85",
+        "src/enterprise_agent/quality_versions.py": "160deb1702d0548cee608fefaa04c2d72de1f33ccecb1dcca6b625f57b476028",
+        "src/enterprise_agent/quality_feedback.py": "a424655fbddba8ff0206f8c4e204190b427c85b5eabf5ec49f1a68ac56bb9905",
+        "src/enterprise_agent/quality_ui.py": "d9012eb2a18763eb5be3b840b0d164bbd32c8785ff2cf2c4ac41554a296e0829",
+        "app.py": "ec9b8eddffe214149f6d0a3b028e3b79750d5bbe411e9c28f8f9df2a0ec906cb",
+        "scripts/audit_quality_corpus.py": "3838c3f2950ec2da1de3e69aafdd6d7b4558b1fbfa7e5bde2e8ee34fd9a5c086",
+        "scripts/demo_quality_revision.py": "d34e15436b22286a80a562cadf8f23210d8470a541f329101ece8dc6c0f05746",
+        "src/enterprise_agent/agent.py": "ac34e0b7cf0f7fd4ef8d31a093db2bd394133beab5c776103509065539886944",
+        "src/enterprise_agent/rag_tools.py": "1f070817d0b1cdcebedf2d98a02819b57d3ff18a91ad5ee763ce0864a94f043f",
+        "src/enterprise_agent/verification.py": "10998eb0ca5f2a649799323cbf5a379500a967638933c175dbb7d92f504e5b5a",
+        "src/enterprise_agent/verification_tools.py": "2528edefdef820e6868f6858f3d6eaf4c4e1fea9cf48d6273115986f05663372",
+        "prompts/system_rag.txt": "867f8aead322ef7467aedceea73bb59f5e5ac14c9159bea9a8f221b531f29c35",
+        "prompts/system_verification.txt": "2ee6e12188950dc4f60a7c9f1175ac780db160c35754e6772da6f19fcae9b59c",
+        "data/evaluation/splits.json": "f9fac14579e31fb3c85b049df4d857e2ebd7267c6fcf0e3bc1915e93cfe969a4",
+        "data/evaluation/questions_train.jsonl": "f4424a3a6c4da03928d8065601800998dec00b2ec61b50f3ceb48834a04bc9d9",
+        "data/evaluation/questions_dev.jsonl": "1e5bda6bca02e1c0c1986d1e856af1fd7ebef7f41d3399c3562873a047242318",
+        "data/evaluation/questions_test.jsonl": "12d014de54ac785b0bd55c54654c0efe642f67f0215043af56ff149e86c37dcc",
+        "data/corpus/catalog.json": "7518f9bb6fdcaa9013bee6568074d53de75c84a436979b3a9d8ea785dd738bff",
+        "config/retrieval_frozen.json": "edc98c59779bd50d09a51a97da7f5e40b0d98ef68375278d059f15452e0b901f",
+        "requirements-rag.lock.txt": "7fb735a8759d8e5dec23582c77276857205a9bf598222005e779f38d18763dbe",
+        "data/evaluation/annotations.jsonl": "6802167a212386d39b41428957384a6b145353a17098511a12361828b187800e"
+      },
+      "original_source_sha256": {
+        "midea_2023": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+        "midea_2024": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455",
+        "haier_2023": "b6a8748c3a59722fd1dcd302d1ffa83dfdbe4230a1b727d8182699b7cc407570",
+        "haier_2024": "cb2830d04860a0c18a491b9998c0928d1b77e740f07824a34f7543d823f7b10b",
+        "gree_2023": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa",
+        "gree_2024": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006",
+        "syn_yunfan_2023": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "syn_yunfan_2024": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+        "syn_yunfan_2024_correction": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+        "syn_lumen_2024": "ba32e51abb822da6a873149000a3c8226701d31b58051eddfcff8172a1e4177c"
+      },
+      "model_public_configuration": {
+        "model_name": "deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "temperature": 0.0,
+        "max_model_calls": 8,
+        "max_tool_calls": 18,
+        "timeout_seconds": 120.0,
+        "request_timeout_seconds": 30.0,
+        "max_output_tokens": 3000,
+        "thinking_mode": "disabled"
+      },
+      "scoring_version": "qa-v1.0"
+    },
+    "parent_freeze_sha256": "cf0c69baa7bab1e2bdcba7d1eb51665e91f1189e2f79ab7480d7528ed3991826",
+    "review_source_sha256": {
+      "src/enterprise_agent/quality_calculation_review.py": "9ad6d68841045b0db4a5f9a12bcdab299e10f92a2aa7d025a36d312e6effa326",
+      "scripts/review_quality_calculations.py": "268c20535544c6bba0282b8db63419778c314459ad8d490d9fe13918d17d3081",
+      "tests/test_quality_calculation_review.py": "f0d2b102db77b940143c2c93b282892b74688f77b57d7bf055e0a2c2daaf1ccf"
+    },
+    "prediction_sha256": {
+      "dev": "932277f023e6632a591b10281db59a01d35447930487ced85185ab75a3d8d06f",
+      "test": "81b2a235857c219e581fe529e6b2b58d6ec427359883e7de7eb22bec64077c0f"
+    },
+    "scope": "conversion_program_interface_and_optional_precision_only"
+  },
+  "status": "frozen_after_dev_calculation_review",
+  "test_history": "historical_regrade_not_unseen",
+  "baseline_agent_unchanged": true
+}

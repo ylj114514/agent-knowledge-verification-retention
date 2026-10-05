@@ -1,0 +1,369 @@
+{
+  "created_at": "2026-10-05T06:50:16.486092+00:00",
+  "issues": [
+    {
+      "issue_id": "QA-001",
+      "category": "切分错误风险",
+      "status": "heuristic_human_pending",
+      "statement": "318个片段：近邻单位或表头在片段外，未证实全部错误。",
+      "check_method": "原文页行追踪及启发式相邻位置检查",
+      "basis": [
+        {
+          "evidence_id": "ev:midea_2023:p51:L1-22:595453ecc104c2ff40cd",
+          "doc_id": "midea_2023",
+          "source_version": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+          "original_location": {
+            "pdf_page": 51,
+            "printed_page": "50",
+            "line_start": 1,
+            "line_end": 22
+          }
+        },
+        {
+          "artifact": "artifacts/rag_quality/qa-v1/traceability.jsonl",
+          "risk_code": "unit_header_outside_fragment"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "回到原始PDF核对必要表头、单位、限定与行列，确认后另存新版本。",
+      "applicability": [
+        "启发式命中仅列复核队列，不自动判财务事实错误",
+        "同一片段可有多个风险，不能相加为错误数"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-002",
+      "category": "切分错误风险",
+      "status": "heuristic_human_pending",
+      "statement": "1147个片段：近邻否定词或限定条件在片段外，未证实全部错误。",
+      "check_method": "原文页行追踪及启发式相邻位置检查",
+      "basis": [
+        {
+          "evidence_id": "ev:midea_2023:p10:L44-63:987670d8607741a48d4a",
+          "doc_id": "midea_2023",
+          "source_version": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+          "original_location": {
+            "pdf_page": 10,
+            "printed_page": "9",
+            "line_start": 44,
+            "line_end": 63
+          }
+        },
+        {
+          "artifact": "artifacts/rag_quality/qa-v1/traceability.jsonl",
+          "risk_code": "qualifier_outside_fragment"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "回到原始PDF核对必要表头、单位、限定与行列，确认后另存新版本。",
+      "applicability": [
+        "启发式命中仅列复核队列，不自动判财务事实错误",
+        "同一片段可有多个风险，不能相加为错误数"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-003",
+      "category": "解析错误风险",
+      "status": "heuristic_human_pending",
+      "statement": "3525个片段：表格尚无已核实单元格对应，未证实全部错误。",
+      "check_method": "原文页行追踪及启发式相邻位置检查",
+      "basis": [
+        {
+          "evidence_id": "ev:midea_2023:p2:L1-26:40806b718df18cea49fe",
+          "doc_id": "midea_2023",
+          "source_version": "22f4915d91ada74a37eab8d074aef4c15420f3b1a8b5f5bd5777c00f97d58b86",
+          "original_location": {
+            "pdf_page": 2,
+            "printed_page": "1",
+            "line_start": 1,
+            "line_end": 26
+          }
+        },
+        {
+          "artifact": "artifacts/rag_quality/qa-v1/traceability.jsonl",
+          "risk_code": "table_cells_not_validated"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "回到原始PDF核对必要表头、单位、限定与行列，确认后另存新版本。",
+      "applicability": [
+        "启发式命中仅列复核队列，不自动判财务事实错误",
+        "同一片段可有多个风险，不能相加为错误数"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-004",
+      "category": "检索失败",
+      "status": "observed_fixed_regression",
+      "statement": "真实历史测试完整证据Recall@5：BM25 10/20，BGE0/20，RRF5/20。",
+      "check_method": "固定配置对人工支持区间完整覆盖检查",
+      "basis": [
+        {
+          "artifact": "artifacts/rag_quality/qa-v2/summary-test.public.json",
+          "index_version": "7121113f31172d8a8ee5648a"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "从开发案例定位切分/编码/查询问题；本轮测试不反复调参，后续另设实验版本。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-005",
+      "category": "检索风险",
+      "status": "observed_risk_not_causal_proof",
+      "statement": "实际索引记录1015个BGE输入超过固定512 tokens被截断。",
+      "check_method": "读取索引构建时记录",
+      "basis": [
+        {
+          "artifact": "data/indexes/current/manifest.json",
+          "index_version": "7121113f31172d8a8ee5648a"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "在新的开发实验中比较更短切分和上下文关联；不能先认定截断解释了每个漏检。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-006",
+      "category": "证据读取或引用使用错误",
+      "status": "automatic_check_failed",
+      "statement": "开发报告额外rd_expense指标的具体引用未获得当前指标标签规则下的支持。",
+      "check_method": "逐说法引用绑定，核对实际已读原文，不能以报告整体覆盖代替单项支持",
+      "basis": [
+        {
+          "task_id": "task_5d3fca675d62488d855c355b907f9fb6",
+          "public_case_id": "real_haier_2023_fact_query_1",
+          "artifact": "artifacts/rag_quality/qa-v2/cases-dev.public.json"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "核对研发费用与费用化研发投入的指标名称及口径；复杂财务等价关系交人工复核。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-007",
+      "category": "证据读取或引用使用错误",
+      "status": "automatic_check_failed",
+      "statement": "开发报告额外rd_expense指标的具体引用未获得当前指标标签规则下的支持。",
+      "check_method": "逐说法引用绑定，核对实际已读原文，不能以报告整体覆盖代替单项支持",
+      "basis": [
+        {
+          "task_id": "task_ca848c0e0e0247f184db4af47050a128",
+          "public_case_id": "real_haier_2023_fact_query_2",
+          "artifact": "artifacts/rag_quality/qa-v2/cases-dev.public.json"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "核对研发费用与费用化研发投入的指标名称及口径；复杂财务等价关系交人工复核。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-008",
+      "category": "证据读取或引用使用错误",
+      "status": "automatic_check_failed",
+      "statement": "开发报告额外rd_expense指标的具体引用未获得当前指标标签规则下的支持。",
+      "check_method": "逐说法引用绑定，核对实际已读原文，不能以报告整体覆盖代替单项支持",
+      "basis": [
+        {
+          "task_id": "task_93009b4946e246ae9401e4d7dcc3f8cc",
+          "public_case_id": "real_haier_2024_fact_query_1",
+          "artifact": "artifacts/rag_quality/qa-v2/cases-dev.public.json"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "核对研发费用与费用化研发投入的指标名称及口径；复杂财务等价关系交人工复核。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-009",
+      "category": "证据读取或引用使用错误",
+      "status": "automatic_check_failed",
+      "statement": "开发报告额外rd_expense指标的具体引用未获得当前指标标签规则下的支持。",
+      "check_method": "逐说法引用绑定，核对实际已读原文，不能以报告整体覆盖代替单项支持",
+      "basis": [
+        {
+          "task_id": "task_bdd93ac5fa0b47e0b11872247f76a5b4",
+          "public_case_id": "real_haier_2024_fact_query_2",
+          "artifact": "artifacts/rag_quality/qa-v2/cases-dev.public.json"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "核对研发费用与费用化研发投入的指标名称及口径；复杂财务等价关系交人工复核。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-010",
+      "category": "证据使用或报告格式错误",
+      "status": "actual_agent_report_rejected",
+      "statement": "实际模型报告包含未放入带证据字段的数值判断，原校验器拦截；不是已证实金额错误。",
+      "check_method": "SQLite实际终止状态及rejected_report事件",
+      "basis": [
+        {
+          "task_id": "task_a89102d737fb4a0da9937ac9551e9c59",
+          "public_case_id": "real_haier_restated_revenue_cross_year_1",
+          "variant": "B"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "新实验中要求数值说法进入facts/calculations并绑定来源，保留失败及调用预算。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-011",
+      "category": "证据使用或报告格式错误",
+      "status": "actual_agent_report_rejected",
+      "statement": "实际模型报告包含未放入带证据字段的数值判断，原校验器拦截；不是已证实金额错误。",
+      "check_method": "SQLite实际终止状态及rejected_report事件",
+      "basis": [
+        {
+          "task_id": "task_4ab87c55bed04b86b144d14328c8a42b",
+          "public_case_id": "synthetic_yunfan_unit_change_cross_year_2",
+          "variant": "B"
+        }
+      ],
+      "is_synthetic": true,
+      "suggestion": "新实验中要求数值说法进入facts/calculations并绑定来源，保留失败及调用预算。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-012",
+      "category": "评估器计算误报",
+      "status": "fixed_in_new_QA_v2",
+      "statement": "QA-v1误用转换程序输入接口及未指定精度，造成3个计算误报。",
+      "check_method": "实际计算事件逐字段绑定并独立确定性复算；开发复核后新版本冻结，再历史重评",
+      "basis": [
+        {
+          "artifact": "artifacts/rag_quality/qa-v2/scoring_errata.public.json",
+          "review_version": "QA-v2"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "使用QA-v2评分结果，原QA-v1成绩保留；不得宣称模型因此提升。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-013",
+      "category": "原始资料缺失",
+      "status": "expected_insufficient_evidence",
+      "statement": "指定范围没有真实格力2025年报；虚构澄光研发金额未提供。",
+      "check_method": "公开任务资料范围与实际工具原文；不是零值推断",
+      "basis": [
+        {
+          "artifact": "artifacts/rag_quality/qa-v2/cases-test.public.json"
+        },
+        {
+          "artifact": "artifacts/rag_quality/qa-v1/probes.public.json",
+          "synthetic_probe_separate": true
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "明确缺少报告或金额，保留不可回答；完整拒答解释需人工复核。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-014",
+      "category": "划分局限",
+      "status": "disclosed_no_silent_resplit",
+      "statement": "1个美的2024研发投入事实跨训练任务与测试比较任务复用；历史测试已使用过。",
+      "check_method": "冻结后事实指纹和注册组检查",
+      "basis": [
+        {
+          "artifact": "artifacts/rag_quality/qa-v2/summary-test.public.json"
+        }
+      ],
+      "is_synthetic": false,
+      "suggestion": "保留原标注；后续新建更严格事实/企业/年份留出数据版本，不能冒称当前是完全未见测试。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    },
+    {
+      "issue_id": "QA-015",
+      "category": "模拟单位或上下文错误",
+      "status": "candidate_revision_verified",
+      "statement": "独立候选中人为设置亿元/万元错误及遗漏限定；修订前失败、修订后与同类新开发输入通过。",
+      "check_method": "原文哈希、字面单位与限定检查，模型调用0",
+      "basis": [
+        {
+          "artifact": "artifacts/rag_quality/qa-v1/revision_demo.json"
+        }
+      ],
+      "is_synthetic": true,
+      "suggestion": "候选修订及方法待审核，不激活原知识库版本、不发布记忆。",
+      "applicability": [
+        "仅适用于已登记版本的指定资料/任务"
+      ],
+      "human_review_status": "pending",
+      "publication_status": "candidate_only",
+      "formal_memory_published": false
+    }
+  ],
+  "coverage": {
+    "filter_error": "12实际工具检查未发现越过日期问题；不能证明所有可能过滤条件",
+    "fabrication_without_evidence": "独立虚构缺失诊断未补造数值；4历史测试拒答解释保留人审",
+    "parser_confirmed_failure": "本轮抽样尚未证实真实数值解析错误，风险不冒充已确认错误"
+  },
+  "boundary": "Actual failures, heuristic risks, expected missing evidence and artificial cases are separate; records are unapproved feedback, never formal memory."
+}

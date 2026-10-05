@@ -1,10 +1,13 @@
 {
   "schema_version": "rag-quality-public-v1",
-  "created_at": "2026-10-05T06:30:04.030076+00:00",
-  "status": "completed",
+  "created_at": "2026-10-05T06:40:09.371270+00:00",
   "split": "test",
-  "annotation_review_status": "assistant_source_checked; independent_human_review_pending",
-  "test_history": "historical_fixed_regression_not_unseen",
+  "status": "已完成自动检查，保留待人工复核项",
+  "experiment_version": "QA-v2-calculation-interface-correction",
+  "parent_version": "QA-v1",
+  "parent_raw_scoring_preserved": true,
+  "annotation_review_status": "当前为QA-v2计算评分修订；原QA-v1成绩已归档；独立人工审核仍待完成",
+  "test_history": "historical_regrade_not_unseen",
   "retrieval": {
     "status": "completed",
     "configuration": {
@@ -258,11 +261,11 @@
         "capability": "calculation",
         "eligible_cases": 12,
         "scored_cases": 11,
-        "passed": 8,
-        "failed": 3,
+        "passed": 11,
+        "failed": 0,
         "human_pending": 0,
         "not_run": 1,
-        "rate": 0.7272727272727273,
+        "rate": 1.0,
         "scored_coverage": 0.9166666666666666
       },
       {
@@ -342,11 +345,11 @@
         "capability": "calculation",
         "eligible_cases": 8,
         "scored_cases": 8,
-        "passed": 6,
-        "failed": 2,
+        "passed": 8,
+        "failed": 0,
         "human_pending": 0,
         "not_run": 0,
-        "rate": 0.75,
+        "rate": 1.0,
         "scored_coverage": 1.0
       },
       {
@@ -426,11 +429,11 @@
         "capability": "calculation",
         "eligible_cases": 4,
         "scored_cases": 3,
-        "passed": 2,
-        "failed": 1,
+        "passed": 3,
+        "failed": 0,
         "human_pending": 0,
         "not_run": 1,
-        "rate": 0.6666666666666666,
+        "rate": 1.0,
         "scored_coverage": 0.75
       },
       {
@@ -1659,22 +1662,42 @@
     ],
     "boundary": "真实调用/工具演示/合同测试分开；历史运行完成仅说明产出了通过格式校验的记录，不能当答案正确率。"
   },
+  "review_fingerprint_sha256": "a30086fab415058e3fa00e4da480c3d6a26c9fd2f1890287cab0f8ff2f5a9586",
+  "calculation_review_changes": [
+    {
+      "id": "real_midea_gree_2024_comparison_cross_company_1",
+      "task_id": "task_436ae5be438b41f9af7d15b195d03219",
+      "qa1_status": "fail",
+      "qa2_status": "pass"
+    },
+    {
+      "id": "real_midea_gree_2024_comparison_cross_company_2",
+      "task_id": "task_1e97031d7f7d42e68d8d0b7161e3acdf",
+      "qa1_status": "fail",
+      "qa2_status": "pass"
+    },
+    {
+      "id": "synthetic_yunfan_unit_change_cross_year_1",
+      "task_id": "task_534bf686105048d4a8eb280c8482dc97",
+      "qa1_status": "fail",
+      "qa2_status": "pass"
+    }
+  ],
   "error_counts": {
-    "automatic_checks_pass_human_pending": 17,
-    "retrieval_error": 1,
-    "calculation_error": 3,
-    "report_validation_failure": 1
+    "automatic_checks_pass_human_pending": 20,
+    "report_validation_failure": 1,
+    "retrieval_error": 1
+  },
+  "before_after_comparison": {
+    "status": "same_attempt_evaluator_correction_only",
+    "agent_improvement_measurement": "not_run"
   },
   "limitations": [
-    "标注仍待独立人工复核，自动检查不构成人工审定。",
-    "数值、单位、声明年份、工具算式及实际引用位置分别检查；复杂表头、重述口径和自由解释仍待人工复核。",
-    "检索覆盖不等于Agent正确；模型解释、候选建议和自评分不作为评测标准。",
-    "历史test已经运行过；授权后再次使用仅是固定回归，不是新独立未见测试。",
-    "未实际运行的题明确not_run；合同注入和工具演示不计入live Agent指标。",
-    "按最新一次实际匹配运行统计单题能力，所有历史失败和重试另列；不把重复尝试当独立事实。"
+    "本页展示QA-v2公开投影；QA-v1原始成绩及误报保留在版本目录和历史归档，没有修改Agent回答、资料、索引或原冻结方案。",
+    "QA-v2仅修复评分器转换接口与未规定精度处理；同批历史任务重评不是Agent提升或新的未见测试成绩。",
+    "运算通过只说明实际工具计算正确；年份列、口径、多列引用和带部分事实的拒答仍待独立人工复核。",
+    "注册改写组隔离；训练和测试比较题复用公开事实，尚未建立完全未见事实/年份划分。",
+    "其他分项逐项复用QA-v1冻版规则；保留QA-v1原始误报和QA-v2修正对照。"
   ],
-  "before_after_comparison": {
-    "status": "not_run",
-    "reason": "No paired Agent experiment at identical public task/configuration."
-  }
+  "public_projection_revision": 2
 }

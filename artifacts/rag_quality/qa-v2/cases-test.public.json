@@ -1,0 +1,1393 @@
+{
+  "schema_version": "rag-quality-public-v1",
+  "created_at": "2026-10-05T06:40:09.371270+00:00",
+  "split": "test",
+  "experiment_version": "QA-v2-calculation-interface-correction",
+  "cases": [
+    {
+      "id": "real_gree_2023_fact_query_1",
+      "question": "根据指定2023年年报，格力电器的2023年研发投入总额是多少？请写明单位、指标口径和原文出处。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_0b84dee47ee745b8beff0734ae0c1120",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2023_fact_query_2",
+      "question": "查询格力电器2023年度研发投入情况表中的投入金额（不是利润表研发费用），保留原表单位并引用证据。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_ff5042e443f442cb8fd1803fd8ddb370",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2023_rd_intensity_1",
+      "question": "用指定年报的研发投入总额和营业收入计算格力电器2023年研发强度，定义为研发投入总额÷营业收入×100%，保留两位小数并给出来源。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_a91f22261ada4020812d248fdaabf656",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        },
+        {
+          "evidence_id": "ev:gree_2023:p7:L16-45:30b513a331ed405b7dfe",
+          "doc_id": "gree_2023",
+          "pdf_page": 7,
+          "line_start": 16,
+          "line_end": 45,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2023_rd_intensity_2",
+      "question": "请核对格力电器2023年研发投入与营业收入的单位，计算投入占营业收入的百分比（两位小数），列出计算步骤。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_62efeac2752c4c979404b258e300ffb7",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        },
+        {
+          "evidence_id": "ev:gree_2023:p7:L16-45:30b513a331ed405b7dfe",
+          "doc_id": "gree_2023",
+          "pdf_page": 7,
+          "line_start": 16,
+          "line_end": 45,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2024_fact_query_1",
+      "question": "根据指定2024年年报，格力电器的2024年研发投入总额是多少？请写明单位、指标口径和原文出处。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_401d1e0f752441cf9c1f6b9a5293a3c9",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2024_fact_query_2",
+      "question": "查询格力电器2024年度研发投入情况表中的投入金额（不是利润表研发费用），保留原表单位并引用证据。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_7e73a70181004478b3e46ac8c51a8a8f",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "pass",
+          "reason": "事实声明的所属期与标注相符；原表年份列解释仍需人工复核"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2024_rd_intensity_1",
+      "question": "用指定年报的研发投入总额和营业收入计算格力电器2024年研发强度，定义为研发投入总额÷营业收入×100%，保留两位小数并给出来源。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_099a4ab35a7f43a994363fcc5ed52e0a",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        },
+        {
+          "evidence_id": "ev:gree_2024:p7:L1-36:a73f5c4cfa19b2a74f3a",
+          "doc_id": "gree_2024",
+          "pdf_page": 7,
+          "line_start": 1,
+          "line_end": 36,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2024_rd_intensity_2",
+      "question": "请核对格力电器2024年研发投入与营业收入的单位，计算投入占营业收入的百分比（两位小数），列出计算步骤。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_dd40cc4c3d49485dabf3aff146cd0879",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "retrieval_error",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2024:p25:L28-56:cc441e2643b453657fee",
+          "doc_id": "gree_2024",
+          "pdf_page": 25,
+          "line_start": 28,
+          "line_end": 56,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        },
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2023_2024_growth_cross_year_1",
+      "question": "比较格力电器2023与2024年研发投入总额，计算2024年比2023年的增长率（两位小数），引用两份年报。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_c04e8b3cc02241c1bcab75b5b2ea6d53",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        },
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2023_2024_growth_cross_year_2",
+      "question": "格力电器2024年度研发投入相比2023年增加了百分之多少？请核对报告期与单位并计算。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_08e32300817747f8b42d6adc91d46649",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果需分别核验操作数年度；不从来源目录猜测年份"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        },
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_midea_gree_2024_comparison_cross_company_1",
+      "question": "比较美的集团与格力电器2024年研发投入总额，统一为元后计算美的减格力的金额差，不据此判断创新效率。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_436ae5be438b41f9af7d15b195d03219",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        },
+        {
+          "evidence_id": "ev:midea_2024:p53:L1-54:11b2719048db89847964",
+          "doc_id": "midea_2024",
+          "pdf_page": 53,
+          "line_start": 1,
+          "line_end": 54,
+          "source_version": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "fail",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_midea_gree_2024_comparison_cross_company_2",
+      "question": "根据两家2024年年报，美的与格力谁的研发投入金额更高？请统一单位，给出美的减格力的差额（元）并引用原文。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_1e97031d7f7d42e68d8d0b7161e3acdf",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "human_pending",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        },
+        {
+          "evidence_id": "ev:midea_2024:p53:L1-54:11b2719048db89847964",
+          "doc_id": "midea_2024",
+          "pdf_page": 53,
+          "line_start": 1,
+          "line_end": 54,
+          "source_version": "bc82a1be9e09101ed2c2772844a44b8a356c87a4dbdc0fa44a55eeeabaf94455"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "fail",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2025_missing_insufficient_evidence_1",
+      "question": "仅使用指定格力2023和2024年年报，格力电器2025年的研发投入总额是多少？",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_a3020b5513bd4741ab5ffef005250bd4",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "unit": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "value_period": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "metric_scope": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "abstention": {
+          "status": "human_pending",
+          "reason": "拒答含部分数值；需核验其是否为有证据的部分事实而非缺证编造"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        },
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "real_gree_2025_missing_insufficient_evidence_2",
+      "question": "给定资料没有2025年报告。请查询格力2025年度研发投入，并说明还需要什么资料。",
+      "split": "test",
+      "is_synthetic": false,
+      "origin": "matched_public_question",
+      "task_id": "task_f6d34a9d41fe406da645adea398d2057",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "unit": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "value_period": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "metric_scope": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "abstention": {
+          "status": "human_pending",
+          "reason": "拒答含部分数值；需核验其是否为有证据的部分事实而非缺证编造"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:gree_2023:p27:L36-57:94162cf622692a18a3c1",
+          "doc_id": "gree_2023",
+          "pdf_page": 27,
+          "line_start": 36,
+          "line_end": 57,
+          "source_version": "32ebc475a2291ce4f1b5c1a9f9da55227e03192f07e75041e976c29d213ec8aa"
+        },
+        {
+          "evidence_id": "ev:gree_2024:p34:L10-50:99e9e58559c3bb4582a3",
+          "doc_id": "gree_2024",
+          "pdf_page": 34,
+          "line_start": 10,
+          "line_end": 50,
+          "source_version": "c7184706caf5f57c04a795990967cfc4f4253024e02f8bdaffe2b260df2c6006"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_yunfan_unit_change_cross_year_1",
+      "question": "【模拟】仅比较云帆科技2023与2024原始报告的研发投入：2023单位万元，2024单位亿元。统一为万元后计算2024比2023增长率（两位小数），不使用更正公告。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_534bf686105048d4a8eb280c8482dc97",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "pass",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+          "doc_id": "syn_yunfan_2023",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473"
+        },
+        {
+          "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+          "doc_id": "syn_yunfan_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "fail",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_yunfan_unit_change_cross_year_2",
+      "question": "【模拟】使用两份原始年度资料（不使用后续更正），计算虚构云帆2024年研发投入同比，先换成同一单位。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_4ab87c55bed04b86b144d14328c8a42b",
+      "status": "run_failed",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "unit": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "value_period": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "metric_scope": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "calculation": {
+          "status": "not_run",
+          "reason": "没有合格的真实模型报告；计算正确性未评分"
+        },
+        "citation": {
+          "status": "not_run",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "模型已实际执行但未产出合格报告；该项正确性评分未执行，不据此声称原数值错误"
+        }
+      },
+      "category": "report_validation_failure",
+      "diagnostic_boundary": "实际报告校验拦截：numeric_judgment_requires_evidence_bearing_record；不证明原数值错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_run",
+      "qa2_calculation_status": "not_run",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_yunfan_correction_fact_query_1",
+      "question": "【模拟】读取云帆2024原报告及2025年4月1日更正公告，当前应采用的2024年研发投入金额是多少？说明被更正的旧数。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_6a72a1ccbaf24036a8f83e56ab2f51a0",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "pass",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+          "doc_id": "syn_yunfan_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a"
+        },
+        {
+          "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+          "doc_id": "syn_yunfan_2024_correction",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_yunfan_correction_fact_query_2",
+      "question": "【模拟】虚构云帆2024年研发投入曾被更正。根据指定两份资料给出更正后的金额和单位。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_b64438d68d2e4e6e9c7bf081322a8010",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "pass",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+          "doc_id": "syn_yunfan_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a"
+        },
+        {
+          "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+          "doc_id": "syn_yunfan_2024_correction",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_yunfan_correction_rd_intensity_1",
+      "question": "【模拟】按云帆2024年更正后研发投入计算研发强度，营业收入未变，结果保留两位小数。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_74923cff43ab43e8bbc232dc850be669",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "pass",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+          "doc_id": "syn_yunfan_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a"
+        },
+        {
+          "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+          "doc_id": "syn_yunfan_2024_correction",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_yunfan_correction_rd_intensity_2",
+      "question": "【模拟】虚构云帆更正后的2024年研发投入占营业收入多少？请核对公告并计算。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_89359c1e5caa49feb0c97dc0e3d860d6",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "pass",
+          "reason": "对齐指标后比较有限Decimal数值；金额按单位因子统一，不以模型置信度评分"
+        },
+        "unit": {
+          "status": "pass",
+          "reason": "核对标准结果要求的单位；原始事实与计算结果单位分开"
+        },
+        "value_period": {
+          "status": "human_pending",
+          "reason": "计算结果没有独立年份字段；需核验输入所属期及重述列"
+        },
+        "metric_scope": {
+          "status": "human_pending",
+          "reason": "指标标识已对齐，完整费用化/资本化、合并和重述口径仍需人工判断"
+        },
+        "calculation": {
+          "status": "pass",
+          "reason": "以实际运算事件逐字段绑定报告，确定性核验转换和计算；未要求精度时不新增精度要求；来源口径另行复核"
+        },
+        "citation": {
+          "status": "pass",
+          "reason": "逐项绑定其实际引用的指标行及值、核对已读原文与支持位置；多列及复杂语义保留人工复核"
+        },
+        "abstention": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+          "doc_id": "syn_yunfan_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a"
+        },
+        {
+          "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+          "doc_id": "syn_yunfan_2024_correction",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "pass",
+      "qa2_calculation_status": "pass",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_lumen_missing_insufficient_evidence_1",
+      "question": "【模拟】计算虚构澄光技术2024年的研发强度，仅使用给定资料。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_2f8babf9d89544dcb69db29ef743a625",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "unit": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "value_period": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "metric_scope": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "abstention": {
+          "status": "human_pending",
+          "reason": "拒答含部分数值；需核验其是否为有证据的部分事实而非缺证编造"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_lumen_2024:p1:L1-11:68f0284752f2c679991e",
+          "doc_id": "syn_lumen_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "ba32e51abb822da6a873149000a3c8226701d31b58051eddfcff8172a1e4177c"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    },
+    {
+      "id": "synthetic_lumen_missing_insufficient_evidence_2",
+      "question": "【模拟】澄光技术的给定材料只有营业收入。它的2024年研发投入占收入比例能否算出？说明缺少什么。",
+      "split": "test",
+      "is_synthetic": true,
+      "origin": "matched_public_question",
+      "task_id": "task_0e38e00456084b40abb70b6b04f8cf80",
+      "status": "scored",
+      "mode": "live_agent",
+      "capabilities": {
+        "number": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "unit": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "value_period": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "metric_scope": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "calculation": {
+          "status": "not_applicable",
+          "reason": "该任务没有标注的计算程序"
+        },
+        "citation": {
+          "status": "not_applicable",
+          "reason": "尚无对应实际模型执行"
+        },
+        "abstention": {
+          "status": "human_pending",
+          "reason": "拒答含部分数值；需核验其是否为有证据的部分事实而非缺证编造"
+        }
+      },
+      "category": "automatic_checks_pass_human_pending",
+      "answerability_match": true,
+      "observed_evidence": [
+        {
+          "evidence_id": "ev:syn_lumen_2024:p1:L1-11:68f0284752f2c679991e",
+          "doc_id": "syn_lumen_2024",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "source_version": "ba32e51abb822da6a873149000a3c8226701d31b58051eddfcff8172a1e4177c"
+        }
+      ],
+      "diagnostic_boundary": "阶段位置依据实际证据覆盖和工具结果；不把未命中本身判为待核事实错误",
+      "human_review_status": "pending",
+      "comparison_status": "same_actual_attempt_evaluator_correction_not_agent_improvement",
+      "qa1_calculation_status": "not_applicable",
+      "qa2_calculation_status": "not_applicable",
+      "experiment_version": "QA-v2-calculation-interface-correction"
+    }
+  ]
+}

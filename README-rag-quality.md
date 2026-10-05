@@ -52,3 +52,19 @@ Agent的数值、任务单位、声明年份、口径、工具计算、逐说法
 现有test之前已经使用过，本轮冻结后的22题是固定回归，不能称新的独立未见测试。dev只有海尔真实资料，没有虚构题，虚构开发检索分母为零。两个新增模拟开发检查仅用于验证局部修订流程，不证明RAG效果提升。
 
 正式验收结论、逐题问题和未完成项见 `docs/rag-quality-report.md` 及同目录质量产物。不能把“页面可用/工具成功/片段对应解析页”表述为“知识库已经全面可靠”。
+
+## QA-v2：计算评分修订
+
+最终测试发现QA-v1评分器对单位转换的程序接口、未要求的小数精度处理不正确。原始成绩及误报保留，不修改原Agent回答或QA-v1冻源码。新增独立QA-v2版本，先开发复核、再冻结、再对同批历史测试重评；仅修计算评分，其他分项的人工复核边界保留。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/review_quality_calculations.py --split dev --predictions artifacts/rag_quality/qa-v1/live_dev_predictions.jsonl
+.\.venv\Scripts\python.exe scripts/review_quality_calculations.py --freeze
+.\.venv\Scripts\python.exe scripts/review_quality_calculations.py --split test --allow-historical-test --predictions artifacts/rag_quality/qa-v1/live_test_predictions.jsonl
+```
+
+已完成的QA-v2产物保留，重复实验应建立新版本。页面展示QA-v2公开投影；QA-v1最后原成绩保存在 `qa-v1/history/*-sealed-QA-v1-test/`，前后文件哈希在 `public_projection_manifest.json`。不要运行旧评测命令后把页面暂时恢复的旧误报当作最终结果，也不要将计算评分改正说成Agent能力提升。
+
+当前页面公开投影revision2已适配QA-v2的检索返回对，使用其中的实际汇总对象，逐题排名保留在QA-v2原产物中；首次投影、9项页面失败和最终227项通过记录均保留。`public_projection_v2.json`记录这一接口修正。已经发布的同名投影不会再次写入，后续实验应创建新的投影版本。
+
+复现实验须保留登记文件的字节版本（包括换行）和锁定依赖；若Git检出、人工修改或依赖更新使指纹变化，门禁会拒绝沿用旧冻版。保留原产物，使用新的实验目录/索引版本重新核验，不修改旧文件哈希来绕过门禁。

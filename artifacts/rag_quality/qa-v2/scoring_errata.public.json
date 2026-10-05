@@ -1,0 +1,100 @@
+{
+  "schema_version": "rag-quality-scoring-errata-v2",
+  "status": "evaluated_interface_correction_with_preserved_raw_scores",
+  "raw_qa1_path": "artifacts/rag_quality/qa-v1/summary.public.json",
+  "corrected_qa2_path": "artifacts/rag_quality/qa-v2/summary.public.json",
+  "qa1_source_and_freeze_unchanged": true,
+  "issue": "QA1 assumes operands/unit for conversion programs whose registered interface is value/from_unit/to_unit, and compares absent precision with None. Three correct actual calculation programs were therefore rejected.",
+  "affected_actual_tasks": [
+    {
+      "id": "real_midea_gree_2024_comparison_cross_company_1",
+      "task_id": "task_436ae5be438b41f9af7d15b195d03219",
+      "qa1_status": "fail",
+      "qa2_status": "pass"
+    },
+    {
+      "id": "real_midea_gree_2024_comparison_cross_company_2",
+      "task_id": "task_1e97031d7f7d42e68d8d0b7161e3acdf",
+      "qa1_status": "fail",
+      "qa2_status": "pass"
+    },
+    {
+      "id": "synthetic_yunfan_unit_change_cross_year_1",
+      "task_id": "task_534bf686105048d4a8eb280c8482dc97",
+      "qa1_status": "fail",
+      "qa2_status": "pass"
+    }
+  ],
+  "validation": "QA2 ran 12 fictional contracts, then the same 10 actual dev attempts, then froze independently before the same 22 historical test attempts were regraded. Only the calculation capability changed; no model or retrieval improvement experiment occurred.",
+  "actual_test_statuses": {
+    "completed": 21,
+    "invalid_report": 1
+  },
+  "invalid_report_details": [
+    {
+      "id": "synthetic_yunfan_unit_change_cross_year_2",
+      "task_id": "task_4ab87c55bed04b86b144d14328c8a42b",
+      "saved_result_status": "invalid_report",
+      "saved_audit_status": "invalid_report",
+      "actual_sqlite_status": "invalid_report",
+      "termination_reason": "report_validation_failed"
+    }
+  ],
+  "runner_status_boundary": "Saved runner result, saved audit and current SQLite agree on the invalid report; no runner-versus-audit inconsistency has been established. Process exit0 means all attempts were saved, not that every report is valid.",
+  "shared_fact_audit": {
+    "cross_split_fact_fingerprints": 1,
+    "shared_public_fact_identities": [
+      {
+        "identity": {
+          "company": "美的集团",
+          "report_period": "2024",
+          "metric": "rd_investment"
+        },
+        "public_task_occurrences": [
+          {
+            "id": "real_midea_2024_fact_query_1",
+            "split": "train",
+            "group_id": "real_midea_2024"
+          },
+          {
+            "id": "real_midea_2024_fact_query_2",
+            "split": "train",
+            "group_id": "real_midea_2024"
+          },
+          {
+            "id": "real_midea_2024_rd_intensity_1",
+            "split": "train",
+            "group_id": "real_midea_2024"
+          },
+          {
+            "id": "real_midea_2024_rd_intensity_2",
+            "split": "train",
+            "group_id": "real_midea_2024"
+          },
+          {
+            "id": "real_midea_2023_2024_growth_cross_year_1",
+            "split": "train",
+            "group_id": "real_midea_2023_2024_growth"
+          },
+          {
+            "id": "real_midea_2023_2024_growth_cross_year_2",
+            "split": "train",
+            "group_id": "real_midea_2023_2024_growth"
+          },
+          {
+            "id": "real_midea_gree_2024_comparison_cross_company_1",
+            "split": "test",
+            "group_id": "real_midea_gree_2024_comparison"
+          },
+          {
+            "id": "real_midea_gree_2024_comparison_cross_company_2",
+            "split": "test",
+            "group_id": "real_midea_gree_2024_comparison"
+          }
+        ]
+      }
+    ],
+    "boundary": "Registered paraphrase groups are isolated; the cross-company test reuses a training public input fact, so this is not a fully unseen-fact benchmark."
+  },
+  "remaining_boundary": "Financial scope, year-column semantics, real multi-column citations and refusal with partial facts remain pending independent human review. Correct deterministic arithmetic does not prove these source facts correct."
+}
