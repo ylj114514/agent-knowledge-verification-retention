@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "experiment_version": "rn-v1",
+  "split": "dev",
+  "test_used_for_selection": false,
+  "created_at": "2026-10-05T10:43:43.706507+00:00",
+  "index_version": "7121113f31172d8a8ee5648a",
+  "configuration": {
+    "schema_version": 1,
+    "index_dir": "data/indexes/current",
+    "model": {
+      "name": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "local_path": "models/bge-small-zh-v1.5",
+      "pooling": "cls",
+      "normalize": true,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+      "max_tokens": 512,
+      "batch_size": 24,
+      "cpu_threads": 4
+    },
+    "chunking": {
+      "version": "layout-line-window-v1",
+      "max_lines": 80,
+      "target_chars": 400,
+      "overlap_lines": 20,
+      "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+      "table_context_lines": 12
+    },
+    "bm25": {
+      "tokenizer": "jieba-precise-v1",
+      "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "retrieval": {
+      "top_k": 5,
+      "candidate_k": 20,
+      "rrf_k": 60,
+      "default_mode": "bm25",
+      "parameter_status": "frozen_on_dev"
+    }
+  },
+  "metrics": [
+    {
+      "mode": "bm25",
+      "k": 5,
+      "queries": 7,
+      "evidence_denominator": 14,
+      "support_complete": 13,
+      "recall_complete": 0.9285714285714286,
+      "support_overlap": 13,
+      "all_supports_complete_queries": 6,
+      "independent_human_pending_queries": 7
+    },
+    {
+      "mode": "bge",
+      "k": 5,
+      "queries": 7,
+      "evidence_denominator": 14,
+      "support_complete": 9,
+      "recall_complete": 0.6428571428571429,
+      "support_overlap": 9,
+      "all_supports_complete_queries": 4,
+      "independent_human_pending_queries": 7
+    },
+    {
+      "mode": "rrf",
+      "k": 5,
+      "queries": 7,
+      "evidence_denominator": 14,
+      "support_complete": 14,
+      "recall_complete": 1.0,
+      "support_overlap": 14,
+      "all_supports_complete_queries": 7,
+      "independent_human_pending_queries": 7
+    }
+  ],
+  "denominator": "Sum of preliminary source-checked support intervals for 7 dev tasks. Same-source same-page union of top-k main line spans must cover every line of an interval. Repeated fact variants are also reported as groups; no precision claim from incomplete relevance labels. All labels lack independent human signoff, so these are exploratory retrieval coverage metrics.",
+  "task_count": 7,
+  "independent_fact_groups": 3,
+  "source_partition": "real dev reports only; fictional cases are separately evaluated elsewhere",
+  "dev_chunk_count": 1663,
+  "dev_chunks_over_bge_budget": 317,
+  "token_length_distribution": {
+    "at_most512": 1346,
+    "over512": 317
+  },
+  "risk_analysis": [
+    "BGE512token truncation is measured; only some chunks/positions lose context. It is not inferred as the universal cause of misses.",
+    "Line-window table heuristics preserve text but do not reconstruct trusted cells. Unit may be outside main chunk; year/metric binding must be reread.",
+    "Injected claim wording/value is the actual query here. Query reformulation may change ranking; results do not measure autonomous Agent retrieval strategies.",
+    "Filters are recorded and applied to source-cover period, not the deliberately wrong claim period. Wrong claim year must not exclude its source before verification.",
+    "Support intervals are development-assistant observations; alternative valid evidence may exist, so unlabelled retrieved chunks are not automatically irrelevant."
+  ],
+  "decision": "Retain original immutable index/config for this exploratory V/K experiment. No parser/index defect has independent human confirmation and no candidate reindex has been validated on dev; do not invent an improvement or change test config.",
+  "new_index_created": false,
+  "index_bytes_unchanged": true,
+  "hashes": {
+    "tasks": "5aaaef9471e5c895e6b5c46d90a181bb709abf7711ebdf80483c27bf102b7b7b",
+    "dev_labels": "f3fbdfeb551183b215490be3f4e46a0e7affccec4518c4e3077ca797c675d6d7",
+    "index_manifest": "04192271a323b57868e80383518e8924ce9e5adbfb6b2a8fe552d3f2858ec442"
+  }
+}

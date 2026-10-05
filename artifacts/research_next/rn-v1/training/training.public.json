@@ -1,0 +1,224 @@
+{
+  "experiment_version": "rn-v1",
+  "execution_mode": "scripted_training_mechanism",
+  "is_synthetic": true,
+  "is_simulated_error": true,
+  "model_calls": 0,
+  "tool_calls": 4,
+  "independent_human_review": "pending",
+  "autonomous_learning": false,
+  "test_answers_or_support_labels_read": false,
+  "draft_excluded": true,
+  "source_task_id": "task_bccf2fdd3a2b41839493023e2bc98675",
+  "source_record_id": "verification_ddc53df8afa94e8fb1fe6422b0049841",
+  "correct_check_status": "supported",
+  "wrong_unit_check_status": "contradicted",
+  "draft": {
+    "kind": "method",
+    "title": "通用财务表格核验：原文、单位、年度与指标口径",
+    "body": "适用于有明确指标行的财务表格核验。先读取当前企业原始页，核对当前表的表头单位和年度，再核对准确的指标行及限定条件；不由金额相同推断研发投入与研发费用等价。",
+    "why_save": "训练侧虚构单位错例能检查重复步骤；保存步骤而不迁移示例企业数值。",
+    "verification_plan": "在当前任务中逐项核对原始页哈希、行前单位、年度表头、准确行标签及口径原文；不能自动确定的表格列或语义提交人审。",
+    "metric_scope": "只保存检查步骤；研发投入、研发费用、费用化及资本化不得自动视为同一口径。",
+    "is_synthetic": true,
+    "exceptions": [
+      "跨页、多个年份列、缺失单位、缺失金额或口径不清时保留不足/人工待核。",
+      "示例企业A的任何数值都不能作为新企业事实；当前原文权限仍独立限制。",
+      "程序演示审核，独立人工适用性审核尚未完成；不证明方法提高正确率。"
+    ],
+    "steps": [
+      "读取当前任务允许的原始页并核对来源版本。",
+      "核对目标指标行前对应的单位表头。",
+      "核对表内年度；不使用年报目录年份代替年份列。",
+      "核对准确指标行及明确口径限定条件。"
+    ],
+    "origin_tasks": [
+      "task_bccf2fdd3a2b41839493023e2bc98675"
+    ],
+    "origin_records": [
+      "verification_ddc53df8afa94e8fb1fe6422b0049841"
+    ],
+    "reader_ids": [
+      "local_student",
+      "local_reviewer",
+      "local_demo"
+    ],
+    "conditions": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "knowledge_verification"
+      ],
+      "metrics": [],
+      "valid_from": null,
+      "valid_to": null
+    },
+    "supporting_evidence": [
+      {
+        "doc_id": "syn_yunfan_2023",
+        "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "evidence_id": "source:0fdf584a11015c2b9700:syn_yunfan_2023:p1:L1-11",
+        "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+      }
+    ],
+    "dependencies": [
+      {
+        "doc_id": "syn_yunfan_2023",
+        "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "dependency_kind": "illustrative"
+      }
+    ],
+    "fact": {},
+    "knowledge_id": "knowledge_7bd4821ff6144226967bc759ba896074",
+    "owner_id": "local_student",
+    "status": "draft",
+    "version": 1,
+    "created_at": "2026-10-05T10:46:59.444420+00:00",
+    "updated_at": "2026-10-05T10:46:59.444420+00:00",
+    "reviewer": null,
+    "review_reason": null,
+    "reviewed_at": null,
+    "origin": {
+      "mode": "scripted_training_mechanism",
+      "source_task_id": "task_bccf2fdd3a2b41839493023e2bc98675",
+      "source_session_id": "session_4125c03b2b8749089f6a52310e4ba446",
+      "source_record_id": "verification_ddc53df8afa94e8fb1fe6422b0049841",
+      "audit_db_path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\runtime\\audit.sqlite3",
+      "verification_db_path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\runtime\\verification.sqlite3",
+      "provenance_note": "隔离训练记录可检查；未写入旧数据库或旧候选表。"
+    },
+    "validation": null,
+    "suggestions": []
+  },
+  "published": {
+    "kind": "method",
+    "title": "通用财务表格核验：原文、单位、年度与指标口径",
+    "body": "适用于有明确指标行的财务表格核验。先读取当前企业原始页，核对当前表的表头单位和年度，再核对准确的指标行及限定条件；不由金额相同推断研发投入与研发费用等价。",
+    "why_save": "训练侧虚构单位错例能检查重复步骤；保存步骤而不迁移示例企业数值。",
+    "verification_plan": "在当前任务中逐项核对原始页哈希、行前单位、年度表头、准确行标签及口径原文；不能自动确定的表格列或语义提交人审。",
+    "metric_scope": "只保存检查步骤；研发投入、研发费用、费用化及资本化不得自动视为同一口径。",
+    "is_synthetic": true,
+    "exceptions": [
+      "跨页、多个年份列、缺失单位、缺失金额或口径不清时保留不足/人工待核。",
+      "示例企业A的任何数值都不能作为新企业事实；当前原文权限仍独立限制。",
+      "程序演示审核，独立人工适用性审核尚未完成；不证明方法提高正确率。"
+    ],
+    "steps": [
+      "读取当前任务允许的原始页并核对来源版本。",
+      "核对目标指标行前对应的单位表头。",
+      "核对表内年度；不使用年报目录年份代替年份列。",
+      "核对准确指标行及明确口径限定条件。"
+    ],
+    "origin_tasks": [
+      "task_bccf2fdd3a2b41839493023e2bc98675"
+    ],
+    "origin_records": [
+      "verification_ddc53df8afa94e8fb1fe6422b0049841"
+    ],
+    "reader_ids": [
+      "local_student",
+      "local_reviewer",
+      "local_demo"
+    ],
+    "conditions": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "knowledge_verification"
+      ],
+      "metrics": [],
+      "valid_from": null,
+      "valid_to": null
+    },
+    "supporting_evidence": [
+      {
+        "doc_id": "syn_yunfan_2023",
+        "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "evidence_id": "source:0fdf584a11015c2b9700:syn_yunfan_2023:p1:L1-11",
+        "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+      }
+    ],
+    "dependencies": [
+      {
+        "doc_id": "syn_yunfan_2023",
+        "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+        "dependency_kind": "illustrative"
+      }
+    ],
+    "fact": {},
+    "knowledge_id": "knowledge_7bd4821ff6144226967bc759ba896074",
+    "owner_id": "local_student",
+    "status": "published",
+    "version": 2,
+    "created_at": "2026-10-05T10:46:59.444420+00:00",
+    "updated_at": "2026-10-05T10:46:59.473947+00:00",
+    "reviewer": "local_demo",
+    "review_reason": "模拟训练方法的程序审批：跨企业和年份迁移仅限检查步骤，例外需人工复核。",
+    "reviewed_at": "2026-10-05T10:46:59.473947+00:00",
+    "origin": {
+      "mode": "scripted_training_mechanism",
+      "source_task_id": "task_bccf2fdd3a2b41839493023e2bc98675",
+      "source_session_id": "session_4125c03b2b8749089f6a52310e4ba446",
+      "source_record_id": "verification_ddc53df8afa94e8fb1fe6422b0049841",
+      "audit_db_path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\runtime\\audit.sqlite3",
+      "verification_db_path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\runtime\\verification.sqlite3",
+      "provenance_note": "隔离训练记录可检查；未写入旧数据库或旧候选表。"
+    },
+    "validation": {
+      "executed": true,
+      "source_hashes_checked": true,
+      "source_checks": [
+        {
+          "evidence_id": "source:0fdf584a11015c2b9700:syn_yunfan_2023:p1:L1-11",
+          "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+          "assessment": "实际重读虚构原文，并运行正确与错误单位的确定性核验。",
+          "doc_id": "syn_yunfan_2023",
+          "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+          "pdf_page": 1,
+          "line_start": 1,
+          "line_end": 11,
+          "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+          "quote_matches_original": true
+        }
+      ],
+      "review_mode": "program_demo",
+      "human_review_status": "pending",
+      "origin_records_checked": [
+        {
+          "record_id": "verification_ddc53df8afa94e8fb1fe6422b0049841",
+          "status": "contradicted",
+          "payload_sha256": "8cd2f53d16fe8d248852dc320f028e86a847c624d68536958023d1516bde4c8a"
+        }
+      ],
+      "semantic_review": {
+        "decision": "supports",
+        "rationale": "脚本设计的方法流程演示；独立人工审核未执行，不发布真实企业事实。"
+      },
+      "origin_tasks_checked": [
+        {
+          "task_id": "task_bccf2fdd3a2b41839493023e2bc98675",
+          "session_id": "session_4125c03b2b8749089f6a52310e4ba446",
+          "mode": "tool_demo",
+          "status": "completed"
+        }
+      ],
+      "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+    }
+  },
+  "freeze": {
+    "knowledge_db": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\knowledge.sqlite3",
+    "snapshot": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\knowledge.snapshot.sqlite3",
+    "sha256": "cf9a9b048fafdd583c3f1c5308b72ea06b745845e43a1f4cf93d10664426d348",
+    "snapshot_sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+    "index_version": "7121113f31172d8a8ee5648a",
+    "contracts_file": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\contracts.templates.json"
+  },
+  "cost": {
+    "wall_seconds": 0.859,
+    "program_review_seconds": 0.016,
+    "model_cost": 0,
+    "independent_human_review_cost": null,
+    "boundary": "Script/program time only; design effort and independent human review not measured"
+  },
+  "boundary": "方法由开发助手设计、脚本从训练示例产生并程序演示发布；不是模型自主学得，也未证明效果提升。"
+}

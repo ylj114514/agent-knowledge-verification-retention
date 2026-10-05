@@ -1,0 +1,856 @@
+{
+  "configuration": {
+    "schema_version": "paired-research-rn-v1",
+    "scoring_version": "claims-observable-rn-v1",
+    "created_at": "2026-10-05T11:04:28.658759+00:00",
+    "dataset_version": "rn-v1",
+    "tasks_sha256": "5aaaef9471e5c895e6b5c46d90a181bb709abf7711ebdf80483c27bf102b7b7b",
+    "labels_sha256": "0131cb81311bf8f22933af74d7ceedcc80209a09f14efb1c69fe345accefe132",
+    "labels_boundary": "Evaluator only; no labels or scores sent to tools/model",
+    "split": "dev",
+    "task_ids": [
+      "rn_dev_haier23_capital"
+    ],
+    "repeats": 1,
+    "model_configuration": {
+      "model_name": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "ENTERPRISE_AGENT_API_KEY",
+      "temperature": 0.0,
+      "max_model_calls": 8,
+      "max_tool_calls": 18,
+      "timeout_seconds": 120.0,
+      "request_timeout_seconds": 30.0,
+      "max_output_tokens": 3000,
+      "thinking_mode": "disabled"
+    },
+    "retrieval": {
+      "schema_version": 1,
+      "index_dir": "data/indexes/current",
+      "model": {
+        "name": "BAAI/bge-small-zh-v1.5",
+        "revision": "7999e1d3359715c523056ef9478215996d62a620",
+        "local_path": "models/bge-small-zh-v1.5",
+        "pooling": "cls",
+        "normalize": true,
+        "query_instruction": "为这个句子生成表示以用于检索相关文章：",
+        "max_tokens": 512,
+        "batch_size": 24,
+        "cpu_threads": 4
+      },
+      "chunking": {
+        "version": "layout-line-window-v1",
+        "max_lines": 80,
+        "target_chars": 400,
+        "overlap_lines": 20,
+        "overlap_rule": "min(overlap_lines,max(1,floor(window_lines/3)))",
+        "table_context_lines": 12
+      },
+      "bm25": {
+        "tokenizer": "jieba-precise-v1",
+        "idf": "ln(1+(N-df+0.5)/(df+0.5))",
+        "k1": 1.5,
+        "b": 0.75
+      },
+      "retrieval": {
+        "top_k": 5,
+        "candidate_k": 20,
+        "rrf_k": 60,
+        "default_mode": "bm25",
+        "parameter_status": "frozen_on_dev"
+      }
+    },
+    "index_version": "7121113f31172d8a8ee5648a",
+    "knowledge_snapshot": {
+      "path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\experiment-dev-live-v1\\frozen-knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "source": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\training\\knowledge.snapshot.sqlite3"
+    },
+    "prompt_sha256": {
+      "system_verification_experiment.txt": "528a591c542fda662d825124dc29f4e6d751a0aeb32d5de46fae65965e417248",
+      "system_knowledge_experiment_addendum.txt": "4b9c1fa336d0a9ceeb1843ee8a38f758b7ac9e1a9e7d184a78f9c724199632a3"
+    },
+    "mechanism_forced_search": false,
+    "purpose": "neutral autonomous paired observation",
+    "run_mode": "live_agent",
+    "budgets": {
+      "max_pairs": 1,
+      "max_model_calls_total": 16,
+      "max_tool_calls_total": 36,
+      "max_elapsed_seconds": 180.0,
+      "max_tokens_total": 250000
+    },
+    "fixed_per_run_budgets": {
+      "max_model_calls": 8,
+      "max_tool_calls": 18,
+      "timeout_seconds": 89.0,
+      "max_total_tokens": 125000
+    },
+    "pair_admission": "Reserve both identical run allowances before starting; no tail clipping",
+    "memory_costs": {
+      "generation": {
+        "status": "not_measured_in_this_execution"
+      },
+      "review": {
+        "status": "independent_human_review_pending"
+      },
+      "maintenance": {
+        "status": "separate_update_experiment"
+      }
+    },
+    "pricing": {
+      "verified_unit_prices": null,
+      "cost": null
+    },
+    "limitations": [
+      "Exploratory sample, no causal conclusion",
+      "Unreviewed labels are preliminary",
+      "Live model name is configured identifier; immutable backend revision may be unavailable"
+    ]
+  },
+  "pairs": [
+    {
+      "task_id": "rn_dev_haier23_capital",
+      "repeat": 1,
+      "variants": {
+        "V": {
+          "status": "budget_exhausted",
+          "score": {
+            "task_id": "rn_dev_haier23_capital",
+            "is_synthetic": false,
+            "scoring_version": "claims-observable-rn-v1",
+            "run_completed": false,
+            "claims_covered": false,
+            "expected_status": "supported",
+            "observed_statuses": [],
+            "preliminary_status": "unscored",
+            "accepted_status": "pending",
+            "independent_human_review": "pending",
+            "dimensions": {
+              "numeric_value": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "unit": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "report_period": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "metric_scope": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "citation_support": {
+                "outcome": "fail",
+                "observed": [
+                  false
+                ],
+                "reason": "Position/structured-field check only; semantic support needs review",
+                "independent_review": "pending"
+              },
+              "insufficiency": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "calculation": {
+                "outcome": "unscored",
+                "reason": "No label for this dimension"
+              }
+            },
+            "knowledge_retrieval": {
+              "query_count": 0,
+              "returned_count": 0,
+              "outcome": "not_queried"
+            },
+            "failure_category": "execution_or_report_failure",
+            "causal_effect": "not_established",
+            "method_usage_v2": [],
+            "method_task_observation": {
+              "task_denominator": 0,
+              "retrieval_status": "not_enabled",
+              "outcome": "not_enabled",
+              "causal_effect": "not_established"
+            }
+          },
+          "model_calls": 6,
+          "tool_calls": 7,
+          "elapsed_seconds": 12.406,
+          "token_usage": {
+            "input_tokens": 62721,
+            "output_tokens": 1022,
+            "total_tokens": 63743,
+            "reported_calls": 6,
+            "unreported_calls": 0
+          },
+          "result_path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\experiment-dev-live-v1\\runs\\rn_dev_haier23_capital-r1-V\\result.evaluation-only.json"
+        },
+        "K": {
+          "status": "completed",
+          "score": {
+            "task_id": "rn_dev_haier23_capital",
+            "is_synthetic": false,
+            "scoring_version": "claims-observable-rn-v1",
+            "run_completed": true,
+            "claims_covered": true,
+            "expected_status": "supported",
+            "observed_statuses": [
+              "needs_human_review"
+            ],
+            "preliminary_status": "fail",
+            "accepted_status": "pending",
+            "independent_human_review": "pending",
+            "dimensions": {
+              "numeric_value": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "unit": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "report_period": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "metric_scope": {
+                "outcome": "pending",
+                "observed": [],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "citation_support": {
+                "outcome": "pass",
+                "observed": [
+                  true
+                ],
+                "reason": "Position/structured-field check only; semantic support needs review",
+                "independent_review": "pending"
+              },
+              "insufficiency": {
+                "outcome": "pass",
+                "observed": [
+                  false
+                ],
+                "reason": "Program observation or manual review required",
+                "independent_review": "pending"
+              },
+              "calculation": {
+                "outcome": "unscored",
+                "reason": "No label for this dimension"
+              }
+            },
+            "knowledge_retrieval": {
+              "query_count": 0,
+              "returned_count": 0,
+              "outcome": "not_queried"
+            },
+            "failure_category": "evidence_usage_or_label_disagreement",
+            "causal_effect": "not_established",
+            "method_usage_v2": [],
+            "method_task_observation": {
+              "task_denominator": 1,
+              "retrieval_status": "not_queried",
+              "outcome": "no_applicable_knowledge_found",
+              "query_attempts": 0,
+              "successful_queries": 0,
+              "method_returned_count": 0,
+              "method_read_count": 0,
+              "causal_effect": "not_established",
+              "boundary": "No returned method means not found, not proof that no applicable method exists"
+            }
+          },
+          "model_calls": 6,
+          "tool_calls": 7,
+          "elapsed_seconds": 11.14,
+          "token_usage": {
+            "input_tokens": 59334,
+            "output_tokens": 1083,
+            "total_tokens": 60417,
+            "reported_calls": 6,
+            "unreported_calls": 0
+          },
+          "result_path": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\experiment-dev-live-v1\\runs\\rn_dev_haier23_capital-r1-K\\result.evaluation-only.json"
+        }
+      },
+      "is_synthetic": false
+    }
+  ],
+  "by_variant": {
+    "V": {
+      "all": {
+        "task_denominator": 1,
+        "preliminary_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 0,
+          "unscored": 1,
+          "scored_denominator": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "coverage_over_planned": 0.0
+        },
+        "accepted_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 1,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "coverage_over_planned": 0.0
+        },
+        "dimensions": {
+          "numeric_value": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "unit": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "report_period": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "metric_scope": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "citation_support": {
+            "pass": 0,
+            "fail": 1,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 1,
+            "coverage": 1.0
+          },
+          "insufficiency": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "calculation": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 1,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          }
+        },
+        "planned_task_denominator": 1
+      },
+      "real": {
+        "task_denominator": 1,
+        "preliminary_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 0,
+          "unscored": 1,
+          "scored_denominator": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "coverage_over_planned": 0.0
+        },
+        "accepted_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 1,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "coverage_over_planned": 0.0
+        },
+        "dimensions": {
+          "numeric_value": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "unit": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "report_period": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "metric_scope": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "citation_support": {
+            "pass": 0,
+            "fail": 1,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 1,
+            "coverage": 1.0
+          },
+          "insufficiency": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "calculation": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 1,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          }
+        },
+        "planned_task_denominator": 1
+      },
+      "synthetic": {
+        "task_denominator": 0,
+        "preliminary_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 0,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": null,
+          "accuracy": null,
+          "coverage_over_planned": null
+        },
+        "accepted_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 0,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": null,
+          "accuracy": null,
+          "coverage_over_planned": null
+        },
+        "dimensions": {
+          "numeric_value": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "unit": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "report_period": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "metric_scope": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "citation_support": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "insufficiency": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "calculation": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          }
+        },
+        "planned_task_denominator": 0
+      },
+      "planned_task_denominator": 1,
+      "executed_tasks": 1,
+      "not_run": 0,
+      "method_observations": {
+        "planned_task_denominator": 0,
+        "observed_task_denominator": 0,
+        "not_run": 0,
+        "retrieval_states": {
+          "not_queried": 0,
+          "query_failed": 0,
+          "queried_no_method_found": 0,
+          "method_found": 0,
+          "returned_read_not_logged": 0,
+          "partial_read_not_logged": 0
+        },
+        "outcomes": {
+          "no_applicable_knowledge_found": 0,
+          "found_not_used": 0,
+          "correct_execution": 0,
+          "misused_inapplicable": 0,
+          "needs_human_review": 0
+        }
+      }
+    },
+    "K": {
+      "all": {
+        "task_denominator": 1,
+        "preliminary_status": {
+          "pass": 0,
+          "fail": 1,
+          "pending": 0,
+          "unscored": 0,
+          "scored_denominator": 1,
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "coverage_over_planned": 1.0
+        },
+        "accepted_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 1,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "coverage_over_planned": 0.0
+        },
+        "dimensions": {
+          "numeric_value": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "unit": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "report_period": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "metric_scope": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "citation_support": {
+            "pass": 1,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 1,
+            "coverage": 1.0
+          },
+          "insufficiency": {
+            "pass": 1,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 1,
+            "coverage": 1.0
+          },
+          "calculation": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 1,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          }
+        },
+        "planned_task_denominator": 1
+      },
+      "real": {
+        "task_denominator": 1,
+        "preliminary_status": {
+          "pass": 0,
+          "fail": 1,
+          "pending": 0,
+          "unscored": 0,
+          "scored_denominator": 1,
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "coverage_over_planned": 1.0
+        },
+        "accepted_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 1,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "coverage_over_planned": 0.0
+        },
+        "dimensions": {
+          "numeric_value": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "unit": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "report_period": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "metric_scope": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 1,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          },
+          "citation_support": {
+            "pass": 1,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 1,
+            "coverage": 1.0
+          },
+          "insufficiency": {
+            "pass": 1,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 1,
+            "coverage": 1.0
+          },
+          "calculation": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 1,
+            "scored_denominator": 0,
+            "coverage": 0.0
+          }
+        },
+        "planned_task_denominator": 1
+      },
+      "synthetic": {
+        "task_denominator": 0,
+        "preliminary_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 0,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": null,
+          "accuracy": null,
+          "coverage_over_planned": null
+        },
+        "accepted_status": {
+          "pass": 0,
+          "fail": 0,
+          "pending": 0,
+          "unscored": 0,
+          "scored_denominator": 0,
+          "coverage": null,
+          "accuracy": null,
+          "coverage_over_planned": null
+        },
+        "dimensions": {
+          "numeric_value": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "unit": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "report_period": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "metric_scope": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "citation_support": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "insufficiency": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          },
+          "calculation": {
+            "pass": 0,
+            "fail": 0,
+            "pending": 0,
+            "unscored": 0,
+            "scored_denominator": 0,
+            "coverage": null
+          }
+        },
+        "planned_task_denominator": 0
+      },
+      "planned_task_denominator": 1,
+      "executed_tasks": 1,
+      "not_run": 0,
+      "method_observations": {
+        "planned_task_denominator": 1,
+        "observed_task_denominator": 1,
+        "not_run": 0,
+        "retrieval_states": {
+          "not_queried": 1,
+          "query_failed": 0,
+          "queried_no_method_found": 0,
+          "method_found": 0,
+          "returned_read_not_logged": 0,
+          "partial_read_not_logged": 0
+        },
+        "outcomes": {
+          "no_applicable_knowledge_found": 1,
+          "found_not_used": 0,
+          "correct_execution": 0,
+          "misused_inapplicable": 0,
+          "needs_human_review": 0
+        }
+      }
+    }
+  },
+  "actual_budget_usage": {
+    "model_calls": 12,
+    "tool_calls": 14,
+    "charged_tokens": 124160,
+    "elapsed_seconds": 23.75
+  },
+  "paired_status_differences": [
+    {
+      "task_id": "rn_dev_haier23_capital",
+      "repeat": 1,
+      "V": "unscored",
+      "K": "fail"
+    }
+  ],
+  "effect_claim": "Not established; report paired observations, pending reviews and failures without presumed improvement"
+}

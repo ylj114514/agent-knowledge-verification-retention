@@ -1,0 +1,3250 @@
+{
+  "cases": [
+    {
+      "case_id": "simulated-fact-correction",
+      "mode": "tool_demo",
+      "is_synthetic": true,
+      "model_calls": 0,
+      "initial_snapshot_sha256": "dbbf4e1a46fb39e13bc241cc45df983095beb025bb996f3f2645b9c7638c16a6",
+      "timeline": [
+        {
+          "step": "old_source_query",
+          "available_on": "2025-03-15",
+          "result": {
+            "ok": true,
+            "results": [
+              {
+                "kind": "fact",
+                "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+                "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+                "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+                "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+                "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+                "is_synthetic": true,
+                "exceptions": [
+                  "虚构案例，不是实际企业更正；仍需核对当前原文。"
+                ],
+                "steps": [
+                  "核对当前来源版本、年度、指标和单位。"
+                ],
+                "origin_tasks": [
+                  "task_7f637af662f24713af7f89fef5979df4"
+                ],
+                "origin_records": [
+                  "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+                ],
+                "reader_ids": [
+                  "local_student",
+                  "local_reviewer",
+                  "local_demo"
+                ],
+                "conditions": {
+                  "companies": [
+                    "虚构云帆科技"
+                  ],
+                  "report_periods": [
+                    "2024"
+                  ],
+                  "task_types": [
+                    "knowledge_verification"
+                  ],
+                  "metrics": [
+                    "研发投入总额"
+                  ],
+                  "valid_from": null,
+                  "valid_to": null
+                },
+                "supporting_evidence": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                    "doc_id": "syn_yunfan_2024",
+                    "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "doc_id": "syn_yunfan_2024",
+                    "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                    "dependency_kind": "factual"
+                  }
+                ],
+                "fact": {
+                  "company": "虚构云帆科技",
+                  "report_period": "2024",
+                  "metric": "研发投入总额",
+                  "value": "0.18",
+                  "unit": "亿元"
+                },
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "owner_id": "local_student",
+                "status": "published",
+                "version": 2,
+                "created_at": "2026-10-05T10:48:15.717679+00:00",
+                "updated_at": "2026-10-05T10:48:15.741496+00:00",
+                "reviewer": "local_demo",
+                "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+                "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+                "origin": null,
+                "validation": {
+                  "executed": true,
+                  "source_hashes_checked": true,
+                  "source_checks": [
+                    {
+                      "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                      "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                      "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                      "doc_id": "syn_yunfan_2024",
+                      "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                      "pdf_page": 1,
+                      "line_start": 1,
+                      "line_end": 11,
+                      "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                      "quote_matches_original": true
+                    }
+                  ],
+                  "review_mode": "program_demo",
+                  "human_review_status": "pending",
+                  "origin_records_checked": [
+                    {
+                      "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                      "status": "supported",
+                      "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                    }
+                  ],
+                  "semantic_review": {
+                    "decision": "supports",
+                    "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                  },
+                  "origin_tasks_checked": [
+                    {
+                      "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                      "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                      "mode": "tool_demo",
+                      "status": "completed"
+                    }
+                  ],
+                  "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+                },
+                "applicability": {
+                  "applicable": true,
+                  "reasons": [],
+                  "context": {
+                    "companies": [
+                      "虚构云帆科技"
+                    ],
+                    "report_periods": [
+                      "2024"
+                    ],
+                    "task_types": [
+                      "knowledge_verification"
+                    ],
+                    "metrics": [
+                      "研发投入总额"
+                    ],
+                    "doc_ids": [
+                      "syn_yunfan_2024"
+                    ],
+                    "available_on": "2025-03-15"
+                  },
+                  "disclose_card": true
+                },
+                "score": 1.0
+              }
+            ],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2024"
+              ],
+              "available_on": "2025-03-15"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        },
+        {
+          "step": "future_source_query_before_release",
+          "available_on": "2025-03-15",
+          "result": {
+            "ok": true,
+            "results": [],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "version": 2,
+                "reasons": [
+                  "source_outside_task_documents"
+                ]
+              },
+              {
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2024_correction"
+              ],
+              "available_on": "2025-03-15"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        },
+        {
+          "step": "source_change",
+          "available_on": "2025-04-01",
+          "result": {
+            "ok": true,
+            "change_id": "source_change_7ba2643098194e43adcc3288cf3818fc",
+            "created_at": "2026-10-05T10:48:15.795162+00:00",
+            "doc_id": "syn_yunfan_2024",
+            "old_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+            "new_doc_id": "syn_yunfan_2024_correction",
+            "new_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+            "actor_id": "local_demo",
+            "reason": "明确标记的虚构来源事件；每个案例从同一初始快照开始。",
+            "change_kind": "fact_correction",
+            "is_synthetic": true,
+            "affected": [
+              {
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "before_version": 2,
+                "after_version": 3
+              }
+            ],
+            "unaffected": []
+          }
+        },
+        {
+          "step": "query_while_pending",
+          "available_on": "2025-04-01",
+          "result": {
+            "ok": true,
+            "results": [],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "version": 3,
+                "reasons": [
+                  "status_pending_review"
+                ]
+              },
+              {
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2024"
+              ],
+              "available_on": "2025-04-01"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        },
+        {
+          "step": "query_after_revision",
+          "available_on": "2025-04-01",
+          "result": {
+            "ok": true,
+            "results": [
+              {
+                "kind": "fact",
+                "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+                "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+                "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+                "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+                "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+                "is_synthetic": true,
+                "exceptions": [
+                  "虚构案例，不是实际企业更正；仍需核对当前原文。"
+                ],
+                "steps": [
+                  "核对当前来源版本、年度、指标和单位。"
+                ],
+                "origin_tasks": [
+                  "task_d9c2e866dc0046cf95deb131b479e2c1"
+                ],
+                "origin_records": [
+                  "verification_732ee80a88334061a99db65fcd1be249"
+                ],
+                "reader_ids": [
+                  "local_student",
+                  "local_reviewer",
+                  "local_demo"
+                ],
+                "conditions": {
+                  "companies": [
+                    "虚构云帆科技"
+                  ],
+                  "report_periods": [
+                    "2024"
+                  ],
+                  "task_types": [
+                    "knowledge_verification"
+                  ],
+                  "metrics": [
+                    "研发投入总额"
+                  ],
+                  "valid_from": null,
+                  "valid_to": null
+                },
+                "supporting_evidence": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                    "doc_id": "syn_yunfan_2024_correction",
+                    "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "doc_id": "syn_yunfan_2024_correction",
+                    "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                    "dependency_kind": "factual"
+                  }
+                ],
+                "fact": {
+                  "company": "虚构云帆科技",
+                  "report_period": "2024",
+                  "metric": "研发投入总额",
+                  "value": "0.20",
+                  "unit": "亿元"
+                },
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "owner_id": "local_student",
+                "status": "published",
+                "version": 5,
+                "created_at": "2026-10-05T10:48:15.717679+00:00",
+                "updated_at": "2026-10-05T10:48:16.312214+00:00",
+                "reviewer": "local_demo",
+                "review_reason": "模拟更新程序审核；独立人工审核仍pending。",
+                "reviewed_at": "2026-10-05T10:48:16.312214+00:00",
+                "origin": null,
+                "validation": {
+                  "executed": true,
+                  "source_hashes_checked": true,
+                  "source_checks": [
+                    {
+                      "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                      "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。",
+                      "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                      "doc_id": "syn_yunfan_2024_correction",
+                      "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                      "pdf_page": 1,
+                      "line_start": 1,
+                      "line_end": 11,
+                      "raw_text_sha256": "98dbf496efb45e436c10e7f7bc3786d00240d0772650589191a7e439668294a8",
+                      "quote_matches_original": true
+                    }
+                  ],
+                  "review_mode": "program_demo",
+                  "human_review_status": "pending",
+                  "origin_records_checked": [
+                    {
+                      "record_id": "verification_732ee80a88334061a99db65fcd1be249",
+                      "status": "supported",
+                      "payload_sha256": "feb87d24f2b1437742085311759a43da624febb906b4fa73b4194b7d9df92a71"
+                    }
+                  ],
+                  "semantic_review": {
+                    "decision": "supports",
+                    "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                  },
+                  "origin_tasks_checked": [
+                    {
+                      "task_id": "task_d9c2e866dc0046cf95deb131b479e2c1",
+                      "session_id": "session_cad1e501eb374ab0afff91e3fdee8f29",
+                      "mode": "tool_demo",
+                      "status": "completed"
+                    }
+                  ],
+                  "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+                },
+                "applicability": {
+                  "applicable": true,
+                  "reasons": [],
+                  "context": {
+                    "companies": [
+                      "虚构云帆科技"
+                    ],
+                    "report_periods": [
+                      "2024"
+                    ],
+                    "task_types": [
+                      "knowledge_verification"
+                    ],
+                    "metrics": [
+                      "研发投入总额"
+                    ],
+                    "doc_ids": [
+                      "syn_yunfan_2024_correction"
+                    ],
+                    "available_on": "2025-04-01"
+                  },
+                  "disclose_card": true
+                },
+                "score": 1.0
+              }
+            ],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2024_correction"
+              ],
+              "available_on": "2025-04-01"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        }
+      ],
+      "checks": {
+        "same_initial_snapshot": true,
+        "related_identified": true,
+        "unrelated_not_marked": true,
+        "pending_not_formal": true,
+        "new_version_used": true,
+        "historical_fact_retained": true,
+        "old_version_and_reason_retained": true,
+        "future_source_not_provided": true
+      },
+      "passed": true,
+      "check_denominator": 8,
+      "scored_checks": 8,
+      "not_applicable_checks": [],
+      "history": {
+        "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+        "current": {
+          "kind": "fact",
+          "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+          "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+          "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+          "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+          "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+          "is_synthetic": true,
+          "exceptions": [
+            "虚构案例，不是实际企业更正；仍需核对当前原文。"
+          ],
+          "steps": [
+            "核对当前来源版本、年度、指标和单位。"
+          ],
+          "origin_tasks": [
+            "task_d9c2e866dc0046cf95deb131b479e2c1"
+          ],
+          "origin_records": [
+            "verification_732ee80a88334061a99db65fcd1be249"
+          ],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [
+              "虚构云帆科技"
+            ],
+            "report_periods": [
+              "2024"
+            ],
+            "task_types": [
+              "knowledge_verification"
+            ],
+            "metrics": [
+              "研发投入总额"
+            ],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+              "doc_id": "syn_yunfan_2024_correction",
+              "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+              "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "syn_yunfan_2024_correction",
+              "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+              "dependency_kind": "factual"
+            }
+          ],
+          "fact": {
+            "company": "虚构云帆科技",
+            "report_period": "2024",
+            "metric": "研发投入总额",
+            "value": "0.20",
+            "unit": "亿元"
+          },
+          "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+          "owner_id": "local_student",
+          "status": "published",
+          "version": 5,
+          "created_at": "2026-10-05T10:48:15.717679+00:00",
+          "updated_at": "2026-10-05T10:48:16.312214+00:00",
+          "reviewer": "local_demo",
+          "review_reason": "模拟更新程序审核；独立人工审核仍pending。",
+          "reviewed_at": "2026-10-05T10:48:16.312214+00:00",
+          "origin": null,
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。",
+                "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                "doc_id": "syn_yunfan_2024_correction",
+                "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                "pdf_page": 1,
+                "line_start": 1,
+                "line_end": 11,
+                "raw_text_sha256": "98dbf496efb45e436c10e7f7bc3786d00240d0772650589191a7e439668294a8",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "program_demo",
+            "human_review_status": "pending",
+            "origin_records_checked": [
+              {
+                "record_id": "verification_732ee80a88334061a99db65fcd1be249",
+                "status": "supported",
+                "payload_sha256": "feb87d24f2b1437742085311759a43da624febb906b4fa73b4194b7d9df92a71"
+              }
+            ],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+            },
+            "origin_tasks_checked": [
+              {
+                "task_id": "task_d9c2e866dc0046cf95deb131b479e2c1",
+                "session_id": "session_cad1e501eb374ab0afff91e3fdee8f29",
+                "mode": "tool_demo",
+                "status": "completed"
+              }
+            ],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          },
+          "effective_status": "published"
+        },
+        "revisions": [
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+            "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_7f637af662f24713af7f89fef5979df4"
+            ],
+            "origin_records": [
+              "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                "doc_id": "syn_yunfan_2024",
+                "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2024",
+                "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2024",
+              "metric": "研发投入总额",
+              "value": "0.18",
+              "unit": "亿元"
+            },
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-05T10:48:15.717679+00:00",
+            "updated_at": "2026-10-05T10:48:15.717679+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": null,
+            "validation": null,
+            "effective_status": "superseded"
+          },
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+            "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_7f637af662f24713af7f89fef5979df4"
+            ],
+            "origin_records": [
+              "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                "doc_id": "syn_yunfan_2024",
+                "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2024",
+                "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2024",
+              "metric": "研发投入总额",
+              "value": "0.18",
+              "unit": "亿元"
+            },
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "owner_id": "local_student",
+            "status": "published",
+            "version": 2,
+            "created_at": "2026-10-05T10:48:15.717679+00:00",
+            "updated_at": "2026-10-05T10:48:15.741496+00:00",
+            "reviewer": "local_demo",
+            "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+            "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+            "origin": null,
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                  "status": "supported",
+                  "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                  "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            },
+            "effective_status": "superseded"
+          },
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+            "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_7f637af662f24713af7f89fef5979df4"
+            ],
+            "origin_records": [
+              "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                "doc_id": "syn_yunfan_2024",
+                "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2024",
+                "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2024",
+              "metric": "研发投入总额",
+              "value": "0.18",
+              "unit": "亿元"
+            },
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "owner_id": "local_student",
+            "status": "pending_review",
+            "version": 3,
+            "created_at": "2026-10-05T10:48:15.717679+00:00",
+            "updated_at": "2026-10-05T10:48:15.796122+00:00",
+            "reviewer": "local_demo",
+            "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+            "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+            "origin": null,
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                  "status": "supported",
+                  "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                  "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            },
+            "effective_status": "superseded"
+          },
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+            "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_d9c2e866dc0046cf95deb131b479e2c1"
+            ],
+            "origin_records": [
+              "verification_732ee80a88334061a99db65fcd1be249"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                "doc_id": "syn_yunfan_2024_correction",
+                "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2024_correction",
+                "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2024",
+              "metric": "研发投入总额",
+              "value": "0.20",
+              "unit": "亿元"
+            },
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "owner_id": "local_student",
+            "status": "pending_review",
+            "version": 4,
+            "created_at": "2026-10-05T10:48:15.717679+00:00",
+            "updated_at": "2026-10-05T10:48:16.126953+00:00",
+            "reviewer": "local_demo",
+            "review_reason": "更正来源已实际原文核对，生成新版本，旧版和理由保留。",
+            "reviewed_at": "2026-10-05T10:48:16.126953+00:00",
+            "origin": null,
+            "validation": null,
+            "effective_status": "superseded"
+          },
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+            "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_d9c2e866dc0046cf95deb131b479e2c1"
+            ],
+            "origin_records": [
+              "verification_732ee80a88334061a99db65fcd1be249"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                "doc_id": "syn_yunfan_2024_correction",
+                "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2024_correction",
+                "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2024",
+              "metric": "研发投入总额",
+              "value": "0.20",
+              "unit": "亿元"
+            },
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "owner_id": "local_student",
+            "status": "published",
+            "version": 5,
+            "created_at": "2026-10-05T10:48:15.717679+00:00",
+            "updated_at": "2026-10-05T10:48:16.312214+00:00",
+            "reviewer": "local_demo",
+            "review_reason": "模拟更新程序审核；独立人工审核仍pending。",
+            "reviewed_at": "2026-10-05T10:48:16.312214+00:00",
+            "origin": null,
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "98dbf496efb45e436c10e7f7bc3786d00240d0772650589191a7e439668294a8",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_732ee80a88334061a99db65fcd1be249",
+                  "status": "supported",
+                  "payload_sha256": "feb87d24f2b1437742085311759a43da624febb906b4fa73b4194b7d9df92a71"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_d9c2e866dc0046cf95deb131b479e2c1",
+                  "session_id": "session_cad1e501eb374ab0afff91e3fdee8f29",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            },
+            "effective_status": "published"
+          }
+        ],
+        "events": [
+          {
+            "event_id": "kevent_3062b1378e2b437f962435089352599f",
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "version": 1,
+            "actor_id": "local_student",
+            "action": "submit_draft",
+            "reason": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "created_at": "2026-10-05T10:48:15.721202+00:00",
+            "before": null,
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_7f637af662f24713af7f89fef5979df4"
+              ],
+              "origin_records": [
+                "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.18",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "draft",
+              "version": 1,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:15.717679+00:00",
+              "reviewer": null,
+              "review_reason": null,
+              "reviewed_at": null,
+              "origin": null,
+              "validation": null
+            },
+            "validation": null
+          },
+          {
+            "event_id": "kevent_6502e3ddbfb4457a960e846b521d4960",
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "version": 2,
+            "actor_id": "local_demo",
+            "action": "approve",
+            "reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+            "created_at": "2026-10-05T10:48:15.743484+00:00",
+            "before": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_7f637af662f24713af7f89fef5979df4"
+              ],
+              "origin_records": [
+                "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.18",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "draft",
+              "version": 1,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:15.717679+00:00",
+              "reviewer": null,
+              "review_reason": null,
+              "reviewed_at": null,
+              "origin": null,
+              "validation": null,
+              "effective_status": "draft"
+            },
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_7f637af662f24713af7f89fef5979df4"
+              ],
+              "origin_records": [
+                "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.18",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "published",
+              "version": 2,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:15.741496+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+              "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+              "origin": null,
+              "validation": {
+                "executed": true,
+                "source_hashes_checked": true,
+                "source_checks": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                    "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                    "doc_id": "syn_yunfan_2024",
+                    "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                    "pdf_page": 1,
+                    "line_start": 1,
+                    "line_end": 11,
+                    "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                    "quote_matches_original": true
+                  }
+                ],
+                "review_mode": "program_demo",
+                "human_review_status": "pending",
+                "origin_records_checked": [
+                  {
+                    "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                    "status": "supported",
+                    "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                  }
+                ],
+                "semantic_review": {
+                  "decision": "supports",
+                  "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                },
+                "origin_tasks_checked": [
+                  {
+                    "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                    "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                    "mode": "tool_demo",
+                    "status": "completed"
+                  }
+                ],
+                "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+              }
+            },
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                  "status": "supported",
+                  "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                  "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            }
+          },
+          {
+            "event_id": "kevent_c8faabddba65473d9666587411125f31",
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "version": 3,
+            "actor_id": "local_demo",
+            "action": "source_dependency_changed",
+            "reason": "明确标记的虚构来源事件；每个案例从同一初始快照开始。",
+            "created_at": "2026-10-05T10:48:15.801127+00:00",
+            "before": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_7f637af662f24713af7f89fef5979df4"
+              ],
+              "origin_records": [
+                "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.18",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "published",
+              "version": 2,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:15.741496+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+              "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+              "origin": null,
+              "validation": {
+                "executed": true,
+                "source_hashes_checked": true,
+                "source_checks": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                    "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                    "doc_id": "syn_yunfan_2024",
+                    "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                    "pdf_page": 1,
+                    "line_start": 1,
+                    "line_end": 11,
+                    "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                    "quote_matches_original": true
+                  }
+                ],
+                "review_mode": "program_demo",
+                "human_review_status": "pending",
+                "origin_records_checked": [
+                  {
+                    "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                    "status": "supported",
+                    "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                  }
+                ],
+                "semantic_review": {
+                  "decision": "supports",
+                  "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                },
+                "origin_tasks_checked": [
+                  {
+                    "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                    "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                    "mode": "tool_demo",
+                    "status": "completed"
+                  }
+                ],
+                "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+              }
+            },
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_7f637af662f24713af7f89fef5979df4"
+              ],
+              "origin_records": [
+                "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.18",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "pending_review",
+              "version": 3,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:15.796122+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+              "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+              "origin": null,
+              "validation": {
+                "executed": true,
+                "source_hashes_checked": true,
+                "source_checks": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                    "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                    "doc_id": "syn_yunfan_2024",
+                    "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                    "pdf_page": 1,
+                    "line_start": 1,
+                    "line_end": 11,
+                    "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                    "quote_matches_original": true
+                  }
+                ],
+                "review_mode": "program_demo",
+                "human_review_status": "pending",
+                "origin_records_checked": [
+                  {
+                    "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                    "status": "supported",
+                    "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                  }
+                ],
+                "semantic_review": {
+                  "decision": "supports",
+                  "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                },
+                "origin_tasks_checked": [
+                  {
+                    "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                    "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                    "mode": "tool_demo",
+                    "status": "completed"
+                  }
+                ],
+                "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+              }
+            },
+            "validation": null,
+            "change_id": "source_change_7ba2643098194e43adcc3288cf3818fc",
+            "change_kind": "fact_correction",
+            "new_doc_id": "syn_yunfan_2024_correction"
+          },
+          {
+            "event_id": "kevent_858d8c8b6c104c3bad5c3bd18d9bfb94",
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "version": 4,
+            "actor_id": "local_demo",
+            "action": "modify",
+            "reason": "更正来源已实际原文核对，生成新版本，旧版和理由保留。",
+            "created_at": "2026-10-05T10:48:16.131953+00:00",
+            "before": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.18亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_7f637af662f24713af7f89fef5979df4"
+              ],
+              "origin_records": [
+                "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024",
+                  "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.18",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "pending_review",
+              "version": 3,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:15.796122+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+              "reviewed_at": "2026-10-05T10:48:15.741496+00:00",
+              "origin": null,
+              "validation": {
+                "executed": true,
+                "source_hashes_checked": true,
+                "source_checks": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024:p1:L1-11:64d99e4ffd33fbcf5fe4",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟报告（原始版本）\n模拟发布日期：2025-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.18\n营业收入 | 12\n说明：原始披露版本；研发投入包括费用化和资本化部分。应核对是否存在后续更正公告。",
+                    "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                    "doc_id": "syn_yunfan_2024",
+                    "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+                    "pdf_page": 1,
+                    "line_start": 1,
+                    "line_end": 11,
+                    "raw_text_sha256": "6c781666a9c7a05d0f4aa1c8fd64355daf71a086d920aabb772889c6ec5090ca",
+                    "quote_matches_original": true
+                  }
+                ],
+                "review_mode": "program_demo",
+                "human_review_status": "pending",
+                "origin_records_checked": [
+                  {
+                    "record_id": "verification_e2f84cfdea4d4555bf8b3e3aee5d9ef1",
+                    "status": "supported",
+                    "payload_sha256": "374d6c6816d51267cec8aa29796c70ca351d4adcecd23f7c59b97412ae0a3bde"
+                  }
+                ],
+                "semantic_review": {
+                  "decision": "supports",
+                  "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                },
+                "origin_tasks_checked": [
+                  {
+                    "task_id": "task_7f637af662f24713af7f89fef5979df4",
+                    "session_id": "session_65e69dbffb2f4c8e958ae8fc0f14cc09",
+                    "mode": "tool_demo",
+                    "status": "completed"
+                  }
+                ],
+                "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+              },
+              "effective_status": "pending_review"
+            },
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_d9c2e866dc0046cf95deb131b479e2c1"
+              ],
+              "origin_records": [
+                "verification_732ee80a88334061a99db65fcd1be249"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.20",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "pending_review",
+              "version": 4,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:16.126953+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "更正来源已实际原文核对，生成新版本，旧版和理由保留。",
+              "reviewed_at": "2026-10-05T10:48:16.126953+00:00",
+              "origin": null,
+              "validation": null
+            },
+            "validation": null
+          },
+          {
+            "event_id": "kevent_5a329212e365497b814cd4b36bc2bbf5",
+            "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+            "version": 5,
+            "actor_id": "local_demo",
+            "action": "approve",
+            "reason": "模拟更新程序审核；独立人工审核仍pending。",
+            "created_at": "2026-10-05T10:48:16.320089+00:00",
+            "before": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_d9c2e866dc0046cf95deb131b479e2c1"
+              ],
+              "origin_records": [
+                "verification_732ee80a88334061a99db65fcd1be249"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.20",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "pending_review",
+              "version": 4,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:16.126953+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "更正来源已实际原文核对，生成新版本，旧版和理由保留。",
+              "reviewed_at": "2026-10-05T10:48:16.126953+00:00",
+              "origin": null,
+              "validation": null,
+              "effective_status": "pending_review"
+            },
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+              "body": "模拟资料：虚构云帆科技2024年研发投入总额为0.20亿元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_d9c2e866dc0046cf95deb131b479e2c1"
+              ],
+              "origin_records": [
+                "verification_732ee80a88334061a99db65fcd1be249"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2024"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2024",
+                "metric": "研发投入总额",
+                "value": "0.20",
+                "unit": "亿元"
+              },
+              "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+              "owner_id": "local_student",
+              "status": "published",
+              "version": 5,
+              "created_at": "2026-10-05T10:48:15.717679+00:00",
+              "updated_at": "2026-10-05T10:48:16.312214+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "模拟更新程序审核；独立人工审核仍pending。",
+              "reviewed_at": "2026-10-05T10:48:16.312214+00:00",
+              "origin": null,
+              "validation": {
+                "executed": true,
+                "source_hashes_checked": true,
+                "source_checks": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。",
+                    "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                    "doc_id": "syn_yunfan_2024_correction",
+                    "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                    "pdf_page": 1,
+                    "line_start": 1,
+                    "line_end": 11,
+                    "raw_text_sha256": "98dbf496efb45e436c10e7f7bc3786d00240d0772650589191a7e439668294a8",
+                    "quote_matches_original": true
+                  }
+                ],
+                "review_mode": "program_demo",
+                "human_review_status": "pending",
+                "origin_records_checked": [
+                  {
+                    "record_id": "verification_732ee80a88334061a99db65fcd1be249",
+                    "status": "supported",
+                    "payload_sha256": "feb87d24f2b1437742085311759a43da624febb906b4fa73b4194b7d9df92a71"
+                  }
+                ],
+                "semantic_review": {
+                  "decision": "supports",
+                  "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                },
+                "origin_tasks_checked": [
+                  {
+                    "task_id": "task_d9c2e866dc0046cf95deb131b479e2c1",
+                    "session_id": "session_cad1e501eb374ab0afff91e3fdee8f29",
+                    "mode": "tool_demo",
+                    "status": "completed"
+                  }
+                ],
+                "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+              }
+            },
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2024_correction:p1:L1-11:6d517eab946e499fe9dc",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2024-01-01 至 2024-12-31\n标题：2024年度模拟更正公告\n模拟发布日期：2025-04-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币亿元\n指标 | 本报告期数值\n研发投入总额 | 0.20\n营业收入 | 12\n说明：本公告更正2025-03-01原报告：研发投入由0.18亿元更正为0.20亿元；营业收入未变。更正后的研发投入包括费用化和资本化部分。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2024_correction",
+                  "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "98dbf496efb45e436c10e7f7bc3786d00240d0772650589191a7e439668294a8",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_732ee80a88334061a99db65fcd1be249",
+                  "status": "supported",
+                  "payload_sha256": "feb87d24f2b1437742085311759a43da624febb906b4fa73b4194b7d9df92a71"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_d9c2e866dc0046cf95deb131b479e2c1",
+                  "session_id": "session_cad1e501eb374ab0afff91e3fdee8f29",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "version": 1,
+            "doc_id": "syn_yunfan_2024",
+            "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+            "dependency_kind": "factual"
+          },
+          {
+            "version": 2,
+            "doc_id": "syn_yunfan_2024",
+            "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+            "dependency_kind": "factual"
+          },
+          {
+            "version": 3,
+            "doc_id": "syn_yunfan_2024",
+            "source_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+            "dependency_kind": "factual"
+          },
+          {
+            "version": 4,
+            "doc_id": "syn_yunfan_2024_correction",
+            "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+            "dependency_kind": "factual"
+          },
+          {
+            "version": 5,
+            "doc_id": "syn_yunfan_2024_correction",
+            "source_version": "ddeceac8a9a01d73825345239dde427a7b1b170e9c2ea7aa897d977e4d7d74da",
+            "dependency_kind": "factual"
+          }
+        ],
+        "reads": [],
+        "usage": [],
+        "suggestions": []
+      },
+      "review_boundary": "Program demonstration; independent human review pending"
+    },
+    {
+      "case_id": "simulated-new-annual",
+      "mode": "tool_demo",
+      "is_synthetic": true,
+      "model_calls": 0,
+      "initial_snapshot_sha256": "dbbf4e1a46fb39e13bc241cc45df983095beb025bb996f3f2645b9c7638c16a6",
+      "timeline": [
+        {
+          "step": "old_source_query",
+          "available_on": "2024-03-15",
+          "result": {
+            "ok": true,
+            "results": [
+              {
+                "kind": "fact",
+                "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+                "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+                "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+                "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+                "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+                "is_synthetic": true,
+                "exceptions": [
+                  "虚构案例，不是实际企业更正；仍需核对当前原文。"
+                ],
+                "steps": [
+                  "核对当前来源版本、年度、指标和单位。"
+                ],
+                "origin_tasks": [
+                  "task_4670e77b0aa648409bae93cc29ca2ea5"
+                ],
+                "origin_records": [
+                  "verification_32df00e7fba546c1812a12c65491ea93"
+                ],
+                "reader_ids": [
+                  "local_student",
+                  "local_reviewer",
+                  "local_demo"
+                ],
+                "conditions": {
+                  "companies": [
+                    "虚构云帆科技"
+                  ],
+                  "report_periods": [
+                    "2023"
+                  ],
+                  "task_types": [
+                    "knowledge_verification"
+                  ],
+                  "metrics": [
+                    "研发投入总额"
+                  ],
+                  "valid_from": null,
+                  "valid_to": null
+                },
+                "supporting_evidence": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                    "doc_id": "syn_yunfan_2023",
+                    "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "doc_id": "syn_yunfan_2023",
+                    "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                    "dependency_kind": "factual"
+                  }
+                ],
+                "fact": {
+                  "company": "虚构云帆科技",
+                  "report_period": "2023",
+                  "metric": "研发投入总额",
+                  "value": "1500",
+                  "unit": "万元"
+                },
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "owner_id": "local_student",
+                "status": "published",
+                "version": 2,
+                "created_at": "2026-10-05T10:48:15.324677+00:00",
+                "updated_at": "2026-10-05T10:48:15.477290+00:00",
+                "reviewer": "local_demo",
+                "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+                "reviewed_at": "2026-10-05T10:48:15.477290+00:00",
+                "origin": null,
+                "validation": {
+                  "executed": true,
+                  "source_hashes_checked": true,
+                  "source_checks": [
+                    {
+                      "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                      "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+                      "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                      "doc_id": "syn_yunfan_2023",
+                      "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                      "pdf_page": 1,
+                      "line_start": 1,
+                      "line_end": 11,
+                      "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+                      "quote_matches_original": true
+                    }
+                  ],
+                  "review_mode": "program_demo",
+                  "human_review_status": "pending",
+                  "origin_records_checked": [
+                    {
+                      "record_id": "verification_32df00e7fba546c1812a12c65491ea93",
+                      "status": "supported",
+                      "payload_sha256": "b291b71211d96c0064c68d92add20a4f8f2ece65b04a44c5c84bb56b76da063b"
+                    }
+                  ],
+                  "semantic_review": {
+                    "decision": "supports",
+                    "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                  },
+                  "origin_tasks_checked": [
+                    {
+                      "task_id": "task_4670e77b0aa648409bae93cc29ca2ea5",
+                      "session_id": "session_5bc963a05db54902b2baa276141cdeb4",
+                      "mode": "tool_demo",
+                      "status": "completed"
+                    }
+                  ],
+                  "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+                },
+                "applicability": {
+                  "applicable": true,
+                  "reasons": [],
+                  "context": {
+                    "companies": [
+                      "虚构云帆科技"
+                    ],
+                    "report_periods": [
+                      "2023"
+                    ],
+                    "task_types": [
+                      "knowledge_verification"
+                    ],
+                    "metrics": [
+                      "研发投入总额"
+                    ],
+                    "doc_ids": [
+                      "syn_yunfan_2023"
+                    ],
+                    "available_on": "2024-03-15"
+                  },
+                  "disclose_card": true
+                },
+                "score": 1.0
+              }
+            ],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents",
+                  "source_unavailable_at_cutoff"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2023"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2023"
+              ],
+              "available_on": "2024-03-15"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        },
+        {
+          "step": "future_source_query_before_release",
+          "available_on": "2024-03-15",
+          "result": {
+            "ok": true,
+            "results": [],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "version": 2,
+                "reasons": [
+                  "source_unavailable_at_cutoff"
+                ]
+              },
+              {
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2024"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2024"
+              ],
+              "available_on": "2024-03-15"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        },
+        {
+          "step": "source_change",
+          "available_on": "2025-03-01",
+          "result": {
+            "ok": true,
+            "change_id": "source_change_ce55561a9948407eb06cbd96525fbad4",
+            "created_at": "2026-10-05T10:48:16.376767+00:00",
+            "doc_id": "syn_yunfan_2023",
+            "old_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+            "new_doc_id": "syn_yunfan_2024",
+            "new_version": "15c2c94a7d97b349f7048a4386fd10b9b8b72dd37aa477bc54f223f2bf10602a",
+            "actor_id": "local_demo",
+            "reason": "明确标记的虚构来源事件；每个案例从同一初始快照开始。",
+            "change_kind": "new_annual_report",
+            "is_synthetic": true,
+            "affected": [],
+            "unaffected": []
+          }
+        },
+        {
+          "step": "query_while_pending",
+          "available_on": "2025-03-01",
+          "result": {
+            "ok": true,
+            "results": [
+              {
+                "kind": "fact",
+                "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+                "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+                "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+                "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+                "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+                "is_synthetic": true,
+                "exceptions": [
+                  "虚构案例，不是实际企业更正；仍需核对当前原文。"
+                ],
+                "steps": [
+                  "核对当前来源版本、年度、指标和单位。"
+                ],
+                "origin_tasks": [
+                  "task_4670e77b0aa648409bae93cc29ca2ea5"
+                ],
+                "origin_records": [
+                  "verification_32df00e7fba546c1812a12c65491ea93"
+                ],
+                "reader_ids": [
+                  "local_student",
+                  "local_reviewer",
+                  "local_demo"
+                ],
+                "conditions": {
+                  "companies": [
+                    "虚构云帆科技"
+                  ],
+                  "report_periods": [
+                    "2023"
+                  ],
+                  "task_types": [
+                    "knowledge_verification"
+                  ],
+                  "metrics": [
+                    "研发投入总额"
+                  ],
+                  "valid_from": null,
+                  "valid_to": null
+                },
+                "supporting_evidence": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                    "doc_id": "syn_yunfan_2023",
+                    "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+                  }
+                ],
+                "dependencies": [
+                  {
+                    "doc_id": "syn_yunfan_2023",
+                    "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                    "dependency_kind": "factual"
+                  }
+                ],
+                "fact": {
+                  "company": "虚构云帆科技",
+                  "report_period": "2023",
+                  "metric": "研发投入总额",
+                  "value": "1500",
+                  "unit": "万元"
+                },
+                "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+                "owner_id": "local_student",
+                "status": "published",
+                "version": 2,
+                "created_at": "2026-10-05T10:48:15.324677+00:00",
+                "updated_at": "2026-10-05T10:48:15.477290+00:00",
+                "reviewer": "local_demo",
+                "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+                "reviewed_at": "2026-10-05T10:48:15.477290+00:00",
+                "origin": null,
+                "validation": {
+                  "executed": true,
+                  "source_hashes_checked": true,
+                  "source_checks": [
+                    {
+                      "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                      "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+                      "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                      "doc_id": "syn_yunfan_2023",
+                      "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                      "pdf_page": 1,
+                      "line_start": 1,
+                      "line_end": 11,
+                      "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+                      "quote_matches_original": true
+                    }
+                  ],
+                  "review_mode": "program_demo",
+                  "human_review_status": "pending",
+                  "origin_records_checked": [
+                    {
+                      "record_id": "verification_32df00e7fba546c1812a12c65491ea93",
+                      "status": "supported",
+                      "payload_sha256": "b291b71211d96c0064c68d92add20a4f8f2ece65b04a44c5c84bb56b76da063b"
+                    }
+                  ],
+                  "semantic_review": {
+                    "decision": "supports",
+                    "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                  },
+                  "origin_tasks_checked": [
+                    {
+                      "task_id": "task_4670e77b0aa648409bae93cc29ca2ea5",
+                      "session_id": "session_5bc963a05db54902b2baa276141cdeb4",
+                      "mode": "tool_demo",
+                      "status": "completed"
+                    }
+                  ],
+                  "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+                },
+                "applicability": {
+                  "applicable": true,
+                  "reasons": [],
+                  "context": {
+                    "companies": [
+                      "虚构云帆科技"
+                    ],
+                    "report_periods": [
+                      "2023"
+                    ],
+                    "task_types": [
+                      "knowledge_verification"
+                    ],
+                    "metrics": [
+                      "研发投入总额"
+                    ],
+                    "doc_ids": [
+                      "syn_yunfan_2023"
+                    ],
+                    "available_on": "2025-03-01"
+                  },
+                  "disclose_card": true
+                },
+                "score": 1.0
+              }
+            ],
+            "excluded": [
+              {
+                "knowledge_id": "knowledge_7d169fddfa61435abf52c6dea2087012",
+                "version": 2,
+                "reasons": [
+                  "report_periods_mismatch_or_missing",
+                  "source_outside_task_documents"
+                ]
+              }
+            ],
+            "context": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2023"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "doc_ids": [
+                "syn_yunfan_2023"
+              ],
+              "available_on": "2025-03-01"
+            },
+            "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+          }
+        }
+      ],
+      "checks": {
+        "same_initial_snapshot": true,
+        "related_identified": true,
+        "unrelated_not_marked": true,
+        "pending_not_formal": null,
+        "new_version_used": null,
+        "historical_fact_retained": true,
+        "old_version_and_reason_retained": true,
+        "future_source_not_provided": true
+      },
+      "passed": true,
+      "check_denominator": 8,
+      "scored_checks": 6,
+      "not_applicable_checks": [
+        "pending_not_formal",
+        "new_version_used"
+      ],
+      "history": {
+        "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+        "current": {
+          "kind": "fact",
+          "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+          "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+          "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+          "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+          "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+          "is_synthetic": true,
+          "exceptions": [
+            "虚构案例，不是实际企业更正；仍需核对当前原文。"
+          ],
+          "steps": [
+            "核对当前来源版本、年度、指标和单位。"
+          ],
+          "origin_tasks": [
+            "task_4670e77b0aa648409bae93cc29ca2ea5"
+          ],
+          "origin_records": [
+            "verification_32df00e7fba546c1812a12c65491ea93"
+          ],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [
+              "虚构云帆科技"
+            ],
+            "report_periods": [
+              "2023"
+            ],
+            "task_types": [
+              "knowledge_verification"
+            ],
+            "metrics": [
+              "研发投入总额"
+            ],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+              "doc_id": "syn_yunfan_2023",
+              "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+              "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "syn_yunfan_2023",
+              "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+              "dependency_kind": "factual"
+            }
+          ],
+          "fact": {
+            "company": "虚构云帆科技",
+            "report_period": "2023",
+            "metric": "研发投入总额",
+            "value": "1500",
+            "unit": "万元"
+          },
+          "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+          "owner_id": "local_student",
+          "status": "published",
+          "version": 2,
+          "created_at": "2026-10-05T10:48:15.324677+00:00",
+          "updated_at": "2026-10-05T10:48:15.477290+00:00",
+          "reviewer": "local_demo",
+          "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+          "reviewed_at": "2026-10-05T10:48:15.477290+00:00",
+          "origin": null,
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+                "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                "doc_id": "syn_yunfan_2023",
+                "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                "pdf_page": 1,
+                "line_start": 1,
+                "line_end": 11,
+                "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "program_demo",
+            "human_review_status": "pending",
+            "origin_records_checked": [
+              {
+                "record_id": "verification_32df00e7fba546c1812a12c65491ea93",
+                "status": "supported",
+                "payload_sha256": "b291b71211d96c0064c68d92add20a4f8f2ece65b04a44c5c84bb56b76da063b"
+              }
+            ],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+            },
+            "origin_tasks_checked": [
+              {
+                "task_id": "task_4670e77b0aa648409bae93cc29ca2ea5",
+                "session_id": "session_5bc963a05db54902b2baa276141cdeb4",
+                "mode": "tool_demo",
+                "status": "completed"
+              }
+            ],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          },
+          "effective_status": "published"
+        },
+        "revisions": [
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+            "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_4670e77b0aa648409bae93cc29ca2ea5"
+            ],
+            "origin_records": [
+              "verification_32df00e7fba546c1812a12c65491ea93"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2023"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                "doc_id": "syn_yunfan_2023",
+                "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2023",
+                "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2023",
+              "metric": "研发投入总额",
+              "value": "1500",
+              "unit": "万元"
+            },
+            "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-05T10:48:15.324677+00:00",
+            "updated_at": "2026-10-05T10:48:15.324677+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": null,
+            "validation": null,
+            "effective_status": "superseded"
+          },
+          {
+            "kind": "fact",
+            "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+            "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+            "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+            "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+            "is_synthetic": true,
+            "exceptions": [
+              "虚构案例，不是实际企业更正；仍需核对当前原文。"
+            ],
+            "steps": [
+              "核对当前来源版本、年度、指标和单位。"
+            ],
+            "origin_tasks": [
+              "task_4670e77b0aa648409bae93cc29ca2ea5"
+            ],
+            "origin_records": [
+              "verification_32df00e7fba546c1812a12c65491ea93"
+            ],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [
+                "虚构云帆科技"
+              ],
+              "report_periods": [
+                "2023"
+              ],
+              "task_types": [
+                "knowledge_verification"
+              ],
+              "metrics": [
+                "研发投入总额"
+              ],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                "doc_id": "syn_yunfan_2023",
+                "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "syn_yunfan_2023",
+                "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                "dependency_kind": "factual"
+              }
+            ],
+            "fact": {
+              "company": "虚构云帆科技",
+              "report_period": "2023",
+              "metric": "研发投入总额",
+              "value": "1500",
+              "unit": "万元"
+            },
+            "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+            "owner_id": "local_student",
+            "status": "published",
+            "version": 2,
+            "created_at": "2026-10-05T10:48:15.324677+00:00",
+            "updated_at": "2026-10-05T10:48:15.477290+00:00",
+            "reviewer": "local_demo",
+            "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+            "reviewed_at": "2026-10-05T10:48:15.477290+00:00",
+            "origin": null,
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_32df00e7fba546c1812a12c65491ea93",
+                  "status": "supported",
+                  "payload_sha256": "b291b71211d96c0064c68d92add20a4f8f2ece65b04a44c5c84bb56b76da063b"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_4670e77b0aa648409bae93cc29ca2ea5",
+                  "session_id": "session_5bc963a05db54902b2baa276141cdeb4",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            },
+            "effective_status": "published"
+          }
+        ],
+        "events": [
+          {
+            "event_id": "kevent_5236175d28784e3b959bf5caa52ad51a",
+            "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+            "version": 1,
+            "actor_id": "local_student",
+            "action": "submit_draft",
+            "reason": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+            "created_at": "2026-10-05T10:48:15.326181+00:00",
+            "before": null,
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+              "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_4670e77b0aa648409bae93cc29ca2ea5"
+              ],
+              "origin_records": [
+                "verification_32df00e7fba546c1812a12c65491ea93"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2023"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2023",
+                "metric": "研发投入总额",
+                "value": "1500",
+                "unit": "万元"
+              },
+              "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+              "owner_id": "local_student",
+              "status": "draft",
+              "version": 1,
+              "created_at": "2026-10-05T10:48:15.324677+00:00",
+              "updated_at": "2026-10-05T10:48:15.324677+00:00",
+              "reviewer": null,
+              "review_reason": null,
+              "reviewed_at": null,
+              "origin": null,
+              "validation": null
+            },
+            "validation": null
+          },
+          {
+            "event_id": "kevent_afc378ccbbe24a0e9d9f466977ba1ee6",
+            "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+            "version": 2,
+            "actor_id": "local_demo",
+            "action": "approve",
+            "reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+            "created_at": "2026-10-05T10:48:15.479367+00:00",
+            "before": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+              "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_4670e77b0aa648409bae93cc29ca2ea5"
+              ],
+              "origin_records": [
+                "verification_32df00e7fba546c1812a12c65491ea93"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2023"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2023",
+                "metric": "研发投入总额",
+                "value": "1500",
+                "unit": "万元"
+              },
+              "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+              "owner_id": "local_student",
+              "status": "draft",
+              "version": 1,
+              "created_at": "2026-10-05T10:48:15.324677+00:00",
+              "updated_at": "2026-10-05T10:48:15.324677+00:00",
+              "reviewer": null,
+              "review_reason": null,
+              "reviewed_at": null,
+              "origin": null,
+              "validation": null,
+              "effective_status": "draft"
+            },
+            "after": {
+              "kind": "fact",
+              "title": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+              "body": "模拟资料：虚构云帆科技2023年研发投入总额为1500万元。",
+              "why_save": "单独验证虚构来源更正与年度历史事实的版本依赖。",
+              "verification_plan": "原文件哈希、证据引用和确定性结构化检查；独立人工审核待完成。",
+              "metric_scope": "虚构合并口径研发投入总额；不迁移金额到其他年度。",
+              "is_synthetic": true,
+              "exceptions": [
+                "虚构案例，不是实际企业更正；仍需核对当前原文。"
+              ],
+              "steps": [
+                "核对当前来源版本、年度、指标和单位。"
+              ],
+              "origin_tasks": [
+                "task_4670e77b0aa648409bae93cc29ca2ea5"
+              ],
+              "origin_records": [
+                "verification_32df00e7fba546c1812a12c65491ea93"
+              ],
+              "reader_ids": [
+                "local_student",
+                "local_reviewer",
+                "local_demo"
+              ],
+              "conditions": {
+                "companies": [
+                  "虚构云帆科技"
+                ],
+                "report_periods": [
+                  "2023"
+                ],
+                "task_types": [
+                  "knowledge_verification"
+                ],
+                "metrics": [
+                  "研发投入总额"
+                ],
+                "valid_from": null,
+                "valid_to": null
+              },
+              "supporting_evidence": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。"
+                }
+              ],
+              "dependencies": [
+                {
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "dependency_kind": "factual"
+                }
+              ],
+              "fact": {
+                "company": "虚构云帆科技",
+                "report_period": "2023",
+                "metric": "研发投入总额",
+                "value": "1500",
+                "unit": "万元"
+              },
+              "knowledge_id": "knowledge_691d31e2184b41668921bad6aac72d52",
+              "owner_id": "local_student",
+              "status": "published",
+              "version": 2,
+              "created_at": "2026-10-05T10:48:15.324677+00:00",
+              "updated_at": "2026-10-05T10:48:15.477290+00:00",
+              "reviewer": "local_demo",
+              "review_reason": "仅程序演示虚构事实发布，不冒充独立人工审核。",
+              "reviewed_at": "2026-10-05T10:48:15.477290+00:00",
+              "origin": null,
+              "validation": {
+                "executed": true,
+                "source_hashes_checked": true,
+                "source_checks": [
+                  {
+                    "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                    "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+                    "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                    "doc_id": "syn_yunfan_2023",
+                    "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                    "pdf_page": 1,
+                    "line_start": 1,
+                    "line_end": 11,
+                    "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+                    "quote_matches_original": true
+                  }
+                ],
+                "review_mode": "program_demo",
+                "human_review_status": "pending",
+                "origin_records_checked": [
+                  {
+                    "record_id": "verification_32df00e7fba546c1812a12c65491ea93",
+                    "status": "supported",
+                    "payload_sha256": "b291b71211d96c0064c68d92add20a4f8f2ece65b04a44c5c84bb56b76da063b"
+                  }
+                ],
+                "semantic_review": {
+                  "decision": "supports",
+                  "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+                },
+                "origin_tasks_checked": [
+                  {
+                    "task_id": "task_4670e77b0aa648409bae93cc29ca2ea5",
+                    "session_id": "session_5bc963a05db54902b2baa276141cdeb4",
+                    "mode": "tool_demo",
+                    "status": "completed"
+                  }
+                ],
+                "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+              }
+            },
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "ev:syn_yunfan_2023:p1:L1-11:2a28a9c7e9fb2d9601b0",
+                  "quote": "【模拟资料：虚构企业与虚构数值，不是真实披露】\n企业：虚构云帆科技\n报告期：2023-01-01 至 2023-12-31\n标题：2023年度模拟报告\n模拟发布日期：2024-03-01\n指标口径：合并范围研发投入总额及营业收入。\n表格单位：人民币万元\n指标 | 本报告期数值\n研发投入总额 | 1500\n营业收入 | 100000\n说明：研发投入包括费用化和资本化部分。本资料用于单位转换测试，所有企业及数据均为虚构。",
+                  "assessment": "实际核对登记的虚构原文，仅用于来源更新机制演示。",
+                  "doc_id": "syn_yunfan_2023",
+                  "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+                  "pdf_page": 1,
+                  "line_start": 1,
+                  "line_end": 11,
+                  "raw_text_sha256": "67d8ce87a458fae660694b615b9bc0f46cc57c2e335b6a2d60706c3646051abb",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "program_demo",
+              "human_review_status": "pending",
+              "origin_records_checked": [
+                {
+                  "record_id": "verification_32df00e7fba546c1812a12c65491ea93",
+                  "status": "supported",
+                  "payload_sha256": "b291b71211d96c0064c68d92add20a4f8f2ece65b04a44c5c84bb56b76da063b"
+                }
+              ],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "虚构明确行指标的程序演示审核；独立人工审核待完成。"
+              },
+              "origin_tasks_checked": [
+                {
+                  "task_id": "task_4670e77b0aa648409bae93cc29ca2ea5",
+                  "session_id": "session_5bc963a05db54902b2baa276141cdeb4",
+                  "mode": "tool_demo",
+                  "status": "completed"
+                }
+              ],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "version": 1,
+            "doc_id": "syn_yunfan_2023",
+            "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+            "dependency_kind": "factual"
+          },
+          {
+            "version": 2,
+            "doc_id": "syn_yunfan_2023",
+            "source_version": "0fdf584a11015c2b9700230ea5f5ee034538dffaac59a0408d22ced8ae8d3473",
+            "dependency_kind": "factual"
+          }
+        ],
+        "reads": [],
+        "usage": [],
+        "suggestions": []
+      },
+      "review_boundary": "Program demonstration; independent human review pending"
+    }
+  ]
+}

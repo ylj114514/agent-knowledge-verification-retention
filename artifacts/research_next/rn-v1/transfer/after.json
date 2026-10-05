@@ -1,0 +1,295 @@
+{
+  "schema_version": "rn-v1-transfer-reproduction",
+  "execution_mode": "contract_test",
+  "is_synthetic": true,
+  "independent_human_review": "pending",
+  "fixture_root": "D:\\大四上实验课\\artifacts\\research_next\\rn-v1\\transfer\\after-fixture",
+  "knowledge_id": "knowledge_b31a5db08bea40649b5c76bb4b69fbdc",
+  "example_doc": "transfer_a",
+  "task_docs": [
+    "transfer_b"
+  ],
+  "direct_store": {
+    "ok": true,
+    "results": [
+      {
+        "kind": "method",
+        "title": "核对研发表头单位的方法",
+        "body": "先读当前企业原文，再检查表头单位、报告期和指标口径。",
+        "why_save": "在不同企业任务中重复检查同类表格，示例数值不能迁移。",
+        "verification_plan": "对照当前原文执行检查；复杂表格提交人工复核。",
+        "metric_scope": "",
+        "is_synthetic": true,
+        "exceptions": [
+          "不将企业A金额作为企业B事实；多列关系不清需人工核对。"
+        ],
+        "steps": [
+          "读当前来源",
+          "核对单位",
+          "核对报告期",
+          "核对指标口径"
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "knowledge_verification"
+          ],
+          "metrics": [
+            "rd_investment"
+          ],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "doc_id": "transfer_a",
+            "source_version": "bba3217dc07f156c5b8507c31aea8b759603700892032a6ab09cfe9419f0185f",
+            "evidence_id": "transfer_a:p1:L1-4"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "transfer_a",
+            "source_version": "bba3217dc07f156c5b8507c31aea8b759603700892032a6ab09cfe9419f0185f",
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_b31a5db08bea40649b5c76bb4b69fbdc",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-05T10:41:30.942289+00:00",
+        "updated_at": "2026-10-05T10:41:30.973908+00:00",
+        "reviewer": "local_demo",
+        "review_reason": "模拟合同检查：明确允许跨企业迁移方法，禁止迁移示例事实。",
+        "reviewed_at": "2026-10-05T10:41:30.973908+00:00",
+        "origin": {
+          "mode": "contract_test"
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "transfer_a:p1:L1-4",
+              "quote": "虚构企业A2024年度\n单位：万元\n研发投入 100\n口径：包括费用化与资本化投入。",
+              "assessment": "核对模拟原始文本、表头单位和案例口径。",
+              "doc_id": "transfer_a",
+              "source_version": "bba3217dc07f156c5b8507c31aea8b759603700892032a6ab09cfe9419f0185f",
+              "pdf_page": 1,
+              "line_start": 1,
+              "line_end": 4,
+              "raw_text_sha256": "f23d5e180d38697edb75836173cc57aef35ed7ee41fd46afcc3149df73ca528e",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "program_demo",
+          "human_review_status": "pending",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "程序演示通用方法审批，不冒充独立人工审核。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        },
+        "applicability": {
+          "applicable": true,
+          "reasons": [],
+          "context": {
+            "companies": [
+              "虚构企业B"
+            ],
+            "report_periods": [
+              "2024"
+            ],
+            "task_types": [
+              "knowledge_verification"
+            ],
+            "metrics": [
+              "rd_investment"
+            ],
+            "doc_ids": [
+              "transfer_b"
+            ],
+            "available_on": "2025-05-01"
+          },
+          "disclose_card": true
+        },
+        "score": 1.0
+      }
+    ],
+    "excluded": [],
+    "context": {
+      "companies": [
+        "虚构企业B"
+      ],
+      "report_periods": [
+        "2024"
+      ],
+      "task_types": [
+        "knowledge_verification"
+      ],
+      "metrics": [
+        "rd_investment"
+      ],
+      "doc_ids": [
+        "transfer_b"
+      ],
+      "available_on": "2025-05-01"
+    },
+    "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse."
+  },
+  "agent_tool": {
+    "ok": true,
+    "results": [
+      {
+        "kind": "method",
+        "title": "核对研发表头单位的方法",
+        "body": "先读当前企业原文，再检查表头单位、报告期和指标口径。",
+        "why_save": "在不同企业任务中重复检查同类表格，示例数值不能迁移。",
+        "verification_plan": "对照当前原文执行检查；复杂表格提交人工复核。",
+        "metric_scope": "",
+        "is_synthetic": true,
+        "exceptions": [
+          "不将企业A金额作为企业B事实；多列关系不清需人工核对。"
+        ],
+        "steps": [
+          "读当前来源",
+          "核对单位",
+          "核对报告期",
+          "核对指标口径"
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "knowledge_verification"
+          ],
+          "metrics": [
+            "rd_investment"
+          ],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "doc_id": "transfer_a",
+            "source_version": "bba3217dc07f156c5b8507c31aea8b759603700892032a6ab09cfe9419f0185f",
+            "evidence_id": "transfer_a:p1:L1-4"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "transfer_a",
+            "source_version": "bba3217dc07f156c5b8507c31aea8b759603700892032a6ab09cfe9419f0185f",
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_b31a5db08bea40649b5c76bb4b69fbdc",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-05T10:41:30.942289+00:00",
+        "updated_at": "2026-10-05T10:41:30.973908+00:00",
+        "reviewer": "local_demo",
+        "review_reason": "模拟合同检查：明确允许跨企业迁移方法，禁止迁移示例事实。",
+        "reviewed_at": "2026-10-05T10:41:30.973908+00:00",
+        "origin": {
+          "mode": "contract_test"
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "transfer_a:p1:L1-4",
+              "quote": "虚构企业A2024年度\n单位：万元\n研发投入 100\n口径：包括费用化与资本化投入。",
+              "assessment": "核对模拟原始文本、表头单位和案例口径。",
+              "doc_id": "transfer_a",
+              "source_version": "bba3217dc07f156c5b8507c31aea8b759603700892032a6ab09cfe9419f0185f",
+              "pdf_page": 1,
+              "line_start": 1,
+              "line_end": 4,
+              "raw_text_sha256": "f23d5e180d38697edb75836173cc57aef35ed7ee41fd46afcc3149df73ca528e",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "program_demo",
+          "human_review_status": "pending",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "程序演示通用方法审批，不冒充独立人工审核。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        },
+        "applicability": {
+          "applicable": true,
+          "reasons": [],
+          "context": {
+            "companies": [
+              "虚构企业B"
+            ],
+            "report_periods": [
+              "2024"
+            ],
+            "task_types": [
+              "knowledge_verification"
+            ],
+            "metrics": [
+              "rd_investment"
+            ],
+            "doc_ids": [
+              "transfer_b"
+            ],
+            "available_on": "2025-05-01"
+          },
+          "disclose_card": true
+        },
+        "score": 1.0
+      }
+    ],
+    "excluded": [],
+    "context": {
+      "companies": [
+        "虚构企业B"
+      ],
+      "report_periods": [
+        "2024"
+      ],
+      "task_types": [
+        "knowledge_verification"
+      ],
+      "metrics": [
+        "rd_investment"
+      ],
+      "doc_ids": [
+        "transfer_b"
+      ],
+      "available_on": "2025-05-01"
+    },
+    "notice": "Published knowledge is a scoped aid. Re-read current original evidence before factual conclusions; retrieval is not proof of correct reuse.",
+    "undisclosed_permission_exclusions": 0
+  },
+  "consistent": true,
+  "boundary": "方法迁移与权限合同复现；不是线上模型实验或正确率提升证据。"
+}

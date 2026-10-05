@@ -1,5 +1,7 @@
 # 企业情报知识库构建与知识沉淀机制研究
 
+本轮增量版本 **rn-v1** 已完成核验、方法迁移规则、独立V/K评测和模拟更新检查。入口为“研究结果与人工复核”。实际结果、复现说明和边界见 [README-research-next.md](README-research-next.md)，验收见 [docs/research-next-acceptance.md](docs/research-next-acceptance.md)。在线K尚未主动查询知识，不能声称记忆提高正确率；下面的旧阶段记录保留其历史含义。
+
 当前研究入口是 **V：知识核验与维护 Agent** 和 **K：受管理知识沉淀**。逐条核对说法、原文、来源版本、单位、上下文和计算；候选知识经过程序校验和可信角色审核后，按权限、对象和时间用于新会话，并保留来源更新与版本记录。企业研发投入分析仅作为测试场景。本阶段已验证机制可运行，没有证明它提高任务正确率。第三阶段说明见 [README-knowledge-retention.md](README-knowledge-retention.md)。
 
 启动方式保持不变。新的默认页面、六类核验样例、真实运行与候选记录说明见 [README-verification.md](README-verification.md)，实际现状见 [docs/current-state-verification.md](docs/current-state-verification.md)。原 A、B 页面、数据、索引、标注和历史记录全部保留；下面是历史阶段说明。

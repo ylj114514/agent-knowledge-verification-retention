@@ -1,0 +1,65 @@
+{
+  "version": "rn-v1-failures-1",
+  "created_at": "2026-10-05T11:23:36.003995+00:00",
+  "records": [
+    {
+      "id": "dev-token-reservation",
+      "stage": "dev_live",
+      "task_id": "rn_dev_haier23_capital",
+      "category": "execution_budget",
+      "observation": "V budget_exhausted; K completed with needs_human_review",
+      "action": "Raised both test token caps equally before first test; original dev and both freezes retained",
+      "not_an_accuracy_gain": true
+    },
+    {
+      "id": "gree-parse-review",
+      "stage": "test_live",
+      "task_id": "rn_test_gree23_unit",
+      "category": "parse_error_requires_review",
+      "observation": "Both variants retained needs_human_review after original/parsed text mismatch",
+      "action": "No test-guided parser change; inspect padding and table columns independently in next development version",
+      "boundary": "Assistant page comparisons show padding differences on selected pages; do not automatically generalize all mismatches"
+    },
+    {
+      "id": "gree-unread-evidence-id",
+      "stage": "test_live",
+      "task_id": "rn_test_gree23_unit",
+      "variant": "V",
+      "category": "evidence_read_error",
+      "observation": "A constructed unread source ID was rejected by the tool; subsequent legal evidence checks preserved",
+      "action": "Retain failed event; this run did not grant the invented citation validity"
+    },
+    {
+      "id": "autonomous-memory-not-observed",
+      "stage": "dev_and_test_live",
+      "category": "knowledge_not_queried",
+      "K_task_denominator": 3,
+      "observation": "All three K tasks made zero search_knowledge calls",
+      "action": "Do not count as correct method adoption or conclude no applicable knowledge exists",
+      "future_experiment": "After this frozen experiment, study task triggers on new development tasks and version separately"
+    },
+    {
+      "id": "independent-review-coverage",
+      "stage": "data_and_test",
+      "category": "human_review_pending",
+      "observation": "Ten financial facts and all new labels/method review remain independently unapproved; each V/K has 2 pending test tasks",
+      "action": "Use human-review entry; keep acceptance scoring denominator zero"
+    },
+    {
+      "id": "update-origin-isolation",
+      "stage": "offline_development",
+      "category": "provenance_runtime_path",
+      "observation": "First isolated update validation looked in historical runtime and failed",
+      "action": "Trusted explicit origin_runtime_dir repair; failed first output and v2/v3 success retained"
+    },
+    {
+      "id": "test-environment-and-ui-count",
+      "stage": "offline_development",
+      "category": "environment_or_contract",
+      "observation": "Temporary-directory permission failures and old eight-tab expectation retained",
+      "action": "Authorized new temporary paths and first-eight-plus-ninth tab assertion; final pre-live 355 tests pass"
+    }
+  ],
+  "test_feedback_policy": "No Agent, retrieval, label or scoring revision based on final test outcomes",
+  "pending_is_not_pass": true
+}

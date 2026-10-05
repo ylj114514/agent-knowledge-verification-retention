@@ -1,0 +1,52 @@
+{
+  "knowledge_7bd4821ff6144226967bc759ba896074": {
+    "schema_version": "method-execution-v2",
+    "contract_id": "rn-v1-header-period-scope",
+    "knowledge_id": "knowledge_7bd4821ff6144226967bc759ba896074",
+    "knowledge_version": 2,
+    "review": {
+      "status": "reviewed",
+      "mode": "developer_check",
+      "reason": "开发助手检查的结构化执行要求；独立人工适用性审核待做。"
+    },
+    "steps": [
+      {
+        "step_id": "original",
+        "kind": "read_original",
+        "claim_id": "$current_numeric_claim"
+      },
+      {
+        "step_id": "unit",
+        "kind": "header_unit",
+        "claim_id": "$current_numeric_claim",
+        "units": [
+          "元",
+          "千元",
+          "万元",
+          "百万元",
+          "亿元"
+        ],
+        "after": [
+          "original"
+        ]
+      },
+      {
+        "step_id": "period",
+        "kind": "check_period",
+        "claim_id": "$current_numeric_claim",
+        "after": [
+          "unit"
+        ]
+      },
+      {
+        "step_id": "scope",
+        "kind": "check_metric",
+        "claim_id": "$current_numeric_claim",
+        "after": [
+          "period"
+        ]
+      }
+    ],
+    "binding_rule": "bind_method_contract只读取公开claim_id,row_label,required_context；未读测试答案或标签"
+  }
+}

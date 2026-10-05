@@ -1,0 +1,652 @@
+{
+  "release_reference": "Research-rn-v1",
+  "created_at": "2026-10-05T11:36:13.533482+00:00",
+  "baseline_commit": "ed370b391e4aa29dd59839310210863fd36a2355",
+  "pre_live_code_commit": "7691c51eff68a68d09ca7dea1f12c4f2bd26dce5",
+  "active_acceptance": "acceptance-v2.public.json",
+  "prior_acceptance": "acceptance.public.json",
+  "active_test_freeze": "freeze-test-v2.public.json",
+  "active_label_version": "data/research_next/rn-v1/labels-v2.evaluation-only.json",
+  "active_method_scoring": "method-execution-v2",
+  "active_claim_scoring": "claims-observable-rn-v1",
+  "old_used_verified_unchanged": true,
+  "post_live_source_changes": {
+    "changed_frozen_paths": [
+      "src/enterprise_agent/research_ui.py"
+    ],
+    "agent_data_retrieval_scoring_unchanged": true,
+    "reason": "Only research result display was arranged after live calls; no test-guided Agent tuning"
+  },
+  "no_remote_upload": true,
+  "database_snapshots": [
+    {
+      "path": "artifacts/research_next/rn-v1/baseline_snapshots/audit.sqlite3",
+      "sha256": "899c9c7546b0d1c6042104c26762f41032a16361ecf8921e2a862c5950dccb97",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/baseline_snapshots/knowledge.sqlite3",
+      "sha256": "66c2db85c3b1d2f9eebbf7ab6266feb4af24a272cd9e9c88297e2a82c1436d3a",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/baseline_snapshots/quality_feedback.sqlite3",
+      "sha256": "1d5904e3931ae2b085688f57e07a5512181ef03b1a5dba2c44868dd1e5850535",
+      "schema_sha256": "6a92913021834cdab73769b1fc0f1b2962e32640c176230c49b0326b871b223a",
+      "table_names": [
+        "quality_feedback_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/baseline_snapshots/smoke.sqlite3",
+      "sha256": "67e2bd5748f9626fb132f9781eed2cc512fbfcfe16241a62549d952cc4216b58",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/baseline_snapshots/verification.sqlite3",
+      "sha256": "ee8f75fdeb06817decfa2c4ef213da7aac86902758d767b9aa2d29f756e091b0",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/frozen-knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/frozen-knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/review/human_reviews.sqlite3",
+      "sha256": "94ab8da1431e06747f84af7cef4e72476eaac98d52b88f08a011f70f3560b688",
+      "schema_sha256": "799851b95a84e1d948ffb9d725b23712133866b15d3200e978bc6f856288d365",
+      "table_names": [
+        "human_reviews"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/training/knowledge.snapshot.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/training/knowledge.sqlite3",
+      "sha256": "cf9a9b048fafdd583c3f1c5308b72ea06b745845e43a1f4cf93d10664426d348",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates/initial-knowledge.sqlite3",
+      "sha256": "ffa76cdabf56e076a386878429448c66b872cf36779c052878333e5efd89cab6",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/initial-knowledge.sqlite3",
+      "sha256": "cef94e2c6b4e1df7766f0bfc43bc7c2e7d06e33e6816e2b6bc35764660f4fa0c",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/initial-knowledge.sqlite3",
+      "sha256": "dbbf4e1a46fb39e13bc241cc45df983095beb025bb996f3f2645b9c7638c16a6",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/runs/rn_dev_haier23_capital-r1-K/audit.sqlite3",
+      "sha256": "0656c435a3757dcc23a6abbad9766a1174e5d2ca9144456ae1d8e9fc6bf36e0f",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/runs/rn_dev_haier23_capital-r1-K/knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/runs/rn_dev_haier23_capital-r1-K/verification.sqlite3",
+      "sha256": "dd4e7807b33361a7b3a90d7de2c131bdf27e3fe7ad4947540ccdd43aeae308cd",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/runs/rn_dev_haier23_capital-r1-V/audit.sqlite3",
+      "sha256": "b8a307b31e41c12ac19ee418e2c54e0406711aa763aac34b23cd9d619cd29036",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/runs/rn_dev_haier23_capital-r1-V/knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-dev-live-v1/runs/rn_dev_haier23_capital-r1-V/verification.sqlite3",
+      "sha256": "6a8a189a3f15b00faee61fd85b01ab50014997384eec23bfc6667f67d43fe72f",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_gree23_unit-r1-K/audit.sqlite3",
+      "sha256": "fb7a574ab6529cfaee666d909b96078c2b29d501df4883f0246fffcede7307f8",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_gree23_unit-r1-K/knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_gree23_unit-r1-K/verification.sqlite3",
+      "sha256": "b5f9809fce601f58f3e68969f8001a76be0a776b275b6bb6961e6b9a3f710af3",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_gree23_unit-r1-V/audit.sqlite3",
+      "sha256": "1589c72cdfd6a81256deca120ceca32cc315c437d9c37aa566a2371fc9bce0c6",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_gree23_unit-r1-V/knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_gree23_unit-r1-V/verification.sqlite3",
+      "sha256": "3e7a1a2c5ac3168f4ccfef7143b9cc4e12b98d95b472575ee18335b74ccc725a",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_lumen_missing-r1-K/audit.sqlite3",
+      "sha256": "4a0d6d9f29152b62c35ca123bc215e6333a2778d4f3d21034d3d0872698c1244",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_lumen_missing-r1-K/knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_lumen_missing-r1-K/verification.sqlite3",
+      "sha256": "4f7d4403eaf8c116a80ce7e8646b82733b71b7836025ce79c4e1b834b8556754",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_lumen_missing-r1-V/audit.sqlite3",
+      "sha256": "a00b80e2e62fb0be23f2e2050d5f398c3fbb68bb366920912535897e647664c2",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_lumen_missing-r1-V/knowledge.sqlite3",
+      "sha256": "bfdeaff1a7081069d40a728ccabc5784230acb64537ed4600a45236f8ceef576",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/experiment-live-v1/runs/rn_test_lumen_missing-r1-V/verification.sqlite3",
+      "sha256": "a7f0d21010628c13552a98f50403aa2a8d4daf80a4f33f1eb1bbfa3c38ca30be",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/training/runtime/audit.sqlite3",
+      "sha256": "bfb0a14c52f3ef4a2a3c5669593bb44190c4c280ed9b1a6ecc95e7501cbe91c4",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/training/runtime/verification.sqlite3",
+      "sha256": "ccf5ee354518338a766929a6ca5ef50dd35e122f3c1d6a75de77297884970e4e",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/transfer/after-fixture/runtime/audit.sqlite3",
+      "sha256": "3da629a3f4535cb923e4f738ebd43aabfe7c478148ecbe572f296788b68e3cf4",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/transfer/after-fixture/runtime/knowledge.sqlite3",
+      "sha256": "94e8d8365a8b147f8c605bd2e5416e48dc65bb981209d4bbadc1c8d719e08623",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/transfer/after-fixture/runtime/verification.sqlite3",
+      "sha256": "927f3ef33b9e204241c847a1436e3cfc759e0e59a3ad9fff297a694069f6820e",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/transfer/before-fixture/runtime/audit.sqlite3",
+      "sha256": "816244ac9a76a6674d82b5d98da611fc5a9d8570095f3398ccb6bdbd76594b7c",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/transfer/before-fixture/runtime/knowledge.sqlite3",
+      "sha256": "db85c7fdbc680cff3a9770f0a6ecbd00e19eb1ac95a3dd84a2faa212dc2b8b43",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/transfer/before-fixture/runtime/verification.sqlite3",
+      "sha256": "927f3ef33b9e204241c847a1436e3cfc759e0e59a3ad9fff297a694069f6820e",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates/initial-runtime/audit.sqlite3",
+      "sha256": "4947dcd77fb0478c0ea54a4c8c9ac4c7784ee2246415152df5e74cc2ade8b5ed",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates/initial-runtime/verification.sqlite3",
+      "sha256": "1eed87b299c6abfabc9865fcb8a486f1497a5c8b1f3d836d205d57515cf0fbf0",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/initial-runtime/audit.sqlite3",
+      "sha256": "9ebba423f0a6c658ae0d01dcd45e86fac47ed29c16cd8a38e86e8828e84bb2d2",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/initial-runtime/verification.sqlite3",
+      "sha256": "6522f09bfbc80cfcd27a2debfe09ad8bb804696a110d42e41bd3ae68608f886f",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/simulated-fact-correction/knowledge.sqlite3",
+      "sha256": "526b28d27b8a2582eb5122da355bbe5c6a1000bf8f3931fc3ce3ce422ea7a726",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/simulated-new-annual/knowledge.sqlite3",
+      "sha256": "721ff8b6585785777eb3acaaa78940ce8fcdc3c5f564fe970f40c05719d611e0",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/simulated-fact-correction/runtime/audit.sqlite3",
+      "sha256": "98b591bf5a89f65e77472fbf3dec64e3e826d260f34d487c66b7ba49a12d60ba",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v2/simulated-fact-correction/runtime/verification.sqlite3",
+      "sha256": "18cae4bf2da7a1b7492ddb3c8735b2f02bd8bda8c8608bc792f9497d3338e42e",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/initial-runtime/audit.sqlite3",
+      "sha256": "75eac719202eec05d1c4872b01eeb9d3df554048f4b50af06187655b8c1ddfcf",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/initial-runtime/verification.sqlite3",
+      "sha256": "20da1bc6d76c7d782081c7c3416e4941fa156ade6c501b21d98d188a5c002011",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/simulated-fact-correction/knowledge.sqlite3",
+      "sha256": "9025c15f44b097e2ec8fea5b6bbaeb7377fddb5fb106a53340b041cc461b0e11",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/simulated-new-annual/knowledge.sqlite3",
+      "sha256": "893733421fccf737778de25d32c5844332ebdf4b998708ad0ef7716d87a9e8a6",
+      "schema_sha256": "3bae7d00d6ac0d846b5cb2ae78e62b6e4490b81270deb1f9da13552088754732",
+      "table_names": [
+        "knowledge_cards",
+        "knowledge_dependencies",
+        "knowledge_events",
+        "knowledge_reads",
+        "knowledge_revisions",
+        "knowledge_usage",
+        "source_change_events"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/simulated-fact-correction/runtime/audit.sqlite3",
+      "sha256": "9ea72532d4c9edddce21bd6819bbb9d2d1f7e3f900c9e6d0e098f0abee677848",
+      "schema_sha256": "d2c1204f7c6040bc8e8f2bf4f7ad85aec6a607580c73915bdc085173493bad51",
+      "table_names": [
+        "events",
+        "runs",
+        "sqlite_sequence"
+      ],
+      "local_only": true
+    },
+    {
+      "path": "artifacts/research_next/rn-v1/updates-v3/simulated-fact-correction/runtime/verification.sqlite3",
+      "sha256": "c0e72f03f99003d5e85713697f2c75ac054bc8b20f4c3f849f2c048716981c0f",
+      "schema_sha256": "d36cd2be87fdb242e9edc733a979cc915e68be805e816f4f794e41e69b23e32b",
+      "table_names": [
+        "verification_candidates"
+      ],
+      "local_only": true
+    }
+  ]
+}
