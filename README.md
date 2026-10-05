@@ -4,7 +4,16 @@
 
 ## 安装与启动
 
-需要 Python 3.11 或以上。锁定依赖在 Windows、Python 3.12 环境生成；建议使用 Python 3.12。以下在 PowerShell 中执行：
+本机交付目录已准备独立的 Python 3.12 虚拟环境。直接在 PowerShell 中启动：
+
+```powershell
+Set-Location -LiteralPath 'D:\大四上实验课'
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+默认浏览地址是 `http://127.0.0.1:8501`。也可运行 `start.ps1`；它只调用项目 `.venv`，不会改系统执行策略或自动安装依赖。
+
+在其他机器或需要重建环境时，使用 Python 3.11 或以上。锁定依赖在 Windows、Python 3.12 环境生成，建议使用 Python 3.12。以下在 PowerShell 中执行：
 
 ```powershell
 Set-Location -LiteralPath 'D:\大四上实验课'
@@ -14,7 +23,13 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-如果没有 `py` 启动器，用已安装的 Python 3.11+ 可执行文件替换第一条创建环境的命令。虚拟环境不应跨路径搬运；在最终项目目录重新创建。默认浏览地址是 `http://127.0.0.1:8501`。也可运行 `start.ps1`；它只调用项目 `.venv`，不会改系统执行策略或自动安装依赖。
+如果 `py` 没有登记 Python 3.12，用已安装的 Python 3.11+ 可执行文件替换创建环境的命令。本机实际使用的命令是：
+
+```powershell
+& 'C:\Users\52697\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m venv .venv
+```
+
+虚拟环境不应跨路径搬运；在最终项目目录重新创建。需要修改模型配置或环境变量时，先停止已运行的页面服务，再从同一个 PowerShell 会话重新启动。
 
 ## 模型连接
 
@@ -66,6 +81,7 @@ $env:ENTERPRISE_AGENT_API_KEY = [System.Net.NetworkCredential]::new('', $taskSec
 | 操作 | 命令或入口 |
 |---|---|
 | 三种工具演示 | `python scripts/run_tool_demos.py` |
+| 本地交付验收 | `python scripts/verify_project.py` |
 | 关键测试 | `python -m pytest` |
 | 静态检查 | `python -m ruff check src tests app.py scripts` |
 | 对已有预测评分 | `python -m enterprise_agent.evaluate --split test --predictions predictions.jsonl --output artifacts/test_metrics.json` |

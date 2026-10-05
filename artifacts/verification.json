@@ -1,0 +1,121 @@
+{
+  "created_at": "2026-10-05T03:20:29.382414+00:00",
+  "project_root": "D:\\大四上实验课",
+  "local_acceptance_passed": true,
+  "python": "3.12.14",
+  "python_executable": "D:\\大四上实验课\\.venv\\Scripts\\python.exe",
+  "package_versions": {
+    "langgraph": "1.2.12",
+    "langchain-openai": "1.6.7",
+    "streamlit": "1.65.0",
+    "pydantic": "2.13.5",
+    "pypdf": "6.19.0"
+  },
+  "checks": {
+    "tests": {
+      "command": [
+        "D:\\大四上实验课\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/test_results.txt",
+      "passed": 76
+    },
+    "static_checks": {
+      "command": [
+        "D:\\大四上实验课\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "app.py",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/lint_results.txt"
+    },
+    "dependencies": {
+      "command": [
+        "D:\\大四上实验课\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "artifacts/dependency_results.txt"
+    },
+    "source_manifest": {
+      "checked_files": 24,
+      "hash_mismatches": []
+    }
+  },
+  "data": {
+    "real_documents": 6,
+    "real_pdf_pages": 1573,
+    "synthetic_documents": 4,
+    "annotated_questions": 42,
+    "independent_groups": 14,
+    "split_counts": {
+      "train": 10,
+      "dev": 10,
+      "test": 22
+    },
+    "human_review_status": "pending",
+    "source_check_status": "12 selected source tables visually checked by assistant; full extraction unreviewed"
+  },
+  "tool_demonstrations": {
+    "mode": "tool_demo",
+    "model_calls": 0,
+    "task_ids": [
+      "task_3c23a5e6a2f440828926bd2a59967560",
+      "task_845079aa237549ffbc8549ec075edabc",
+      "task_d2125d318ee54996b23b8f4048726cff"
+    ]
+  },
+  "audit_counts": [
+    {
+      "mode": "live_agent",
+      "status": "configuration_missing",
+      "count": 2
+    },
+    {
+      "mode": "tool_demo",
+      "status": "completed",
+      "count": 23
+    },
+    {
+      "mode": "tool_demo",
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "artifacts/screenshots/calculation.jpg",
+      "sha256": "b6fb64ac0397a1a4eb08b1d16eb03ca7137503b2c90439c678b7a054309f1882"
+    },
+    {
+      "path": "artifacts/screenshots/evidence.jpg",
+      "sha256": "9d225a12166b05b813ffa59edbfdb12aed975c22bb75edaa4b78259ae89d3812"
+    },
+    {
+      "path": "artifacts/screenshots/workbench.jpg",
+      "sha256": "5ae6da156fc7f2a016408d84a39ea11214de40c609749e2f1cbdd32d2a0c5bae"
+    }
+  ],
+  "real_agent_verified": false,
+  "real_agent_status_file": "artifacts/live_agent_status.json",
+  "real_agent_status": "not_run",
+  "limitations": [
+    "No configured model endpoint was run; real Agent accuracy is not established.",
+    "Contract tests use an injected model and demonstrate control flow only.",
+    "Tool demonstrations run real tools and do not demonstrate model reasoning.",
+    "Selected source tables were checked by the assistant; human label review is pending.",
+    "Enterprise holdout tasks and missing-year abstention tasks are separate; missing-year tasks are not unseen-year extraction tests."
+  ]
+}
