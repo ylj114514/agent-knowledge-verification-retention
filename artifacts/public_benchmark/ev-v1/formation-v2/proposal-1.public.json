@@ -1,0 +1,139 @@
+{
+  "mode": "actual_model_generated",
+  "source_task_id": "task_51be371009d141aaae6262a1ce6607e9",
+  "formation_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+  "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-1-raw.public.json",
+  "raw_generation_sha256": "8c631510c575eb6fa87864c36fec86b510c9f132ab6dfe9ccfe787bc0b8ffc5a",
+  "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-1-structured.public.json",
+  "structured_generation_sha256": "7a0c12d9067fa78a483b12b320911c0f28586996ef1fac4be0c2124f459f63ad",
+  "proposal": {
+    "raw_reflection": "The task read a table and then ran two separate filters: one on a column for a specific segment label, and one on a different column for a partial text match. Both tool calls returned successful results with no errors, and the final report used the two filtered rows as evidence for a refuted prediction.\n\nFor a next independent task on this same table, the checks should be: confirm the table was read with the expected headers and row count; verify that each filter targeted the correct column by header name rather than by position; check that the filter operator matches the intended comparison (exact equality versus substring containment); and confirm that the rows returned by each filter are the only rows satisfying that condition. It is also worth checking whether the two filtered rows are distinct and whether the final conclusion depends on both of them.\n\nThis reflection may not apply if the table is re-read from a different source version, if the column headers are renamed or reordered, or if the task uses a different table with similar segment labels. It also may not apply if the evaluation criteria treat partial matches differently from exact matches, or if the statement is interpreted as a general rule rather than a row-level conditional.",
+    "title": "Verifying column-bound filters and conditional row evidence",
+    "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+    "trigger_types": [
+      "multi_condition",
+      "comparison",
+      "general"
+    ],
+    "steps": [
+      {
+        "action": "read_full_table",
+        "instruction": "Read the full table and confirm the headers and row count match the expected table structure before applying any filters."
+      },
+      {
+        "action": "bind_columns",
+        "instruction": "For each filter, bind the filter to the intended column by header name rather than by column position."
+      },
+      {
+        "action": "select_scope",
+        "instruction": "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column."
+      },
+      {
+        "action": "select_scope",
+        "instruction": "After each filter, confirm that the returned rows are the only rows satisfying that condition."
+      },
+      {
+        "action": "compare",
+        "instruction": "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them."
+      },
+      {
+        "action": "check_report_consistency",
+        "instruction": "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+      }
+    ],
+    "exceptions": [
+      "The table is re-read from a different source version.",
+      "The column headers are renamed or reordered.",
+      "The task uses a different table with similar segment labels.",
+      "The evaluation criteria treat partial matches differently from exact matches.",
+      "The statement is interpreted as a general rule rather than a row-level conditional."
+    ],
+    "grounding_event_ids": [
+      9,
+      16,
+      18,
+      24
+    ]
+  },
+  "raw_attachment": "Exact actual first model content; not a handwritten experience",
+  "program_validation": {
+    "schema_version": "experience-methods-ev-v1",
+    "valid": false,
+    "reflection": {
+      "raw_reflection": "The task read a table and then ran two separate filters: one on a column for a specific segment label, and one on a different column for a partial text match. Both tool calls returned successful results with no errors, and the final report used the two filtered rows as evidence for a refuted prediction.\n\nFor a next independent task on this same table, the checks should be: confirm the table was read with the expected headers and row count; verify that each filter targeted the correct column by header name rather than by position; check that the filter operator matches the intended comparison (exact equality versus substring containment); and confirm that the rows returned by each filter are the only rows satisfying that condition. It is also worth checking whether the two filtered rows are distinct and whether the final conclusion depends on both of them.\n\nThis reflection may not apply if the table is re-read from a different source version, if the column headers are renamed or reordered, or if the task uses a different table with similar segment labels. It also may not apply if the evaluation criteria treat partial matches differently from exact matches, or if the statement is interpreted as a general rule rather than a row-level conditional.",
+      "title": "Verifying column-bound filters and conditional row evidence",
+      "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+      "trigger_types": [
+        "multi_condition",
+        "comparison",
+        "general"
+      ],
+      "steps": [
+        {
+          "action": "read_full_table",
+          "instruction": "Read the full table and confirm the headers and row count match the expected table structure before applying any filters."
+        },
+        {
+          "action": "bind_columns",
+          "instruction": "For each filter, bind the filter to the intended column by header name rather than by column position."
+        },
+        {
+          "action": "select_scope",
+          "instruction": "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column."
+        },
+        {
+          "action": "select_scope",
+          "instruction": "After each filter, confirm that the returned rows are the only rows satisfying that condition."
+        },
+        {
+          "action": "compare",
+          "instruction": "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them."
+        },
+        {
+          "action": "check_report_consistency",
+          "instruction": "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+        }
+      ],
+      "exceptions": [
+        "The table is re-read from a different source version.",
+        "The column headers are renamed or reordered.",
+        "The task uses a different table with similar segment labels.",
+        "The evaluation criteria treat partial matches differently from exact matches.",
+        "The statement is interpreted as a general rule rather than a row-level conditional."
+      ],
+      "grounding_event_ids": [
+        9,
+        16,
+        18,
+        24
+      ]
+    },
+    "audit": {
+      "passed": false,
+      "issues": [
+        {
+          "code": "scoring_metadata_text",
+          "field": "raw_reflection"
+        },
+        {
+          "code": "scoring_metadata_text",
+          "field": "body"
+        },
+        {
+          "code": "scoring_metadata_text",
+          "field": "steps[2]"
+        },
+        {
+          "code": "unverified_grounding_event_ids"
+        }
+      ],
+      "labels_received": false,
+      "semantic_human_review": "pending",
+      "boundary": "Program checks do not prove useful or truthful semantics"
+    },
+    "card": null,
+    "status": "rejected_by_program_audit"
+  },
+  "semantic_review": "pending",
+  "official_feedback_in_model": false
+}

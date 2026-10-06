@@ -1,0 +1,498 @@
+{
+  "cards": [
+    {
+      "knowledge_id": "knowledge_a603f57d0f374b409480be87dcf821a8",
+      "title": "Resolve ambiguous score formats before comparing",
+      "summary_by_development_assistant": "复合比分不能直接当普通数比较；先读完整表、定位双方与角色、检查是否同场，再确认比分格式。工具拒绝只说明输入不明确，不证明说法错误。",
+      "decision": {
+        "knowledge_id": "knowledge_a603f57d0f374b409480be87dcf821a8",
+        "applicable_development_tasks": 11,
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 4,
+        "tasks_with_two_observed_method_steps": 4,
+        "decision": "reject_observed_harm",
+        "criteria_predeclared": true,
+        "no_automatic_publication": true,
+        "semantic_review": "pending"
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-0.public.json",
+      "source_check": {
+        "table_id": "2-10746200-16.html.csv",
+        "doc_id": "2-10746200-16.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-10746200-16.html.csv",
+        "original_csv_sha256": "0d329679602239a05a4b5dcd4ce39020e0df56692113349aa665ca80b25414bd",
+        "source_hash_verified": true,
+        "caption": "1925 vfl season",
+        "headers": [
+          "home team",
+          "home team score",
+          "away team",
+          "away team score",
+          "venue",
+          "crowd",
+          "date"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 6,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "1925 vfl season\nhome team # home team score # away team # away team score # venue # crowd # date\n",
+        "ok": true,
+        "evidence_id": "tabfact:2-10746200-16.html.csv:0d329679602239a0:r0",
+        "raw_text": "1925 vfl season\nhome team # home team score # away team # away team score # venue # crowd # date\n",
+        "document": {
+          "doc_id": "2-10746200-16.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "0d329679602239a05a4b5dcd4ce39020e0df56692113349aa665ca80b25414bd",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-10746200-16.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "0d329679602239a05a4b5dcd4ce39020e0df56692113349aa665ca80b25414bd"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "reflection": {
+        "raw_reflection": "The task began by reading the full table, which succeeded and returned all rows with verified provenance. A later comparison operation failed with a concrete tool error: the chosen score column contained values that were not unambiguous plain numbers, so the tool rejected the comparison and advised inspecting the original units or context. The agent then read two individual rows as evidence, both successfully, and produced a final judgment.\n\nFor the next independent task, the checks should be: confirm the table loads and its provenance hash matches; identify which rows actually contain the named teams and in which home/away role; verify whether the two named teams ever appear as opponents in the same row; and, if a numeric comparison is needed, first resolve the score format (for example goals, behinds, and a parenthesized total) before attempting any arithmetic or comparison. The failed comparison should be treated as a verified tool error only in the sense that the tool refused an ambiguous input, not as proof that any particular semantic claim is wrong.\n\nThis reflection may not apply if the table schema, score formatting, or team naming differs, or if the evaluator's notion of the relevant rows or columns differs from what is visible here. It also does not establish whether the final prediction was correct, since no official correctness feedback was provided.",
+        "title": "Resolve ambiguous score formats before comparing",
+        "body": "When a table contains score-like cells with composite formatting, a direct numeric comparison may be rejected as ambiguous. First load the full table and confirm provenance, then locate the rows and roles for the named entities, check whether the named opponents actually co-occur in a row, and only then attempt any numeric comparison after resolving the cell format. Treat a tool rejection as an input-format issue, not as semantic proof.",
+        "trigger_types": [
+          "comparison",
+          "multi_condition",
+          "general"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Load the full table and confirm that the returned provenance hash matches the expected source hash; if it does not match, stop and report the mismatch.",
+            "exceptions": [
+              "If the table cannot be loaded, report the load error instead of proceeding."
+            ]
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "Identify the exact columns for team names and scores, and note whether score cells contain composite formatting such as goals, behinds, and a parenthesized total.",
+            "exceptions": [
+              "If a column header is duplicated or ambiguous, use a zero-based column index instead."
+            ]
+          },
+          {
+            "action": "select_scope",
+            "instruction": "Find every row containing either named team and record whether each appears as home team or away team.",
+            "exceptions": [
+              "If a named team does not appear in any row, record that absence rather than inferring a role."
+            ]
+          },
+          {
+            "action": "compare",
+            "instruction": "Check whether the two named teams appear as opponents in the same row; if they do not co-occur, treat the opponent premise as unsupported.",
+            "exceptions": [
+              "If team naming variants or abbreviations are present, resolve them before concluding non-co-occurrence."
+            ]
+          },
+          {
+            "action": "compare",
+            "instruction": "Before any numeric comparison, resolve the score format by extracting the unambiguous total from the composite cell; if no unambiguous total exists, do not perform arithmetic.",
+            "exceptions": [
+              "If the score format differs from the expected composite pattern, inspect the original unit or context instead of guessing."
+            ]
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Ensure the final report cites the specific rows used and states that the tool rejection was an input-format issue, not semantic proof.",
+            "exceptions": [
+              "If no official correctness feedback is available, do not assert that the final prediction was correct."
+            ]
+          }
+        ],
+        "exceptions": [
+          "This reflection may not apply if the table schema differs from the visible one.",
+          "This reflection may not apply if score formatting is plain numeric rather than composite.",
+          "This reflection may not apply if team naming differs or uses abbreviations.",
+          "This reflection may not apply if the evaluator's notion of relevant rows or columns differs from what is visible.",
+          "A tool rejection of an ambiguous input does not establish that any semantic claim is wrong.",
+          "No official correctness feedback was provided, so the final prediction's correctness is not established."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          18,
+          20,
+          26
+        ]
+      },
+      "publication": "pending_actual_human_action"
+    },
+    {
+      "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+      "title": "Verifying column-bound filters and conditional row evidence",
+      "summary_by_development_assistant": "条件必须绑定到对应表头；区分精确匹配与包含匹配，检查全部匹配行及不同行，再核对报告引用。",
+      "decision": {
+        "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+        "applicable_development_tasks": 2,
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0,
+        "tasks_with_two_observed_method_steps": 1,
+        "decision": "retain_dev_compatible",
+        "criteria_predeclared": true,
+        "no_automatic_publication": true,
+        "semantic_review": "pending"
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-1.public.json",
+      "source_check": {
+        "table_id": "1-15187735-6.html.csv",
+        "doc_id": "1-15187735-6.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-15187735-6.html.csv",
+        "original_csv_sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719",
+        "source_hash_verified": true,
+        "caption": "list of how it 's made episodes",
+        "headers": [
+          "series ep",
+          "episode",
+          "netflix",
+          "segment a",
+          "segment b",
+          "segment c",
+          "segment d"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 12,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "list of how it 's made episodes\nseries ep # episode # netflix # segment a # segment b # segment c # segment d\n",
+        "ok": true,
+        "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+        "raw_text": "list of how it 's made episodes\nseries ep # episode # netflix # segment a # segment b # segment c # segment d\n",
+        "document": {
+          "doc_id": "1-15187735-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-15187735-6.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "reflection": {
+        "raw_reflection": "The task read a table and then ran two separate filters: one on a column for a specific segment label, and one on a different column for a partial text match. Both tool calls returned successful results with no errors, and the final report used the two filtered rows as evidence for a refuted prediction.\n\nFor a next independent task on this same table, the checks should be: confirm the table was read with the expected headers and row count; verify that each filter targeted the correct column by header name rather than by position; check that the filter operator matches the intended comparison (exact equality versus substring containment); and confirm that the rows returned by each filter are the only rows satisfying that condition. It is also worth checking whether the two filtered rows are distinct and whether the final conclusion depends on both of them.\n\nThis reflection may not apply if the table is re-read from a different source version, if the column headers are renamed or reordered, or if the task uses a different table with similar segment labels. It also may not apply if the evaluation criteria treat partial matches differently from exact matches, or if the statement is interpreted as a general rule rather than a row-level conditional.",
+        "title": "Verifying column-bound filters and conditional row evidence",
+        "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+        "trigger_types": [
+          "multi_condition",
+          "comparison",
+          "general"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+            "exceptions": []
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "For each filter, bind the filter to the intended column by header name rather than by column position.",
+            "exceptions": []
+          },
+          {
+            "action": "select_scope",
+            "instruction": "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+            "exceptions": []
+          },
+          {
+            "action": "select_scope",
+            "instruction": "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+            "exceptions": []
+          },
+          {
+            "action": "compare",
+            "instruction": "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+            "exceptions": []
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows.",
+            "exceptions": []
+          }
+        ],
+        "exceptions": [
+          "The table is re-read from a different source version.",
+          "The column headers are renamed or reordered.",
+          "The task uses a different table with similar segment labels.",
+          "The evaluation criteria treat partial matches differently from exact matches.",
+          "The statement is interpreted as a general rule rather than a row-level conditional."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          18,
+          24
+        ]
+      },
+      "publication": "pending_actual_human_action"
+    },
+    {
+      "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+      "title": "Verifying filtered counts against exclusivity claims",
+      "summary_by_development_assistant": "计数或‘只有/全部’说法先明确范围与列，检查全部匹配行；计数不能替代对其他行和例外的检查。",
+      "decision": {
+        "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+        "applicable_development_tasks": 2,
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0,
+        "tasks_with_two_observed_method_steps": 2,
+        "decision": "retain_dev_compatible",
+        "criteria_predeclared": true,
+        "no_automatic_publication": true,
+        "semantic_review": "pending"
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-2.public.json",
+      "source_check": {
+        "table_id": "2-11789730-2.html.csv",
+        "doc_id": "2-11789730-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11789730-2.html.csv",
+        "original_csv_sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58",
+        "source_hash_verified": true,
+        "caption": "list of big 12 conference champions",
+        "headers": [
+          "team",
+          "season",
+          "regular season",
+          "tournament",
+          "total"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 13,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "list of big 12 conference champions\nteam # season # regular season # tournament # total\n",
+        "ok": true,
+        "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+        "raw_text": "list of big 12 conference champions\nteam # season # regular season # tournament # total\n",
+        "document": {
+          "doc_id": "2-11789730-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11789730-2.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "reflection": {
+        "raw_reflection": "The task read a table and then ran a count operation on one column, filtering for a particular value. Both tool calls returned successful results with no errors. The final report used the count result plus several row-level evidence items to support its prediction.\n\nFor the next independent task, the checks should focus on whether the filtering and counting logic actually matches the claim being tested. Specifically, verify that the column chosen for the filter is the one the statement refers to, that the filter value correctly represents the condition in the statement, and that the count result is interpreted correctly. Also confirm that the row-level evidence cited actually corresponds to the rows selected by the filter, and that the final prediction follows logically from the count and the claim's wording.\n\nThis reflection may not apply if the next task uses a different table structure, a different type of operation, or a claim that involves comparisons across multiple columns rather than a single-column filter. It also may not apply if the statement's wording requires interpreting a column differently than its header suggests, or if the table has missing or ambiguous values.",
+        "title": "Verifying filtered counts against exclusivity claims",
+        "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+        "trigger_types": [
+          "count",
+          "universal",
+          "comparison"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Read the full table and confirm the header names and row values needed for the claim.",
+            "exceptions": [
+              "If the table is too large to read fully, read only the columns and rows relevant to the claim."
+            ]
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+            "exceptions": [
+              "If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter."
+            ]
+          },
+          {
+            "action": "select_scope",
+            "instruction": "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+            "exceptions": [
+              "If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter."
+            ]
+          },
+          {
+            "action": "aggregate",
+            "instruction": "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+            "exceptions": [
+              "If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result."
+            ]
+          },
+          {
+            "action": "compare",
+            "instruction": "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+            "exceptions": [
+              "If the claim does not assert exclusivity, do not use the count alone to decide the prediction."
+            ]
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim.",
+            "exceptions": [
+              "If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+            ]
+          }
+        ],
+        "exceptions": [
+          "The table structure differs from a simple row-per-entity layout.",
+          "The claim involves comparisons across multiple columns rather than a single-column filter.",
+          "The claim's wording requires interpreting a column differently than its header suggests.",
+          "The table contains missing or ambiguous values that affect the filter or count.",
+          "The operation type is not a count or does not involve filtering."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          22
+        ]
+      },
+      "publication": "pending_actual_human_action"
+    },
+    {
+      "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+      "title": "Verifying filtered counts and row selection in table claims",
+      "summary_by_development_assistant": "先读表题与完整表，条件只作用于指定列；确定性计数后核对选中行、遗漏或重复及引用。",
+      "decision": {
+        "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+        "applicable_development_tasks": 2,
+        "wrong_to_correct": 0,
+        "correct_to_wrong": 0,
+        "tasks_with_two_observed_method_steps": 1,
+        "decision": "retain_dev_compatible",
+        "criteria_predeclared": true,
+        "no_automatic_publication": true,
+        "semantic_review": "pending"
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-3.public.json",
+      "source_check": {
+        "table_id": "2-13821868-6.html.csv",
+        "doc_id": "2-13821868-6.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-13821868-6.html.csv",
+        "original_csv_sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936",
+        "source_hash_verified": true,
+        "caption": "1986 - 87 boston celtics season",
+        "headers": [
+          "game",
+          "date",
+          "opponent",
+          "score",
+          "location",
+          "record"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 15,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "1986 - 87 boston celtics season\ngame # date # opponent # score # location # record\n",
+        "ok": true,
+        "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+        "raw_text": "1986 - 87 boston celtics season\ngame # date # opponent # score # location # record\n",
+        "document": {
+          "doc_id": "2-13821868-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-13821868-6.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "reflection": {
+        "raw_reflection": "The task read a table and then ran a count operation that filtered one column for a specific value. Both tool calls returned successful results with no errors, and the final response reported a prediction along with supporting row identifiers. The next independent task should verify that the filter column and value were bound to the correct header, that the count operation actually counted rows rather than something else, and that the selected row identifiers correspond to rows whose filtered column truly matches the requested value. It should also confirm that the table caption and scope align with the claim being checked, and that no rows were omitted or duplicated during reading. This reflection may not apply if the table schema differs, if the filter value appears in multiple columns, if the table is truncated or paginated, or if the claim depends on information outside the visible table. No semantic error is asserted here because there was no official correctness feedback and no explicit tool failure.",
+        "title": "Verifying filtered counts and row selection in table claims",
+        "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+        "trigger_types": [
+          "count",
+          "general"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+            "exceptions": []
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+            "exceptions": []
+          },
+          {
+            "action": "aggregate",
+            "instruction": "Run the count operation with the filter applied to the bound column and value.",
+            "exceptions": []
+          },
+          {
+            "action": "compare",
+            "instruction": "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+            "exceptions": []
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Confirm the reported prediction and evidence identifiers match the count result and selected rows.",
+            "exceptions": []
+          }
+        ],
+        "exceptions": [
+          "The table schema differs from the expected columns.",
+          "The filter value appears in multiple columns.",
+          "The table is truncated or paginated and not all rows are visible.",
+          "The claim depends on information outside the visible table.",
+          "The count operation returns an error or unexpected result."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          22
+        ]
+      },
+      "publication": "pending_actual_human_action"
+    }
+  ],
+  "status": "pending_actual_human_action",
+  "scope": "isolated ev-v1 experimental knowledge database only",
+  "expert_review": "not_completed"
+}

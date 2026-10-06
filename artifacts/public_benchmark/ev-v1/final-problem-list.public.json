@@ -1,0 +1,677 @@
+{
+  "failures": [
+    {
+      "sample_id": "tabfact:r2_training_all:2-15486062-1.html.csv:3",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\10-G2.json",
+      "status": "completed",
+      "classification": "official_binary_abstention",
+      "observed_errors": [
+        {
+          "event_id": 17,
+          "tool": "table_operation",
+          "operation": "max",
+          "error": {
+            "code": "invalid_tool_input",
+            "message": "Cell is not an unambiguous number; inspect original unit/context",
+            "allowed_operations": [
+              "count",
+              "filter",
+              "sum",
+              "min",
+              "max",
+              "compare"
+            ],
+            "recovery_rules": {
+              "column": "Use an exact unique header or a zero-based column index.",
+              "rows": "Use one-based original row IDs.",
+              "filters": "Every predicate in filters must hold (AND).",
+              "filter_groups": "Groups are OR; predicates within each group are AND. Do not also pass filters.",
+              "compare": "Use operation='compare'; compare_row_ids is a parameter, not an operation.",
+              "numbers": "Use unambiguous original numeric cells; inspect units or footnotes instead of guessing."
+            }
+          }
+        }
+      ],
+      "prediction": "insufficient_evidence",
+      "explanation": "The specified table is the 2001 Dallas Cowboys season schedule with headers week, date, opponent, result, attendance. The statement claims 'the most points scored by any team in a single game was 40'. The result column encodes combined scores in the form 'outcome CowboysScore - OpponentScore' (e.g., row 3 'l 40 - 18', row 2 'l 32 - 21', row 11 'w 20 - 14'). The value 40 appears in row 3 as the Cowboys' points in a 40-18 loss to Philadelphia. However, the table only records the Cowboys' games, so it does not enumerate all teams' single-game scores, and the 'result' cells are not unambiguous single numeric values (they are composite score strings with an outcome prefix). A max operation on the result column failed with 'Cell is not an unambiguous number', so no validated aggregation could be executed. Determining whether 40 is the maximum points scored by any team in a single game would require parsing each composite score and comparing across both teams, which the available evidence and permitted operations do not support. The claim is therefore not verifiable from this table as presented.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-1122654-1.html.csv:4",
+      "group": "A_NOSELECT",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\11-A_NOSELECT.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-1122654-1.html.csv:4",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\11-B_NOVAL.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-1122654-1.html.csv:4",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\11-G1.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-1122654-1.html.csv:4",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\11-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11964047-6.html.csv:1",
+      "group": "A_NOSELECT",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\13-A_NOSELECT.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11964047-6.html.csv:1",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\13-B_NOVAL.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11964047-6.html.csv:1",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\13-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15009679-7.html.csv:2",
+      "group": "A_NOSELECT",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\17-A_NOSELECT.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15009679-7.html.csv:2",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\17-B_NOVAL.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The statement claims santos did not qualify for as many tournaments as cruzeiro did. From the table (caption '1993 in brazilian football'), santos (row 9) has: copa libertadores 1993 = did not qualify, supercopa sudamericana 1993 = round of 16, copa conmebol 1993 = did not qualify, recopa sudamericana 1993 = n/a, intercontinental cup 1993 = n/a. Cruzeiro (row 4) has: copa libertadores 1993 = did not qualify, supercopa sudamericana 1993 = quarterfinals, copa conmebol 1993 = did not qualify, recopa sudamericana 1993 = runner-up, intercontinental cup 1993 = n/a. Counting the tournaments each actually qualified for (i.e., entries that are not 'did not qualify' and not 'n/a'): santos qualified for 1 (supercopa, round of 16), while cruzeiro qualified for 2 (supercopa quarterfinals and recopa runner-up). Thus santos qualified for fewer tournaments than cruzeiro, which supports the statement rather than refuting it. However, the statement's phrasing 'did not qualify for as many tournaments as cruzeiro did' is ambiguous: if read as counting 'did not qualify' entries, both teams have exactly 2 such entries (copa libertadores and copa conmebol), making them equal, which would refute the claim. The count operations confirm each team has exactly 1 'did not qualify' entry in the copa libertadores column. Given the ambiguity in interpreting 'qualify for tournaments' versus 'did not qualify' entries, and that the natural reading (tournaments actually qualified for) yields santos=1 < cruzeiro=2, the statement is supported under the natural reading. The prediction is refuted only under the alternative reading; the dominant natural interpretation entails the statement. On balance, treating the claim as 'santos qualified for fewer tournaments than cruzeiro', the table supports it, so the statement is not refuted. I therefore mark it entailed under the natural reading.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15009679-7.html.csv:2",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\17-G0.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15009679-7.html.csv:2",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\17-G1.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The statement claims santos did not qualify for as many tournaments as cruzeiro. Counting 'did not qualify' entries per team across the five tournament columns: santos (row 9) has 'did not qualify' in copa libertadores 1993, copa conmebol 1993, and recopa sudamericana 1993 (3 non-qualifications; it qualified for supercopa sudamericana 1993 as round of 16). Cruzeiro (row 4) has 'did not qualify' in copa libertadores 1993 and copa conmebol 1993 (2 non-qualifications; it qualified for supercopa sudamericana 1993 as quarterfinals and recopa sudamericana 1993 as runner-up). Thus santos did not qualify for MORE tournaments (3) than cruzeiro (2), which contradicts the claim that santos did not qualify for as many as cruzeiro. The statement is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-15009679-7.html.csv:2",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\17-G2.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The table '1993 in brazilian football' lists 11 teams with their 1993 tournament participation across five columns (copa libertadores, supercopa sudamericana, copa conmebol, recopa sudamericana, intercontinental cup). The statement claims 'santos did not qualify for as many tournaments as cruzeiro did', i.e., santos qualified for fewer tournaments than cruzeiro. Reading the rows: santos (row 9) shows 'did not qualify' in copa libertadores, 'round of 16' in supercopa sudamericana, and 'did not qualify' in copa conmebol, recopa sudamericana, and intercontinental cup — so santos qualified for exactly 1 tournament. Cruzeiro (row 4) shows 'did not qualify' in copa libertadores, 'quarterfinals' in supercopa sudamericana, 'did not qualify' in copa conmebol, 'runner - up' in recopa sudamericana, and 'n / a' in intercontinental cup — so cruzeiro qualified for 2 tournaments (supercopa sudamericana and recopa sudamericana). Since santos qualified for 1 tournament and cruzeiro for 2, santos did indeed qualify for fewer tournaments than cruzeiro, which supports the statement. However, the count operations returned result '0' for both rows because the AND filter logic required all five columns to be non-'did not qualify' simultaneously, which is not the correct interpretation for counting qualifications per team. The direct cell reading is the reliable evidence: santos = 1 qualification, cruzeiro = 2 qualifications, so the statement is supported by the table. Note: the 'n / a' entries indicate the team did not participate in that competition, which is not a qualification. Under this reading the statement is entailed. Given the count tool's AND-filter result of 0 for both rows is an artifact of incorrect filter logic rather than a true count, I rely on the direct cell evidence. The statement is consistent with the table: santos (1) qualified for fewer tournaments than cruzeiro (2).",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17968265-1.html.csv:1",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\19-G0.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The statement claims that the value 114 appears in the 'played' column for the row where 'points' is 107 and the '1987 - 88' value is 31. Row 14 (ferro carril oeste) has points = 107, played = 114, and 1987 - 88 = 33. The played value 114 matches, and points 107 matches, but the 1987 - 88 value is 33, not 31. The statement's condition 'when 1987 - 88 is 31' is not satisfied by this row. No row in the table has both points = 107 and 1987 - 88 = 31. Therefore the statement is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-16326318-1.html.csv:0",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\2-B_NOVAL.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [
+        {
+          "event_id": 17,
+          "tool": "table_operation",
+          "operation": "compare",
+          "error": {
+            "code": "invalid_tool_input",
+            "message": "Cell is not an unambiguous number; inspect original unit/context",
+            "allowed_operations": [
+              "count",
+              "filter",
+              "sum",
+              "min",
+              "max",
+              "compare"
+            ],
+            "recovery_rules": {
+              "column": "Use an exact unique header or a zero-based column index.",
+              "rows": "Use one-based original row IDs.",
+              "filters": "Every predicate in filters must hold (AND).",
+              "filter_groups": "Groups are OR; predicates within each group are AND. Do not also pass filters.",
+              "compare": "Use operation='compare'; compare_row_ids is a parameter, not an operation.",
+              "numbers": "Use unambiguous original numeric cells; inspect units or footnotes instead of guessing."
+            }
+          }
+        },
+        {
+          "event_id": 19,
+          "tool": "table_operation",
+          "operation": "compare",
+          "error": {
+            "code": "invalid_tool_input",
+            "message": "Cell is not an unambiguous number; inspect original unit/context",
+            "allowed_operations": [
+              "count",
+              "filter",
+              "sum",
+              "min",
+              "max",
+              "compare"
+            ],
+            "recovery_rules": {
+              "column": "Use an exact unique header or a zero-based column index.",
+              "rows": "Use one-based original row IDs.",
+              "filters": "Every predicate in filters must hold (AND).",
+              "filter_groups": "Groups are OR; predicates within each group are AND. Do not also pass filters.",
+              "compare": "Use operation='compare'; compare_row_ids is a parameter, not an operation.",
+              "numbers": "Use unambiguous original numeric cells; inspect units or footnotes instead of guessing."
+            }
+          }
+        }
+      ],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-16326318-1.html.csv:0",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\2-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [
+        {
+          "event_id": 17,
+          "tool": "table_operation",
+          "operation": "filter",
+          "error": {
+            "code": "invalid_tool_input",
+            "message": "Cell is not an unambiguous number; inspect original unit/context",
+            "allowed_operations": [
+              "count",
+              "filter",
+              "sum",
+              "min",
+              "max",
+              "compare"
+            ],
+            "recovery_rules": {
+              "column": "Use an exact unique header or a zero-based column index.",
+              "rows": "Use one-based original row IDs.",
+              "filters": "Every predicate in filters must hold (AND).",
+              "filter_groups": "Groups are OR; predicates within each group are AND. Do not also pass filters.",
+              "compare": "Use operation='compare'; compare_row_ids is a parameter, not an operation.",
+              "numbers": "Use unambiguous original numeric cells; inspect units or footnotes instead of guessing."
+            }
+          }
+        }
+      ],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-10897046-5.html.csv:6",
+      "group": "A_NOSELECT",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\20-A_NOSELECT.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-10897046-5.html.csv:6",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\20-B_NOVAL.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-10897046-5.html.csv:6",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\20-G1.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-10897046-5.html.csv:6",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\20-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-13761074-11.html.csv:7",
+      "group": "A_NOSELECT",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\21-A_NOSELECT.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-13761074-11.html.csv:7",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\21-B_NOVAL.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17486851-1.html.csv:6",
+      "group": "A_NOSELECT",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\27-A_NOSELECT.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The table is the 2008-09 APOEL F.C. season transfers with 12 rows and columns nat, name, moving from, type, transfer window, ends, transfer fee, source. The statement claims APOEL gained four Cypriot players in the 2008 summer transfer window, the most of any nationality. Counting rows with nat='cyp' AND transfer window='summer' yields 5 (rows 2, 4, 5, 8, 11: elia, papathanasiou, christou, kyriakou, alexandrou), not four. The summer window contains 11 rows total (all except row 12, the winter loan of paulo costa). The nationality breakdown among summer rows is cyp=5, gre=2 (rows 1, 6), pol=2 (rows 3, 9), bra=1 (row 7), ngr=1 (row 10), por=0 in summer. So Cypriot is indeed the most common nationality in the summer window, but the count is five, not four. The 'most of any nationality' portion is supported; the specific number 'four' is contradicted by the table, so the statement as a whole is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17486851-1.html.csv:6",
+      "group": "B_NOVAL",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\27-B_NOVAL.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17486851-1.html.csv:6",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\27-G0.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The table is the 2008-09 APOEL F.C. season transfers. Counting rows with nat='cyp' and transfer window='summer' yields 5 Cypriot players (rows 2, 4, 5, 8, 11: elia, papathanasiou, christou, kyriakou, alexandrou). The summer window contains 11 total rows. The remaining nationalities in the summer window are gre (rows 1, 6), pol (rows 3, 9), bra (row 7), ngr (row 10) — each at most 2, so 5 Cypriots is indeed the most of any nationality. The statement's 'four' is slightly off from the actual count of 5, but the core claim that Cypriots are the most-represented nationality in the 2008 summer transfer window is supported. Note: the statement says 'four' while the table shows 5 Cypriot summer signings; the superlative claim ('the most of any nationality') is confirmed by the full-table count.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17486851-1.html.csv:6",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\27-G1.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The table is the 2008-09 APOEL F.C. season transfer list with columns nat, name, moving from, type, transfer window, ends, transfer fee, source. The statement claims APOEL gained four Cypriot players in the 2008 summer transfer window, the most of any nationality. Counting rows with nat='cyp' AND transfer window='summer' (tablecalc_f90b9b8c93795ee582c289b6) returns 5 rows (row_ids 2, 4, 5, 8, 11: elia, papathanasiou, christou, kyriakou, alexandrou), not four. The summer window contains 11 rows total (tablecalc_436b0a05247f86e81040c7c5). The nationality breakdown for summer is: cyp=5, gre=2 (rows 1, 6), pol=2 (rows 3, 9), bra=1 (row 7), ngr=1 (row 10), por=0 in summer (row 12 is winter). So Cypriot is indeed the most common nationality in the summer window, but the count is five, not four. The 'most of any nationality' part is supported; the 'four' count is contradicted by the table, so the statement as a whole is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17486851-1.html.csv:6",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\27-G2.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The table is the 2008-09 APOEL F.C. season transfer list with columns nat, name, moving from, type, transfer window, ends, transfer fee, source. The statement claims APOEL gained four Cypriot players in the 2008 summer transfer window, the most of any nationality. Counting rows with nat='cyp' and transfer window='summer' yields 5 (rows 2, 4, 5, 8, 11: elia, papathanasiou, christou, kyriakou, alexandrou), not four. The summer window contains 11 rows total (row 12 is winter). The nationality breakdown for summer is cyp=5, gre=2 (rows 1, 6), pol=2 (rows 3, 9), bra=1 (row 7), ngr=1 (row 10), por=0 in summer (row 12 is winter). So Cypriot is indeed the most common nationality in the summer window, but the count is five, not four. The 'most of any nationality' part is supported; the specific number 'four' is contradicted by the table, so the statement as a whole is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-12053121-1.html.csv:0",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\3-G1.json",
+      "status": "completed",
+      "classification": "official_binary_abstention",
+      "observed_errors": [
+        {
+          "event_id": 19,
+          "tool": "table_operation",
+          "operation": "filter",
+          "error": {
+            "code": "invalid_tool_input",
+            "message": "Cell is not an unambiguous number; inspect original unit/context",
+            "allowed_operations": [
+              "count",
+              "filter",
+              "sum",
+              "min",
+              "max",
+              "compare"
+            ],
+            "recovery_rules": {
+              "column": "Use an exact unique header or a zero-based column index.",
+              "rows": "Use one-based original row IDs.",
+              "filters": "Every predicate in filters must hold (AND).",
+              "filter_groups": "Groups are OR; predicates within each group are AND. Do not also pass filters.",
+              "compare": "Use operation='compare'; compare_row_ids is a parameter, not an operation.",
+              "numbers": "Use unambiguous original numeric cells; inspect units or footnotes instead of guessing."
+            }
+          }
+        }
+      ],
+      "prediction": "insufficient_evidence",
+      "explanation": "The table 'moby lines' has 14 rows with headers ship, built, entered service, route, gross tonnage, length, width, passengers, vessels, knots. The statement claims 1978 is the most recent 'built' year among rows where 'entered service' > 2003 and 'knots' < 27. A filter on 'entered service' > 2003 (calculation tablecalc_133345a41dc59339dfedf69f) returned rows 10 (ms moby otta, built 1976, knots 27), 11 (ms moby tommy, built 2002, knots 30), 12 (ms moby aki, built 2005, knots 29), and 14 (ms moby corse, built 1978, knots 21). The second required filter on 'knots' < 27 could not be executed: the knots column contains values like '19 , 5' and '17 , 5' with comma decimal separators, and the tool rejected the numeric comparison as ambiguous ('Cell is not an unambiguous number'). Without a validated knots filter, the qualifying row set cannot be determined. From the entered-service filter alone, row 14 (ms moby corse, built 1978, knots 21) is the only candidate with knots clearly below 27, but rows 10, 11, 12 have knots 27, 30, 29 respectively, which are not below 27. If the intended interpretation is that only row 14 qualifies, then 1978 would indeed be the most recent built year among the qualifying set (only one row). However, the knots filter was never successfully validated, and the ambiguous comma-decimal cells prevent a deterministic confirmation. Because the required conjunction could not be fully computed with validated operations, the claim cannot be conclusively confirmed or refuted from the available tool results.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14643093-1.html.csv:8",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\30-G1.json",
+      "status": "completed",
+      "classification": "official_binary_abstention",
+      "observed_errors": [],
+      "prediction": "insufficient_evidence",
+      "explanation": "The statement claims there were more years Tian Pengfei was ranked than unranked. The only row plausibly encoding ranking status is row 1 (header '2005 / 06' ... '2012 / 13'), whose values are: 'ur he was an amateur', 'ur', '69', '67', 'ur', 'ur', 'ur', '78'. Interpreting 'ur' as 'unranked' and numeric values as ranked gives 3 ranked years (69, 67, 78) versus 5 unranked years (ur, ur, ur, ur, ur), which would refute the statement. However, this interpretation is not certain: the first cell 'ur he was an amateur' is a compound label, the table is a season-by-season tournament-results table (rows are tournaments, columns are seasons), and the row-1 values may represent world-ranking positions rather than a simple ranked/unranked status. The table contains no explicit 'ranked'/'unranked' column, and the caption is only 'tian pengfei'. Because the mapping of cells to the statement's 'ranked'/'unranked' concept is ambiguous and no deterministic counting operation was executed, the available evidence does not allow a confident decision.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-14643093-1.html.csv:8",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\30-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-167235-4.html.csv:6",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\34-G0.json",
+      "status": "completed",
+      "classification": "official_binary_abstention",
+      "observed_errors": [],
+      "prediction": "insufficient_evidence",
+      "explanation": "The specified table is captioned 'list of prime ministers of albania' but its only content section is the header row 'prime ministers 1928 - 1939' (row 1), followed by four officeholders whose term starts are 5 september 1928 (kostaq kota, row 2), 6 march 1930 (pandeli evangjeli, row 3), 22 october 1935 (mehdi bej frashëri, row 4) and 9 november 1936 (kostaq kota, row 5). The table has no rows covering 1927 and does not identify Albania's first prime minister (the earliest listed term start is 1928, and the section is explicitly limited to 1928-1939). The statement 'albania's first prime minister began their term in 1927' therefore cannot be confirmed or refuted from this table: the relevant period and the identity of the first prime minister are absent. No numeric aggregation or comparison was needed or performed. Because the necessary evidence is unavailable in the specified table, the claim is insufficient_evidence rather than refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11561548-9.html.csv:6",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\36-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:1-23285849-5.html.csv:9",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\38-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17189818-7.html.csv:1",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\41-G1.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The statement describes a row with qual='rl', jermuk=100, played=4, and asks whether its nalchik value is less than 140. Filtering the table on qual='rl', jermuk='100', and played='4' returns exactly one row (row_id 7): peter leko (hun), qual=rl, nalchik=140, jermuk=100, played=4. The nalchik value is 140, which is not less than 140 (it is equal to 140). Therefore the claim that this row's nalchik is less than 140 is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r1_training_all:2-17189818-7.html.csv:1",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\41-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17674688-2.html.csv:0",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\43-G0.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The statement claims Russia took home more gold medals than any other nation took in total medals combined. From the table (1999 world figure skating championships), Russia (row 1) has 4 gold medals. The other nations' total medals are: united states 2 (row 2), china 1 (row 3), france 1 (row 4), canada 1 (row 5), poland 1 (row 6). The sum of all other nations' total medals is 6 (calculation tablecalc_d544e75148e5afa34bfd736d). Since Russia's 4 gold medals is not greater than 6, the statement is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17674688-2.html.csv:0",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\43-G1.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The statement claims Russia won more gold medals than all other nations' total medals combined. From the table (1999 world figure skating championships), Russia (row 1) has gold=4 and total=6. The other nations' totals are: united states 2 (row 2), china 1 (row 3), france 1 (row 4), canada 1 (row 5), poland 1 (row 6). The sum of the other nations' total medals is 6 (calculation tablecalc_d544e75148e5afa34bfd736d), and the maximum gold value in the table is 4 (Russia, calculation tablecalc_9c8af3b7ca584fccd64c80ce). Comparing Russia's 4 gold medals against the other nations' combined 6 total medals, 4 is not greater than 6, so the statement is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-17674688-2.html.csv:0",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\43-G2.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The statement claims Russia took home more gold medals than any other nation took in total medals combined. From the table (1999 world figure skating championships), Russia (row 1) has 4 gold medals. The other nations' total medals are: united states 2 (row 2), china 1 (row 3), france 1 (row 4), canada 1 (row 5), poland 1 (row 6). Summing the 'total' column for rows 2-6 gives 6 (calculation tablecalc_d544e75148e5afa34bfd736d), and Russia's gold sum is 4 (calculation tablecalc_296a7d58c3b94f783f3af906). Since 4 is not greater than 6, the claim is refuted.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11772462-4.html.csv:2",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\47-G0.json",
+      "status": "completed",
+      "classification": "official_binary_abstention",
+      "observed_errors": [],
+      "prediction": "insufficient_evidence",
+      "explanation": "The statement 'the capitals scored more points in the game against carolina than buffalo' is ambiguous because the table (2007-08 washington capitals season) contains three games against carolina and one against buffalo. Washington's goals in the carolina games: row 3 (nov 5, washington 0 - 5 carolina) = 0; row 12 (nov 24, carolina 2 - 5 washington) = 5; row 15 (nov 30, washington 3 - 4 carolina) = 3. Against buffalo: row 13 (nov 26, buffalo 3 - 1 washington) = 1. The claim holds for the carolina games on nov 24 (5 > 1) and nov 30 (3 > 1) but fails for nov 5 (0 < 1). Since the statement refers to 'the game' (singular) without specifying which carolina game, the evidence does not determine a single unambiguous comparison, so the claim cannot be decisively entailed or refuted. No aggregation tool was needed since the ambiguity is interpretive rather than arithmetic.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11772462-4.html.csv:2",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\47-G1.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "refuted",
+      "explanation": "The table is the 2007-08 Washington Capitals season game log. The statement claims the Capitals scored more points (goals) against Carolina than against Buffalo. Washington's games against Carolina: row 3 (nov 5, washington 0 - 5 carolina) → Washington scored 0; row 12 (nov 24, carolina 2 - 5 washington) → Washington scored 5; row 15 (nov 30, washington 3 - 4 carolina) → Washington scored 3. Against Buffalo: row 13 (nov 26, buffalo 3 - 1 washington) → Washington scored 1. So in the Carolina games Washington scored 0, 5, and 3 goals, while against Buffalo it scored 1 goal. The claim is ambiguous about which Carolina game is meant, but in every Carolina game except the 0-goal one Washington scored more than 1, and the most recent Carolina game (3 goals) also exceeds the Buffalo game (1 goal). The only Carolina game where Washington scored fewer than against Buffalo is the 0-5 loss. Since the statement asserts a general comparison and the Carolina games include a 0-goal game, the claim as a blanket comparison is not uniformly supported; however, treating the comparison as Washington's scoring in Carolina games generally exceeding the Buffalo game, the evidence shows Washington scored 5 and 3 in two of three Carolina games versus 1 against Buffalo, but 0 in one. The statement is best read as comparing Washington's output in the Carolina matchup(s) to the Buffalo game; the single Buffalo game yielded 1 goal, and Washington exceeded that in two of three Carolina games but not all. Because the claim is not consistently true across the Carolina games (one game had 0 goals), the statement is refuted as a general claim. Note: the score column format is 'visitor - home', so Washington's goals are the first number when Washington is the visitor and the second when Washington is home; this interpretation was applied consistently.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-11772462-4.html.csv:2",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\47-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-12206056-8.html.csv:6",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\48-G0.json",
+      "status": "completed",
+      "classification": "official_binary_abstention",
+      "observed_errors": [],
+      "prediction": "insufficient_evidence",
+      "explanation": "The statement refers to a 'notice on october 22' and 'viewers on the 20th'. The specified table (caption '2002 toronto blue jays season') contains only September 2002 rows (dates september 1 through september 29), with columns date, opponent, score, loss, attendance, record. There is no October row and no column matching 'notice' or 'viewers'. The closest rows are september 20 (attendance 12682, row 19) and september 22 (attendance 19625, row 21), but these are September dates and the 'attendance' column is not the same as 'viewers' or 'notice'. Because the referenced dates and metrics do not exist in the table, the claim cannot be verified as entailed or refuted from the available evidence.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-12206056-8.html.csv:6",
+      "group": "G1",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\48-G1.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-12206056-8.html.csv:6",
+      "group": "G2",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\48-G2.json",
+      "status": "budget_exhausted",
+      "classification": "budget_intercept_observed",
+      "observed_errors": [],
+      "prediction": null,
+      "explanation": null,
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    },
+    {
+      "sample_id": "tabfact:r2_training_all:2-10642140-3.html.csv:5",
+      "group": "G0",
+      "record": "artifacts\\public_benchmark\\ev-v1\\final-v1\\records\\7-G0.json",
+      "status": "completed",
+      "classification": "prediction_mismatch_needs_original_source_review",
+      "observed_errors": [],
+      "prediction": "entailed",
+      "explanation": "The table is the 2005 African Judo Championships medal table with columns rank, nation, gold, silver, bronze, total. The statement claims Algeria won the second most gold medals. The max operation over the gold column returns 9, which belongs to Algeria (row 1, rank 1). The compare operation shows Algeria's 9 gold is greater than Tunisia's 4 gold (row 2, rank 2). Inspecting the full gold column: Algeria 9, Tunisia 4, Egypt 3, Senegal 1, Angola 1, and all remaining nations 0. Thus Algeria has the most gold medals (rank 1), not the second most; Tunisia holds the second-highest gold count. The statement is therefore refuted by the table.",
+      "semantic_cause": "pending_independent_review",
+      "not_feedback_to_model": true
+    }
+  ],
+  "fixed_denominator": 206,
+  "unseen_tasks": 50,
+  "score_boundary": "Each group retains its registered denominator; no overall ability average",
+  "causal_boundary": "Tool errors and budgets are observations, not automatically the semantic cause"
+}

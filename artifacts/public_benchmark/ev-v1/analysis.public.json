@@ -1,0 +1,2299 @@
+{
+  "formation-runs-v1": {
+    "analysis_version": "experience-analysis-v1",
+    "status": "saved_records_analyzed",
+    "denominator": 12,
+    "sample_ids": [
+      "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+      "tabfact:r1_training_all:1-19722664-5.html.csv:7",
+      "tabfact:r1_training_all:1-20613292-1.html.csv:0",
+      "tabfact:r1_training_all:2-10767641-16.html.csv:3",
+      "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+      "tabfact:r1_training_all:2-14323142-10.html.csv:0",
+      "tabfact:r1_training_all:2-16751596-3.html.csv:11",
+      "tabfact:r2_training_all:1-23963781-2.html.csv:0",
+      "tabfact:r2_training_all:2-10746200-16.html.csv:9",
+      "tabfact:r2_training_all:2-13553341-5.html.csv:1",
+      "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+      "tabfact:r2_training_all:2-16780011-1.html.csv:7"
+    ],
+    "denominator_scope": "union_of_supplied_sample_ids; keep_all_planned_not_run_records",
+    "denominator_limit": "Cannot detect preregistered tasks absent from every supplied group",
+    "live_boundary": "Saved live_agent mode + positive integer model_calls + actual_live_execution=true; contract/tool_demo never scored as live. External phase registration/provider provenance remain caller duties.",
+    "statistical_protocol": {
+      "confidence_level": 0.95,
+      "bootstrap_seed": 20261006,
+      "bootstrap_iterations": 10000,
+      "multiple_comparisons": "nominal_unadjusted_exploratory"
+    },
+    "by_group": {
+      "G0": {
+        "group": "G0",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "completed": 12
+        },
+        "not_run": 0,
+        "correct": 12,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 1.0,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 1.0,
+        "live_prediction_coverage": 12,
+        "not_observed_correct": 0,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 12,
+          "lower": 0.7575059933447592,
+          "upper": 1.0
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 36,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 36,
+          "provider_models_observed": {
+            "deepseek-flash": 36
+          },
+          "tool_calls_counter_sum": 31,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 31,
+          "observed_executed_tool_events": 31,
+          "reported_token_subtotals": {
+            "input_tokens": 84051,
+            "output_tokens": 7060,
+            "total_tokens": 91111
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 91111,
+          "known_elapsed_seconds": 60.922,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 60.922,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "absence_observed_in_saved_model_input": 12
+        },
+        "observable_execution_outcomes": {},
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "compare",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:2-10746200-16.html.csv:9"
+              ],
+              "table_ids": [
+                "2-10746200-16.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 1,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      }
+    },
+    "paired": {},
+    "ablations": {},
+    "semantic_repeated_errors": {
+      "status": "pending_independent_review",
+      "count": null
+    },
+    "effect_claim": "No automatic benefit, equivalence, semantic-adoption or causal claim"
+  },
+  "development-v1": {
+    "analysis_version": "experience-analysis-v1",
+    "status": "saved_records_analyzed",
+    "denominator": 12,
+    "sample_ids": [
+      "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+      "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+      "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+      "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+      "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+      "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+      "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+      "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+      "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+      "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+      "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+      "tabfact:r2_training_all:2-17993994-4.html.csv:0"
+    ],
+    "denominator_scope": "union_of_supplied_sample_ids; keep_all_planned_not_run_records",
+    "denominator_limit": "Cannot detect preregistered tasks absent from every supplied group",
+    "live_boundary": "Saved live_agent mode + positive integer model_calls + actual_live_execution=true; contract/tool_demo never scored as live. External phase registration/provider provenance remain caller duties.",
+    "statistical_protocol": {
+      "confidence_level": 0.95,
+      "bootstrap_seed": 20261006,
+      "bootstrap_iterations": 10000,
+      "multiple_comparisons": "nominal_unadjusted_exploratory"
+    },
+    "by_group": {
+      "G0": {
+        "group": "G0",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "completed": 12
+        },
+        "not_run": 0,
+        "correct": 12,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 1.0,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 1.0,
+        "live_prediction_coverage": 12,
+        "not_observed_correct": 0,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 12,
+          "lower": 0.7575059933447592,
+          "upper": 1.0
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 36,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 36,
+          "provider_models_observed": {
+            "deepseek-flash": 36
+          },
+          "tool_calls_counter_sum": 31,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 31,
+          "observed_executed_tool_events": 31,
+          "reported_token_subtotals": {
+            "input_tokens": 81675,
+            "output_tokens": 6271,
+            "total_tokens": 87946
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 87946,
+          "known_elapsed_seconds": 56.031,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 56.031,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "absence_observed_in_saved_model_input": 12
+        },
+        "observable_execution_outcomes": {},
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "min",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-27734577-8.html.csv:2"
+              ],
+              "table_ids": [
+                "1-27734577-8.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 1,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      },
+      "G1": {
+        "group": "G1",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "completed": 12
+        },
+        "not_run": 0,
+        "correct": 12,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 1.0,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 1.0,
+        "live_prediction_coverage": 12,
+        "not_observed_correct": 0,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 12,
+          "lower": 0.7575059933447592,
+          "upper": 1.0
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 36,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 36,
+          "provider_models_observed": {
+            "deepseek-flash": 36
+          },
+          "tool_calls_counter_sum": 34,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 34,
+          "observed_executed_tool_events": 34,
+          "reported_token_subtotals": {
+            "input_tokens": 100443,
+            "output_tokens": 6847,
+            "total_tokens": 107290
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 107290,
+          "known_elapsed_seconds": 56.641,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 56.641,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "actual_model_input_observed": 12
+        },
+        "observable_execution_outcomes": {
+          "raw_reflection_semantics_pending": 12
+        },
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "min",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-27734577-8.html.csv:2"
+              ],
+              "table_ids": [
+                "1-27734577-8.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 1,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      },
+      "G2": {
+        "group": "G2",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "budget_exhausted": 9,
+          "completed": 3
+        },
+        "not_run": 0,
+        "correct": 2,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 0.16666666666666666,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 0.16666666666666666,
+        "live_prediction_coverage": 3,
+        "not_observed_correct": 10,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 2,
+          "lower": 0.04696514218385381,
+          "upper": 0.4480308622529734
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 24,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 24,
+          "provider_models_observed": {
+            "deepseek-flash": 24
+          },
+          "tool_calls_counter_sum": 27,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 27,
+          "observed_executed_tool_events": 27,
+          "reported_token_subtotals": {
+            "input_tokens": 84220,
+            "output_tokens": 3775,
+            "total_tokens": 87995
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 87995,
+          "known_elapsed_seconds": 39.78,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 39.78,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "actual_model_input_observed": 12
+        },
+        "observable_execution_outcomes": {
+          "partial_observable_steps": 12
+        },
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [],
+          "raw_coded_error_events": 0,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      },
+      "A_NOSELECT": {
+        "group": "A_NOSELECT",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "budget_exhausted": 8,
+          "completed": 4
+        },
+        "not_run": 0,
+        "correct": 3,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 0.25,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 0.25,
+        "live_prediction_coverage": 4,
+        "not_observed_correct": 9,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 3,
+          "lower": 0.08894166839405471,
+          "upper": 0.5323053349335657
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 24,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 24,
+          "provider_models_observed": {
+            "deepseek-flash": 24
+          },
+          "tool_calls_counter_sum": 25,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 25,
+          "observed_executed_tool_events": 25,
+          "reported_token_subtotals": {
+            "input_tokens": 83540,
+            "output_tokens": 4148,
+            "total_tokens": 87688
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 87688,
+          "known_elapsed_seconds": 43.468,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 43.468,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "actual_model_input_observed": 12
+        },
+        "observable_execution_outcomes": {
+          "partial_observable_steps": 12
+        },
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [],
+          "raw_coded_error_events": 0,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      }
+    },
+    "paired": {
+      "G0_vs_G1": {
+        "baseline": "G0",
+        "comparison": "G1",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 12,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "both_correct"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": 0.0,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "discordant_pairs": 0,
+          "p_value": 1.0,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G0_vs_G2": {
+        "baseline": "G0",
+        "comparison": "G2",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 2,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 10
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "correct_to_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.8333333333333334,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.8333333333333334,
+          "lower": -1.0,
+          "upper": -0.5833333333333334,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 10,
+          "discordant_pairs": 10,
+          "p_value": 0.001953125,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G0_vs_A_NOSELECT": {
+        "baseline": "G0",
+        "comparison": "A_NOSELECT",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 3,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 9
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "correct_to_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.75,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.75,
+          "lower": -1.0,
+          "upper": -0.5,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 9,
+          "discordant_pairs": 9,
+          "p_value": 0.00390625,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G1_vs_G2": {
+        "baseline": "G1",
+        "comparison": "G2",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 2,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 10
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "correct_to_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.8333333333333334,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.8333333333333334,
+          "lower": -1.0,
+          "upper": -0.5833333333333334,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 10,
+          "discordant_pairs": 10,
+          "p_value": 0.001953125,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G2_vs_A_NOSELECT": {
+        "baseline": "G2",
+        "comparison": "A_NOSELECT",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 2,
+          "both_wrong": 9,
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "wrong_to_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "both_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": 0.08333333333333333,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": 0.08333333333333333,
+          "lower": 0.0,
+          "upper": 0.25,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 1,
+          "correct_to_wrong": 0,
+          "discordant_pairs": 1,
+          "p_value": 1.0,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      }
+    },
+    "ablations": {
+      "A_NOSELECT": {
+        "baseline": "G2",
+        "ablation": "A_NOSELECT",
+        "denominator": 12,
+        "states": {
+          "effective_method_input_change": 1,
+          "no_effective_method_input_change": 11
+        },
+        "tasks": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": true,
+            "method_content_changed": true,
+            "state": "effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          }
+        ],
+        "effective_intervention_pairs": 1,
+        "observed_method_content_changed_pairs": 1,
+        "packet_changed_pairs": 1,
+        "interpretation": "Only differences in verified saved method inputs establish an input intervention. Card IDs alone do not. Text change is not semantic-use or causal-effect proof. A_NOSELECT must also preserve quantity.",
+        "semantic_use": "pending_independent_review"
+      }
+    },
+    "semantic_repeated_errors": {
+      "status": "pending_independent_review",
+      "count": null
+    },
+    "effect_claim": "No automatic benefit, equivalence, semantic-adoption or causal claim"
+  },
+  "development-v2": {
+    "analysis_version": "experience-analysis-v1",
+    "status": "saved_records_analyzed",
+    "denominator": 12,
+    "sample_ids": [
+      "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+      "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+      "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+      "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+      "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+      "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+      "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+      "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+      "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+      "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+      "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+      "tabfact:r2_training_all:2-17993994-4.html.csv:0"
+    ],
+    "denominator_scope": "union_of_supplied_sample_ids; keep_all_planned_not_run_records",
+    "denominator_limit": "Cannot detect preregistered tasks absent from every supplied group",
+    "live_boundary": "Saved live_agent mode + positive integer model_calls + actual_live_execution=true; contract/tool_demo never scored as live. External phase registration/provider provenance remain caller duties.",
+    "statistical_protocol": {
+      "confidence_level": 0.95,
+      "bootstrap_seed": 20261006,
+      "bootstrap_iterations": 10000,
+      "multiple_comparisons": "nominal_unadjusted_exploratory"
+    },
+    "by_group": {
+      "G0": {
+        "group": "G0",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "completed": 12
+        },
+        "not_run": 0,
+        "correct": 12,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 1.0,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 1.0,
+        "live_prediction_coverage": 12,
+        "not_observed_correct": 0,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 12,
+          "lower": 0.7575059933447592,
+          "upper": 1.0
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 36,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 36,
+          "provider_models_observed": {
+            "deepseek-flash": 36
+          },
+          "tool_calls_counter_sum": 29,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 29,
+          "observed_executed_tool_events": 29,
+          "reported_token_subtotals": {
+            "input_tokens": 81422,
+            "output_tokens": 6251,
+            "total_tokens": 87673
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 87673,
+          "known_elapsed_seconds": 59.688,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 59.688,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "absence_observed_in_saved_model_input": 12
+        },
+        "observable_execution_outcomes": {},
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "compare",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-24798489-2.html.csv:2"
+              ],
+              "table_ids": [
+                "1-24798489-2.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            },
+            {
+              "operation": "min",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-27734577-8.html.csv:2"
+              ],
+              "table_ids": [
+                "1-27734577-8.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 2,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      },
+      "G1": {
+        "group": "G1",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "completed": 12
+        },
+        "not_run": 0,
+        "correct": 12,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 1.0,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 1.0,
+        "live_prediction_coverage": 12,
+        "not_observed_correct": 0,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 12,
+          "lower": 0.7575059933447592,
+          "upper": 1.0
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 36,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 36,
+          "provider_models_observed": {
+            "deepseek-flash": 36
+          },
+          "tool_calls_counter_sum": 29,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 29,
+          "observed_executed_tool_events": 29,
+          "reported_token_subtotals": {
+            "input_tokens": 98768,
+            "output_tokens": 6107,
+            "total_tokens": 104875
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 104875,
+          "known_elapsed_seconds": 58.843,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 58.843,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "actual_model_input_observed": 12
+        },
+        "observable_execution_outcomes": {
+          "raw_reflection_semantics_pending": 12
+        },
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "compare",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-24798489-2.html.csv:2"
+              ],
+              "table_ids": [
+                "1-24798489-2.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            },
+            {
+              "operation": "min",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-27734577-8.html.csv:2"
+              ],
+              "table_ids": [
+                "1-27734577-8.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 2,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      },
+      "G2": {
+        "group": "G2",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "budget_exhausted": 4,
+          "completed": 8
+        },
+        "not_run": 0,
+        "correct": 8,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 0.6666666666666666,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 0.6666666666666666,
+        "live_prediction_coverage": 8,
+        "not_observed_correct": 4,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 8,
+          "lower": 0.39062208887279953,
+          "upper": 0.8618799089087867
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 32,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 32,
+          "provider_models_observed": {
+            "deepseek-flash": 32
+          },
+          "tool_calls_counter_sum": 30,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 30,
+          "observed_executed_tool_events": 30,
+          "reported_token_subtotals": {
+            "input_tokens": 97033,
+            "output_tokens": 5164,
+            "total_tokens": 102197
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 102197,
+          "known_elapsed_seconds": 50.736,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 50.736,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "actual_model_input_observed": 12
+        },
+        "observable_execution_outcomes": {
+          "partial_observable_steps": 12
+        },
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "min",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-27734577-8.html.csv:2"
+              ],
+              "table_ids": [
+                "1-27734577-8.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 1,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      },
+      "A_NOSELECT": {
+        "group": "A_NOSELECT",
+        "denominator": 12,
+        "record_count": 12,
+        "missing_records": 0,
+        "live_runs": 12,
+        "non_live_runs": 0,
+        "non_live_modes": {},
+        "statuses": {
+          "budget_exhausted": 6,
+          "completed": 6
+        },
+        "not_run": 0,
+        "correct": 6,
+        "observed_scored_live_runs": 12,
+        "score_errors": [],
+        "accuracy": 0.5,
+        "accuracy_scope": "observed_live_correct / fixed_planned_record_union",
+        "official_accuracy_reportable": 0.5,
+        "live_prediction_coverage": 6,
+        "not_observed_correct": 6,
+        "wilson_95": {
+          "method": "wilson_score",
+          "confidence_level": 0.95,
+          "n": 12,
+          "successes": 6,
+          "lower": 0.2537815976337061,
+          "upper": 0.7462184023662939
+        },
+        "status": "complete_live_results",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        },
+        "cost": {
+          "scope": "saved_live_records_only; counters_are_not_independent_audit_proof",
+          "live_runs": 12,
+          "excluded_non_live_runs": 0,
+          "model_calls_counter_sum": 30,
+          "model_calls_unknown_runs": 0,
+          "observed_model_input_events": 30,
+          "provider_models_observed": {
+            "deepseek-flash": 30
+          },
+          "tool_calls_counter_sum": 34,
+          "tool_calls_unknown_runs": 0,
+          "observed_tool_attempt_events": 34,
+          "observed_executed_tool_events": 34,
+          "reported_token_subtotals": {
+            "input_tokens": 91254,
+            "output_tokens": 4811,
+            "total_tokens": 96065
+          },
+          "token_usage_unknown_runs": 0,
+          "complete_token_total": 96065,
+          "known_elapsed_seconds": 49.093,
+          "elapsed_unknown_runs": 0,
+          "complete_elapsed_seconds": 49.093,
+          "monetary_cost": null,
+          "monetary_cost_status": "unknown",
+          "monetary_cost_reason": "No independently verified price supplied to this analyzer"
+        },
+        "experience_input_states": {
+          "actual_model_input_observed": 12
+        },
+        "observable_execution_outcomes": {
+          "partial_observable_steps": 12
+        },
+        "experience_semantic_use": "pending_independent_review",
+        "structural_tool_errors": {
+          "definition": "same operation + explicit code, independent unit is original table",
+          "details": [
+            {
+              "operation": "min",
+              "error_code": "invalid_tool_input",
+              "raw_event_count": 1,
+              "distinct_sample_count": 1,
+              "distinct_table_count": 1,
+              "sample_ids": [
+                "tabfact:r2_training_all:1-27734577-8.html.csv:2"
+              ],
+              "table_ids": [
+                "1-27734577-8.html.csv"
+              ],
+              "tool_names": [
+                "table_operation"
+              ],
+              "unknown_table_event_count": 0,
+              "repeated_across_independent_tables": false,
+              "additional_independent_table_occurrences": 0
+            }
+          ],
+          "raw_coded_error_events": 1,
+          "patterns_repeated_across_independent_tables": 0,
+          "additional_independent_table_occurrences": 0,
+          "excluded_not_executed_intercepts": 0,
+          "uncoded_error_events_not_classified": 0,
+          "unknown_operation_error_events_not_classified": 0,
+          "semantic_repeated_errors": {
+            "status": "pending_independent_review",
+            "count": null
+          }
+        }
+      }
+    },
+    "paired": {
+      "G0_vs_G1": {
+        "baseline": "G0",
+        "comparison": "G1",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 12,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "both_correct"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": 0.0,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 0,
+          "discordant_pairs": 0,
+          "p_value": 1.0,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G0_vs_G2": {
+        "baseline": "G0",
+        "comparison": "G2",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 8,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 4
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "correct_to_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.3333333333333333,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.3333333333333333,
+          "lower": -0.5833333333333334,
+          "upper": -0.08333333333333333,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 4,
+          "discordant_pairs": 4,
+          "p_value": 0.125,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G0_vs_A_NOSELECT": {
+        "baseline": "G0",
+        "comparison": "A_NOSELECT",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 6,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 6
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "correct_to_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.5,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.5,
+          "lower": -0.75,
+          "upper": -0.25,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 6,
+          "discordant_pairs": 6,
+          "p_value": 0.03125,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G1_vs_G2": {
+        "baseline": "G1",
+        "comparison": "G2",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 8,
+          "both_wrong": 0,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 4
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "correct_to_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.3333333333333333,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.3333333333333333,
+          "lower": -0.5833333333333334,
+          "upper": -0.08333333333333333,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 4,
+          "discordant_pairs": 4,
+          "p_value": 0.125,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      },
+      "G2_vs_A_NOSELECT": {
+        "baseline": "G2",
+        "comparison": "A_NOSELECT",
+        "denominator": 12,
+        "counts": {
+          "both_correct": 6,
+          "both_wrong": 4,
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 2
+        },
+        "excluded_pairs": {
+          "missing_pair": 0,
+          "not_live_pair": 0,
+          "unscored_pair": 0
+        },
+        "task_transitions": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "transition": "both_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "transition": "both_correct"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "transition": "correct_to_wrong"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "transition": "both_wrong"
+          }
+        ],
+        "observed_live_scored_pairs": 12,
+        "accuracy_difference": -0.16666666666666666,
+        "paired_bootstrap_95": {
+          "method": "paired_percentile_bootstrap_linear_quantile",
+          "confidence_level": 0.95,
+          "seed": 20261006,
+          "iterations": 10000,
+          "n": 12,
+          "accuracy_difference": -0.16666666666666666,
+          "lower": -0.4166666666666667,
+          "upper": 0.0,
+          "scope": "fixed_selected_task_sample; not_population_or_causal_proof"
+        },
+        "exact_mcnemar": {
+          "method": "exact_two_sided_binomial_mcnemar",
+          "wrong_to_correct": 0,
+          "correct_to_wrong": 2,
+          "discordant_pairs": 2,
+          "p_value": 0.5,
+          "multiple_comparisons": "nominal_unadjusted_exploratory",
+          "interpretation": "Few discordant pairs give low power. A non-significant result does not establish equivalence, benefit or causality."
+        },
+        "status": "complete_live_pairs",
+        "inference_eligible": true,
+        "independence": {
+          "distinct_original_tables": 12,
+          "unknown_table_records": 0,
+          "one_original_table_per_task": true,
+          "inference_boundary": "Wilson/bootstrap require distinct known original-table task units"
+        }
+      }
+    },
+    "ablations": {
+      "A_NOSELECT": {
+        "baseline": "G2",
+        "ablation": "A_NOSELECT",
+        "denominator": 12,
+        "states": {
+          "effective_method_input_change": 1,
+          "no_effective_method_input_change": 11
+        },
+        "tasks": [
+          {
+            "sample_id": "tabfact:r1_training_all:1-17085981-2.html.csv:3",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10758793-13.html.csv:9",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-10809157-17.html.csv:0",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1178691-9.html.csv:1",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r1_training_all:2-1473672-2.html.csv:6",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-24798489-2.html.csv:2",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:1-27734577-8.html.csv:2",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10289926-15.html.csv:0",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-10788451-11.html.csv:5",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-11025881-3.html.csv:7",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-15502952-15.html.csv:1",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": true,
+            "method_content_changed": true,
+            "state": "effective_method_input_change"
+          },
+          {
+            "sample_id": "tabfact:r2_training_all:2-17993994-4.html.csv:0",
+            "G2_input_state": "actual_model_input_observed",
+            "ablation_input_state": "actual_model_input_observed",
+            "G2_experience_count": 1,
+            "ablation_experience_count": 1,
+            "packet_changed": false,
+            "method_content_changed": false,
+            "state": "no_effective_method_input_change"
+          }
+        ],
+        "effective_intervention_pairs": 1,
+        "observed_method_content_changed_pairs": 1,
+        "packet_changed_pairs": 1,
+        "interpretation": "Only differences in verified saved method inputs establish an input intervention. Card IDs alone do not. Text change is not semantic-use or causal-effect proof. A_NOSELECT must also preserve quantity.",
+        "semantic_use": "pending_independent_review"
+      }
+    },
+    "semantic_repeated_errors": {
+      "status": "pending_independent_review",
+      "count": null
+    },
+    "effect_claim": "No automatic benefit, equivalence, semantic-adoption or causal claim"
+  }
+}

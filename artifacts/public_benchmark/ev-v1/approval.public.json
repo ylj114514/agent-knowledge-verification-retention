@@ -1,0 +1,2871 @@
+{
+  "actual_user_authorization": "用户回复call_Tu13HfBdd56cgh1kD20z6HoR：只批准后三条，接受部分消融可能无有效差异",
+  "reviewer_display": "项目用户（聊天确认）",
+  "reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+  "approved_ids": [
+    "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+    "knowledge_b719944726ee414db13e5e826fbfa14e",
+    "knowledge_6ff9b035298b4fec81921f74ef301e5b"
+  ],
+  "experiences": [
+    {
+      "schema_version": "experience-methods-ev-v2",
+      "valid": true,
+      "reflection": {
+        "raw_reflection": "The task read a table and then ran two separate filters: one on a column for a specific segment label, and one on a different column for a partial text match. Both tool calls returned successful results with no errors, and the final report used the two filtered rows as evidence for a refuted prediction.\n\nFor a next independent task on this same table, the checks should be: confirm the table was read with the expected headers and row count; verify that each filter targeted the correct column by header name rather than by position; check that the filter operator matches the intended comparison (exact equality versus substring containment); and confirm that the rows returned by each filter are the only rows satisfying that condition. It is also worth checking whether the two filtered rows are distinct and whether the final conclusion depends on both of them.\n\nThis reflection may not apply if the table is re-read from a different source version, if the column headers are renamed or reordered, or if the task uses a different table with similar segment labels. It also may not apply if the evaluation criteria treat partial matches differently from exact matches, or if the statement is interpreted as a general rule rather than a row-level conditional.",
+        "title": "Verifying column-bound filters and conditional row evidence",
+        "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+        "trigger_types": [
+          "multi_condition",
+          "comparison",
+          "general"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+            "exceptions": []
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "For each filter, bind the filter to the intended column by header name rather than by column position.",
+            "exceptions": []
+          },
+          {
+            "action": "select_scope",
+            "instruction": "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+            "exceptions": []
+          },
+          {
+            "action": "select_scope",
+            "instruction": "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+            "exceptions": []
+          },
+          {
+            "action": "compare",
+            "instruction": "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+            "exceptions": []
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows.",
+            "exceptions": []
+          }
+        ],
+        "exceptions": [
+          "The table is re-read from a different source version.",
+          "The column headers are renamed or reordered.",
+          "The task uses a different table with similar segment labels.",
+          "The evaluation criteria treat partial matches differently from exact matches.",
+          "The statement is interpreted as a general rule rather than a row-level conditional."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          18,
+          24
+        ]
+      },
+      "audit": {
+        "passed": true,
+        "issues": [],
+        "labels_received": false,
+        "grounding_observations": [
+          {
+            "event_id": 9,
+            "name": "read_table",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 16,
+            "name": "table_operation",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 18,
+            "name": "table_operation",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 24,
+            "name": "final_report",
+            "role": "public_output_observation",
+            "truth_status": "not_fact_proof"
+          }
+        ],
+        "semantic_human_review": "pending",
+        "boundary": "Program checks do not prove useful or truthful semantics"
+      },
+      "card": {
+        "kind": "method",
+        "title": "Verifying column-bound filters and conditional row evidence",
+        "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+        "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+        "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "The table is re-read from a different source version.",
+          "The column headers are renamed or reordered.",
+          "The task uses a different table with similar segment labels.",
+          "The evaluation criteria treat partial matches differently from exact matches.",
+          "The statement is interpreted as a general rule rather than a row-level conditional."
+        ],
+        "steps": [
+          "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+          "For each filter, bind the filter to the intended column by header name rather than by column position.",
+          "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+          "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+          "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+          "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+            "doc_id": "1-15187735-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "1-15187735-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-06T02:08:06.794414+00:00",
+        "updated_at": "2026-10-06T02:32:58.957951+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+        "reviewed_at": "2026-10-06T02:32:58.957951+00:00",
+        "origin": {
+          "mode": "model_reflexion_json_candidate",
+          "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+          "grounding_event_ids": [
+            9,
+            16,
+            18,
+            24
+          ],
+          "generation_log_verification": "pending_caller_actual_model_record",
+          "not_an_automatic_approval": true
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+              "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d",
+              "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+              "doc_id": "1-15187735-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "e746ce5447d54d444424740b097861fbd924418c0f02f2ad9a16ebc3510bd626",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        }
+      },
+      "status": "draft",
+      "dataset_version": "ev-v1",
+      "formation_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+      "source_check": {
+        "table_id": "1-15187735-6.html.csv",
+        "doc_id": "1-15187735-6.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-15187735-6.html.csv",
+        "original_csv_sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719",
+        "source_hash_verified": true,
+        "caption": "list of how it 's made episodes",
+        "headers": [
+          "series ep",
+          "episode",
+          "netflix",
+          "segment a",
+          "segment b",
+          "segment c",
+          "segment d"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 12,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "list of how it 's made episodes\nseries ep # episode # netflix # segment a # segment b # segment c # segment d\n",
+        "ok": true,
+        "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+        "raw_text": "list of how it 's made episodes\nseries ep # episode # netflix # segment a # segment b # segment c # segment d\n",
+        "document": {
+          "doc_id": "1-15187735-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-15187735-6.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "runtime_database": "D:\\大四上实验课\\runtime\\public_benchmark\\ev-v1\\formation\\knowledge.sqlite3",
+      "generation_verification": "requires_actual_model_log",
+      "publication": "pending_actual_reviewer",
+      "development_validation": "not_run",
+      "actual_generation": {
+        "mode": "actual_model_generated",
+        "source_task_id": "task_51be371009d141aaae6262a1ce6607e9",
+        "formation_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+        "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-1-raw.public.json",
+        "raw_generation_sha256": "8c631510c575eb6fa87864c36fec86b510c9f132ab6dfe9ccfe787bc0b8ffc5a",
+        "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-1-structured.public.json",
+        "structured_generation_sha256": "7a0c12d9067fa78a483b12b320911c0f28586996ef1fac4be0c2124f459f63ad",
+        "raw_attachment": "Exact actual first model content; not a handwritten experience",
+        "semantic_review": "pending",
+        "official_feedback_in_model": false,
+        "program_audit_version": "experience-methods-ev-v2",
+        "prior_program_audit": {
+          "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\proposal-1.public.json",
+          "sha256": "6faba00adc5a3a9214be1892b1635370591169a061c4dcda46d57037f5c0d7ca",
+          "passed": false
+        },
+        "model_output_changed": false,
+        "new_model_calls": 0
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-1.public.json",
+      "actual_human_approval": true
+    },
+    {
+      "schema_version": "experience-methods-ev-v2",
+      "valid": true,
+      "reflection": {
+        "raw_reflection": "The task read a table and then ran a count operation on one column, filtering for a particular value. Both tool calls returned successful results with no errors. The final report used the count result plus several row-level evidence items to support its prediction.\n\nFor the next independent task, the checks should focus on whether the filtering and counting logic actually matches the claim being tested. Specifically, verify that the column chosen for the filter is the one the statement refers to, that the filter value correctly represents the condition in the statement, and that the count result is interpreted correctly. Also confirm that the row-level evidence cited actually corresponds to the rows selected by the filter, and that the final prediction follows logically from the count and the claim's wording.\n\nThis reflection may not apply if the next task uses a different table structure, a different type of operation, or a claim that involves comparisons across multiple columns rather than a single-column filter. It also may not apply if the statement's wording requires interpreting a column differently than its header suggests, or if the table has missing or ambiguous values.",
+        "title": "Verifying filtered counts against exclusivity claims",
+        "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+        "trigger_types": [
+          "count",
+          "universal",
+          "comparison"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Read the full table and confirm the header names and row values needed for the claim.",
+            "exceptions": [
+              "If the table is too large to read fully, read only the columns and rows relevant to the claim."
+            ]
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+            "exceptions": [
+              "If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter."
+            ]
+          },
+          {
+            "action": "select_scope",
+            "instruction": "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+            "exceptions": [
+              "If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter."
+            ]
+          },
+          {
+            "action": "aggregate",
+            "instruction": "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+            "exceptions": [
+              "If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result."
+            ]
+          },
+          {
+            "action": "compare",
+            "instruction": "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+            "exceptions": [
+              "If the claim does not assert exclusivity, do not use the count alone to decide the prediction."
+            ]
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim.",
+            "exceptions": [
+              "If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+            ]
+          }
+        ],
+        "exceptions": [
+          "The table structure differs from a simple row-per-entity layout.",
+          "The claim involves comparisons across multiple columns rather than a single-column filter.",
+          "The claim's wording requires interpreting a column differently than its header suggests.",
+          "The table contains missing or ambiguous values that affect the filter or count.",
+          "The operation type is not a count or does not involve filtering."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          22
+        ]
+      },
+      "audit": {
+        "passed": true,
+        "issues": [],
+        "labels_received": false,
+        "grounding_observations": [
+          {
+            "event_id": 9,
+            "name": "read_table",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 16,
+            "name": "table_operation",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 22,
+            "name": "final_report",
+            "role": "public_output_observation",
+            "truth_status": "not_fact_proof"
+          }
+        ],
+        "semantic_human_review": "pending",
+        "boundary": "Program checks do not prove useful or truthful semantics"
+      },
+      "card": {
+        "kind": "method",
+        "title": "Verifying filtered counts against exclusivity claims",
+        "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+        "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+        "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "The table structure differs from a simple row-per-entity layout.",
+          "The claim involves comparisons across multiple columns rather than a single-column filter.",
+          "The claim's wording requires interpreting a column differently than its header suggests.",
+          "The table contains missing or ambiguous values that affect the filter or count.",
+          "The operation type is not a count or does not involve filtering.",
+          "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+          "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+          "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+          "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+          "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+          "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+        ],
+        "steps": [
+          "Read the full table and confirm the header names and row values needed for the claim.",
+          "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+          "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+          "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+          "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+          "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+            "doc_id": "2-11789730-2.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "team # season # regular season # tournament # total"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-11789730-2.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-06T02:08:06.842508+00:00",
+        "updated_at": "2026-10-06T02:32:59.002170+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+        "reviewed_at": "2026-10-06T02:32:59.002170+00:00",
+        "origin": {
+          "mode": "model_reflexion_json_candidate",
+          "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+          "grounding_event_ids": [
+            9,
+            16,
+            22
+          ],
+          "generation_log_verification": "pending_caller_actual_model_record",
+          "not_an_automatic_approval": true
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+              "quote": "team # season # regular season # tournament # total",
+              "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+              "doc_id": "2-11789730-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "5f045023f41eefa2fbbb8dccc0fe4600aa6f0623b1b6101e2b92c90200492962",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        }
+      },
+      "status": "draft",
+      "dataset_version": "ev-v1",
+      "formation_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+      "source_check": {
+        "table_id": "2-11789730-2.html.csv",
+        "doc_id": "2-11789730-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11789730-2.html.csv",
+        "original_csv_sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58",
+        "source_hash_verified": true,
+        "caption": "list of big 12 conference champions",
+        "headers": [
+          "team",
+          "season",
+          "regular season",
+          "tournament",
+          "total"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 13,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "list of big 12 conference champions\nteam # season # regular season # tournament # total\n",
+        "ok": true,
+        "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+        "raw_text": "list of big 12 conference champions\nteam # season # regular season # tournament # total\n",
+        "document": {
+          "doc_id": "2-11789730-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11789730-2.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "runtime_database": "D:\\大四上实验课\\runtime\\public_benchmark\\ev-v1\\formation\\knowledge.sqlite3",
+      "generation_verification": "requires_actual_model_log",
+      "publication": "pending_actual_reviewer",
+      "development_validation": "not_run",
+      "actual_generation": {
+        "mode": "actual_model_generated",
+        "source_task_id": "task_6802105039d84022b43ede6cdc48a2d8",
+        "formation_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+        "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-2-raw.public.json",
+        "raw_generation_sha256": "30d6011b3c431389c2409061e6e31c8c4d8f2f35997aa39a7f44cee3335f8f52",
+        "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-2-structured.public.json",
+        "structured_generation_sha256": "26fd7cfa68bb771469efd91df14e9d7c5aacd07286f249d749f281e69b66afae",
+        "raw_attachment": "Exact actual first model content; not a handwritten experience",
+        "semantic_review": "pending",
+        "official_feedback_in_model": false,
+        "program_audit_version": "experience-methods-ev-v2",
+        "prior_program_audit": {
+          "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\proposal-2.public.json",
+          "sha256": "62e024bb0f8fd7a802985ed06cefdbf409f1c3002f04207d2a7c3c59198003cf",
+          "passed": false
+        },
+        "model_output_changed": false,
+        "new_model_calls": 0
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-2.public.json",
+      "actual_human_approval": true
+    },
+    {
+      "schema_version": "experience-methods-ev-v2",
+      "valid": true,
+      "reflection": {
+        "raw_reflection": "The task read a table and then ran a count operation that filtered one column for a specific value. Both tool calls returned successful results with no errors, and the final response reported a prediction along with supporting row identifiers. The next independent task should verify that the filter column and value were bound to the correct header, that the count operation actually counted rows rather than something else, and that the selected row identifiers correspond to rows whose filtered column truly matches the requested value. It should also confirm that the table caption and scope align with the claim being checked, and that no rows were omitted or duplicated during reading. This reflection may not apply if the table schema differs, if the filter value appears in multiple columns, if the table is truncated or paginated, or if the claim depends on information outside the visible table. No semantic error is asserted here because there was no official correctness feedback and no explicit tool failure.",
+        "title": "Verifying filtered counts and row selection in table claims",
+        "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+        "trigger_types": [
+          "count",
+          "general"
+        ],
+        "steps": [
+          {
+            "action": "read_full_table",
+            "instruction": "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+            "exceptions": []
+          },
+          {
+            "action": "bind_columns",
+            "instruction": "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+            "exceptions": []
+          },
+          {
+            "action": "aggregate",
+            "instruction": "Run the count operation with the filter applied to the bound column and value.",
+            "exceptions": []
+          },
+          {
+            "action": "compare",
+            "instruction": "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+            "exceptions": []
+          },
+          {
+            "action": "check_report_consistency",
+            "instruction": "Confirm the reported prediction and evidence identifiers match the count result and selected rows.",
+            "exceptions": []
+          }
+        ],
+        "exceptions": [
+          "The table schema differs from the expected columns.",
+          "The filter value appears in multiple columns.",
+          "The table is truncated or paginated and not all rows are visible.",
+          "The claim depends on information outside the visible table.",
+          "The count operation returns an error or unexpected result."
+        ],
+        "grounding_event_ids": [
+          9,
+          16,
+          22
+        ]
+      },
+      "audit": {
+        "passed": true,
+        "issues": [],
+        "labels_received": false,
+        "grounding_observations": [
+          {
+            "event_id": 9,
+            "name": "read_table",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 16,
+            "name": "table_operation",
+            "role": "recorded_execution_observation",
+            "truth_status": "not_fact_proof"
+          },
+          {
+            "event_id": 22,
+            "name": "final_report",
+            "role": "public_output_observation",
+            "truth_status": "not_fact_proof"
+          }
+        ],
+        "semantic_human_review": "pending",
+        "boundary": "Program checks do not prove useful or truthful semantics"
+      },
+      "card": {
+        "kind": "method",
+        "title": "Verifying filtered counts and row selection in table claims",
+        "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+        "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+        "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "The table schema differs from the expected columns.",
+          "The filter value appears in multiple columns.",
+          "The table is truncated or paginated and not all rows are visible.",
+          "The claim depends on information outside the visible table.",
+          "The count operation returns an error or unexpected result."
+        ],
+        "steps": [
+          "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+          "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+          "Run the count operation with the filter applied to the bound column and value.",
+          "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+          "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+            "doc_id": "2-13821868-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "game # date # opponent # score # location # record"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-13821868-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-06T02:08:06.894843+00:00",
+        "updated_at": "2026-10-06T02:32:59.057066+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+        "reviewed_at": "2026-10-06T02:32:59.057066+00:00",
+        "origin": {
+          "mode": "model_reflexion_json_candidate",
+          "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+          "grounding_event_ids": [
+            9,
+            16,
+            22
+          ],
+          "generation_log_verification": "pending_caller_actual_model_record",
+          "not_an_automatic_approval": true
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+              "quote": "game # date # opponent # score # location # record",
+              "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+              "doc_id": "2-13821868-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "f0caf411029dd2ab614c3e7bfe4a9ed56f11da00738ce9587d339b5cbfa71c60",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        }
+      },
+      "status": "draft",
+      "dataset_version": "ev-v1",
+      "formation_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+      "source_check": {
+        "table_id": "2-13821868-6.html.csv",
+        "doc_id": "2-13821868-6.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-13821868-6.html.csv",
+        "original_csv_sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936",
+        "source_hash_verified": true,
+        "caption": "1986 - 87 boston celtics season",
+        "headers": [
+          "game",
+          "date",
+          "opponent",
+          "score",
+          "location",
+          "record"
+        ],
+        "rows": [],
+        "row_ids": [],
+        "row_count": 15,
+        "original_position": {
+          "csv_header_line": 1,
+          "csv_row_lines": []
+        },
+        "text": "1986 - 87 boston celtics season\ngame # date # opponent # score # location # record\n",
+        "ok": true,
+        "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+        "raw_text": "1986 - 87 boston celtics season\ngame # date # opponent # score # location # record\n",
+        "document": {
+          "doc_id": "2-13821868-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936",
+          "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-13821868-6.html.csv",
+          "source_kind": "official_tabfact_csv",
+          "is_synthetic": false,
+          "publication_date": null,
+          "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+          "benchmark_version": "ev-v1",
+          "original_csv_sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936"
+        },
+        "is_synthetic": false,
+        "pdf_page": null,
+        "printed_page": null,
+        "line_start": null,
+        "line_end": null
+      },
+      "runtime_database": "D:\\大四上实验课\\runtime\\public_benchmark\\ev-v1\\formation\\knowledge.sqlite3",
+      "generation_verification": "requires_actual_model_log",
+      "publication": "pending_actual_reviewer",
+      "development_validation": "not_run",
+      "actual_generation": {
+        "mode": "actual_model_generated",
+        "source_task_id": "task_10b7aee821be45c0bfad20476c1ba41f",
+        "formation_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+        "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-3-raw.public.json",
+        "raw_generation_sha256": "0f9b60ff441a1bac70dd4c455c1fe03e8b0a24f6a0c580484ef80ab4a9d327e5",
+        "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-3-structured.public.json",
+        "structured_generation_sha256": "b645183e3e198b659cfb44b34d25426bde9621f266041b80537af52b83492749",
+        "raw_attachment": "Exact actual first model content; not a handwritten experience",
+        "semantic_review": "pending",
+        "official_feedback_in_model": false,
+        "program_audit_version": "experience-methods-ev-v2",
+        "prior_program_audit": {
+          "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\proposal-3.public.json",
+          "sha256": "c1831913e81eef06ce987489361ccc0593b6a1f06e8fa884b34516bfe8c7aeef",
+          "passed": false
+        },
+        "model_output_changed": false,
+        "new_model_calls": 0
+      },
+      "actual_generation_record": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v3\\proposal-3.public.json",
+      "actual_human_approval": true
+    }
+  ],
+  "retained_ids": [
+    "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+    "knowledge_b719944726ee414db13e5e826fbfa14e",
+    "knowledge_6ff9b035298b4fec81921f74ef301e5b"
+  ],
+  "knowledge_snapshot_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\approved-knowledge-freeze.sqlite3",
+  "knowledge_snapshot_sha256": "c2ce180c1f8931041aa1870034604052417e3dcd94a9ce0a23296a999038809b",
+  "independent_expert_review": "not_completed",
+  "created_at": "2026-10-06T02:32:59.128781+00:00",
+  "histories": {
+    "knowledge_1120c8ae0b7a4e78a5a37930c724483e": {
+      "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+      "current": {
+        "kind": "method",
+        "title": "Verifying column-bound filters and conditional row evidence",
+        "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+        "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+        "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "The table is re-read from a different source version.",
+          "The column headers are renamed or reordered.",
+          "The task uses a different table with similar segment labels.",
+          "The evaluation criteria treat partial matches differently from exact matches.",
+          "The statement is interpreted as a general rule rather than a row-level conditional."
+        ],
+        "steps": [
+          "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+          "For each filter, bind the filter to the intended column by header name rather than by column position.",
+          "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+          "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+          "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+          "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+            "doc_id": "1-15187735-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "1-15187735-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-06T02:08:06.794414+00:00",
+        "updated_at": "2026-10-06T02:32:58.957951+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+        "reviewed_at": "2026-10-06T02:32:58.957951+00:00",
+        "origin": {
+          "mode": "model_reflexion_json_candidate",
+          "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+          "grounding_event_ids": [
+            9,
+            16,
+            18,
+            24
+          ],
+          "generation_log_verification": "pending_caller_actual_model_record",
+          "not_an_automatic_approval": true
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+              "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d",
+              "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+              "doc_id": "1-15187735-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "e746ce5447d54d444424740b097861fbd924418c0f02f2ad9a16ebc3510bd626",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        },
+        "effective_status": "published"
+      },
+      "revisions": [
+        {
+          "kind": "method",
+          "title": "Verifying column-bound filters and conditional row evidence",
+          "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+          "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "The table is re-read from a different source version.",
+            "The column headers are renamed or reordered.",
+            "The task uses a different table with similar segment labels.",
+            "The evaluation criteria treat partial matches differently from exact matches.",
+            "The statement is interpreted as a general rule rather than a row-level conditional."
+          ],
+          "steps": [
+            "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+            "For each filter, bind the filter to the intended column by header name rather than by column position.",
+            "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+            "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+            "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+            "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+              "doc_id": "1-15187735-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "1-15187735-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+          "owner_id": "local_student",
+          "status": "draft",
+          "version": 1,
+          "created_at": "2026-10-06T02:08:06.794414+00:00",
+          "updated_at": "2026-10-06T02:08:06.794414+00:00",
+          "reviewer": null,
+          "review_reason": null,
+          "reviewed_at": null,
+          "origin": {
+            "mode": "model_reflexion_json_candidate",
+            "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+            "grounding_event_ids": [
+              9,
+              16,
+              18,
+              24
+            ],
+            "generation_log_verification": "pending_caller_actual_model_record",
+            "not_an_automatic_approval": true
+          },
+          "validation": null,
+          "effective_status": "superseded"
+        },
+        {
+          "kind": "method",
+          "title": "Verifying column-bound filters and conditional row evidence",
+          "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+          "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "The table is re-read from a different source version.",
+            "The column headers are renamed or reordered.",
+            "The task uses a different table with similar segment labels.",
+            "The evaluation criteria treat partial matches differently from exact matches.",
+            "The statement is interpreted as a general rule rather than a row-level conditional."
+          ],
+          "steps": [
+            "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+            "For each filter, bind the filter to the intended column by header name rather than by column position.",
+            "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+            "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+            "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+            "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+              "doc_id": "1-15187735-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "1-15187735-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+          "owner_id": "local_student",
+          "status": "published",
+          "version": 2,
+          "created_at": "2026-10-06T02:08:06.794414+00:00",
+          "updated_at": "2026-10-06T02:32:58.957951+00:00",
+          "reviewer": "local_reviewer",
+          "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+          "reviewed_at": "2026-10-06T02:32:58.957951+00:00",
+          "origin": {
+            "mode": "model_reflexion_json_candidate",
+            "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+            "grounding_event_ids": [
+              9,
+              16,
+              18,
+              24
+            ],
+            "generation_log_verification": "pending_caller_actual_model_record",
+            "not_an_automatic_approval": true
+          },
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+                "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d",
+                "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "e746ce5447d54d444424740b097861fbd924418c0f02f2ad9a16ebc3510bd626",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          },
+          "effective_status": "published"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "kevent_68f5edb2e0a84106b296cc94236be42c",
+          "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+          "version": 1,
+          "actor_id": "local_student",
+          "action": "submit_draft",
+          "reason": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "created_at": "2026-10-06T02:08:06.798551+00:00",
+          "before": null,
+          "after": {
+            "kind": "method",
+            "title": "Verifying column-bound filters and conditional row evidence",
+            "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table is re-read from a different source version.",
+              "The column headers are renamed or reordered.",
+              "The task uses a different table with similar segment labels.",
+              "The evaluation criteria treat partial matches differently from exact matches.",
+              "The statement is interpreted as a general rule rather than a row-level conditional."
+            ],
+            "steps": [
+              "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+              "For each filter, bind the filter to the intended column by header name rather than by column position.",
+              "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+              "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+              "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+              "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-06T02:08:06.794414+00:00",
+            "updated_at": "2026-10-06T02:08:06.794414+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+              "grounding_event_ids": [
+                9,
+                16,
+                18,
+                24
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": null
+          },
+          "validation": null
+        },
+        {
+          "event_id": "kevent_e81213e329b4425188244fccbaeaa9bc",
+          "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+          "version": 2,
+          "actor_id": "local_reviewer",
+          "action": "approve",
+          "reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+          "created_at": "2026-10-06T02:32:58.964893+00:00",
+          "before": {
+            "kind": "method",
+            "title": "Verifying column-bound filters and conditional row evidence",
+            "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table is re-read from a different source version.",
+              "The column headers are renamed or reordered.",
+              "The task uses a different table with similar segment labels.",
+              "The evaluation criteria treat partial matches differently from exact matches.",
+              "The statement is interpreted as a general rule rather than a row-level conditional."
+            ],
+            "steps": [
+              "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+              "For each filter, bind the filter to the intended column by header name rather than by column position.",
+              "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+              "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+              "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+              "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-06T02:08:06.794414+00:00",
+            "updated_at": "2026-10-06T02:08:06.794414+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+              "grounding_event_ids": [
+                9,
+                16,
+                18,
+                24
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": null,
+            "effective_status": "draft"
+          },
+          "after": {
+            "kind": "method",
+            "title": "Verifying column-bound filters and conditional row evidence",
+            "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table is re-read from a different source version.",
+              "The column headers are renamed or reordered.",
+              "The task uses a different table with similar segment labels.",
+              "The evaluation criteria treat partial matches differently from exact matches.",
+              "The statement is interpreted as a general rule rather than a row-level conditional."
+            ],
+            "steps": [
+              "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+              "For each filter, bind the filter to the intended column by header name rather than by column position.",
+              "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+              "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+              "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+              "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+            "owner_id": "local_student",
+            "status": "published",
+            "version": 2,
+            "created_at": "2026-10-06T02:08:06.794414+00:00",
+            "updated_at": "2026-10-06T02:32:58.957951+00:00",
+            "reviewer": "local_reviewer",
+            "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+            "reviewed_at": "2026-10-06T02:32:58.957951+00:00",
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+              "grounding_event_ids": [
+                9,
+                16,
+                18,
+                24
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+                  "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d",
+                  "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                  "doc_id": "1-15187735-6.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                  "pdf_page": null,
+                  "line_start": null,
+                  "line_end": null,
+                  "original_position": {
+                    "csv_header_line": 1,
+                    "csv_row_lines": []
+                  },
+                  "raw_text_sha256": "e746ce5447d54d444424740b097861fbd924418c0f02f2ad9a16ebc3510bd626",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "human_review",
+              "human_review_status": "reviewer_recorded",
+              "origin_records_checked": [],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+              },
+              "origin_tasks_checked": [],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            }
+          },
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+                "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d",
+                "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                "doc_id": "1-15187735-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "e746ce5447d54d444424740b097861fbd924418c0f02f2ad9a16ebc3510bd626",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "version": 1,
+          "doc_id": "1-15187735-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+          ],
+          "dependency_kind": "illustrative"
+        },
+        {
+          "version": 2,
+          "doc_id": "1-15187735-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "reads": [],
+      "usage": [],
+      "suggestions": []
+    },
+    "knowledge_b719944726ee414db13e5e826fbfa14e": {
+      "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+      "current": {
+        "kind": "method",
+        "title": "Verifying filtered counts against exclusivity claims",
+        "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+        "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+        "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "The table structure differs from a simple row-per-entity layout.",
+          "The claim involves comparisons across multiple columns rather than a single-column filter.",
+          "The claim's wording requires interpreting a column differently than its header suggests.",
+          "The table contains missing or ambiguous values that affect the filter or count.",
+          "The operation type is not a count or does not involve filtering.",
+          "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+          "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+          "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+          "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+          "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+          "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+        ],
+        "steps": [
+          "Read the full table and confirm the header names and row values needed for the claim.",
+          "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+          "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+          "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+          "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+          "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+            "doc_id": "2-11789730-2.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "team # season # regular season # tournament # total"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-11789730-2.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-06T02:08:06.842508+00:00",
+        "updated_at": "2026-10-06T02:32:59.002170+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+        "reviewed_at": "2026-10-06T02:32:59.002170+00:00",
+        "origin": {
+          "mode": "model_reflexion_json_candidate",
+          "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+          "grounding_event_ids": [
+            9,
+            16,
+            22
+          ],
+          "generation_log_verification": "pending_caller_actual_model_record",
+          "not_an_automatic_approval": true
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+              "quote": "team # season # regular season # tournament # total",
+              "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+              "doc_id": "2-11789730-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "5f045023f41eefa2fbbb8dccc0fe4600aa6f0623b1b6101e2b92c90200492962",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        },
+        "effective_status": "published"
+      },
+      "revisions": [
+        {
+          "kind": "method",
+          "title": "Verifying filtered counts against exclusivity claims",
+          "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+          "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "The table structure differs from a simple row-per-entity layout.",
+            "The claim involves comparisons across multiple columns rather than a single-column filter.",
+            "The claim's wording requires interpreting a column differently than its header suggests.",
+            "The table contains missing or ambiguous values that affect the filter or count.",
+            "The operation type is not a count or does not involve filtering.",
+            "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+            "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+            "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+            "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+            "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+            "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+          ],
+          "steps": [
+            "Read the full table and confirm the header names and row values needed for the claim.",
+            "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+            "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+            "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+            "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+            "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+              "doc_id": "2-11789730-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "team # season # regular season # tournament # total"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-11789730-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+          "owner_id": "local_student",
+          "status": "draft",
+          "version": 1,
+          "created_at": "2026-10-06T02:08:06.842508+00:00",
+          "updated_at": "2026-10-06T02:08:06.842508+00:00",
+          "reviewer": null,
+          "review_reason": null,
+          "reviewed_at": null,
+          "origin": {
+            "mode": "model_reflexion_json_candidate",
+            "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+            "grounding_event_ids": [
+              9,
+              16,
+              22
+            ],
+            "generation_log_verification": "pending_caller_actual_model_record",
+            "not_an_automatic_approval": true
+          },
+          "validation": null,
+          "effective_status": "superseded"
+        },
+        {
+          "kind": "method",
+          "title": "Verifying filtered counts against exclusivity claims",
+          "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+          "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "The table structure differs from a simple row-per-entity layout.",
+            "The claim involves comparisons across multiple columns rather than a single-column filter.",
+            "The claim's wording requires interpreting a column differently than its header suggests.",
+            "The table contains missing or ambiguous values that affect the filter or count.",
+            "The operation type is not a count or does not involve filtering.",
+            "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+            "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+            "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+            "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+            "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+            "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+          ],
+          "steps": [
+            "Read the full table and confirm the header names and row values needed for the claim.",
+            "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+            "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+            "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+            "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+            "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+              "doc_id": "2-11789730-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "team # season # regular season # tournament # total"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-11789730-2.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+          "owner_id": "local_student",
+          "status": "published",
+          "version": 2,
+          "created_at": "2026-10-06T02:08:06.842508+00:00",
+          "updated_at": "2026-10-06T02:32:59.002170+00:00",
+          "reviewer": "local_reviewer",
+          "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+          "reviewed_at": "2026-10-06T02:32:59.002170+00:00",
+          "origin": {
+            "mode": "model_reflexion_json_candidate",
+            "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+            "grounding_event_ids": [
+              9,
+              16,
+              22
+            ],
+            "generation_log_verification": "pending_caller_actual_model_record",
+            "not_an_automatic_approval": true
+          },
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+                "quote": "team # season # regular season # tournament # total",
+                "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "5f045023f41eefa2fbbb8dccc0fe4600aa6f0623b1b6101e2b92c90200492962",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          },
+          "effective_status": "published"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "kevent_2eabf38126d2421cbcd01245fcb86643",
+          "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+          "version": 1,
+          "actor_id": "local_student",
+          "action": "submit_draft",
+          "reason": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "created_at": "2026-10-06T02:08:06.848019+00:00",
+          "before": null,
+          "after": {
+            "kind": "method",
+            "title": "Verifying filtered counts against exclusivity claims",
+            "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table structure differs from a simple row-per-entity layout.",
+              "The claim involves comparisons across multiple columns rather than a single-column filter.",
+              "The claim's wording requires interpreting a column differently than its header suggests.",
+              "The table contains missing or ambiguous values that affect the filter or count.",
+              "The operation type is not a count or does not involve filtering.",
+              "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+              "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+              "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+              "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+              "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+              "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+            ],
+            "steps": [
+              "Read the full table and confirm the header names and row values needed for the claim.",
+              "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+              "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+              "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+              "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+              "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "team # season # regular season # tournament # total"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-06T02:08:06.842508+00:00",
+            "updated_at": "2026-10-06T02:08:06.842508+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+              "grounding_event_ids": [
+                9,
+                16,
+                22
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": null
+          },
+          "validation": null
+        },
+        {
+          "event_id": "kevent_34140bdf82234ac5ba89080cbd307644",
+          "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+          "version": 2,
+          "actor_id": "local_reviewer",
+          "action": "approve",
+          "reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+          "created_at": "2026-10-06T02:32:59.008831+00:00",
+          "before": {
+            "kind": "method",
+            "title": "Verifying filtered counts against exclusivity claims",
+            "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table structure differs from a simple row-per-entity layout.",
+              "The claim involves comparisons across multiple columns rather than a single-column filter.",
+              "The claim's wording requires interpreting a column differently than its header suggests.",
+              "The table contains missing or ambiguous values that affect the filter or count.",
+              "The operation type is not a count or does not involve filtering.",
+              "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+              "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+              "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+              "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+              "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+              "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+            ],
+            "steps": [
+              "Read the full table and confirm the header names and row values needed for the claim.",
+              "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+              "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+              "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+              "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+              "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "team # season # regular season # tournament # total"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-06T02:08:06.842508+00:00",
+            "updated_at": "2026-10-06T02:08:06.842508+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+              "grounding_event_ids": [
+                9,
+                16,
+                22
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": null,
+            "effective_status": "draft"
+          },
+          "after": {
+            "kind": "method",
+            "title": "Verifying filtered counts against exclusivity claims",
+            "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table structure differs from a simple row-per-entity layout.",
+              "The claim involves comparisons across multiple columns rather than a single-column filter.",
+              "The claim's wording requires interpreting a column differently than its header suggests.",
+              "The table contains missing or ambiguous values that affect the filter or count.",
+              "The operation type is not a count or does not involve filtering.",
+              "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+              "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+              "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+              "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+              "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+              "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+            ],
+            "steps": [
+              "Read the full table and confirm the header names and row values needed for the claim.",
+              "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+              "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+              "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+              "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+              "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "team # season # regular season # tournament # total"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+            "owner_id": "local_student",
+            "status": "published",
+            "version": 2,
+            "created_at": "2026-10-06T02:08:06.842508+00:00",
+            "updated_at": "2026-10-06T02:32:59.002170+00:00",
+            "reviewer": "local_reviewer",
+            "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+            "reviewed_at": "2026-10-06T02:32:59.002170+00:00",
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+              "grounding_event_ids": [
+                9,
+                16,
+                22
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+                  "quote": "team # season # regular season # tournament # total",
+                  "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                  "doc_id": "2-11789730-2.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                  "pdf_page": null,
+                  "line_start": null,
+                  "line_end": null,
+                  "original_position": {
+                    "csv_header_line": 1,
+                    "csv_row_lines": []
+                  },
+                  "raw_text_sha256": "5f045023f41eefa2fbbb8dccc0fe4600aa6f0623b1b6101e2b92c90200492962",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "human_review",
+              "human_review_status": "reviewer_recorded",
+              "origin_records_checked": [],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+              },
+              "origin_tasks_checked": [],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            }
+          },
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+                "quote": "team # season # regular season # tournament # total",
+                "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                "doc_id": "2-11789730-2.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "5f045023f41eefa2fbbb8dccc0fe4600aa6f0623b1b6101e2b92c90200492962",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "version": 1,
+          "doc_id": "2-11789730-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+          ],
+          "dependency_kind": "illustrative"
+        },
+        {
+          "version": 2,
+          "doc_id": "2-11789730-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "reads": [],
+      "usage": [],
+      "suggestions": []
+    },
+    "knowledge_6ff9b035298b4fec81921f74ef301e5b": {
+      "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+      "current": {
+        "kind": "method",
+        "title": "Verifying filtered counts and row selection in table claims",
+        "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+        "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+        "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+        "metric_scope": "",
+        "is_synthetic": false,
+        "exceptions": [
+          "The table schema differs from the expected columns.",
+          "The filter value appears in multiple columns.",
+          "The table is truncated or paginated and not all rows are visible.",
+          "The claim depends on information outside the visible table.",
+          "The count operation returns an error or unexpected result."
+        ],
+        "steps": [
+          "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+          "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+          "Run the count operation with the filter applied to the bound column and value.",
+          "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+          "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+        ],
+        "origin_tasks": [],
+        "origin_records": [],
+        "reader_ids": [
+          "local_student",
+          "local_reviewer",
+          "local_demo"
+        ],
+        "conditions": {
+          "companies": [],
+          "report_periods": [],
+          "task_types": [
+            "tabfact_verification"
+          ],
+          "metrics": [],
+          "valid_from": null,
+          "valid_to": null
+        },
+        "supporting_evidence": [
+          {
+            "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+            "doc_id": "2-13821868-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "quote": "game # date # opponent # score # location # record"
+          }
+        ],
+        "dependencies": [
+          {
+            "doc_id": "2-13821868-6.html.csv",
+            "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+            "evidence_ids": [
+              "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+            ],
+            "dependency_kind": "illustrative"
+          }
+        ],
+        "fact": {},
+        "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+        "owner_id": "local_student",
+        "status": "published",
+        "version": 2,
+        "created_at": "2026-10-06T02:08:06.894843+00:00",
+        "updated_at": "2026-10-06T02:32:59.057066+00:00",
+        "reviewer": "local_reviewer",
+        "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+        "reviewed_at": "2026-10-06T02:32:59.057066+00:00",
+        "origin": {
+          "mode": "model_reflexion_json_candidate",
+          "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+          "grounding_event_ids": [
+            9,
+            16,
+            22
+          ],
+          "generation_log_verification": "pending_caller_actual_model_record",
+          "not_an_automatic_approval": true
+        },
+        "validation": {
+          "executed": true,
+          "source_hashes_checked": true,
+          "source_checks": [
+            {
+              "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+              "quote": "game # date # opponent # score # location # record",
+              "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+              "doc_id": "2-13821868-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "pdf_page": null,
+              "line_start": null,
+              "line_end": null,
+              "original_position": {
+                "csv_header_line": 1,
+                "csv_row_lines": []
+              },
+              "raw_text_sha256": "f0caf411029dd2ab614c3e7bfe4a9ed56f11da00738ce9587d339b5cbfa71c60",
+              "quote_matches_original": true
+            }
+          ],
+          "review_mode": "human_review",
+          "human_review_status": "reviewer_recorded",
+          "origin_records_checked": [],
+          "semantic_review": {
+            "decision": "supports",
+            "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+          },
+          "origin_tasks_checked": [],
+          "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+        },
+        "effective_status": "published"
+      },
+      "revisions": [
+        {
+          "kind": "method",
+          "title": "Verifying filtered counts and row selection in table claims",
+          "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+          "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "The table schema differs from the expected columns.",
+            "The filter value appears in multiple columns.",
+            "The table is truncated or paginated and not all rows are visible.",
+            "The claim depends on information outside the visible table.",
+            "The count operation returns an error or unexpected result."
+          ],
+          "steps": [
+            "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+            "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+            "Run the count operation with the filter applied to the bound column and value.",
+            "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+            "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+              "doc_id": "2-13821868-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "game # date # opponent # score # location # record"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-13821868-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+          "owner_id": "local_student",
+          "status": "draft",
+          "version": 1,
+          "created_at": "2026-10-06T02:08:06.894843+00:00",
+          "updated_at": "2026-10-06T02:08:06.894843+00:00",
+          "reviewer": null,
+          "review_reason": null,
+          "reviewed_at": null,
+          "origin": {
+            "mode": "model_reflexion_json_candidate",
+            "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+            "grounding_event_ids": [
+              9,
+              16,
+              22
+            ],
+            "generation_log_verification": "pending_caller_actual_model_record",
+            "not_an_automatic_approval": true
+          },
+          "validation": null,
+          "effective_status": "superseded"
+        },
+        {
+          "kind": "method",
+          "title": "Verifying filtered counts and row selection in table claims",
+          "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+          "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+          "metric_scope": "",
+          "is_synthetic": false,
+          "exceptions": [
+            "The table schema differs from the expected columns.",
+            "The filter value appears in multiple columns.",
+            "The table is truncated or paginated and not all rows are visible.",
+            "The claim depends on information outside the visible table.",
+            "The count operation returns an error or unexpected result."
+          ],
+          "steps": [
+            "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+            "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+            "Run the count operation with the filter applied to the bound column and value.",
+            "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+            "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+          ],
+          "origin_tasks": [],
+          "origin_records": [],
+          "reader_ids": [
+            "local_student",
+            "local_reviewer",
+            "local_demo"
+          ],
+          "conditions": {
+            "companies": [],
+            "report_periods": [],
+            "task_types": [
+              "tabfact_verification"
+            ],
+            "metrics": [],
+            "valid_from": null,
+            "valid_to": null
+          },
+          "supporting_evidence": [
+            {
+              "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+              "doc_id": "2-13821868-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "quote": "game # date # opponent # score # location # record"
+            }
+          ],
+          "dependencies": [
+            {
+              "doc_id": "2-13821868-6.html.csv",
+              "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+              "evidence_ids": [
+                "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+              ],
+              "dependency_kind": "illustrative"
+            }
+          ],
+          "fact": {},
+          "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+          "owner_id": "local_student",
+          "status": "published",
+          "version": 2,
+          "created_at": "2026-10-06T02:08:06.894843+00:00",
+          "updated_at": "2026-10-06T02:32:59.057066+00:00",
+          "reviewer": "local_reviewer",
+          "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+          "reviewed_at": "2026-10-06T02:32:59.057066+00:00",
+          "origin": {
+            "mode": "model_reflexion_json_candidate",
+            "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+            "grounding_event_ids": [
+              9,
+              16,
+              22
+            ],
+            "generation_log_verification": "pending_caller_actual_model_record",
+            "not_an_automatic_approval": true
+          },
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+                "quote": "game # date # opponent # score # location # record",
+                "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "f0caf411029dd2ab614c3e7bfe4a9ed56f11da00738ce9587d339b5cbfa71c60",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          },
+          "effective_status": "published"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "kevent_f2b26e9172374b04944f3379151f2930",
+          "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+          "version": 1,
+          "actor_id": "local_student",
+          "action": "submit_draft",
+          "reason": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+          "created_at": "2026-10-06T02:08:06.899932+00:00",
+          "before": null,
+          "after": {
+            "kind": "method",
+            "title": "Verifying filtered counts and row selection in table claims",
+            "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table schema differs from the expected columns.",
+              "The filter value appears in multiple columns.",
+              "The table is truncated or paginated and not all rows are visible.",
+              "The claim depends on information outside the visible table.",
+              "The count operation returns an error or unexpected result."
+            ],
+            "steps": [
+              "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+              "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+              "Run the count operation with the filter applied to the bound column and value.",
+              "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+              "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "game # date # opponent # score # location # record"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-06T02:08:06.894843+00:00",
+            "updated_at": "2026-10-06T02:08:06.894843+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+              "grounding_event_ids": [
+                9,
+                16,
+                22
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": null
+          },
+          "validation": null
+        },
+        {
+          "event_id": "kevent_f961a7d26db74672b2cf6c33def551b1",
+          "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+          "version": 2,
+          "actor_id": "local_reviewer",
+          "action": "approve",
+          "reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+          "created_at": "2026-10-06T02:32:59.063066+00:00",
+          "before": {
+            "kind": "method",
+            "title": "Verifying filtered counts and row selection in table claims",
+            "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table schema differs from the expected columns.",
+              "The filter value appears in multiple columns.",
+              "The table is truncated or paginated and not all rows are visible.",
+              "The claim depends on information outside the visible table.",
+              "The count operation returns an error or unexpected result."
+            ],
+            "steps": [
+              "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+              "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+              "Run the count operation with the filter applied to the bound column and value.",
+              "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+              "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "game # date # opponent # score # location # record"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+            "owner_id": "local_student",
+            "status": "draft",
+            "version": 1,
+            "created_at": "2026-10-06T02:08:06.894843+00:00",
+            "updated_at": "2026-10-06T02:08:06.894843+00:00",
+            "reviewer": null,
+            "review_reason": null,
+            "reviewed_at": null,
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+              "grounding_event_ids": [
+                9,
+                16,
+                22
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": null,
+            "effective_status": "draft"
+          },
+          "after": {
+            "kind": "method",
+            "title": "Verifying filtered counts and row selection in table claims",
+            "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+            "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+            "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+            "metric_scope": "",
+            "is_synthetic": false,
+            "exceptions": [
+              "The table schema differs from the expected columns.",
+              "The filter value appears in multiple columns.",
+              "The table is truncated or paginated and not all rows are visible.",
+              "The claim depends on information outside the visible table.",
+              "The count operation returns an error or unexpected result."
+            ],
+            "steps": [
+              "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+              "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+              "Run the count operation with the filter applied to the bound column and value.",
+              "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+              "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+            ],
+            "origin_tasks": [],
+            "origin_records": [],
+            "reader_ids": [
+              "local_student",
+              "local_reviewer",
+              "local_demo"
+            ],
+            "conditions": {
+              "companies": [],
+              "report_periods": [],
+              "task_types": [
+                "tabfact_verification"
+              ],
+              "metrics": [],
+              "valid_from": null,
+              "valid_to": null
+            },
+            "supporting_evidence": [
+              {
+                "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "quote": "game # date # opponent # score # location # record"
+              }
+            ],
+            "dependencies": [
+              {
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "evidence_ids": [
+                  "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+                ],
+                "dependency_kind": "illustrative"
+              }
+            ],
+            "fact": {},
+            "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+            "owner_id": "local_student",
+            "status": "published",
+            "version": 2,
+            "created_at": "2026-10-06T02:08:06.894843+00:00",
+            "updated_at": "2026-10-06T02:32:59.057066+00:00",
+            "reviewer": "local_reviewer",
+            "review_reason": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。",
+            "reviewed_at": "2026-10-06T02:32:59.057066+00:00",
+            "origin": {
+              "mode": "model_reflexion_json_candidate",
+              "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+              "grounding_event_ids": [
+                9,
+                16,
+                22
+              ],
+              "generation_log_verification": "pending_caller_actual_model_record",
+              "not_an_automatic_approval": true
+            },
+            "validation": {
+              "executed": true,
+              "source_hashes_checked": true,
+              "source_checks": [
+                {
+                  "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+                  "quote": "game # date # opponent # score # location # record",
+                  "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                  "doc_id": "2-13821868-6.html.csv",
+                  "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                  "pdf_page": null,
+                  "line_start": null,
+                  "line_end": null,
+                  "original_position": {
+                    "csv_header_line": 1,
+                    "csv_row_lines": []
+                  },
+                  "raw_text_sha256": "f0caf411029dd2ab614c3e7bfe4a9ed56f11da00738ce9587d339b5cbfa71c60",
+                  "quote_matches_original": true
+                }
+              ],
+              "review_mode": "human_review",
+              "human_review_status": "reviewer_recorded",
+              "origin_records_checked": [],
+              "semantic_review": {
+                "decision": "supports",
+                "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+              },
+              "origin_tasks_checked": [],
+              "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+            }
+          },
+          "validation": {
+            "executed": true,
+            "source_hashes_checked": true,
+            "source_checks": [
+              {
+                "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+                "quote": "game # date # opponent # score # location # record",
+                "assessment": "Exact current registered original header; illustrates origin, not task effect proof",
+                "doc_id": "2-13821868-6.html.csv",
+                "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+                "pdf_page": null,
+                "line_start": null,
+                "line_end": null,
+                "original_position": {
+                  "csv_header_line": 1,
+                  "csv_row_lines": []
+                },
+                "raw_text_sha256": "f0caf411029dd2ab614c3e7bfe4a9ed56f11da00738ce9587d339b5cbfa71c60",
+                "quote_matches_original": true
+              }
+            ],
+            "review_mode": "human_review",
+            "human_review_status": "reviewer_recorded",
+            "origin_records_checked": [],
+            "semantic_review": {
+              "decision": "supports",
+              "rationale": "用户阅具体卡片与实际开发证据后，只批准后三条用于独立ev-v1受限实验；不代表准确率提升或专家审核，a603有害开发候选保持草稿。"
+            },
+            "origin_tasks_checked": [],
+            "boundary": "Original-file integrity and exact parsed evidence quotes are program checks. Meaning, fiscal scope and table interpretation are the named human reviewer's judgment; not model self-proof or full-PDF visual validation."
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "version": 1,
+          "doc_id": "2-13821868-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+          ],
+          "dependency_kind": "illustrative"
+        },
+        {
+          "version": 2,
+          "doc_id": "2-13821868-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "reads": [],
+      "usage": [],
+      "suggestions": []
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "mode": "actual_model_generated",
+  "source_task_id": "task_51be371009d141aaae6262a1ce6607e9",
+  "formation_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+  "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-1-raw.public.json",
+  "raw_generation_sha256": "8c631510c575eb6fa87864c36fec86b510c9f132ab6dfe9ccfe787bc0b8ffc5a",
+  "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-1-structured.public.json",
+  "structured_generation_sha256": "7a0c12d9067fa78a483b12b320911c0f28586996ef1fac4be0c2124f459f63ad",
+  "proposal": {
+    "raw_reflection": "The task read a table and then ran two separate filters: one on a column for a specific segment label, and one on a different column for a partial text match. Both tool calls returned successful results with no errors, and the final report used the two filtered rows as evidence for a refuted prediction.\n\nFor a next independent task on this same table, the checks should be: confirm the table was read with the expected headers and row count; verify that each filter targeted the correct column by header name rather than by position; check that the filter operator matches the intended comparison (exact equality versus substring containment); and confirm that the rows returned by each filter are the only rows satisfying that condition. It is also worth checking whether the two filtered rows are distinct and whether the final conclusion depends on both of them.\n\nThis reflection may not apply if the table is re-read from a different source version, if the column headers are renamed or reordered, or if the task uses a different table with similar segment labels. It also may not apply if the evaluation criteria treat partial matches differently from exact matches, or if the statement is interpreted as a general rule rather than a row-level conditional.",
+    "title": "Verifying column-bound filters and conditional row evidence",
+    "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+    "trigger_types": [
+      "multi_condition",
+      "comparison",
+      "general"
+    ],
+    "steps": [
+      {
+        "action": "read_full_table",
+        "instruction": "Read the full table and confirm the headers and row count match the expected table structure before applying any filters."
+      },
+      {
+        "action": "bind_columns",
+        "instruction": "For each filter, bind the filter to the intended column by header name rather than by column position."
+      },
+      {
+        "action": "select_scope",
+        "instruction": "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column."
+      },
+      {
+        "action": "select_scope",
+        "instruction": "After each filter, confirm that the returned rows are the only rows satisfying that condition."
+      },
+      {
+        "action": "compare",
+        "instruction": "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them."
+      },
+      {
+        "action": "check_report_consistency",
+        "instruction": "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+      }
+    ],
+    "exceptions": [
+      "The table is re-read from a different source version.",
+      "The column headers are renamed or reordered.",
+      "The task uses a different table with similar segment labels.",
+      "The evaluation criteria treat partial matches differently from exact matches.",
+      "The statement is interpreted as a general rule rather than a row-level conditional."
+    ],
+    "grounding_event_ids": [
+      9,
+      16,
+      18,
+      24
+    ]
+  },
+  "raw_attachment": "Exact actual first model content; not a handwritten experience",
+  "program_validation": {
+    "schema_version": "experience-methods-ev-v2",
+    "valid": true,
+    "reflection": {
+      "raw_reflection": "The task read a table and then ran two separate filters: one on a column for a specific segment label, and one on a different column for a partial text match. Both tool calls returned successful results with no errors, and the final report used the two filtered rows as evidence for a refuted prediction.\n\nFor a next independent task on this same table, the checks should be: confirm the table was read with the expected headers and row count; verify that each filter targeted the correct column by header name rather than by position; check that the filter operator matches the intended comparison (exact equality versus substring containment); and confirm that the rows returned by each filter are the only rows satisfying that condition. It is also worth checking whether the two filtered rows are distinct and whether the final conclusion depends on both of them.\n\nThis reflection may not apply if the table is re-read from a different source version, if the column headers are renamed or reordered, or if the task uses a different table with similar segment labels. It also may not apply if the evaluation criteria treat partial matches differently from exact matches, or if the statement is interpreted as a general rule rather than a row-level conditional.",
+      "title": "Verifying column-bound filters and conditional row evidence",
+      "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+      "trigger_types": [
+        "multi_condition",
+        "comparison",
+        "general"
+      ],
+      "steps": [
+        {
+          "action": "read_full_table",
+          "instruction": "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+          "exceptions": []
+        },
+        {
+          "action": "bind_columns",
+          "instruction": "For each filter, bind the filter to the intended column by header name rather than by column position.",
+          "exceptions": []
+        },
+        {
+          "action": "select_scope",
+          "instruction": "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+          "exceptions": []
+        },
+        {
+          "action": "select_scope",
+          "instruction": "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+          "exceptions": []
+        },
+        {
+          "action": "compare",
+          "instruction": "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+          "exceptions": []
+        },
+        {
+          "action": "check_report_consistency",
+          "instruction": "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows.",
+          "exceptions": []
+        }
+      ],
+      "exceptions": [
+        "The table is re-read from a different source version.",
+        "The column headers are renamed or reordered.",
+        "The task uses a different table with similar segment labels.",
+        "The evaluation criteria treat partial matches differently from exact matches.",
+        "The statement is interpreted as a general rule rather than a row-level conditional."
+      ],
+      "grounding_event_ids": [
+        9,
+        16,
+        18,
+        24
+      ]
+    },
+    "audit": {
+      "passed": true,
+      "issues": [],
+      "labels_received": false,
+      "grounding_observations": [
+        {
+          "event_id": 9,
+          "name": "read_table",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 16,
+          "name": "table_operation",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 18,
+          "name": "table_operation",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 24,
+          "name": "final_report",
+          "role": "public_output_observation",
+          "truth_status": "not_fact_proof"
+        }
+      ],
+      "semantic_human_review": "pending",
+      "boundary": "Program checks do not prove useful or truthful semantics"
+    },
+    "card": {
+      "kind": "method",
+      "title": "Verifying column-bound filters and conditional row evidence",
+      "body": "When a table statement is conditional and the evidence comes from filtered rows, first confirm the table was read with the expected headers and row count. Then bind each filter to the intended column by header name, not by position. For each filter, check that the operator matches the intended comparison: exact equality for a full label match, substring containment for a partial text match. Confirm that the returned rows are the only rows satisfying each condition. Finally, check whether the filtered rows are distinct and whether the conclusion depends on both of them.",
+      "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+      "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "The table is re-read from a different source version.",
+        "The column headers are renamed or reordered.",
+        "The task uses a different table with similar segment labels.",
+        "The evaluation criteria treat partial matches differently from exact matches.",
+        "The statement is interpreted as a general rule rather than a row-level conditional."
+      ],
+      "steps": [
+        "Read the full table and confirm the headers and row count match the expected table structure before applying any filters.",
+        "For each filter, bind the filter to the intended column by header name rather than by column position.",
+        "For a full label match, use an exact equality filter on the target column; for a partial text match, use a substring containment filter on the target column.",
+        "After each filter, confirm that the returned rows are the only rows satisfying that condition.",
+        "Compare the filtered rows to check whether they are distinct and whether the final conclusion depends on both of them.",
+        "Check that the final report uses the filtered rows as evidence and that the stated conclusion is consistent with those rows."
+      ],
+      "origin_tasks": [],
+      "origin_records": [],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+          "doc_id": "1-15187735-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "quote": "series ep # episode # netflix # segment a # segment b # segment c # segment d"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "1-15187735-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_1120c8ae0b7a4e78a5a37930c724483e",
+      "owner_id": "local_student",
+      "status": "draft",
+      "version": 1,
+      "created_at": "2026-10-06T02:08:06.794414+00:00",
+      "updated_at": "2026-10-06T02:08:06.794414+00:00",
+      "reviewer": null,
+      "review_reason": null,
+      "reviewed_at": null,
+      "origin": {
+        "mode": "model_reflexion_json_candidate",
+        "source_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+        "grounding_event_ids": [
+          9,
+          16,
+          18,
+          24
+        ],
+        "generation_log_verification": "pending_caller_actual_model_record",
+        "not_an_automatic_approval": true
+      },
+      "validation": null,
+      "suggestions": []
+    },
+    "status": "draft",
+    "dataset_version": "ev-v1",
+    "formation_sample_id": "tabfact:r1_training_all:1-15187735-6.html.csv:3",
+    "source_check": {
+      "table_id": "1-15187735-6.html.csv",
+      "doc_id": "1-15187735-6.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-15187735-6.html.csv",
+      "original_csv_sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719",
+      "source_hash_verified": true,
+      "caption": "list of how it 's made episodes",
+      "headers": [
+        "series ep",
+        "episode",
+        "netflix",
+        "segment a",
+        "segment b",
+        "segment c",
+        "segment d"
+      ],
+      "rows": [],
+      "row_ids": [],
+      "row_count": 12,
+      "original_position": {
+        "csv_header_line": 1,
+        "csv_row_lines": []
+      },
+      "text": "list of how it 's made episodes\nseries ep # episode # netflix # segment a # segment b # segment c # segment d\n",
+      "ok": true,
+      "evidence_id": "tabfact:1-15187735-6.html.csv:d3edef55e5d54402:r0",
+      "raw_text": "list of how it 's made episodes\nseries ep # episode # netflix # segment a # segment b # segment c # segment d\n",
+      "document": {
+        "doc_id": "1-15187735-6.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719",
+        "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/1-15187735-6.html.csv",
+        "source_kind": "official_tabfact_csv",
+        "is_synthetic": false,
+        "publication_date": null,
+        "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+        "benchmark_version": "ev-v1",
+        "original_csv_sha256": "d3edef55e5d5440230388e9bcd4bf11f75eacc3ce9ae6cb37f1036a888957719"
+      },
+      "is_synthetic": false,
+      "pdf_page": null,
+      "printed_page": null,
+      "line_start": null,
+      "line_end": null
+    },
+    "runtime_database": "D:\\大四上实验课\\runtime\\public_benchmark\\ev-v1\\formation\\knowledge.sqlite3",
+    "generation_verification": "requires_actual_model_log",
+    "publication": "pending_actual_reviewer",
+    "development_validation": "not_run"
+  },
+  "semantic_review": "pending",
+  "official_feedback_in_model": false,
+  "program_audit_version": "experience-methods-ev-v2",
+  "prior_program_audit": {
+    "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\proposal-1.public.json",
+    "sha256": "6faba00adc5a3a9214be1892b1635370591169a061c4dcda46d57037f5c0d7ca",
+    "passed": false
+  },
+  "model_output_changed": false,
+  "new_model_calls": 0
+}

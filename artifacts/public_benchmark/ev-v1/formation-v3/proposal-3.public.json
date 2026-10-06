@@ -1,0 +1,275 @@
+{
+  "mode": "actual_model_generated",
+  "source_task_id": "task_10b7aee821be45c0bfad20476c1ba41f",
+  "formation_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+  "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-3-raw.public.json",
+  "raw_generation_sha256": "0f9b60ff441a1bac70dd4c455c1fe03e8b0a24f6a0c580484ef80ab4a9d327e5",
+  "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-3-structured.public.json",
+  "structured_generation_sha256": "b645183e3e198b659cfb44b34d25426bde9621f266041b80537af52b83492749",
+  "proposal": {
+    "raw_reflection": "The task read a table and then ran a count operation that filtered one column for a specific value. Both tool calls returned successful results with no errors, and the final response reported a prediction along with supporting row identifiers. The next independent task should verify that the filter column and value were bound to the correct header, that the count operation actually counted rows rather than something else, and that the selected row identifiers correspond to rows whose filtered column truly matches the requested value. It should also confirm that the table caption and scope align with the claim being checked, and that no rows were omitted or duplicated during reading. This reflection may not apply if the table schema differs, if the filter value appears in multiple columns, if the table is truncated or paginated, or if the claim depends on information outside the visible table. No semantic error is asserted here because there was no official correctness feedback and no explicit tool failure.",
+    "title": "Verifying filtered counts and row selection in table claims",
+    "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+    "trigger_types": [
+      "count",
+      "general"
+    ],
+    "steps": [
+      {
+        "action": "read_full_table",
+        "instruction": "Read the entire table and confirm the caption and row scope align with the claim being checked."
+      },
+      {
+        "action": "bind_columns",
+        "instruction": "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header."
+      },
+      {
+        "action": "aggregate",
+        "instruction": "Run the count operation with the filter applied to the bound column and value."
+      },
+      {
+        "action": "compare",
+        "instruction": "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column."
+      },
+      {
+        "action": "check_report_consistency",
+        "instruction": "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+      }
+    ],
+    "exceptions": [
+      "The table schema differs from the expected columns.",
+      "The filter value appears in multiple columns.",
+      "The table is truncated or paginated and not all rows are visible.",
+      "The claim depends on information outside the visible table.",
+      "The count operation returns an error or unexpected result."
+    ],
+    "grounding_event_ids": [
+      9,
+      16,
+      22
+    ]
+  },
+  "raw_attachment": "Exact actual first model content; not a handwritten experience",
+  "program_validation": {
+    "schema_version": "experience-methods-ev-v2",
+    "valid": true,
+    "reflection": {
+      "raw_reflection": "The task read a table and then ran a count operation that filtered one column for a specific value. Both tool calls returned successful results with no errors, and the final response reported a prediction along with supporting row identifiers. The next independent task should verify that the filter column and value were bound to the correct header, that the count operation actually counted rows rather than something else, and that the selected row identifiers correspond to rows whose filtered column truly matches the requested value. It should also confirm that the table caption and scope align with the claim being checked, and that no rows were omitted or duplicated during reading. This reflection may not apply if the table schema differs, if the filter value appears in multiple columns, if the table is truncated or paginated, or if the claim depends on information outside the visible table. No semantic error is asserted here because there was no official correctness feedback and no explicit tool failure.",
+      "title": "Verifying filtered counts and row selection in table claims",
+      "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+      "trigger_types": [
+        "count",
+        "general"
+      ],
+      "steps": [
+        {
+          "action": "read_full_table",
+          "instruction": "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+          "exceptions": []
+        },
+        {
+          "action": "bind_columns",
+          "instruction": "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+          "exceptions": []
+        },
+        {
+          "action": "aggregate",
+          "instruction": "Run the count operation with the filter applied to the bound column and value.",
+          "exceptions": []
+        },
+        {
+          "action": "compare",
+          "instruction": "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+          "exceptions": []
+        },
+        {
+          "action": "check_report_consistency",
+          "instruction": "Confirm the reported prediction and evidence identifiers match the count result and selected rows.",
+          "exceptions": []
+        }
+      ],
+      "exceptions": [
+        "The table schema differs from the expected columns.",
+        "The filter value appears in multiple columns.",
+        "The table is truncated or paginated and not all rows are visible.",
+        "The claim depends on information outside the visible table.",
+        "The count operation returns an error or unexpected result."
+      ],
+      "grounding_event_ids": [
+        9,
+        16,
+        22
+      ]
+    },
+    "audit": {
+      "passed": true,
+      "issues": [],
+      "labels_received": false,
+      "grounding_observations": [
+        {
+          "event_id": 9,
+          "name": "read_table",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 16,
+          "name": "table_operation",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 22,
+          "name": "final_report",
+          "role": "public_output_observation",
+          "truth_status": "not_fact_proof"
+        }
+      ],
+      "semantic_human_review": "pending",
+      "boundary": "Program checks do not prove useful or truthful semantics"
+    },
+    "card": {
+      "kind": "method",
+      "title": "Verifying filtered counts and row selection in table claims",
+      "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+      "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+      "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "The table schema differs from the expected columns.",
+        "The filter value appears in multiple columns.",
+        "The table is truncated or paginated and not all rows are visible.",
+        "The claim depends on information outside the visible table.",
+        "The count operation returns an error or unexpected result."
+      ],
+      "steps": [
+        "Read the entire table and confirm the caption and row scope align with the claim being checked.",
+        "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header.",
+        "Run the count operation with the filter applied to the bound column and value.",
+        "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column.",
+        "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+      ],
+      "origin_tasks": [],
+      "origin_records": [],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+          "doc_id": "2-13821868-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "quote": "game # date # opponent # score # location # record"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "2-13821868-6.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_6ff9b035298b4fec81921f74ef301e5b",
+      "owner_id": "local_student",
+      "status": "draft",
+      "version": 1,
+      "created_at": "2026-10-06T02:08:06.894843+00:00",
+      "updated_at": "2026-10-06T02:08:06.894843+00:00",
+      "reviewer": null,
+      "review_reason": null,
+      "reviewed_at": null,
+      "origin": {
+        "mode": "model_reflexion_json_candidate",
+        "source_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+        "grounding_event_ids": [
+          9,
+          16,
+          22
+        ],
+        "generation_log_verification": "pending_caller_actual_model_record",
+        "not_an_automatic_approval": true
+      },
+      "validation": null,
+      "suggestions": []
+    },
+    "status": "draft",
+    "dataset_version": "ev-v1",
+    "formation_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+    "source_check": {
+      "table_id": "2-13821868-6.html.csv",
+      "doc_id": "2-13821868-6.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-13821868-6.html.csv",
+      "original_csv_sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936",
+      "source_hash_verified": true,
+      "caption": "1986 - 87 boston celtics season",
+      "headers": [
+        "game",
+        "date",
+        "opponent",
+        "score",
+        "location",
+        "record"
+      ],
+      "rows": [],
+      "row_ids": [],
+      "row_count": 15,
+      "original_position": {
+        "csv_header_line": 1,
+        "csv_row_lines": []
+      },
+      "text": "1986 - 87 boston celtics season\ngame # date # opponent # score # location # record\n",
+      "ok": true,
+      "evidence_id": "tabfact:2-13821868-6.html.csv:0a155b12b4da14c0:r0",
+      "raw_text": "1986 - 87 boston celtics season\ngame # date # opponent # score # location # record\n",
+      "document": {
+        "doc_id": "2-13821868-6.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936",
+        "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-13821868-6.html.csv",
+        "source_kind": "official_tabfact_csv",
+        "is_synthetic": false,
+        "publication_date": null,
+        "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+        "benchmark_version": "ev-v1",
+        "original_csv_sha256": "0a155b12b4da14c0d215e441c8d358769ee9a00b4d783408f986c8754a0ea936"
+      },
+      "is_synthetic": false,
+      "pdf_page": null,
+      "printed_page": null,
+      "line_start": null,
+      "line_end": null
+    },
+    "runtime_database": "D:\\大四上实验课\\runtime\\public_benchmark\\ev-v1\\formation\\knowledge.sqlite3",
+    "generation_verification": "requires_actual_model_log",
+    "publication": "pending_actual_reviewer",
+    "development_validation": "not_run"
+  },
+  "semantic_review": "pending",
+  "official_feedback_in_model": false,
+  "program_audit_version": "experience-methods-ev-v2",
+  "prior_program_audit": {
+    "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\proposal-3.public.json",
+    "sha256": "c1831913e81eef06ce987489361ccc0593b6a1f06e8fa884b34516bfe8c7aeef",
+    "passed": false
+  },
+  "model_output_changed": false,
+  "new_model_calls": 0
+}

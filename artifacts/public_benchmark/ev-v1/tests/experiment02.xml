@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="2.399" timestamp="2026-10-06T09:51:01.758316+08:00" hostname="yuliangjia"><testcase classname="tests.test_experience_experiment" name="test_new_budget_is_immutable_and_never_reuses_old_phase" time="0.036" /><testcase classname="tests.test_experience_experiment" name="test_formation_requests_cost_calls_and_tokens_without_counting_as_agent_tasks" time="0.082" /><testcase classname="tests.test_experience_experiment" name="test_failed_agent_reservation_is_not_released_and_finish_cannot_repeat" time="0.055" /><testcase classname="tests.test_experience_experiment" name="test_agent_run_limit_preserves_formation_budget_and_unknown_kind_rejected" time="0.058" /><testcase classname="tests.test_experience_experiment" name="test_requests_and_token_cap_cannot_be_bypassed" time="0.043" /><testcase classname="tests.test_experience_experiment" name="test_observed_usage_overrun_cannot_be_hidden" time="0.044" /><testcase classname="tests.test_experience_experiment" name="test_g1_packet_preserves_actual_raw_text_without_steps_or_development_scores" time="0.000" /><testcase classname="tests.test_experience_experiment" name="test_g2_and_selector_ablation_preserve_same_step_representation" time="0.000" /><testcase classname="tests.test_experience_experiment" name="test_selector_ablation_matches_g2_quantity_and_keeps_scope_switches" time="0.010"><failure message="KeyError: 'disable_task_selector'">tmp_path = WindowsPath('D:/大四上实验课/artifacts/public_benchmark/ev-v1/tests/tmp-experiment02/test_selector_ablation_matches0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000021A3B38E4E0&gt;
+
+    def test_selector_ablation_matches_g2_quantity_and_keeps_scope_switches(tmp_path, monkeypatch):
+        from enterprise_agent import experience_methods, knowledge_store
+    
+        first, second = experience(), experience()
+        second["card"] = {**second["card"], "knowledge_id": "conditional-match"}
+        monkeypatch.setattr(knowledge_store, "KnowledgeStore", lambda *args, **kwargs: SimpleNamespace())
+        requests = []
+    
+        def controlled_selector(pool, **kwargs):
+            requests.append(kwargs)
+            return {"selected": [copy.deepcopy(pool[0] if kwargs["disable_task_selector"] else pool[1])]}
+    
+        monkeypatch.setattr(experience_methods, "select_experiences", controlled_selector)
+        task = {"sample_id": "controlled", "statement": "One item has more points.",
+                "table_id": "controlled.csv"}
+        g2 = experiment._select(tmp_path, tmp_path / "g2", task, {"headers": ["name"]},
+                                 "G2", [first, second], [], "dev")
+&gt;       ablated = experiment._select(tmp_path, tmp_path / "a", task, {"headers": ["name"]},
+                                     "A_NOSELECT", [first, second], [], "dev")
+
+tests\test_experience_experiment.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\enterprise_agent\experience_experiment.py:163: in _select
+    conditional = select_experiences(candidates, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+pool = [{'valid': True, 'audit': {'passed': True}, 'formation_sample_id': 'controlled-formation-task', 'reflection': {'raw_re...types': ['comparison'], 'steps': [{'action': 'read_full_table', 'instruction': 'Read the current full table.'}]}, ...}]
+kwargs = {'store': namespace(validator=&lt;enterprise_agent.knowledge_validation.KnowledgeValidator object at 0x0000021A3B16A840&gt;)...], 'task_types': ['tabfact_verification']}, 'actor_id': 'local_student', 'statement': 'One item has more points.', ...}
+
+    def controlled_selector(pool, **kwargs):
+        requests.append(kwargs)
+&gt;       return {"selected": [copy.deepcopy(pool[0] if kwargs["disable_task_selector"] else pool[1])]}
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'disable_task_selector'
+
+tests\test_experience_experiment.py:131: KeyError</failure></testcase><testcase classname="tests.test_experience_experiment" name="test_paired_runner_retains_fixed_denominator_failures_sessions_and_contract_marker" time="1.385" /><testcase classname="tests.test_experience_experiment" name="test_fixed_task_count_is_checked_before_any_execution" time="0.003" /></testsuite></testsuites>

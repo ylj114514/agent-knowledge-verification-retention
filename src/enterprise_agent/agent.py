@@ -88,15 +88,19 @@ def run_agent(
     permitted = {"runtime_dir", "prompt_profile", "readonly_knowledge", "knowledge_db_path",
                  "knowledge_policy", "retrieval_config", "max_total_tokens",
                  "benchmark_version", "benchmark_task", "knowledge_mode", "prefetch_options",
-                 "context_mode", "tool_contract", "progress_feedback", "finalize_last_call", "finalize_after_calls"}
+                 "context_mode", "tool_contract", "progress_feedback", "finalize_last_call", "finalize_after_calls", "experience_packet"}
     if set(experiment) - permitted or (experiment and variant not in {"V", "K"}):
         raise ValueError("Trusted experiment options apply only to V/K")
     if experiment and experiment.get("prompt_profile") not in {"research_v1", "public_benchmark_v1"}:
         raise ValueError("Unknown experiment prompt profile")
     public_profile = experiment.get("prompt_profile") == "public_benchmark_v1"
+    from enterprise_agent.experience_input import validate_experience_packet, packet_digest
+    experience_packet = validate_experience_packet(experiment.get("experience_packet"))
+    if experience_packet is not None and not public_profile:
+        raise ValueError("Experience research input requires trusted public profile")
     if not public_profile and set(experiment) & {
             "benchmark_version", "benchmark_task", "knowledge_mode", "prefetch_options",
-            "context_mode", "tool_contract", "progress_feedback", "finalize_last_call", "finalize_after_calls"}:
+            "context_mode", "tool_contract", "progress_feedback", "finalize_last_call", "finalize_after_calls", "experience_packet"}:
         raise ValueError("Public benchmark options require its trusted profile")
     iteration_profile = {"profile_version": "public-iteration-profile-v2",
                          "context_mode": experiment.get("context_mode", "full"),
@@ -153,6 +157,7 @@ def run_agent(
         "retrieval_configuration": None,
         "index_version": None,
         "report_repairs": 0,
+        "experience_provision_event_id": None,
         "needs_report_repair": False,
         "start_time": time.monotonic(),
         "token_usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
@@ -205,6 +210,10 @@ def run_agent(
             "model_cost": {"amount": None, "currency": None,
                            "reason": "No verified price configured; token usage is separate"},
             **({"knowledge": context.get("knowledge")} if variant == "K" else {}),
+            **({"experience": {"packet_sha256": packet_digest(experience_packet),
+                "provision_event_id": context["experience_provision_event_id"],
+                "provided_to_invocation": context["experience_provision_event_id"] is not None}}
+               if experience_packet is not None else {}),
             **{key: context[key] for key in (
                 "status", "report", "model_calls", "tool_calls", "termination_reason", "error"
             )},
@@ -509,6 +518,11 @@ def run_agent(
             # Transient budget messages are not duplicated in future history.
             state = {"messages": messages[:len(state["messages"])]}
             pending_knowledge.clear()
+        if experience_packet is not None and context["experience_provision_event_id"] is None:
+            context["experience_provision_event_id"] = store.record_event(
+                task_id, session_id, "experience_provision", "provide_experience",
+                result={"packet": experience_packet, "packet_sha256": packet_digest(experience_packet),
+                        "boundary": "Offered to actual invocation; provider processing is not asserted"})
         if public_profile:
             event("model_input", "actual_public_request", result={
                 "call_number": context["model_calls"] + 1, "context_mode": iteration_profile["context_mode"],
@@ -720,6 +734,8 @@ def run_agent(
         "budgets": {"model_calls": settings.max_model_calls, "tool_calls": settings.max_tool_calls,
                     "wall_seconds": settings.timeout_seconds},
     }, ensure_ascii=False))]
+    if experience_packet is not None:
+        initial_messages.append(HumanMessage(content=compact_json(experience_packet)))
     if public_profile and variant == "K" and knowledge_mode == "program_prefetch":
         from enterprise_agent.knowledge_prefetch import build_prefetch_query
 

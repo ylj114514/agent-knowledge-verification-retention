@@ -1,0 +1,115 @@
+{
+  "mode": "actual_model_generated",
+  "source_task_id": "task_10b7aee821be45c0bfad20476c1ba41f",
+  "formation_sample_id": "tabfact:r2_training_all:2-13821868-6.html.csv:0",
+  "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-3-raw.public.json",
+  "raw_generation_sha256": "0f9b60ff441a1bac70dd4c455c1fe03e8b0a24f6a0c580484ef80ab4a9d327e5",
+  "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-3-structured.public.json",
+  "structured_generation_sha256": "b645183e3e198b659cfb44b34d25426bde9621f266041b80537af52b83492749",
+  "proposal": {
+    "raw_reflection": "The task read a table and then ran a count operation that filtered one column for a specific value. Both tool calls returned successful results with no errors, and the final response reported a prediction along with supporting row identifiers. The next independent task should verify that the filter column and value were bound to the correct header, that the count operation actually counted rows rather than something else, and that the selected row identifiers correspond to rows whose filtered column truly matches the requested value. It should also confirm that the table caption and scope align with the claim being checked, and that no rows were omitted or duplicated during reading. This reflection may not apply if the table schema differs, if the filter value appears in multiple columns, if the table is truncated or paginated, or if the claim depends on information outside the visible table. No semantic error is asserted here because there was no official correctness feedback and no explicit tool failure.",
+    "title": "Verifying filtered counts and row selection in table claims",
+    "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+    "trigger_types": [
+      "count",
+      "general"
+    ],
+    "steps": [
+      {
+        "action": "read_full_table",
+        "instruction": "Read the entire table and confirm the caption and row scope align with the claim being checked."
+      },
+      {
+        "action": "bind_columns",
+        "instruction": "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header."
+      },
+      {
+        "action": "aggregate",
+        "instruction": "Run the count operation with the filter applied to the bound column and value."
+      },
+      {
+        "action": "compare",
+        "instruction": "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column."
+      },
+      {
+        "action": "check_report_consistency",
+        "instruction": "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+      }
+    ],
+    "exceptions": [
+      "The table schema differs from the expected columns.",
+      "The filter value appears in multiple columns.",
+      "The table is truncated or paginated and not all rows are visible.",
+      "The claim depends on information outside the visible table.",
+      "The count operation returns an error or unexpected result."
+    ],
+    "grounding_event_ids": [
+      9,
+      16,
+      22
+    ]
+  },
+  "raw_attachment": "Exact actual first model content; not a handwritten experience",
+  "program_validation": {
+    "schema_version": "experience-methods-ev-v1",
+    "valid": false,
+    "reflection": {
+      "raw_reflection": "The task read a table and then ran a count operation that filtered one column for a specific value. Both tool calls returned successful results with no errors, and the final response reported a prediction along with supporting row identifiers. The next independent task should verify that the filter column and value were bound to the correct header, that the count operation actually counted rows rather than something else, and that the selected row identifiers correspond to rows whose filtered column truly matches the requested value. It should also confirm that the table caption and scope align with the claim being checked, and that no rows were omitted or duplicated during reading. This reflection may not apply if the table schema differs, if the filter value appears in multiple columns, if the table is truncated or paginated, or if the claim depends on information outside the visible table. No semantic error is asserted here because there was no official correctness feedback and no explicit tool failure.",
+      "title": "Verifying filtered counts and row selection in table claims",
+      "body": "When a claim depends on counting rows that match a value in a specific column, first read the full table and confirm the caption and scope match the claim. Bind the filter column to the correct header and ensure the filter value is compared against that column only. Run the count operation and inspect the selected row identifiers. Check that every selected row truly contains the filter value in the bound column and that no matching rows were omitted or duplicated. Finally, confirm the reported prediction and evidence identifiers are consistent with the count result.",
+      "trigger_types": [
+        "count",
+        "general"
+      ],
+      "steps": [
+        {
+          "action": "read_full_table",
+          "instruction": "Read the entire table and confirm the caption and row scope align with the claim being checked."
+        },
+        {
+          "action": "bind_columns",
+          "instruction": "Identify the column header that the filter value should be compared against and confirm the filter is bound to that header."
+        },
+        {
+          "action": "aggregate",
+          "instruction": "Run the count operation with the filter applied to the bound column and value."
+        },
+        {
+          "action": "compare",
+          "instruction": "Inspect the selected row identifiers and verify each selected row contains the filter value in the bound column."
+        },
+        {
+          "action": "check_report_consistency",
+          "instruction": "Confirm the reported prediction and evidence identifiers match the count result and selected rows."
+        }
+      ],
+      "exceptions": [
+        "The table schema differs from the expected columns.",
+        "The filter value appears in multiple columns.",
+        "The table is truncated or paginated and not all rows are visible.",
+        "The claim depends on information outside the visible table.",
+        "The count operation returns an error or unexpected result."
+      ],
+      "grounding_event_ids": [
+        9,
+        16,
+        22
+      ]
+    },
+    "audit": {
+      "passed": false,
+      "issues": [
+        {
+          "code": "unverified_grounding_event_ids"
+        }
+      ],
+      "labels_received": false,
+      "semantic_human_review": "pending",
+      "boundary": "Program checks do not prove useful or truthful semantics"
+    },
+    "card": null,
+    "status": "rejected_by_program_audit"
+  },
+  "semantic_review": "pending",
+  "official_feedback_in_model": false
+}

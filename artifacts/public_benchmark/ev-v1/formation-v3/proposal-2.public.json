@@ -1,0 +1,322 @@
+{
+  "mode": "actual_model_generated",
+  "source_task_id": "task_6802105039d84022b43ede6cdc48a2d8",
+  "formation_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+  "raw_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-2-raw.public.json",
+  "raw_generation_sha256": "30d6011b3c431389c2409061e6e31c8c4d8f2f35997aa39a7f44cee3335f8f52",
+  "structured_generation_path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\generation-2-structured.public.json",
+  "structured_generation_sha256": "26fd7cfa68bb771469efd91df14e9d7c5aacd07286f249d749f281e69b66afae",
+  "proposal": {
+    "raw_reflection": "The task read a table and then ran a count operation on one column, filtering for a particular value. Both tool calls returned successful results with no errors. The final report used the count result plus several row-level evidence items to support its prediction.\n\nFor the next independent task, the checks should focus on whether the filtering and counting logic actually matches the claim being tested. Specifically, verify that the column chosen for the filter is the one the statement refers to, that the filter value correctly represents the condition in the statement, and that the count result is interpreted correctly. Also confirm that the row-level evidence cited actually corresponds to the rows selected by the filter, and that the final prediction follows logically from the count and the claim's wording.\n\nThis reflection may not apply if the next task uses a different table structure, a different type of operation, or a claim that involves comparisons across multiple columns rather than a single-column filter. It also may not apply if the statement's wording requires interpreting a column differently than its header suggests, or if the table has missing or ambiguous values.",
+    "title": "Verifying filtered counts against exclusivity claims",
+    "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+    "trigger_types": [
+      "count",
+      "universal",
+      "comparison"
+    ],
+    "steps": [
+      {
+        "action": "read_full_table",
+        "instruction": "Read the full table and confirm the header names and row values needed for the claim.",
+        "exceptions": [
+          "If the table is too large to read fully, read only the columns and rows relevant to the claim."
+        ]
+      },
+      {
+        "action": "bind_columns",
+        "instruction": "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+        "exceptions": [
+          "If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter."
+        ]
+      },
+      {
+        "action": "select_scope",
+        "instruction": "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+        "exceptions": [
+          "If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter."
+        ]
+      },
+      {
+        "action": "aggregate",
+        "instruction": "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+        "exceptions": [
+          "If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result."
+        ]
+      },
+      {
+        "action": "compare",
+        "instruction": "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+        "exceptions": [
+          "If the claim does not assert exclusivity, do not use the count alone to decide the prediction."
+        ]
+      },
+      {
+        "action": "check_report_consistency",
+        "instruction": "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim.",
+        "exceptions": [
+          "If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+        ]
+      }
+    ],
+    "exceptions": [
+      "The table structure differs from a simple row-per-entity layout.",
+      "The claim involves comparisons across multiple columns rather than a single-column filter.",
+      "The claim's wording requires interpreting a column differently than its header suggests.",
+      "The table contains missing or ambiguous values that affect the filter or count.",
+      "The operation type is not a count or does not involve filtering."
+    ],
+    "grounding_event_ids": [
+      9,
+      16,
+      22
+    ]
+  },
+  "raw_attachment": "Exact actual first model content; not a handwritten experience",
+  "program_validation": {
+    "schema_version": "experience-methods-ev-v2",
+    "valid": true,
+    "reflection": {
+      "raw_reflection": "The task read a table and then ran a count operation on one column, filtering for a particular value. Both tool calls returned successful results with no errors. The final report used the count result plus several row-level evidence items to support its prediction.\n\nFor the next independent task, the checks should focus on whether the filtering and counting logic actually matches the claim being tested. Specifically, verify that the column chosen for the filter is the one the statement refers to, that the filter value correctly represents the condition in the statement, and that the count result is interpreted correctly. Also confirm that the row-level evidence cited actually corresponds to the rows selected by the filter, and that the final prediction follows logically from the count and the claim's wording.\n\nThis reflection may not apply if the next task uses a different table structure, a different type of operation, or a claim that involves comparisons across multiple columns rather than a single-column filter. It also may not apply if the statement's wording requires interpreting a column differently than its header suggests, or if the table has missing or ambiguous values.",
+      "title": "Verifying filtered counts against exclusivity claims",
+      "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+      "trigger_types": [
+        "count",
+        "universal",
+        "comparison"
+      ],
+      "steps": [
+        {
+          "action": "read_full_table",
+          "instruction": "Read the full table and confirm the header names and row values needed for the claim.",
+          "exceptions": [
+            "If the table is too large to read fully, read only the columns and rows relevant to the claim."
+          ]
+        },
+        {
+          "action": "bind_columns",
+          "instruction": "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+          "exceptions": [
+            "If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter."
+          ]
+        },
+        {
+          "action": "select_scope",
+          "instruction": "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+          "exceptions": [
+            "If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter."
+          ]
+        },
+        {
+          "action": "aggregate",
+          "instruction": "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+          "exceptions": [
+            "If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result."
+          ]
+        },
+        {
+          "action": "compare",
+          "instruction": "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+          "exceptions": [
+            "If the claim does not assert exclusivity, do not use the count alone to decide the prediction."
+          ]
+        },
+        {
+          "action": "check_report_consistency",
+          "instruction": "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim.",
+          "exceptions": [
+            "If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+          ]
+        }
+      ],
+      "exceptions": [
+        "The table structure differs from a simple row-per-entity layout.",
+        "The claim involves comparisons across multiple columns rather than a single-column filter.",
+        "The claim's wording requires interpreting a column differently than its header suggests.",
+        "The table contains missing or ambiguous values that affect the filter or count.",
+        "The operation type is not a count or does not involve filtering."
+      ],
+      "grounding_event_ids": [
+        9,
+        16,
+        22
+      ]
+    },
+    "audit": {
+      "passed": true,
+      "issues": [],
+      "labels_received": false,
+      "grounding_observations": [
+        {
+          "event_id": 9,
+          "name": "read_table",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 16,
+          "name": "table_operation",
+          "role": "recorded_execution_observation",
+          "truth_status": "not_fact_proof"
+        },
+        {
+          "event_id": 22,
+          "name": "final_report",
+          "role": "public_output_observation",
+          "truth_status": "not_fact_proof"
+        }
+      ],
+      "semantic_human_review": "pending",
+      "boundary": "Program checks do not prove useful or truthful semantics"
+    },
+    "card": {
+      "kind": "method",
+      "title": "Verifying filtered counts against exclusivity claims",
+      "body": "When a claim asserts that one entity is the only one satisfying a condition, a filtered count can test it. Confirm the filter column matches the claim's attribute, the filter value matches the condition, and the count is read as the number of matching rows. Then check that cited row evidence corresponds to the selected rows and that the prediction follows from the count and the claim's wording.",
+      "why_save": "Candidate from a recorded task execution; usefulness requires separate development validation.",
+      "verification_plan": "Check leakage, source integrity, applicable independent development tasks and real reviewer action.",
+      "metric_scope": "",
+      "is_synthetic": false,
+      "exceptions": [
+        "The table structure differs from a simple row-per-entity layout.",
+        "The claim involves comparisons across multiple columns rather than a single-column filter.",
+        "The claim's wording requires interpreting a column differently than its header suggests.",
+        "The table contains missing or ambiguous values that affect the filter or count.",
+        "The operation type is not a count or does not involve filtering.",
+        "read_full_table: If the table is too large to read fully, read only the columns and rows relevant to the claim.",
+        "bind_columns: If the claim's attribute is ambiguous or not directly represented by a header, do not proceed with a single-column filter.",
+        "select_scope: If the condition involves ranges, multiple values, or negation, use an appropriate operator rather than a simple equality filter.",
+        "aggregate: If the operation returns an error or no rows, re-check the column binding and filter value before interpreting the result.",
+        "compare: If the claim does not assert exclusivity, do not use the count alone to decide the prediction.",
+        "check_report_consistency: If the cited evidence includes rows not selected by the filter, treat the report as inconsistent."
+      ],
+      "steps": [
+        "Read the full table and confirm the header names and row values needed for the claim.",
+        "Identify which column corresponds to the attribute named in the claim and confirm its header matches the claim's wording.",
+        "Determine the filter value that represents the condition in the claim and apply it to the bound column.",
+        "Run a count operation on the bound column with the chosen filter and record the selected row identifiers.",
+        "Compare the count result with the claim's exclusivity wording to decide whether the claim is supported or refuted.",
+        "Verify that the cited row-level evidence matches the rows selected by the filter and that the final prediction follows from the count and the claim."
+      ],
+      "origin_tasks": [],
+      "origin_records": [],
+      "reader_ids": [
+        "local_student",
+        "local_reviewer",
+        "local_demo"
+      ],
+      "conditions": {
+        "companies": [],
+        "report_periods": [],
+        "task_types": [
+          "tabfact_verification"
+        ],
+        "metrics": [],
+        "valid_from": null,
+        "valid_to": null
+      },
+      "supporting_evidence": [
+        {
+          "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+          "doc_id": "2-11789730-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "quote": "team # season # regular season # tournament # total"
+        }
+      ],
+      "dependencies": [
+        {
+          "doc_id": "2-11789730-2.html.csv",
+          "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+          "evidence_ids": [
+            "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0"
+          ],
+          "dependency_kind": "illustrative"
+        }
+      ],
+      "fact": {},
+      "knowledge_id": "knowledge_b719944726ee414db13e5e826fbfa14e",
+      "owner_id": "local_student",
+      "status": "draft",
+      "version": 1,
+      "created_at": "2026-10-06T02:08:06.842508+00:00",
+      "updated_at": "2026-10-06T02:08:06.842508+00:00",
+      "reviewer": null,
+      "review_reason": null,
+      "reviewed_at": null,
+      "origin": {
+        "mode": "model_reflexion_json_candidate",
+        "source_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+        "grounding_event_ids": [
+          9,
+          16,
+          22
+        ],
+        "generation_log_verification": "pending_caller_actual_model_record",
+        "not_an_automatic_approval": true
+      },
+      "validation": null,
+      "suggestions": []
+    },
+    "status": "draft",
+    "dataset_version": "ev-v1",
+    "formation_sample_id": "tabfact:r1_training_all:2-11789730-2.html.csv:0",
+    "source_check": {
+      "table_id": "2-11789730-2.html.csv",
+      "doc_id": "2-11789730-2.html.csv",
+      "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+      "source_url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11789730-2.html.csv",
+      "original_csv_sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58",
+      "source_hash_verified": true,
+      "caption": "list of big 12 conference champions",
+      "headers": [
+        "team",
+        "season",
+        "regular season",
+        "tournament",
+        "total"
+      ],
+      "rows": [],
+      "row_ids": [],
+      "row_count": 13,
+      "original_position": {
+        "csv_header_line": 1,
+        "csv_row_lines": []
+      },
+      "text": "list of big 12 conference champions\nteam # season # regular season # tournament # total\n",
+      "ok": true,
+      "evidence_id": "tabfact:2-11789730-2.html.csv:b26169a5cf400a45:r0",
+      "raw_text": "list of big 12 conference champions\nteam # season # regular season # tournament # total\n",
+      "document": {
+        "doc_id": "2-11789730-2.html.csv",
+        "source_version": "2ab782ba42b5808076ac91fec846473aa5315a79",
+        "sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58",
+        "url": "https://raw.githubusercontent.com/wenhuchen/Table-Fact-Checking/2ab782ba42b5808076ac91fec846473aa5315a79/data/all_csv/2-11789730-2.html.csv",
+        "source_kind": "official_tabfact_csv",
+        "is_synthetic": false,
+        "publication_date": null,
+        "publication_date_note": "Upstream table publication date is not supplied; repository version is separate",
+        "benchmark_version": "ev-v1",
+        "original_csv_sha256": "b26169a5cf400a45baf003e594c57dafa718ca219091c3fa4c0196c44a941b58"
+      },
+      "is_synthetic": false,
+      "pdf_page": null,
+      "printed_page": null,
+      "line_start": null,
+      "line_end": null
+    },
+    "runtime_database": "D:\\大四上实验课\\runtime\\public_benchmark\\ev-v1\\formation\\knowledge.sqlite3",
+    "generation_verification": "requires_actual_model_log",
+    "publication": "pending_actual_reviewer",
+    "development_validation": "not_run"
+  },
+  "semantic_review": "pending",
+  "official_feedback_in_model": false,
+  "program_audit_version": "experience-methods-ev-v2",
+  "prior_program_audit": {
+    "path": "D:\\大四上实验课\\artifacts\\public_benchmark\\ev-v1\\formation-v2\\proposal-2.public.json",
+    "sha256": "62e024bb0f8fd7a802985ed06cefdbf409f1c3002f04207d2a7c3c59198003cf",
+    "passed": false
+  },
+  "model_output_changed": false,
+  "new_model_calls": 0
+}
