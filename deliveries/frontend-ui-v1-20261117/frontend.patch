@@ -1,0 +1,1187 @@
+--- a/app.py
++++ b/app.py
+@@ -422,13 +422,25 @@
+ 
+ 
+ def main():
+-    st.set_page_config(page_title="知识库构建与知识沉淀机制研究", page_icon="📄", layout="wide")
+-    st.title("知识库构建与知识沉淀机制研究")
+-    st.caption("来源可追踪的知识库 · 有依据的经验形成 · 适用性检查与受管理复用")
+-    st.info("V 负责知识核验；企业分析保留为 A / B 测试场景。B / V 无长期记忆；在知识核验页选择 K 可使用已审核且适用的知识。完整操作顺序见“知识库与经验流程”。")
++    from enterprise_agent.workspace_ui import (
++        apply_theme, render_home, render_navigation, render_page_header,
++    )
++
++    st.set_page_config(page_title="知识库构建与知识沉淀机制研究", page_icon="📘", layout="wide")
++    apply_theme()
++    # Keep unfinished task inputs across lazy page navigation. Buttons and
++    # privileged identity/card state are deliberately not retained here.
++    for key, value in list(st.session_state.items()):
++        if (key.startswith(("verification_", "manual_rag_", "agent_rag_", "retrieval_",
++                            "knowledge_draft_"))
++                or key in {"agent_variant", "selected_documents", "question", "analysis_preset",
++                           "source_id", "tool_doc_id"}):
++            st.session_state[key] = value
++    page = render_navigation()
++    if page != "工作台":
++        render_page_header(page)
+     st.session_state.setdefault("ui_session_id", f"ui-{uuid.uuid4().hex}")
+     catalog = DataCatalog(PROJECT_ROOT)
+-    store = AuditStore(PROJECT_ROOT / "runtime" / "audit.sqlite3")
+     documents = document_list(catalog.list_documents())
+     ids = [document_id(d) for d in documents]
+     labels = {document_id(d): document_label(d) for d in documents}
+@@ -440,17 +452,20 @@
+         config = ModelConfig()
+         missing = ["config/model.json 无法读取或未通过校验"]
+         st.error("请检查模型配置文件。密钥应只放在环境变量中；资料与工具演示仍可使用。")
+-    tabs = st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范", "知识沉淀", "研究结果与人工复核", "公开基准与版本对照", "公开基准增量优化", "经验形成与条件复用", "论文方法与知识演化", "知识库与经验流程", "十篇论文与经验研究"])
+-
+-    with tabs[14]:
++    if page == "工作台":
++        render_home(PROJECT_ROOT, documents, config_ready=not missing)
++        return
++    store = AuditStore(PROJECT_ROOT / "runtime" / "audit.sqlite3")
++
++    if page == "十篇论文与经验研究":
+         from enterprise_agent.memory_research_ui import render_memory_research
+         render_memory_research(PROJECT_ROOT)
+ 
+-    with tabs[13]:
++    if page == "知识库与经验流程":
+         from enterprise_agent.integration_ui import render_integration_workspace
+         render_integration_workspace(PROJECT_ROOT, documents)
+ 
+-    with tabs[12]:
++    if page == "论文方法与知识演化":
+         paper_version = st.radio("论文实验版本", ["pr-v3 准确率与成本", "pr-v2 历史结果"], horizontal=True)
+         if paper_version.startswith("pr-v3"):
+             from enterprise_agent.paper_methods_pr3_ui import render_pr3
+@@ -459,36 +474,37 @@
+             from enterprise_agent.paper_methods_ui import render_paper_methods
+             render_paper_methods(PROJECT_ROOT)
+ 
+-    with tabs[11]:
++    if page == "经验形成与条件复用":
+         from enterprise_agent.experience_ui import render_experience_research
+         render_experience_research(PROJECT_ROOT)
+ 
+-    with tabs[10]:
++    if page == "公开基准增量优化":
+         from enterprise_agent.public_iteration_ui import display_public_iteration
+         display_public_iteration(PROJECT_ROOT)
+ 
+-    with tabs[9]:
++    if page == "公开基准与版本对照":
+         from enterprise_agent.public_benchmark_ui import display_public_benchmark
+         display_public_benchmark(PROJECT_ROOT)
+ 
+-    with tabs[8]:
++    if page == "研究结果与人工复核":
+         from enterprise_agent.research_ui import display_research_workspace
+         display_research_workspace(PROJECT_ROOT)
+ 
+-    with tabs[0]:
++    if page == "知识核验":
+         from enterprise_agent.verification_ui import display_verification_workspace
+         display_verification_workspace(
+             PROJECT_ROOT, documents, catalog, store, config, missing,
+             retrieval_config, retrieval_error, display_tool_result, display_run_events,
+         )
+ 
+-    with tabs[1]:
++    if page == "RAG质量验收":
+         from enterprise_agent.quality_ui import display_quality_workspace
+         display_quality_workspace(
+             PROJECT_ROOT, catalog, store, documents, retrieval_config, retrieval_error,
+         )
+ 
+-    with tabs[2]:
++    if page == "企业分析测试场景":
++        st.info("A 保留基础分析；B 使用 RAG、无长期记忆。知识核验与经验复用请进入 V / K 工作区。")
+         variant = st.selectbox(
+             "Agent 版本", ["A", "B"], index=1, key="agent_variant",
+             format_func=lambda value: {
+@@ -523,7 +539,7 @@
+                 with st.expander("B 的查询条件与检索参数", expanded=True):
+                     retrieval_options, retrieval_ready = retrieval_controls(documents, retrieval_config, "agent_rag")
+                 st.caption("B 根据工具返回继续检索、读取与计算；最终引用必须是本任务实际读取的片段。")
+-        preset = st.selectbox("示例任务", ["事实查询", "跨企业比较与计算", "证据不足"])
++        preset = st.selectbox("示例任务", ["事实查询", "跨企业比较与计算", "证据不足"], key="analysis_preset")
+         chosen = [d for d in documents if document_id(d) in selected]
+         subject = "、".join(
+             f"{d.get('company', '')}{d.get('report_period', '')}年" for d in chosen
+@@ -584,7 +600,7 @@
+             if result.get("error"):
+                 st.error(result["error"])
+ 
+-    with tabs[3]:
++    if page == "来源目录":
+         st.write("每份资料保留来源、哈希和页内位置。模拟资料不代表真实企业信息。")
+         if not ids:
+             st.warning("尚无资料。请先按运行说明准备数据。")
+@@ -612,7 +628,7 @@
+                 st.json(document)
+             st.caption("PDF 页码与印刷页码不同；引用时同时保留二者。页内读取结果保留表头与单位。")
+ 
+-    with tabs[4]:
++    if page == "资料与工具演示":
+         display_retrieval_workspace(documents, store, retrieval_config, retrieval_error)
+         st.divider()
+         st.markdown("**A：原有资料与计算工具**")
+@@ -672,7 +688,7 @@
+             st.write("任务编号：", st.session_state.last_tool_result["task_id"])
+             display_tool_result(st.session_state.last_tool_result["result"])
+ 
+-    with tabs[5]:
++    if page == "运行记录":
+         runs = store.list_runs(limit=30)
+         st.caption("只记录可观察行为和最终报告；不生成内部思考记录。")
+         if not runs:
+@@ -702,7 +718,7 @@
+                 file_name=f"{selected_run}.json", mime="application/json",
+             )
+ 
+-    with tabs[6]:
++    if page == "数据评测规范":
+         st.markdown("**BM25 / BGE / RRF 检索对照**")
+         display_retrieval_summary()
+         st.divider()
+@@ -725,7 +741,7 @@
+             "检索评估区分未找到证据；Agent 评估继续区分未读取、口径读取错误、计算错误和引用无效。"
+         )
+ 
+-    with tabs[7]:
++    if page == "知识沉淀":
+         from enterprise_agent.knowledge_ui import display_knowledge_workspace
+         display_knowledge_workspace(
+             PROJECT_ROOT, catalog, store, documents, config, missing, display_run_events,
+--- a/.streamlit/config.toml
++++ b/.streamlit/config.toml
+@@ -4,3 +4,11 @@
+ [server]
+ address = "127.0.0.1"
+ headless = true
++
++[theme]
++base = "light"
++primaryColor = "#2459D3"
++backgroundColor = "#F4F7FC"
++secondaryBackgroundColor = "#EAF0FA"
++textColor = "#172C4B"
++font = "sans serif"
+--- /dev/null
++++ b/docs/frontend-refresh-ui-v1.md
+@@ -0,0 +1,50 @@
++# Knowledge Lab 前端使用说明
++
++本次更新将现有 Streamlit 应用整理为蓝白研究工作台：深蓝侧栏、分组导航、白色内容卡片和可检查的研究流程图。原有 15 个功能页面全部保留，新增“工作台”首页。
++
++设计借鉴用户指定的 `ppt-master` 中配色、字体层级与信息图表达思路，实际实现是 Streamlit 源码、固定 CSS 和原生 SVG，没有用 PPTX 生成网页。页面变化不代表模型、检索或实验准确率提升。
++
++## 启动与进入页面
++
++在 PowerShell 中进入原项目目录，使用项目已有的 Python 环境启动：
++
++```powershell
++Set-Location -LiteralPath 'D:\大四上实验课'
++& '.\.venv\Scripts\python.exe' -m streamlit run app.py
++```
++
++打开终端显示的本地网址。首页为“工作台”；在左侧“研究分组”选择分组，再从“页面导航”选择具体页面。手机窄屏通过页面左上角的侧栏控制打开导航。首页的三个入口按钮分别进入“来源目录”“知识沉淀”和“公开基准与版本对照”。
++
++| 研究分组 | 页面入口 |
++| --- | --- |
++| 研究总览 | 工作台、知识库与经验流程 |
++| 知识库 | 来源目录、资料与工具演示、RAG质量验收、知识核验 |
++| 知识沉淀 | 知识沉淀、经验形成与条件复用 |
++| 实验与论文 | 十篇论文与经验研究、论文方法与知识演化、公开基准与版本对照、公开基准增量优化、研究结果与人工复核 |
++| 记录与规范 | 运行记录、数据评测规范、企业分析测试场景 |
++
++## 首页数字与页面切换
++
++首页只读展示已有来源登记、已保存任务和核验候选。真实资料与模拟资料分开统计；任务表保留原记录的运行模式和执行状态。读取失败显示“不可用”，不以 0 冒充正常结果。资料登记不等于内容核实，任务完成不等于答案正确，候选存在不等于已审核发布，模型配置已提供也不等于接口在线。
++
++在同一个浏览器会话中，页面切换会保留尚未提交的任务输入，返回时可继续编辑。浏览器刷新、连接重建或服务重启不承诺恢复未提交内容。知识工作区的身份属于权限相关状态：离开知识工作区后回到学生身份，并清理相关缓存；重新进入时按原有规则选择身份和执行审核操作。
++
++本次只调整展示与导航。原始资料、索引、知识卡片、历史任务和实验结果均不修改；原有身份校验、审核与发布边界继续生效。打开首页或切换导航不会自行调用模型，也不会自动发布候选。
++
++## 验证记录
++
++已在 Chrome 中检查 7 个真实页面视图，覆盖 1536 像素桌面、1280 像素笔记本与 390 像素手机宽度；检查结果为 0 个页面异常、0 个整页横向溢出。截图来自只读验证副本，没有为截图运行模型。这些结果验证界面显示与导航，不证明业务内容正确或模型效果提升。
++
++专项测试共 83 项，首轮 82 项通过。另 1 项旧断言在错误的页面查找文字；将断言修正到对应页面后，相关 6 项复跑通过，其中包含 4 项跨页输入保留测试。
++
++全量检查实际执行 2,586 项：2,584 通过、1 跳过、1 失败；失败是另一条仍断言旧 tabs 源码字符串的导航测试。改为校验原入口保留后，相关 42 项 UI 测试复跑全部通过，Ruff 通过。没有将局部复跑写成第二次全量通过。跳过项是 Windows 环境不允许创建测试符号链接。首次失败记录均保留。
++
++真实浏览器额外完成 BM25 检索和原文读取，各一次工具调用、模型调用为零。工具日志只写到资料副本对应的 SQLite 中。正式首页的最后截图直接取自 8501，其他页在隔离副本中验证。预览最初使用目录链接，触发既有路径边界检查；随后改用完整资料副本，没有放宽路径限制。
++
++原 runtime 的 128,273 个文件在专项检查前后逐个哈希一致；后续全量及复跑启用相同的原 runtime 写保护，5 个主数据库前后哈希也一致。资料、索引、权限和研究配置均未作为此次美化的修改对象。
++
++全量原日志：`artifacts/frontend_refresh/ui-v1-20261117/checks/full-v1/`。修正后的相关回归：`checks/navigation-v3/`。本轮零付费模型调用。
++
++![工作台首页](../artifacts/frontend_refresh/ui-v1-20261117/screenshots/01-home.png)
++
++![知识沉淀页面](../artifacts/frontend_refresh/ui-v1-20261117/screenshots/05-cards.png)
+--- a/tests/test_integration_ui.py
++++ b/tests/test_integration_ui.py
+@@ -195,11 +195,18 @@
+     assert any("读取失败" in value.value for value in at.warning)
+ 
+ 
+-def test_old_tab_order_and_no_disabled_k_caption_remain_in_source():
++def test_historical_entries_and_no_disabled_k_caption_remain_in_source():
++    from enterprise_agent.workspace_ui import PAGE_GROUPS
++
+     source = (Path(__file__).resolve().parents[1] / "app.py").read_text(encoding="utf-8")
+-    assert 'st.tabs(["知识核验", "RAG质量验收", "企业分析测试场景"' in source
+-    # New research entry is appended; the existing integration entry remains.
+-    assert '"知识库与经验流程", "十篇论文与经验研究"]' in source
++    pages = [page for group in PAGE_GROUPS.values() for page in group]
++    assert len(pages) == len(set(pages))
++    assert set(pages) == {
++        "工作台", "知识核验", "RAG质量验收", "企业分析测试场景", "来源目录",
++        "资料与工具演示", "运行记录", "数据评测规范", "知识沉淀", "研究结果与人工复核",
++        "公开基准与版本对照", "公开基准增量优化", "经验形成与条件复用",
++        "论文方法与知识演化", "知识库与经验流程", "十篇论文与经验研究",
++    }
+     assert "跨会话长期记忆：未启用" not in source
+ 
+ 
+--- a/tests/test_memory_research_ui.py
++++ b/tests/test_memory_research_ui.py
+@@ -119,5 +119,8 @@
+ 
+ def test_app_preserves_old_tabs_and_appends_new_entry():
+     source = (Path(__file__).resolve().parents[1] / "app.py").read_text(encoding="utf-8")
+-    assert '"论文方法与知识演化", "知识库与经验流程", "十篇论文与经验研究"' in source
++    from enterprise_agent.workspace_ui import PAGE_GROUPS
++
++    pages = {page for group in PAGE_GROUPS.values() for page in group}
++    assert {"论文方法与知识演化", "知识库与经验流程", "十篇论文与经验研究"} <= pages
+     assert "render_memory_research(PROJECT_ROOT)" in source
+--- a/tests/test_public_benchmark_ui.py
++++ b/tests/test_public_benchmark_ui.py
+@@ -1,6 +1,7 @@
+ import pytest
+ 
+ from enterprise_agent.public_benchmark_ui import read_public_artifact
++from ui_navigation import navigate_to
+ 
+ 
+ def test_public_result_allowlist_and_missing_artifact(tmp_path):
+@@ -19,6 +20,7 @@
+     app = Path(__file__).resolve().parents[1] / "app.py"
+     result = AppTest.from_file(str(app), default_timeout=30).run()
+     assert not result.exception
+-    assert result.tabs[8].label == "研究结果与人工复核"
+-    assert result.tabs[9].label == "公开基准与版本对照"
++    navigate_to(result, "研究结果与人工复核")
++    navigate_to(result, "公开基准与版本对照")
++    assert any("公开基准与知识调用对照" in item.value for item in result.subheader)
+     assert any("原始待核验说法" in item.value for item in result.markdown)
+--- a/tests/test_rag_ui.py
++++ b/tests/test_rag_ui.py
+@@ -7,6 +7,8 @@
+ import pytest
+ import streamlit as st
+ from streamlit.testing.v1 import AppTest
++
++from ui_navigation import navigate_to
+ 
+ APP = Path(__file__).resolve().parents[1] / "app.py"
+ 
+@@ -68,20 +70,24 @@
+ 
+ def test_b_uses_frozen_defaults_and_keeps_a(rag_page):
+     at, _, _ = rag_page
++    navigate_to(at, "企业分析测试场景")
+     assert at.selectbox(key="agent_variant").value == "B"
+     assert at.selectbox(key="agent_rag_mode").value == "bm25"
+     assert at.number_input(key="agent_rag_top_k").value == 3
+     assert at.button(key="run_live_agent").disabled
+     at.selectbox(key="agent_variant").set_value("A").run()
+     assert not at.exception
++    assert at.selectbox(key="agent_variant").value == "A"
++    assert any("无长期记忆" in option for option in at.selectbox(key="agent_variant").options)
++    navigate_to(at, "资料与工具演示")
+     assert any(button.label == "读取片段" for button in at.button)
+-    assert any("无长期记忆" in element.value for element in at.info)
+ 
+ 
+ def test_search_and_read_show_original_layout_and_audit(rag_page):
+     from enterprise_agent.audit import AuditStore
+ 
+     at, root, source = rag_page
++    navigate_to(at, "资料与工具演示")
+     at.multiselect(key="manual_rag_companies").set_value(["美的集团"])
+     at.multiselect(key="manual_rag_periods").set_value(["2023"])
+     at.text_input(key="manual_rag_available_on").set_value("2024-12-31")
+@@ -107,6 +113,7 @@
+ 
+ def test_bge_error_never_becomes_bm25_result(rag_page):
+     at, _, _ = rag_page
++    navigate_to(at, "资料与工具演示")
+     at.selectbox(key="manual_rag_mode").set_value("bge")
+     at.button(key="search_evidence_demo").click().run()
+     assert not at.exception
+@@ -118,6 +125,7 @@
+ 
+ def test_invalid_available_date_disables_search(rag_page):
+     at, _, _ = rag_page
++    navigate_to(at, "资料与工具演示")
+     at.text_input(key="manual_rag_available_on").set_value("2024-99-99").run()
+     assert at.button(key="search_evidence_demo").disabled
+     assert any("YYYY-MM-DD" in message.value for message in at.error)
+@@ -142,7 +150,7 @@
+         return original_open(path, *args, **kwargs)
+ 
+     monkeypatch.setattr(Path, "open", deny_labels)
+-    at.run()
++    navigate_to(at, "数据评测规范")
+     assert not at.exception
+     assert any("分母是" in element.value for element in at.markdown)
+     displayed = [element.value for collection in (at.markdown, at.caption, at.info) for element in collection]
+--- a/tests/test_ui.py
++++ b/tests/test_ui.py
+@@ -4,6 +4,8 @@
+ from pathlib import Path
+ 
+ from streamlit.testing.v1 import AppTest
++
++from ui_navigation import navigate_to
+ 
+ 
+ APP = Path(__file__).resolve().parents[1] / "app.py"
+@@ -14,12 +16,12 @@
+     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+     at = AppTest.from_file(str(APP), default_timeout=20).run()
+     assert not at.exception
++    assert at.title[0].value == "知识库构建与知识沉淀机制研究"
++    assert at.radio(key="workspace_page").value == "工作台"
++    navigate_to(at, "企业分析测试场景")
+     assert any("真实 Agent 尚未验证" in warning.value for warning in at.warning)
+     assert at.button(key="run_live_agent").disabled
+-    assert [tab.label for tab in at.tabs][:8] == [
+-        "知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示", "运行记录", "数据评测规范", "知识沉淀",
+-    ]
+-    assert at.tabs[8].label == "研究结果与人工复核"
++    assert at.selectbox(key="agent_variant").value == "B"
+ 
+ 
+ def test_select_document_and_calculate(monkeypatch):
+@@ -27,10 +29,12 @@
+     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+     at = AppTest.from_file(str(APP), default_timeout=20).run()
+     assert not at.exception
++    navigate_to(at, "来源目录")
+     if at.selectbox(key="source_id").options:
+         selector = at.selectbox(key="source_id")
+         selector.select_index(len(selector.options) - 1).run()
+         assert not at.exception
++    navigate_to(at, "资料与工具演示")
+     button = next(button for button in at.button if button.label == "执行计算")
+     button.click().run()
+     assert not at.exception
+@@ -48,6 +52,7 @@
+     catalog = DataCatalog(PROJECT_ROOT)
+     match = catalog.find_pages("midea_2023", "研发投入金额", 1)["matches"][0]
+     at = AppTest.from_file(str(APP), default_timeout=20).run()
++    navigate_to(at, "资料与工具演示")
+     selector = at.selectbox(key="tool_doc_id")
+     index = next(i for i, label in enumerate(selector.options) if "midea_2023" in label)
+     selector.select_index(index).run()
+@@ -74,6 +79,14 @@
+     monkeypatch.setattr(Path, "open", deny_evaluation)
+     at = AppTest.from_file(str(APP), default_timeout=20).run()
+     assert not at.exception
++    # Every historical entry remains reachable without reading evaluation labels.
++    for page in (
++        "知识核验", "RAG质量验收", "企业分析测试场景", "来源目录", "资料与工具演示",
++        "运行记录", "数据评测规范", "知识沉淀", "研究结果与人工复核",
++        "公开基准与版本对照", "公开基准增量优化", "经验形成与条件复用",
++        "论文方法与知识演化", "知识库与经验流程", "十篇论文与经验研究",
++    ):
++        navigate_to(at, page)
+ 
+ 
+ def test_invalid_config_preserves_tools_and_hides_input(monkeypatch):
+@@ -85,6 +98,9 @@
+     monkeypatch.setattr(model_config, "load_config", invalid_config)
+     at = AppTest.from_file(str(APP), default_timeout=20).run()
+     assert not at.exception
++    navigate_to(at, "企业分析测试场景")
+     assert at.button(key="run_live_agent").disabled
++    assert all("invalid_secret_input" not in error.value for error in at.error)
++    navigate_to(at, "资料与工具演示")
+     assert any(button.label == "执行计算" for button in at.button)
+     assert all("invalid_secret_input" not in error.value for error in at.error)
+--- a/tests/test_verification_ui.py
++++ b/tests/test_verification_ui.py
+@@ -3,6 +3,8 @@
+ from pathlib import Path
+ 
+ from streamlit.testing.v1 import AppTest
++
++from ui_navigation import navigate_to
+ 
+ APP = Path(__file__).resolve().parents[1] / "app.py"
+ 
+@@ -10,15 +12,15 @@
+ def _page(monkeypatch):
+     monkeypatch.delenv("ENTERPRISE_AGENT_API_KEY", raising=False)
+     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+-    return AppTest.from_file(str(APP), default_timeout=30).run()
++    at = AppTest.from_file(str(APP), default_timeout=30).run()
++    return navigate_to(at, "知识核验")
+ 
+ 
+-def test_verification_is_primary_and_live_execution_is_not_faked(monkeypatch):
++def test_verification_is_reachable_and_live_execution_is_not_faked(monkeypatch):
+     at = _page(monkeypatch)
+     assert not at.exception
+-    assert at.title[0].value == "知识库构建与知识沉淀机制研究"
+-    assert at.tabs[0].label == "知识核验"
+-    assert at.tabs[2].label == "企业分析测试场景"
++    assert at.title[0].value == "知识核验"
++    assert at.radio(key="workspace_page").value == "知识核验"
+     assert at.button(key="run_verification_agent").disabled
+     assert not at.button(key="run_verification_tool_demo").disabled
+     assert any("模型调用为零" in caption.value for caption in at.caption)
+@@ -46,6 +48,17 @@
+     assert not at.exception
+     assert at.button(key="run_verification_tool_demo").disabled
+     assert at.button(key="run_verification_agent").disabled
++
++
++def test_verification_statement_survives_leaving_and_returning(monkeypatch):
++    at = _page(monkeypatch)
++    statement = "页面间保留输入：仅用于 UI 契约，不执行工具。"
++    at.text_area(key="verification_statement").set_value(statement).run()
++    assert not at.exception
++    navigate_to(at, "工作台")
++    navigate_to(at, "知识核验")
++    assert at.text_area(key="verification_statement").value == statement
++    assert "last_verification_run" not in at.session_state
+ 
+ 
+ def test_changed_input_is_flagged_and_sample_switch_keeps_saved_history(monkeypatch):
+--- /dev/null
++++ b/tests/test_workspace_navigation_state.py
+@@ -0,0 +1,109 @@
++"""Keep unsent inputs across navigation without retaining reviewer privileges."""
++
++from pathlib import Path
++
++import pytest
++from streamlit.testing.v1 import AppTest
++
++from test_knowledge_ui import knowledge_page as knowledge_page
++from test_rag_ui import rag_page as rag_page
++from ui_navigation import navigate_to
++
++
++APP = Path(__file__).resolve().parents[1] / "app.py"
++
++
++def test_analysis_unsent_variant_scope_preset_and_question_survive_navigation(rag_page):
++    at, _, source = rag_page
++    navigate_to(at, "企业分析测试场景")
++    at.selectbox(key="agent_variant").set_value("A").run()
++    selected = [source["doc_id"]]
++    at.multiselect(key="selected_documents").set_value(selected)
++    at.selectbox(key="analysis_preset").set_value("证据不足").run()
++    question = "仅保留未提交输入：核对当前来源的研发口径，不执行真实模型。"
++    at.text_area(key="question").set_value(question).run()
++    assert not at.exception
++
++    navigate_to(at, "工作台")
++    navigate_to(at, "企业分析测试场景")
++    assert at.selectbox(key="agent_variant").value == "A"
++    assert at.multiselect(key="selected_documents").value == selected
++    assert at.selectbox(key="analysis_preset").value == "证据不足"
++    assert at.text_area(key="question").value == question
++    assert "last_agent_run" not in at.session_state
++
++
++def test_retrieval_unsent_document_scope_and_query_survive_navigation(rag_page):
++    at, _, source = rag_page
++    navigate_to(at, "资料与工具演示")
++    selected = [source["doc_id"]]
++    query = "未提交检索输入：研发费用与资本化部分的范围"
++    at.multiselect(key="retrieval_documents").set_value(selected)
++    at.text_input(key="retrieval_query").set_value(query).run()
++    assert not at.exception
++
++    navigate_to(at, "工作台")
++    navigate_to(at, "资料与工具演示")
++    assert at.multiselect(key="retrieval_documents").value == selected
++    assert at.text_input(key="retrieval_query").value == query
++    assert "last_rag_search" not in at.session_state
++    assert "last_rag_read" not in at.session_state
++
++
++def _knowledge_app(knowledge_page, monkeypatch):
++    import enterprise_agent
++
++    _, store, _, _, _ = knowledge_page
++    monkeypatch.setattr(enterprise_agent, "PROJECT_ROOT", store.root)
++    at = AppTest.from_file(str(APP), default_timeout=30).run()
++    return navigate_to(at, "知识沉淀")
++
++
++def test_student_unsent_knowledge_draft_survives_navigation(knowledge_page, monkeypatch):
++    _, store, _, _, _ = knowledge_page
++    at = _knowledge_app(knowledge_page, monkeypatch)
++    before = store.list_cards("local_student")
++    title = "未提交的导航契约草稿"
++    body = "仅保留编辑中的输入；未提交、未审核、未发布。"
++    at.text_input(key="knowledge_draft_title").set_value(title)
++    at.text_area(key="knowledge_draft_body").set_value(body).run()
++    assert not at.exception
++
++    navigate_to(at, "工作台")
++    navigate_to(at, "知识沉淀")
++    assert at.selectbox(key="knowledge_actor").value == "local_student"
++    assert at.text_input(key="knowledge_draft_title").value == title
++    assert at.text_area(key="knowledge_draft_body").value == body
++    assert store.list_cards("local_student") == before
++
++
++def test_leaving_reviewer_page_resets_identity_and_private_card_cache(knowledge_page, monkeypatch):
++    _, store, _, _, payload = knowledge_page
++    private = store.submit_draft({
++        **payload, "title": "仅审核者可见的导航契约卡片",
++        "body": "NAVIGATION_REVIEWER_ONLY_SENTINEL", "reader_ids": ["local_reviewer"],
++    }, "local_reviewer")
++    at = _knowledge_app(knowledge_page, monkeypatch)
++    at.selectbox(key="knowledge_actor").set_value("local_reviewer").run()
++    at.selectbox(key="knowledge_card").set_value(private["knowledge_id"]).run()
++    at.session_state["knowledge_last_lookup"] = {"results": [private]}
++    at.session_state["knowledge_last_action"] = private
++    at.run()
++    assert not at.exception
++
++    navigate_to(at, "工作台")
++    navigate_to(at, "知识沉淀")
++    assert at.selectbox(key="knowledge_actor").value == "local_student"
++    assert at.button(key="knowledge_review").disabled
++    assert "knowledge_last_lookup" not in at.session_state
++    assert "knowledge_last_action" not in at.session_state
++    assert private["knowledge_id"] not in at.selectbox(key="knowledge_card").options
++    rendered = [
++        element.value
++        for collection in (at.markdown, at.caption, at.json, at.code)
++        for element in collection
++    ]
++    assert all("NAVIGATION_REVIEWER_ONLY_SENTINEL" not in str(value) for value in rendered)
++    assert all("NAVIGATION_REVIEWER_ONLY_SENTINEL" not in str(table.value) for table in at.dataframe)
++    with pytest.raises(PermissionError):
++        store.get_card(private["knowledge_id"], "local_student")
+--- /dev/null
++++ b/tests/test_workspace_ui.py
+@@ -0,0 +1,141 @@
++"""Read-only home and navigation contracts; fixtures are not live-agent results."""
++
++import sqlite3
++from pathlib import Path
++
++import pytest
++from streamlit.testing.v1 import AppTest
++
++
++def test_app_home_opens_only_read_only_database_connections(monkeypatch):
++    original_connect = sqlite3.connect
++    write_attempts = []
++
++    def read_only_connect(database, *args, **kwargs):
++        if not kwargs.get("uri") or "mode=ro" not in str(database):
++            write_attempts.append(str(database))
++            raise AssertionError("Home must not initialize or write a runtime database")
++        return original_connect(database, *args, **kwargs)
++
++    monkeypatch.setattr(sqlite3, "connect", read_only_connect)
++    app = Path(__file__).resolve().parents[1] / "app.py"
++    at = AppTest.from_file(str(app), default_timeout=30).run()
++    assert not at.exception
++    assert write_attempts == []
++    assert at.radio(key="workspace_page").value == "工作台"
++    assert at.title[0].value == "知识库构建与知识沉淀机制研究"
++
++
++def _home_page(root, documents=None, *, config_ready=False):
++    script = (
++        "from pathlib import Path\n"
++        "from enterprise_agent.workspace_ui import (\n"
++        "    render_navigation, render_home, render_page_header,\n"
++        ")\n"
++        "page = render_navigation()\n"
++        "if page == '工作台':\n"
++        f"    render_home(Path({str(root)!r}), {documents or []!r}, {config_ready!r})\n"
++        "else:\n"
++        "    render_page_header(page)\n"
++    )
++    return AppTest.from_string(script, default_timeout=20).run()
++
++
++@pytest.mark.parametrize("config_ready", [False, True])
++def test_home_empty_inventory_is_read_only_and_does_not_invent_scores(tmp_path, config_ready):
++    at = _home_page(tmp_path, config_ready=config_ready)
++    assert not at.exception
++    assert list(tmp_path.iterdir()) == []
++    assert at.radio(key="workspace_page").value == "工作台"
++    assert {metric.label: metric.value for metric in at.metric} == {
++        "真实资料": "0", "模拟资料": "0", "已保存任务": "0", "核验候选": "0",
++    }
++    assert not at.dataframe
++    assert any("尚未登记真实资料" in info.value for info in at.info)
++    assert any("尚无已保存任务" in info.value for info in at.info)
++    assert any("任务记录 ≠ 正确率" in caption.value for caption in at.caption)
++    config_text = "配置已提供" if config_ready else "配置待补全"
++    assert any(config_text in element.value for element in at.markdown)
++    assert any("配置状态不代表接口在线" in element.value for element in at.markdown)
++
++
++def test_home_preserves_actual_record_modes_and_never_scores_completion(tmp_path):
++    from enterprise_agent.audit import AuditStore
++
++    store = AuditStore(tmp_path / "runtime/audit.sqlite3")
++    for mode in ("tool_demo", "contract_test"):
++        run = store.start_run("Explicit UI contract fixture, no live model", [], mode=mode)
++        store.finish_run(
++            run["task_id"], status="completed", report=None,
++            termination_reason="ui_contract_finished", model_calls=0, tool_calls=0,
++        )
++    documents = [
++        {"doc_id": "registered_fixture", "company": "Fixture", "report_period": "2024",
++         "is_synthetic": False},
++        {"doc_id": "synthetic_fixture", "company": "Synthetic", "report_period": "2024",
++         "is_synthetic": True},
++    ]
++    before = {path.name: path.read_bytes() for path in (tmp_path / "runtime").iterdir()}
++    at = _home_page(tmp_path, documents)
++    assert not at.exception
++    assert before == {path.name: path.read_bytes() for path in (tmp_path / "runtime").iterdir()}
++    assert {metric.label: metric.value for metric in at.metric} == {
++        "真实资料": "1", "模拟资料": "1", "已保存任务": "2", "核验候选": "0",
++    }
++    records = next(table.value for table in at.dataframe if "mode" in table.value.columns)
++    assert set(records["mode"]) == {"tool_demo", "contract_test"}
++    assert set(records["status"]) == {"completed"}
++    assert set(records["model_calls"]) == {0}
++    assert any("执行完成不代表答案正确" in caption.value for caption in at.caption)
++
++
++@pytest.mark.parametrize(("button_key", "page", "group"), [
++    ("workspace_open_sources", "来源目录", "知识库"),
++    ("workspace_open_knowledge", "知识沉淀", "知识沉淀"),
++    ("workspace_open_benchmarks", "公开基准与版本对照", "实验与论文"),
++])
++def test_home_entry_buttons_navigate_to_the_actual_workspace_page(tmp_path, button_key, page, group):
++    at = _home_page(tmp_path)
++    assert not at.exception
++    at.button(key=button_key).click().run()
++    assert not at.exception
++    assert at.selectbox(key="workspace_group").value == group
++    assert at.radio(key="workspace_page").value == page
++    assert at.title[0].value == page
++    assert not (tmp_path / "runtime").exists()
++
++
++@pytest.mark.parametrize("error_type", [OSError, ValueError, TypeError, sqlite3.DatabaseError])
++def test_home_snapshot_failure_is_unavailable_not_zero_or_success(tmp_path, monkeypatch, error_type):
++    import enterprise_agent.workspace_ui as workspace_ui
++
++    def unavailable_snapshot(*_args):
++        raise error_type("PRIVATE_READ_FAILURE_SENTINEL")
++
++    monkeypatch.setattr(workspace_ui, "workflow_snapshot", unavailable_snapshot)
++    at = _home_page(tmp_path, [{"doc_id": "fixture", "is_synthetic": True}])
++    assert not at.exception
++    assert {metric.label: metric.value for metric in at.metric} == {
++        "真实资料": "0", "模拟资料": "1", "已保存任务": "不可用", "核验候选": "不可用",
++    }
++    assert any("任务与候选清单读取失败" in warning.value for warning in at.warning)
++    assert any("任务记录暂不可用" in info.value for info in at.info)
++    assert not at.dataframe
++    displayed = [
++        element.value
++        for collection in (at.markdown, at.caption, at.info, at.warning, at.error)
++        for element in collection
++    ]
++    assert all("PRIVATE_READ_FAILURE_SENTINEL" not in value for value in displayed)
++    assert list(tmp_path.iterdir()) == []
++
++
++def test_switching_groups_resets_a_page_that_is_not_in_the_new_group(tmp_path):
++    at = _home_page(tmp_path)
++    at.selectbox(key="workspace_group").set_value("实验与论文").run()
++    at.radio(key="workspace_page").set_value("公开基准与版本对照").run()
++    at.selectbox(key="workspace_group").set_value("知识库").run()
++    assert not at.exception
++    assert at.radio(key="workspace_page").options == ["来源目录", "资料与工具演示", "RAG质量验收", "知识核验"]
++    assert at.radio(key="workspace_page").value == "来源目录"
++    assert at.title[0].value == "来源目录"
+--- /dev/null
++++ b/tests/ui_navigation.py
+@@ -0,0 +1,13 @@
++"""Navigate the actual workspace widgets before asserting page-local controls."""
++
++from enterprise_agent.workspace_ui import PAGE_GROUPS
++
++
++def navigate_to(app, page):
++    group = next(group for group, pages in PAGE_GROUPS.items() if page in pages)
++    app.selectbox(key="workspace_group").set_value(group).run()
++    assert not app.exception
++    app.radio(key="workspace_page").set_value(page).run()
++    assert not app.exception
++    assert app.radio(key="workspace_page").value == page
++    return app
+--- a/src/enterprise_agent/knowledge_ui.py
++++ b/src/enterprise_agent/knowledge_ui.py
+@@ -590,20 +590,31 @@
+     st.warning("这里是本地课程权限演示。身份选择器不是企业登录系统；权限由程序配置读取，模型不能修改角色或自动批准。")
+     st.caption("当前配置角色：" + "、".join(sorted(roles)))
+     can_submit, can_review = "submitter" in roles, "reviewer" in roles
+-    _candidate_import(root, store, actor_id, can_submit)
++    with st.expander("形成候选 · 从核验记录导入", expanded=False):
++        _candidate_import(root, store, actor_id, can_submit)
+     _draft_editor(store, actor_id, documents, can_submit)
+     _knowledge_lookup(store, actor_id, documents)
++    st.divider()
++    st.subheader("知识卡片库")
++    st.caption("按当前身份展示可读取的版本。发布状态表示完成审核流程，不等于已证明提升任务正确率。")
+     statuses = st.multiselect("浏览这些知识状态（空表示当前身份全部可见状态）", list(STATE_LABELS),
+                               format_func=lambda value: STATE_LABELS[value], key="knowledge_states")
+     try:
+         cards = store.list_cards(actor_id, statuses=statuses or None, limit=100)
+         if cards:
++            summary = st.columns(4)
++            summary[0].metric("当前可见", len(cards))
++            summary[1].metric("已发布", sum(value.get("effective_status", value["status"]) == "published" for value in cards))
++            summary[2].metric("草稿 / 待复核", sum(value.get("effective_status", value["status"]) in {"draft", "pending_review"} for value in cards))
++            summary[3].metric("模拟资料卡片", sum(bool(value.get("is_synthetic")) for value in cards))
++            st.caption("以上只统计当前筛选返回的最多 100 张可见卡片，不是全库质量或正确率。")
+             st.dataframe([{"知识 ID": value["knowledge_id"], "类型": KIND_LABELS.get(value["kind"], value["kind"]),
+                            "标题": value["title"], "版本": value["version"], "状态": STATE_LABELS.get(value["status"], value["status"]),
+                            "责任人": value.get("owner_id")} for value in cards], hide_index=True, width="stretch")
+             selected = st.selectbox("查看一张可见知识卡片", [value["knowledge_id"] for value in cards], key="knowledge_card")
+             card = store.get_card(selected, actor_id)
+-            display_card(card)
++            with st.container(border=True):
++                display_card(card)
+             from enterprise_agent.knowledge_maintenance_ui import display_maintenance_editor
+             display_maintenance_editor(store, card, actor_id, can_submit=can_submit)
+             _delta_editor(store, card, actor_id, can_submit)
+--- /dev/null
++++ b/src/enterprise_agent/workspace_ui.py
+@@ -0,0 +1,408 @@
++"""Presentation-only research workspace; no model calls or knowledge publication."""
++
++from __future__ import annotations
++
++import sqlite3
++from collections import Counter
++from html import escape
++
++import streamlit as st
++
++from enterprise_agent.integration_ui import workflow_snapshot
++
++
++PAGE_GROUPS = {
++    "研究总览": ("工作台", "知识库与经验流程"),
++    "知识库": ("来源目录", "资料与工具演示", "RAG质量验收", "知识核验"),
++    "知识沉淀": ("知识沉淀", "经验形成与条件复用"),
++    "实验与论文": (
++        "十篇论文与经验研究", "论文方法与知识演化", "公开基准与版本对照",
++        "公开基准增量优化", "研究结果与人工复核",
++    ),
++    "记录与规范": ("运行记录", "数据评测规范", "企业分析测试场景"),
++}
++
++_DESCRIPTIONS = {
++    "工作台": "查看资料、任务与候选记录，从这里进入每一个研究环节。",
++    "知识库与经验流程": "沿着来源、任务、候选与复用，检查每一步实际留下的记录。",
++    "来源目录": "检查原始来源、报告期与文件登记，保留可回查的出处。",
++    "资料与工具演示": "读取原文片段，观察检索与限定计算工具的实际返回。",
++    "RAG质量验收": "检查解析、检索和证据定位，区分工程检查与内容核实。",
++    "知识核验": "围绕具体说法回查原文，记录证据、判断与尚未解决的问题。",
++    "知识沉淀": "管理候选、验证与审核，使每条可复用经验有依据、有条件。",
++    "经验形成与条件复用": "观察经验如何形成，以及在新任务中是否适用、是否执行。",
++    "十篇论文与经验研究": "连接论文原文、研究问题与当前经验机制，保留证据边界。",
++    "论文方法与知识演化": "查看方法实验和历史版本，按实际记录比较知识变化。",
++    "公开基准与版本对照": "查看公开基准、实验版本与实际结果，核对可比较的范围。",
++    "公开基准增量优化": "追踪增量实验和版本差异，保留开发选择与最终评估的边界。",
++    "研究结果与人工复核": "回看研究记录、来源检查与人工复核，明确各类验证的范围。",
++    "运行记录": "按任务回查运行模式、工具调用和最终报告。",
++    "数据评测规范": "查看数据划分、检索对照与评估规则，保持资料和答案标签隔离。",
++    "企业分析测试场景": "在企业资料任务中保留 A / B 对照，检查检索与计算的实际过程。",
++}
++
++PAGE_META = {
++    page: {"group": group, "title": page, "description": _DESCRIPTIONS[page],
++           "index": index + 1}
++    for group, pages in PAGE_GROUPS.items()
++    for index, page in enumerate(pages)
++}
++
++_THEME = """
++<style>
++:root { --kn-ink:#162c4e; --kn-blue:#2458a6; --kn-muted:#62738a;
++        --kn-line:#dde5ef; --kn-surface:#f3f6fb; }
++.stApp { background:var(--kn-surface); color:var(--kn-ink); }
++html, body, [class*="css"], .stApp {
++  font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;
++}
++[data-testid="stHeader"] { background:rgba(243,246,251,.94); }
++[data-testid="stMainBlockContainer"] {
++  max-width:1480px; padding:4rem 2.5rem 3rem;
++}
++[data-testid="stMain"] h1 { color:#142c50; font-size:2rem; font-weight:750;
++  letter-spacing:-.055rem; padding-top:0; padding-bottom:.15rem; }
++[data-testid="stMain"] h2 { color:#16345d; font-size:1.32rem; font-weight:700; }
++[data-testid="stMain"] h3 { color:#16345d; font-size:1.06rem; font-weight:700; }
++[data-testid="stCaptionContainer"] { color:var(--kn-muted); }
++[data-testid="stSidebar"] {
++  background:linear-gradient(170deg,#152e52 0%,#102542 65%,#132c4f 100%);
++  border-right:1px solid #19385f;
++}
++[data-testid="stSidebarContent"] { padding-top:1.15rem; }
++[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
++[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
++  color:#dbe6f6;
++}
++[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div {
++  background:#203e65; border-color:#3b577c; color:#f1f6ff;
++}
++[data-testid="stSidebar"] [data-baseweb="select"] svg { fill:#dce8f7; }
++[data-testid="stSidebar"] [role="radiogroup"] { gap:.38rem; }
++[data-testid="stSidebar"] label[data-baseweb="radio"] {
++  border:1px solid transparent; border-radius:8px; padding:.42rem .55rem;
++  margin:0; width:100%; background:transparent; transition:background .15s ease;
++}
++[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
++  background:#213e63; border-color:#3b5475;
++}
++[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {
++  background:#2c5484; border-color:#5579a8;
++}
++[data-testid="stSidebar"] label[data-baseweb="radio"] p { color:#f0f5fd; font-size:.9rem; }
++[data-testid="stSidebar"] hr { border-color:#38516f; }
++[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color:#afc0d8; }
++[data-testid="stSidebar"] button[kind="headerNoPadding"] { color:#dbe6f6; }
++.kn-brand { display:flex; gap:12px; align-items:center; margin:0 0 23px; }
++.kn-brand-mark { width:46px; height:46px; display:grid; place-items:center;
++  color:#fff; background:#315b8f; border:1px solid #6988b0; border-radius:12px;
++  font-family:Georgia,serif; font-size:20px; font-weight:700; letter-spacing:1px; }
++.kn-brand-name { color:#fff; font-size:19px; font-weight:700; letter-spacing:.2px; }
++.kn-brand-sub { color:#b6c7df; font-size:11px; margin-top:4px; letter-spacing:1.2px; }
++.kn-side-label { color:#8fa8cb; font-size:10px; letter-spacing:1.8px;
++  font-weight:700; margin:0 0 12px; text-transform:uppercase; }
++.kn-side-foot { border-top:1px solid #36506f; padding-top:19px; margin-top:25px;
++  font-size:11px; line-height:1.85; color:#a6bad5; }
++.kn-eyebrow { color:#6580a3; font-size:10px; font-weight:750; letter-spacing:1.6px;
++  text-transform:uppercase; margin:0 0 6px; }
++.kn-breadcrumb { color:#6b7e99; font-size:11px; letter-spacing:.8px;
++  margin-bottom:.35rem; display:flex; align-items:center; gap:10px; }
++.kn-breadcrumb span { color:#a6b5c7; }
++[data-testid="stMetric"] { background:#fff; border:1px solid var(--kn-line);
++  border-radius:11px; padding:17px 20px 14px; min-height:103px;
++  box-shadow:0 3px 10px rgba(32,61,98,.025); }
++[data-testid="stMetricLabel"] p { color:#637895; font-size:.79rem; font-weight:600; }
++[data-testid="stMetricValue"] { color:#173963; font-size:1.85rem; font-weight:700; }
++[data-testid="stVerticalBlockBorderWrapper"] > div {
++  border-color:var(--kn-line); border-radius:12px; background:#fff;
++}
++[data-testid="stDataFrame"], [data-testid="stTable"] {
++  border:1px solid var(--kn-line); border-radius:8px; overflow:hidden;
++}
++[data-testid="stTable"] th { color:#627995; background:#f5f8fc; font-size:12px; }
++[data-testid="stTable"] td { border-color:#e8edf4; font-size:13px; }
++.stButton > button, .stDownloadButton > button, .stLinkButton > a {
++  border-radius:7px; font-weight:600; border-color:#cedaeb;
++}
++.stButton > button[kind="primary"] { background:#2458a6; border-color:#2458a6; }
++.stButton > button:hover { border-color:#2458a6; color:#2458a6; }
++.stButton > button[kind="primary"]:hover { background:#1b478a; color:#fff; }
++.stButton > button:focus-visible, button:focus-visible, a:focus-visible {
++  outline:3px solid #86ade7; outline-offset:3px;
++}
++.kn-hero { position:relative; display:grid; grid-template-columns:1.08fr 1fr;
++  gap:20px; padding:25px 29px; border:1px solid #d4e0ef; border-radius:13px;
++  background:linear-gradient(110deg,#fff 20%,#eaf1fb 100%); overflow:hidden;
++  margin:4px 0 9px;
++}
++.kn-hero h2 { font-size:25px!important; letter-spacing:-.6px; margin:8px 0 10px;
++  padding:0; line-height:1.5; font-weight:750; }
++.kn-hero-copy { font-size:12px; color:#647b99; line-height:1.9; max-width:420px; }
++.kn-hero-tag { display:inline-block; margin-top:16px; font-size:10px;
++  padding:4px 9px; border:1px solid #d4dfef; border-radius:4px; color:#536e90;
++  letter-spacing:.4px; background:#f6f9fd; }
++.kn-flow { align-self:center; }
++.kn-flow svg { display:block; width:100%; height:auto; }
++.kn-flow-note { text-align:right; color:#8191a7; font-size:10px; margin-top:3px; }
++.kn-section { display:flex; justify-content:space-between; align-items:center;
++  margin:12px 0 6px; gap:12px; }
++.kn-section-title { color:#254162; font-size:15px; font-weight:700; }
++.kn-section-note { color:#8090a4; font-size:10px; letter-spacing:.3px; }
++.kn-entry-top { display:flex; justify-content:space-between; align-items:center; }
++.kn-entry-number { font-size:10px; color:#8398b2; letter-spacing:1.5px; }
++.kn-entry-icon { width:34px; height:34px; padding:8px; background:#edf3fc;
++  color:#315f99; border:1px solid #e0e9f5; border-radius:9px; }
++.kn-entry-icon svg { width:100%; height:100%; display:block; }
++.kn-entry-title { font-size:16px; color:#1e3c64; font-weight:700; margin:12px 0 6px; }
++.kn-entry-copy { color:#70819a; font-size:11px; line-height:1.8; min-height:40px; }
++.st-key-workspace_entry_1, .st-key-workspace_entry_2, .st-key-workspace_entry_3 {
++  background:#fff; border-radius:12px;
++}
++.kn-statusline { display:flex; align-items:center; gap:8px; font-size:11px;
++  color:#70819a; padding:0 2px; flex-wrap:wrap; }
++.kn-statusline strong { color:#526c8e; font-weight:600; }
++.kn-status-dot { width:6px; height:6px; border-radius:50%; background:#6280a8; }
++.kn-status-dot-missing { background:#b58135; }
++.kn-footer { border-top:1px solid #dbe4f0; padding-top:14px; margin-top:20px;
++  display:flex; justify-content:space-between; gap:10px; color:#8595aa;
++  font-size:10px; letter-spacing:.4px; }
++@media (max-width:900px) {
++  [data-testid="stMainBlockContainer"] { padding:4rem 1.1rem 2rem; }
++  .kn-hero { grid-template-columns:1fr; padding:21px; }
++  .kn-flow { max-width:480px; }
++  .kn-hero h2 { font-size:22px!important; }
++}
++</style>
++"""
++
++
++def apply_theme():
++    """Inject only fixed presentation CSS, preserving native controls and errors."""
++    st.markdown(_THEME, unsafe_allow_html=True)
++
++
++def _open_page(page):
++    """Run as a widget callback, before navigation widgets are instantiated."""
++    st.session_state.workspace_group = PAGE_META[page]["group"]
++    st.session_state.workspace_page = page
++
++
++def _change_group():
++    pages = PAGE_GROUPS[st.session_state.workspace_group]
++    if st.session_state.get("workspace_page") not in pages:
++        st.session_state.workspace_page = pages[0]
++
++
++def render_navigation() -> str:
++    """Choose one page with stable IDs; no execution happens during navigation."""
++    if st.session_state.get("workspace_group") not in PAGE_GROUPS:
++        st.session_state.workspace_group = "研究总览"
++    pages = PAGE_GROUPS[st.session_state.workspace_group]
++    if st.session_state.get("workspace_page") not in pages:
++        st.session_state.workspace_page = pages[0]
++    with st.sidebar:
++        st.markdown(
++            '<div class="kn-brand"><div class="kn-brand-mark">KN</div>'
++            '<div><div class="kn-brand-name">Knowledge Lab</div>'
++            '<div class="kn-brand-sub">知识库 · 知识沉淀</div></div></div>'
++            '<div class="kn-side-label">Research workspace</div>',
++            unsafe_allow_html=True,
++        )
++        st.selectbox("研究分组", tuple(PAGE_GROUPS), key="workspace_group",
++                     on_change=_change_group)
++        selected = st.radio("页面导航", PAGE_GROUPS[st.session_state.workspace_group],
++                            key="workspace_page")
++        st.markdown(
++            '<div class="kn-side-foot">来源可追踪 · 过程可回查<br>'
++            '候选经验证与审核后，按条件复用。<br>'
++            '<span lang="en">Knowledge &amp; evidence research</span></div>',
++            unsafe_allow_html=True,
++        )
++    return selected
++
++
++def render_page_header(page):
++    """Render the actual page identity and a short, specific description."""
++    meta = PAGE_META[page]
++    st.markdown(
++        '<div class="kn-breadcrumb">KNOWLEDGE LAB <span>/</span> '
++        f'{escape(meta["group"])} <span>/</span> {meta["index"]:02d}</div>',
++        unsafe_allow_html=True,
++    )
++    st.title(meta["title"])
++    st.caption(meta["description"])
++
++
++_HERO = """
++<section class="kn-hero" aria-label="研究工作台介绍">
++  <div>
++    <div class="kn-eyebrow">Evidence first · Knowledge in context</div>
++    <h2>让资料有出处，让经验可复用</h2>
++    <div class="kn-hero-copy">从原始资料走向有依据的判断，<br>
++      让每一次核验留下记录，让每一条经验带着适用条件。</div>
++    <div class="kn-hero-tag">来源 · 核验 · 沉淀 · 复用</div>
++  </div>
++  <div class="kn-flow">
++    <svg viewBox="0 0 520 138" role="img" aria-labelledby="kn-flow-title">
++      <title id="kn-flow-title">整理资料、核验任务、形成经验、按条件复用：每一步都保留可检查的依据</title>
++      <defs>
++        <marker id="kn-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5"
++          orient="auto"><path d="M0 0 L5 2.5 L0 5" fill="none" stroke="#9ab0cd"/></marker>
++      </defs>
++      <g fill="none" stroke="#a9bdd6" stroke-width="1.2" marker-end="url(#kn-arrow)">
++        <path d="M91 48 H155"/><path d="M221 48 H285"/><path d="M351 48 H415"/>
++      </g>
++      <g fill="#fff" stroke="#cedbed" stroke-width="1.2">
++        <rect x="26" y="15" width="66" height="66" rx="15"/>
++        <rect x="156" y="15" width="66" height="66" rx="15"/>
++        <rect x="286" y="15" width="66" height="66" rx="15"/>
++        <rect x="416" y="15" width="66" height="66" rx="15"/>
++      </g>
++      <g fill="none" stroke="#3c659b" stroke-width="1.8" stroke-linecap="round"
++        stroke-linejoin="round">
++        <path d="M46 32 H63 L72 41 V64 H46 Z M63 32 V42 H72 M53 49 H65 M53 56 H65"/>
++        <circle cx="185" cy="45" r="12"/><path d="M193 54 L204 64 M179 45 L183 49 L191 41"/>
++        <rect x="305" y="33" width="28" height="28" rx="4"/>
++        <path d="M311 41 H327 M311 48 H327 M311 55 H320 M300 39 V66 H327"/>
++        <path d="M436 38 H461 M456 33 L461 38 L456 43 M462 58 H437 M442 53 L437 58 L442 63"/>
++        <path d="M434 47 V51 M464 45 V49"/>
++      </g>
++      <g fill="#26466f" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="12"
++        font-weight="600" text-anchor="middle">
++        <text x="59" y="104">整理资料</text><text x="189" y="104">核验任务</text>
++        <text x="319" y="104">形成经验</text><text x="449" y="104">按条件复用</text>
++      </g>
++      <g fill="#7d90ab" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="9"
++        text-anchor="middle">
++        <text x="59" y="124">来源与版本</text><text x="189" y="124">证据与判断</text>
++        <text x="319" y="124">条件与验证</text><text x="449" y="124">权限与范围</text>
++      </g>
++    </svg>
++    <div class="kn-flow-note">研究路径示意 · 不代表任务进度</div>
++  </div>
++</section>
++"""
++
++_ENTRY_ICONS = (
++    '<path d="M3 5h6l2 3h10v12H3z"/><path d="M3 10h18"/>',
++    '<path d="M4 4h7v16H4zM14 4h6v16h-6zM7 8h1M17 8h1"/>',
++    '<path d="M4 20V5M4 20h17M8 16v-4M13 16V8M18 16V4"/>',
++)
++
++
++def _section(title, note):
++    st.markdown(
++        '<div class="kn-section"><span class="kn-section-title">'
++        f'{escape(title)}</span><span class="kn-section-note">{escape(note)}</span></div>',
++        unsafe_allow_html=True,
++    )
++
++
++def _render_entry_cards():
++    entries = (
++        ("来源目录", "从可追踪的资料开始", "查看企业、报告期和原始来源，回到资料本身。",
++         "查看来源目录", "workspace_open_sources"),
++        ("知识沉淀", "让经验带着依据留下", "查看候选、验证与审核，在适用范围内复用。",
++         "进入知识沉淀", "workspace_open_knowledge"),
++        ("公开基准与版本对照", "用实际结果检查方法", "回看基准与版本，区分真实调用和演示记录。",
++         "查看基准对照", "workspace_open_benchmarks"),
++    )
++    for number, (column, entry) in enumerate(zip(st.columns(3), entries), start=1):
++        page, title, description, label, key = entry
++        with column, st.container(border=True, key=f"workspace_entry_{number}"):
++            # Icon paths and class names are fixed; all interpolated text is escaped.
++            st.markdown(
++                '<div class="kn-entry-top"><span class="kn-entry-icon">'
++                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
++                'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" '
++                f'aria-hidden="true">{_ENTRY_ICONS[number - 1]}</svg></span>'
++                f'<span class="kn-entry-number">0{number} / {escape(page)}</span></div>'
++                f'<div class="kn-entry-title">{escape(title)}</div>'
++                f'<div class="kn-entry-copy">{escape(description)}</div>',
++                unsafe_allow_html=True,
++            )
++            st.button(label, key=key, on_click=_open_page, args=(page,),
++                      use_container_width=True)
++
++
++def _document_rows(documents):
++    """Summarize registered real documents without opening original files."""
++    counts = Counter(
++        (str(document.get("company") or "未标明"),
++         str(document.get("report_period") or "未标明"))
++        for document in documents if not document.get("is_synthetic", False)
++    )
++    return [{"企业": company, "报告期": period, "文件数": count}
++            for (company, period), count in sorted(counts.items())]
++
++
++def render_home(root, documents, config_ready: bool):
++    """Show only source inventory and existing records via the read-only snapshot."""
++    st.title("知识库构建与知识沉淀机制研究")
++    snapshot = None
++    snapshot_error = None
++    try:
++        snapshot = workflow_snapshot(root, documents)
++    except (OSError, ValueError, TypeError, AttributeError, sqlite3.Error) as error:
++        snapshot_error = type(error).__name__
++
++    st.markdown(_HERO, unsafe_allow_html=True)
++    config_text = "配置已提供" if config_ready else "配置待补全"
++    dot_class = "kn-status-dot" if config_ready else "kn-status-dot kn-status-dot-missing"
++    st.markdown(
++        f'<div class="kn-statusline"><span class="{dot_class}"></span>'
++        f'<strong>模型连接 · {escape(config_text)}</strong>'
++        '<span>配置状态不代表接口在线，实际可用性以运行记录为准。</span></div>',
++        unsafe_allow_html=True,
++    )
++
++    _section("当前工作概览", "WORKSPACE OVERVIEW")
++    # Source counts remain observable from the supplied catalog if a runtime DB fails.
++    counts = snapshot["counts"] if snapshot is not None else {
++        "real_documents": sum(not item.get("is_synthetic", False) for item in documents),
++        "synthetic_documents": sum(bool(item.get("is_synthetic", False)) for item in documents),
++    }
++    metrics = (("真实资料", "real_documents"), ("模拟资料", "synthetic_documents"),
++               ("已保存任务", "runs"), ("核验候选", "verification_candidates"))
++    for column, (label, key) in zip(st.columns(4), metrics):
++        value = counts.get(key)
++        column.metric(label, value if isinstance(value, int) and value >= 0 else "不可用")
++    st.caption("登记 ≠ 核实 · 任务记录 ≠ 正确率 · 核验候选未自动发布；模拟资料单独统计。")
++    if snapshot_error:
++        st.warning(f"任务与候选清单读取失败（{snapshot_error}）；相关指标不可用，未以 0 代替。")
++
++    _section("从这里开始", "RESEARCH ENTRY POINTS")
++    _render_entry_cards()
++
++    sources_column, runs_column = st.columns([1, 1.45], gap="large")
++    with sources_column:
++        _section("资料概览", "真实资料 · 按企业与报告期")
++        rows = _document_rows(documents)
++        if rows:
++            st.dataframe(rows, hide_index=True, use_container_width=True, height=230)
++        else:
++            st.info("尚未登记真实资料，可从来源目录查看现有资料。")
++        st.caption("文件数来自来源登记；不代表已完成内容核实。")
++    with runs_column:
++        _section("最近保存的任务", "按保存时间倒序 · 最多 8 条")
++        if snapshot is None:
++            st.info("任务记录暂不可用，待运行清单恢复后查看。")
++        elif snapshot["recent_runs"]:
++            # Preserve raw mode, status and identifiers; never infer success or scores.
++            st.dataframe(
++                snapshot["recent_runs"], hide_index=True, use_container_width=True,
++                height=230,
++                column_order=("created_at", "mode", "variant", "status", "task_id",
++                              "model_calls", "tool_calls"),
++                column_config={"created_at": "保存时间", "mode": "运行模式（原记录）",
++                               "variant": "版本", "status": "执行状态", "task_id": "任务编号",
++                               "model_calls": "模型调用", "tool_calls": "工具调用"},
++            )
++        else:
++            st.info("尚无已保存任务；运行后将在这里展示实际记录。")
++        st.caption("live_agent 为真实接口；其他模式按原记录展示，执行完成不代表答案正确。")
++    st.markdown(
++        '<div class="kn-footer"><span>KN / KNOWLEDGE LAB</span>'
++        '<span>资料可追踪 · 判断有依据 · 经验有边界</span></div>',
++        unsafe_allow_html=True,
++    )
