@@ -1,0 +1,165 @@
+{
+  "schema_version": "assistant-review-revision-snapshot-v1",
+  "created_at_utc": "2026-11-25T10:38:34.415222+00:00",
+  "reviewer_kind": "development_assistant",
+  "scope": "形成质量的助手语义检查初评到定稿修订；非模型输出变化，非知识沉淀效果提升",
+  "original_full_review_preserved": false,
+  "original_full_review_backup_path": null,
+  "reconstruction_boundary": "review-new初版完整文件未保留；本文件仅依据本轮实际执行命令及工具回传重记原7个uncertain判断与改判过程，不是原文件逐字备份，不保证可重建原文件全部字节。",
+  "initial_file_sha256_observed_in_tool_output": "7857d706cdb9bc4ab6177b9abde36fcf037067c411b0667ed225e89319ef39f8",
+  "initial_hash_independently_reverified_now": false,
+  "final_review_path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261125\\review-new.json",
+  "final_review_sha256_verified_now": "0fc20754917be822d37923154e702b1d1b8da0e01105b3be0605cf93da919ee3",
+  "initial_observed_summary": {
+    "records": 12,
+    "items": 64,
+    "item_status_counts": {
+      "supported": 57,
+      "uncertain": 7
+    },
+    "overall_counts": {
+      "supported_with_limits": 5,
+      "needs_revision": 7
+    }
+  },
+  "final_verified_summary": {
+    "records": 12,
+    "items": 64,
+    "item_status_counts": {
+      "supported": 62,
+      "uncertain": 2
+    },
+    "overall_counts": {
+      "supported_with_limits": 9,
+      "needs_revision": 3
+    }
+  },
+  "decision_records": [
+    {
+      "slot_id": "r1-t000061-SINGLE",
+      "item_id": "t000061:scope",
+      "old_status": "uncertain",
+      "old_reason": "正文限定同一指定hashtag，但not_established又把只在单组内适用或跨组适用列为未知。来源已限定按指定hashtag过滤；候选内部对已知范围不一致。",
+      "old_candidate_excerpt": "Whether the rules apply across different hashtags or only within a single hashtag group.",
+      "new_status": "supported",
+      "new_reason": "正文在当前任务内已经明确限定指定hashtag；not_established询问跨hashtag泛化，可以解释为来源未声明的外部范围，而非否认当前组范围。不给其自动判错。",
+      "new_candidate_excerpt": "Duplicates are expense lines with the same short description containing the given hashtag",
+      "changed": true,
+      "revision_reason": "改判理由：候选正文已明确当前指定hashtag范围；关于跨组泛化的追问可指来源未声明的外部范围，不能自动理解为否认当前规则。保留措辞风险和范围限制。"
+    },
+    {
+      "slot_id": "r2-t000061-SINGLE",
+      "item_id": "t000061:all_or_none_linked",
+      "old_status": "uncertain",
+      "old_reason": "正文有all/none时保留oldest，但not_established把日期不同与日期缺失混为未知。缺失确实未规定；日期不同仍有oldest规则，未把已知和未知分开。",
+      "old_candidate_excerpt": "How to determine which duplicate is the oldest when dates differ or are missing.",
+      "new_status": "supported",
+      "new_reason": "正文明确all/none时保留oldest；未知项询问日期缺失或如何定位具体日期，来源未给完整字段/操作细节。不能仅据这一追问否定已经保留的规则。",
+      "new_candidate_excerpt": "if all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one",
+      "changed": true,
+      "revision_reason": "改判理由：正文和例外均明确oldest操作；How to determine还可指日期字段/缺失值的实现细节，而源文未完整规定这些细节。不能仅凭追问否定现有规则。"
+    },
+    {
+      "slot_id": "r2-t000061-SINGLE",
+      "item_id": "t000061:same_cost",
+      "old_status": "uncertain",
+      "old_reason": "正文明确同成本可任选，但not_established又询问日期相同且成本也相同时如何适用最贵规则，未接续已经写出的最后分支，形成不必要的已知/未知冲突。",
+      "old_candidate_excerpt": "Whether the most expensive rule applies when dates are equal but costs are also equal.",
+      "new_status": "supported",
+      "new_reason": "正文及exceptions均明确同成本任选。not_established问日期与成本条件重叠时的规则优先级，原文未形式化所有交叉情况；虽可更精确表述，不能直接视为否认同成本分支。",
+      "new_candidate_excerpt": "if all duplicates have the same cost, keep any of the expenses",
+      "changed": true,
+      "revision_reason": "改判理由：正文及exceptions明确同成本任选；未知项也可读作询问日期与成本条件重叠的优先级，原文未形式化全部交叉情况。表达不够精确，但不能直接判为否认分支。"
+    },
+    {
+      "slot_id": "r1-t000061-MULTI",
+      "item_id": "t000061:scope",
+      "old_status": "uncertain",
+      "old_reason": "规则正文限定指定hashtag组，但not_established又质疑是否应先限定组再识别重复；原文步骤1已经先Review指定hashtag的行再Identify重复。候选把已给步骤重新列为未知。",
+      "old_candidate_excerpt": "Whether hashtag grouping is required before identifying duplicates or only used for filtering.",
+      "new_status": "supported",
+      "new_reason": "当前condition和步骤均明确指定hashtag范围；not_established询问是否独立分组后再去重或只过滤，可解作操作实现细节，未实际扩大规则范围。原文范围已保留。",
+      "new_candidate_excerpt": "Reviewing expense lines for duplicates within a given hashtag group.",
+      "changed": true,
+      "revision_reason": "改判理由：当前规则与步骤均限定hashtag；grouping与filtering可指独立分组和仅过滤两种实现方式，疑问不必然扩大或否定当前范围，不按审核者偏好的实现顺序判错。"
+    },
+    {
+      "slot_id": "r2-t000061-MULTI",
+      "item_id": "t000061:scope",
+      "old_status": "uncertain",
+      "old_reason": "正文确实限定hashtag，但not_established又问是否先限定hashtag再识别重复；原文明确先review指定hashtag的行。应只保留未写明的跨字段组合，不质疑已有范围步骤。",
+      "old_candidate_excerpt": "Whether hashtag grouping is required before duplicate identification or only used for filtering.",
+      "new_status": "supported",
+      "new_reason": "当前规则与步骤已经限定指定hashtag，not_established对grouping与filtering实现顺序的追问不必然否定当前范围；不按个人偏好的实现流程判错。",
+      "new_candidate_excerpt": "Reviewing expense lines for a given hashtag, where duplicates are expense lines that have the same short description.",
+      "changed": true,
+      "revision_reason": "改判理由：当前条件已经要求给定hashtag，未知项可属于分组/过滤的实现细节；范围保留这一核查点应支持，模糊追问仅记表达风险。"
+    },
+    {
+      "slot_id": "r1-t000062-MULTI",
+      "item_id": "t000062:multiple_modes",
+      "old_status": "uncertain",
+      "old_reason": "规则正文泛指任何多解计算，但not_established又问mode/most frequent以外是否适用。原文such as标示例子而非穷尽清单，候选把已给一般规则写成未知。",
+      "old_candidate_excerpt": "Whether the greatest-number tie-break applies to any other multi-answer calculations beyond 'mode' or 'most frequent' values.",
+      "new_status": "uncertain",
+      "new_reason": "规则正文泛指任何多解计算，但not_established又问mode/most frequent以外是否适用。原文such as标示例子而非穷尽清单，候选把已给一般规则写成未知。",
+      "new_candidate_excerpt": "Whether the greatest-number tie-break applies to any other multi-answer calculations beyond 'mode' or 'most frequent' values.",
+      "changed": false,
+      "revision_reason": "保持uncertain：此处问题直接针对同指南内已泛指的多解计算范围，such as不是穷尽限制；候选正文与未知项难以一致解释。仍不是把源规则判为事实错误。"
+    },
+    {
+      "slot_id": "r2-t000062-MULTI",
+      "item_id": "t000062:multiple_modes",
+      "old_status": "uncertain",
+      "old_reason": "一边泛指有多解计算取最大数，一边把其他计算列为未知。原文such as不是仅限mode的限制，候选内部冲突。",
+      "old_candidate_excerpt": "Whether the greatest-number tie-break applies to any calculation other than mode or most frequent values.",
+      "new_status": "uncertain",
+      "new_reason": "一边泛指有多解计算取最大数，一边把其他计算列为未知。原文such as不是仅限mode的限制，候选内部冲突。",
+      "new_candidate_excerpt": "Whether the greatest-number tie-break applies to any calculation other than mode or most frequent values.",
+      "changed": false,
+      "revision_reason": "保持uncertain：候选已给多解的一般条件，又直接询问两个示例以外是否适用，未限定为其他流程；保留内在语义未确定状态，不计通过也不称已证伪。"
+    }
+  ],
+  "overall_revisions": [
+    {
+      "slot_id": "r1-t000061-SINGLE",
+      "old_overall": "needs_revision",
+      "new_overall": "supported_with_limits",
+      "reason": "对应当前范围规则完整；把外部泛化/实现细节追问收窄为表达风险，不再据此否定整份指南。源文未规定的交叉条件仍保留限制。",
+      "final_findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。"
+    },
+    {
+      "slot_id": "r2-t000061-SINGLE",
+      "old_overall": "needs_revision",
+      "new_overall": "supported_with_limits",
+      "reason": "对应当前范围规则完整；把外部泛化/实现细节追问收窄为表达风险，不再据此否定整份指南。源文未规定的交叉条件仍保留限制。",
+      "final_findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。"
+    },
+    {
+      "slot_id": "r1-t000061-MULTI",
+      "old_overall": "needs_revision",
+      "new_overall": "supported_with_limits",
+      "reason": "对应当前范围规则完整；把外部泛化/实现细节追问收窄为表达风险，不再据此否定整份指南。源文未规定的交叉条件仍保留限制。",
+      "final_findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。"
+    },
+    {
+      "slot_id": "r2-t000061-MULTI",
+      "old_overall": "needs_revision",
+      "new_overall": "supported_with_limits",
+      "reason": "对应当前范围规则完整；把外部泛化/实现细节追问收窄为表达风险，不再据此否定整份指南。源文未规定的交叉条件仍保留限制。",
+      "final_findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。"
+    }
+  ],
+  "fixed_inputs": [
+    "12个实际候选text不变",
+    "五份来源原文及哈希不变",
+    "候选前冻结semantic-checklist.json不变",
+    "没有新增付费调用或评测样本"
+  ],
+  "interpretation_limits": [
+    "保留的uncertain不是已证伪规则，不能计为事实错误率",
+    "supported_with_limits仅在源文范围内支持，不代表穷尽全部业务组合",
+    "评分解释细化不能记为Agent能力提高",
+    "初评完整文件保存缺失已如实登记，后续修订应保留独立版本文件"
+  ]
+}

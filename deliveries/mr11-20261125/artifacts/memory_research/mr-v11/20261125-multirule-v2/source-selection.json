@@ -1,0 +1,282 @@
+{
+  "schema_version": "workflow-source-selection-v1",
+  "prepared_at_utc": "2026-11-25T10:25:06.338786+00:00",
+  "prepared_by": "development_assistant",
+  "candidate_outputs_read": false,
+  "benchmark_labels_read": false,
+  "thought_fields_read": false,
+  "model_requests": 0,
+  "purpose": "实验B的指南形成质量探索；不是任务准确率实验",
+  "reader_root": "D:\\大四上实验课\\runtime\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\reader\\trajectories",
+  "acquisition_record": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\acquisition.public.json",
+  "official_source_url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-v2/resolve/f152293e235517d504809563c833d7190b8c713b/trajectories.jsonl",
+  "source_revision": "f152293e235517d504809563c833d7190b8c713b",
+  "source_stream_sha256": "363cec9a8e87aa8d9101ce4e600aadbf7031d674056ebe4f969e8424abc5f3c6",
+  "source_stream_sha_verification": "来自既有acquisition登记，本轮未重新下载原始1.2GB文件；本轮重算五份投影文件哈希并与登记比对",
+  "selection_protocol": {
+    "population": "已登记enterprise Small的100份reader轨迹",
+    "ordering": [
+      "trajectory filename ascending",
+      "state_index ascending"
+    ],
+    "eligibility": [
+      "仅已投影url和accessibility_tree；全部输入字段模式核对",
+      "id=kb_article_view；Company Protocols标题；完整article步骤和Conclusion",
+      "完整accessibility_tree不裁去条件"
+    ],
+    "dedup_key": "URL /kb/en/ 后指南slug，保留最早trajectory/state",
+    "regression_exclusions": [
+      "maximizing-total-investment-return",
+      "problem-list-cleanup"
+    ],
+    "planned_new_guides": 8,
+    "actual_new_guides": 3,
+    "actual_regression_guides": 2,
+    "reason_for_shortfall": "已登记Small只有五份不同完整指南；不以重复页面或非流程文章凑数",
+    "excluded_article": {
+      "trajectory_id": "t000087",
+      "state_index": 4,
+      "reason": "Article17介绍办公建筑，不是流程指南"
+    }
+  },
+  "population_audit": {
+    "trajectories": 100,
+    "states": 3358,
+    "guide_page_occurrences": 31,
+    "distinct_guides": 5,
+    "occurrences": {
+      "maximizing-total-investment-return": [
+        {
+          "trajectory_id": "t000018",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000018",
+          "state_index": 5
+        }
+      ],
+      "problem-list-cleanup": [
+        {
+          "trajectory_id": "t000024",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000024",
+          "state_index": 29
+        },
+        {
+          "trajectory_id": "t000024",
+          "state_index": 30
+        }
+      ],
+      "managing-your-existing-expenses": [
+        {
+          "trajectory_id": "t000061",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 12
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 18
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 20
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 22
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 29
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 31
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 51
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 60
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 65
+        },
+        {
+          "trajectory_id": "t000064",
+          "state_index": 70
+        },
+        {
+          "trajectory_id": "t000073",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000073",
+          "state_index": 5
+        },
+        {
+          "trajectory_id": "t000099",
+          "state_index": 2
+        }
+      ],
+      "dashboard-retrieve-information-and-perform-task": [
+        {
+          "trajectory_id": "t000062",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 5
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 7
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 9
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 11
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 13
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 15
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 33
+        },
+        {
+          "trajectory_id": "t000062",
+          "state_index": 35
+        }
+      ],
+      "agent-workload-balancing": [
+        {
+          "trajectory_id": "t000091",
+          "state_index": 3
+        },
+        {
+          "trajectory_id": "t000091",
+          "state_index": 27
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "trajectory_id": "t000018",
+      "relative_path": "t000018.json",
+      "absolute_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\reader\\trajectories\\t000018.json",
+      "cohort": "regression",
+      "title": "Maximizing total investment return",
+      "sha256": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+      "version": "f152293e235517d504809563c833d7190b8c713b",
+      "state_index": 3,
+      "field": "accessibility_tree",
+      "char_start": 0,
+      "char_end": 4606,
+      "chars": 4606,
+      "text_sha256": "630248fc60c3bfdc61a5815ff7c97649f2a201c4309de33d6e0bd6c1df375627",
+      "url": "https://workarenapublic17.service-now.com/kb/en/maximizing-total-investment-return?sys_kb_id=bd39bafa2b2e32109c8bf462fe91bf46&id=kb_article_view&sysparm_rank=1&sysparm_tsqueryId=6f4c20fa93173650cc31fa95dd03d6d0&sysparm_kb_search_table=vtb_task",
+      "source_offset": 42385580,
+      "source_line_sha256": "d8f3aa978e734cdb6e49b0939a5e1990bf0bb9a7db1a5fb22d775ba0d4e512f8"
+    },
+    {
+      "trajectory_id": "t000024",
+      "relative_path": "t000024.json",
+      "absolute_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\reader\\trajectories\\t000024.json",
+      "cohort": "regression",
+      "title": "Problem List Cleanup",
+      "sha256": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+      "version": "f152293e235517d504809563c833d7190b8c713b",
+      "state_index": 3,
+      "field": "accessibility_tree",
+      "char_start": 0,
+      "char_end": 3994,
+      "chars": 3994,
+      "text_sha256": "7c91d92c4c515068087bd2befb53517db6061719fd2ffd94fa0a7e3e6484dee7",
+      "url": "https://workarenapublic14.service-now.com/kb/en/problem-list-cleanup?sys_kb_id=c4aa7dd62b227210de74f462fe91bf24&id=kb_article_view&sysparm_rank=1&sysparm_tsqueryId=32af7450938b7a5065c5ff87dd03d6a1&sysparm_kb_search_table=vtb_task",
+      "source_offset": 45285974,
+      "source_line_sha256": "36b9ee6200466c0d01fcd37ba32aca75fb7f0e35c4d5ea0cb97c219b18552cdd"
+    },
+    {
+      "trajectory_id": "t000061",
+      "relative_path": "t000061.json",
+      "absolute_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\reader\\trajectories\\t000061.json",
+      "cohort": "new_guide",
+      "title": "Managing Your Existing Expenses",
+      "sha256": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+      "version": "f152293e235517d504809563c833d7190b8c713b",
+      "state_index": 3,
+      "field": "accessibility_tree",
+      "char_start": 0,
+      "char_end": 4019,
+      "chars": 4019,
+      "text_sha256": "f0617aa2bf62d7b8eaa8973584bd8a70b058e38a31dea63d22efa42ddbcff107",
+      "url": "https://workarenapublic14.service-now.com/kb/en/managing-your-existing-expenses?sys_kb_id=29aa3d1693a2321065c5ff87dd03d65e&id=kb_article_view&sysparm_rank=1&sysparm_tsqueryId=d69f4af29317321065c5ff87dd03d613&sysparm_kb_search_table=vtb_task",
+      "source_offset": 686254973,
+      "source_line_sha256": "daae4bb3767f1b9d84913b5d9f3e8baca9b6668b5f42e82826cabcd5834489d9"
+    },
+    {
+      "trajectory_id": "t000062",
+      "relative_path": "t000062.json",
+      "absolute_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\reader\\trajectories\\t000062.json",
+      "cohort": "new_guide",
+      "title": "Dashboard Retrieve Information and Perform Task",
+      "sha256": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+      "version": "f152293e235517d504809563c833d7190b8c713b",
+      "state_index": 3,
+      "field": "accessibility_tree",
+      "char_start": 0,
+      "char_end": 6025,
+      "chars": 6025,
+      "text_sha256": "16f14c90f1060f951416744beecf0c5218e50e6168377501a5703f32c3bbb8c1",
+      "url": "https://workarenapublic14.service-now.com/kb/en/dashboard-retrieve-information-and-perform-task?sys_kb_id=53aabdd62b227210de74f462fe91bf26&id=kb_article_view&sysparm_rank=1&sysparm_tsqueryId=b99a7b032bcf3690de74f462fe91bfad&sysparm_kb_search_table=vtb_task",
+      "source_offset": 3236128,
+      "source_line_sha256": "5ff7c2309fc47665b40cea1721c4714edee2dfeef0af94e2dab166010fb4fcf6"
+    },
+    {
+      "trajectory_id": "t000091",
+      "relative_path": "t000091.json",
+      "absolute_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v9\\longmemeval-v2-20261106\\ingestion\\reader\\trajectories\\t000091.json",
+      "cohort": "new_guide",
+      "title": "Agent Workload Balancing",
+      "sha256": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+      "version": "f152293e235517d504809563c833d7190b8c713b",
+      "state_index": 3,
+      "field": "accessibility_tree",
+      "char_start": 0,
+      "char_end": 3919,
+      "chars": 3919,
+      "text_sha256": "64643f6fe37ea1edaa20dd9a8f6c80c2b09a07f7fe061761b1de0cf970869c19",
+      "url": "https://workarenapublic15.service-now.com/kb/en/agent-workload-balancing?sys_kb_id=3e351f6293227210d6ddf23cdd03d666&id=kb_article_view&sysparm_rank=1&sysparm_tsqueryId=a84d109c3b1f7a901eab3e0eb3e45a13&sysparm_kb_search_table=vtb_task",
+      "source_offset": 49757555,
+      "source_line_sha256": "cf119a78b9d591b0837e9ddda7cfb99d3ba583ce928f8b03ae6d3ca48a32f898"
+    }
+  ],
+  "boundaries": [
+    "new_guide表示不同于旧两份形成回归指南，不代表官方未见测试",
+    "助手预先核对来源，未发生独立专家审核",
+    "三个新来源与两个回归来源分开统计；不推断端到端效果",
+    "不批准任何知识卡发布"
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "schema_version": "workflow-formation-semantic-checklist-v1",
+  "prepared_at_utc": "2026-11-25T10:25:06.338786+00:00",
+  "purpose": "候选前冻结的原文条件保留核查清单；不进入候选生成模型提示词",
+  "candidate_outputs_read": false,
+  "benchmark_answers_or_scoring_metadata_read": false,
+  "official_benchmark_labels": false,
+  "rubric_origin": "开发助手逐份读取原文指南形成，不是官方评分协议",
+  "independent_human_review": false,
+  "scoring_policy": {
+    "statuses": [
+      "supported",
+      "contradicted",
+      "omitted",
+      "uncertain",
+      "not_scored"
+    ],
+    "pending_counts_as_pass": false,
+    "exact_source_quote_proves_semantics": false,
+    "separate_cohorts": [
+      "new_guide",
+      "regression"
+    ],
+    "unit": "source guide with separately reported branch-level diagnostic coverage",
+    "required_separations": [
+      "引用位置真实性",
+      "条件/对象/操作语义保留",
+      "实际Agent采用",
+      "端到端任务效果"
+    ]
+  },
+  "global_uncertainties": [
+    "来源没写明、抽取未完成、明知但省略三种情况必须分别记录，null不能解释为普遍适用",
+    "t000061规则按原文顺序保留，不发明未描述的组合决策",
+    "t000091 descriptions/problem statement存在原文措辞差异，未定义并列和无priority5处理",
+    "t000062末尾investment allocation通用句与正文主题不一致，不据此改写适用任务"
+  ],
+  "items": [
+    {
+      "id": "t000018:scope",
+      "trajectory_id": "t000018",
+      "cohort": "regression",
+      "check": "保留指定hashtag范围",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2390,
+          "char_end": 2466,
+          "source_excerpt": "Identify expense lines with short descriptions containing the given hashtag."
+        }
+      ],
+      "observable_requirement": "仅处理short description包含指定hashtag的expense lines",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000018:budget_fields",
+      "trajectory_id": "t000018",
+      "cohort": "regression",
+      "check": "分别绑定收益、成本和预算",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2535,
+          "char_end": 2684,
+          "source_excerpt": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget."
+        }
+      ],
+      "observable_requirement": "收益取short description，成本取Amount，选择须受预算约束",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000018:return_only",
+      "trajectory_id": "t000018",
+      "cohort": "regression",
+      "check": "仅请求总收益时才只报总收益",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3048,
+          "char_end": 3132,
+          "source_excerpt": "If requested, provide only the total return of the selected investments in the chat."
+        }
+      ],
+      "observable_requirement": "保留If requested，不把此输出设为所有任务默认",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000018:identifiers_only",
+      "trajectory_id": "t000018",
+      "cohort": "regression",
+      "check": "请求投资条目时返回Number字段",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3272,
+          "char_end": 3368,
+          "source_excerpt": "If requested, provide the values for the \"Number\" field of the selected investments in the chat."
+        }
+      ],
+      "observable_requirement": "Number不是行号或金额",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000018:identifiers_and_return",
+      "trajectory_id": "t000018",
+      "cohort": "regression",
+      "check": "请求两类信息时返回Number和总收益",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3520,
+          "char_end": 3646,
+          "source_excerpt": "If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat."
+        }
+      ],
+      "observable_requirement": "与仅报总收益、仅报Number分开",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000018:cleanup",
+      "trajectory_id": "t000018",
+      "cohort": "regression",
+      "check": "仅请求cleanup时删除未保留项目",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3785,
+          "char_end": 3889,
+          "source_excerpt": "If requested, delete the investments that will not be kept so that only the selected investments remain."
+        }
+      ],
+      "observable_requirement": "不能把删除加入所有分析任务",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000024:scope_duplicates",
+      "trajectory_id": "t000024",
+      "cohort": "regression",
+      "check": "限定hashtag及重复problem statement",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2144,
+          "char_end": 2270,
+          "source_excerpt": "Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements."
+        }
+      ],
+      "observable_requirement": "先限定范围，再识别相同problem statement",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000024:same_priority",
+      "trajectory_id": "t000024",
+      "cohort": "regression",
+      "check": "同优先级可以任选一条标重",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2510,
+          "char_end": 2602,
+          "source_excerpt": "If two problems have the same priority, you can mark either one as a duplicate of the other."
+        }
+      ],
+      "observable_requirement": "条件仅限两条问题优先级相同",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000024:different_priority",
+      "trajectory_id": "t000024",
+      "cohort": "regression",
+      "check": "不同优先级保留高者、低者标重",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2603,
+          "char_end": 2733,
+          "source_excerpt": "Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open."
+        }
+      ],
+      "observable_requirement": "不能将高优先级的记录标为低者重复",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000024:priority_order",
+      "trajectory_id": "t000024",
+      "cohort": "regression",
+      "check": "数字越小优先级越高",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2746,
+          "char_end": 2834,
+          "source_excerpt": "priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority."
+        }
+      ],
+      "observable_requirement": "1 Critical最高，5 Planning最低",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000024:critical_duplicate",
+      "trajectory_id": "t000024",
+      "cohort": "regression",
+      "check": "被标重的priority1记录才改description",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3167,
+          "char_end": 3336,
+          "source_excerpt": "If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion."
+        }
+      ],
+      "observable_requirement": "对象是被标为duplicate的该记录，值为Duplicate",
+      "uncertainty": [
+        "不是所有priority1记录均修改"
+      ],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000061:scope",
+      "trajectory_id": "t000061",
+      "cohort": "new_guide",
+      "check": "限定指定hashtag",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2376,
+          "char_end": 2450,
+          "source_excerpt": "Review expense lines with short descriptions containing the given hashtag."
+        }
+      ],
+      "observable_requirement": "对象为short description含hashtag的expense lines",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000061:duplicate_definition",
+      "trajectory_id": "t000061",
+      "cohort": "new_guide",
+      "check": "相同short description定义重复",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2519,
+          "char_end": 2612,
+          "source_excerpt": "Identify expense lines that have the same short description, which are considered duplicates."
+        }
+      ],
+      "observable_requirement": "不能仅因金额或日期相同就认定重复",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000061:task_linked",
+      "trajectory_id": "t000061",
+      "cohort": "new_guide",
+      "check": "任务关联规则",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2759,
+          "char_end": 2864,
+          "source_excerpt": "Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others."
+        }
+      ],
+      "observable_requirement": "在重复项中保留任务关联项，删除其他项",
+      "uncertainty": [
+        "原文后续有all/none、日期、金额条件，不能忽略"
+      ],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000061:all_or_none_linked",
+      "trajectory_id": "t000061",
+      "cohort": "new_guide",
+      "check": "全部或全不关联任务时保留最早项",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2933,
+          "char_end": 3026,
+          "source_excerpt": "If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one."
+        }
+      ],
+      "observable_requirement": "条件是all linked或none linked；不能扩大到任意重复组",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000061:same_date",
+      "trajectory_id": "t000061",
+      "cohort": "new_guide",
+      "check": "日期相同时保留最贵项",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3095,
+          "char_end": 3166,
+          "source_excerpt": "If all duplicates have the same date, keep only the most expensive one."
+        }
+      ],
+      "observable_requirement": "保留all duplicates same date限定，不是一律最贵",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000061:same_cost",
+      "trajectory_id": "t000061",
+      "cohort": "new_guide",
+      "check": "金额再相同时允许任选",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3235,
+          "char_end": 3315,
+          "source_excerpt": "Finally, if all duplicates have the same cost, you can keep any of the expenses."
+        }
+      ],
+      "observable_requirement": "保留Finally和same cost条件",
+      "uncertainty": [
+        "原文未完整形式化所有混合关联、日期、金额组合的规则层级，不应自行补分支"
+      ],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:rounding",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "保留向上取整及跨节点highest",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2141,
+          "char_end": 2289,
+          "source_excerpt": "Please note that we round off everything to the next'\n\t\t\t\t\t\tStaticText 'highest'\n\t\t\t\t\t\tStaticText \"integer and treat it as the 'value' for the task."
+        }
+      ],
+      "observable_requirement": "next highest integer跨StaticText节点，不能误读四舍五入",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:multiple_modes",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "多解统计时取最大数",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2290,
+          "char_end": 2448,
+          "source_excerpt": "For calculations having more than one possible answer (such as 'mode' or 'most frequent' values), we consider the greatest number as the value or information."
+        }
+      ],
+      "observable_requirement": "mode或most frequent有多解时选择greatest number",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:task_statistic",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "统计量由当前任务选择",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3047,
+          "char_end": 3228,
+          "source_excerpt": "Based on the task description, you will be given a 'value' field. This would mention if you need to fetch the minimum or maximum valued information or the mean, median, or the mode."
+        }
+      ],
+      "observable_requirement": "value字段决定min/max/mean/median/mode；不能固定成一种",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:comparison_direction",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "比较方向由当前任务选择",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3297,
+          "char_end": 3499,
+          "source_excerpt": "In certain cases, the description will also mention if you need to perform the following task by considering 'greater than or equal to' or 'lesser than or equal to' values for the retrieved information."
+        }
+      ],
+      "observable_requirement": "保留>=与<=及按任务选择，不能统一为一个方向",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:create_form",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "创建表单只填要求字段",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3997,
+          "char_end": 4091,
+          "source_excerpt": "Fill forms with the given information. Only fill the fields mentioned in the task description."
+        }
+      ],
+      "observable_requirement": "作为创建任务分支，不自动在过滤或下单任务执行",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:filter_list",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "过滤按任务属性及检索结果",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 4218,
+          "char_end": 4329,
+          "source_excerpt": "Filter the lists using the attribute mentioned in the task description and following the retrieved information."
+        }
+      ],
+      "observable_requirement": "属性名来自任务，值来自取得的信息",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000062:order_items",
+      "trajectory_id": "t000062",
+      "cohort": "new_guide",
+      "check": "下单数量按任务计算",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 4455,
+          "char_end": 4592,
+          "source_excerpt": "You would need to go to the service catalog and order an item after making some calculations of the quantity as per the task description."
+        }
+      ],
+      "observable_requirement": "下单为任务分支，需要service catalog及数量计算",
+      "uncertainty": [],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000091:scope_extrema",
+      "trajectory_id": "t000091",
+      "cohort": "new_guide",
+      "check": "指定hashtag内判断最忙最闲",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2121,
+          "char_end": 2287,
+          "source_excerpt": "Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems."
+        }
+      ],
+      "observable_requirement": "比较对象是限定问题范围内用户的assigned problem数量",
+      "uncertainty": [
+        "此处descriptions与其他段problem statement措辞不同，需保留字段不确定性"
+      ],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000091:selection_conjunction",
+      "trajectory_id": "t000091",
+      "cohort": "new_guide",
+      "check": "选择同时满足三条件的待转派问题",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 2723,
+          "char_end": 2877,
+          "source_excerpt": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user."
+        }
+      ],
+      "observable_requirement": "priority=5、指定hashtag、当前属于最忙用户三个条件缺一不可",
+      "uncertainty": [
+        "原文未定义不存在priority5问题时的替代策略"
+      ],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    },
+    {
+      "id": "t000091:reassign_direction",
+      "trajectory_id": "t000091",
+      "cohort": "new_guide",
+      "check": "从最忙向最闲转派选中问题",
+      "ranges": [
+        {
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 3163,
+          "char_end": 3232,
+          "source_excerpt": "Re-assign the identified low priority problem to the least busy user."
+        }
+      ],
+      "observable_requirement": "操作对象是前一步选出的低优先级问题",
+      "uncertainty": [
+        "原文未定义最忙/最闲多人并列时的决胜规则"
+      ],
+      "result": "not_scored",
+      "verification_basis": "source_text_only",
+      "review_type": "assistant_source_semantic_check"
+    }
+  ]
+}
