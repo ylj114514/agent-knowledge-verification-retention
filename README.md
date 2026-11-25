@@ -1,3 +1,11 @@
+# 最新交付 · 2026-11-19
+
+[统一成果入口](deliveries/LATEST.md) · [MR11 实际结果与复现](deliveries/mr11-20261119/README.md)
+
+已完成8次公开指南形成调用的配对回归。移除空值格式示例后独立条件字段0/4→4/4，但两组均2/4需修订，总token8144→8522；没有任务正确率或跨任务复用提升结论。新结果、原文位置核对、真实截图和代码快照已归档。根目录代码及下文为历史版本，最新完整代码见交付目录code-snapshot.zip；本轮没有替换生产默认或发布新卡。
+
+---
+
 # 当前研究：知识库核验与经验形成、验证和按条件复用（ev-v1）
 
 请先读[真实验收与结论](docs/experience-ev1/acceptance.md)、[项目完整流程](docs/experience-ev1/project-flow.md)、[本轮上手与复现](docs/experience-ev1/quickstart.md)、[研究规范](SPEC-experience-ev1.md)、[论文原方法与适配](docs/experience-ev1/paper-adaptation.md)和[实际研究更新](docs/experience-ev1/research-update.md)。原应用第12页“经验形成与条件复用”回放真实形成、开发失败、修正及审核状态。企业财务分析仍只是测试场景。

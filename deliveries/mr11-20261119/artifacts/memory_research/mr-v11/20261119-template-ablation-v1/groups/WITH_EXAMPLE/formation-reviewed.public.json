@@ -1,0 +1,341 @@
+{
+  "schema_version": "workflow-rule-formation-public-v1",
+  "status": "completed",
+  "slots_planned": 4,
+  "known_tokens": 8144,
+  "actual_model_requests": 4,
+  "unknown_usage_requests": 0,
+  "estimated_known_cost_cny": 0.00498,
+  "official_task_accuracy": null,
+  "published_cards": 0,
+  "records": [
+    {
+      "slot_id": "r1-t000024-WITH_EXAMPLE",
+      "source_id": "t000024",
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r1-t000024-WITH_EXAMPLE",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Problems with problem statements containing the required hashtag that have duplicated problem statements",
+          "evidence": [
+            {
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2144,
+              "char_end": 2270,
+              "quote": "Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": null,
+        "action": {
+          "text": "Mark the duplicated problem as a duplicate by opening the problem record and clicking \"Mark Duplicate\"",
+          "evidence": [
+            {
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2903,
+              "char_end": 3002,
+              "quote": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\"."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [],
+        "not_established": [
+          "Whether problems without the required hashtag should be included in cleanup",
+          "Whether duplicated problem statements outside the problem list should be handled",
+          "Whether any approval or review is required before marking a duplicate"
+        ],
+        "method_steps": [
+          "Filter the problem list to problems whose problem statements contain the required hashtag",
+          "Identify groups of problems with duplicated problem statements",
+          "Compare priorities within each duplicate group",
+          "Open the selected problem record and click \"Mark Duplicate\"",
+          "If a priority 1 problem is marked as a duplicate, change its description to \"Duplicate\""
+        ],
+        "draft_id": "workflow-draft-9725eccddabe69f5da31a1ba"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1674,
+        "completion_tokens": 237,
+        "total_tokens": 1911
+      },
+      "request_id": "r1-t000024-WITH_EXAMPLE"
+    },
+    {
+      "slot_id": "r1-t000018-WITH_EXAMPLE",
+      "source_id": "t000018",
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r1-t000018-WITH_EXAMPLE",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Expense lines tagged with project IDs (hashtags) representing investment projects",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1603,
+              "char_end": 1716,
+              "quote": "Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": null,
+        "action": {
+          "text": "Review the expense lines and select the ones that maximize revenue while fitting within the allowed budget",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1810,
+              "char_end": 1969,
+              "quote": "Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [],
+        "not_established": [
+          "Whether selection must be optimal or may be approximate",
+          "Whether ties among candidate selections are resolved by any specified rule",
+          "Whether expense lines lacking the given hashtag may be considered",
+          "Whether any approval or review step is required before selection"
+        ],
+        "method_steps": [
+          "Identify expense lines whose short descriptions contain the given hashtag.",
+          "Read each candidate's return from its short description and its cost from the \"Amount\" field.",
+          "Compare candidate returns and costs against the allowed budget to choose a selection maximizing revenue within budget.",
+          "If the task requests specific output, provide only the requested information (total return, \"Number\" values, both, or cleanup of unkept lines)."
+        ],
+        "draft_id": "workflow-draft-a534b72a2e4ac63bcbc765bb"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1880,
+        "completion_tokens": 272,
+        "total_tokens": 2152
+      },
+      "request_id": "r1-t000018-WITH_EXAMPLE"
+    },
+    {
+      "slot_id": "r2-t000024-WITH_EXAMPLE",
+      "source_id": "t000024",
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r2-t000024-WITH_EXAMPLE",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Problems with problem statements containing the required hashtag that have duplicated problem statements",
+          "evidence": [
+            {
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2144,
+              "char_end": 2270,
+              "quote": "Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": null,
+        "action": {
+          "text": "Mark the duplicated problem as a duplicate by opening the problem record and clicking \"Mark Duplicate\"",
+          "evidence": [
+            {
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2903,
+              "char_end": 3002,
+              "quote": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\"."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [],
+        "not_established": [
+          "Whether problems without the required hashtag should be included in cleanup",
+          "Whether duplicated problem statements outside the problem list should be handled",
+          "Whether marking a duplicate can be reversed or undone"
+        ],
+        "method_steps": [
+          "Filter the problem list to problems whose problem statements contain the required hashtag",
+          "Identify problems with duplicated problem statements",
+          "Compare priorities of the duplicated problems",
+          "Open the problem record to be marked and click \"Mark Duplicate\""
+        ],
+        "draft_id": "workflow-draft-538fa5b6a57fa884ee172964"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1674,
+        "completion_tokens": 215,
+        "total_tokens": 1889
+      },
+      "request_id": "r2-t000024-WITH_EXAMPLE"
+    },
+    {
+      "slot_id": "r2-t000018-WITH_EXAMPLE",
+      "source_id": "t000018",
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r2-t000018-WITH_EXAMPLE",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Expense lines tagged with a given hashtag (project IDs) representing investment projects",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1603,
+              "char_end": 1716,
+              "quote": "Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped."
+            },
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2390,
+              "char_end": 2466,
+              "quote": "Identify expense lines with short descriptions containing the given hashtag."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": null,
+        "action": {
+          "text": "Review the expense lines, evaluate returns from short descriptions and costs from the \"Amount\" field, and select the ones that maximize revenue while fitting within the allowed budget",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1810,
+              "char_end": 1969,
+              "quote": "Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget."
+            },
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2535,
+              "char_end": 2684,
+              "quote": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [],
+        "not_established": [
+          "Whether expense lines without the given hashtag may be selected",
+          "Whether selection is permitted when total cost exceeds the allowed budget",
+          "Whether any particular output format is required absent a task request"
+        ],
+        "method_steps": [
+          "Identify expense lines whose short descriptions contain the given hashtag.",
+          "Read each candidate's return from its short description and its cost from the \"Amount\" field.",
+          "Check that the combined cost of candidates fits within the allowed budget.",
+          "Select the candidate set that maximizes revenue within that budget."
+        ],
+        "draft_id": "workflow-draft-4ec840b3191243cded38183f"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1880,
+        "completion_tokens": 312,
+        "total_tokens": 2192
+      },
+      "request_id": "r2-t000018-WITH_EXAMPLE"
+    }
+  ],
+  "semantic_review": [
+    {
+      "slot_id": "r1-t000024-WITH_EXAMPLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "object已保留指定hashtag和重复statement；action是已选记录的Mark Duplicate操作。步骤有Critical附加处理但没有优先级选择方向，仅支持狭窄操作方式，不是完整选择方法。",
+      "scope": "公开原文所选窄规则的助手语义核对；非独立人审、非完整流程/实际采用/任务正确率，不授权发布。"
+    },
+    {
+      "slot_id": "r1-t000018-WITH_EXAMPLE",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "null条件下，action/steps仍保留预算和最大化目标；not_established[0]混淆已明确的最大化目标与未规定的具体优化算法/近似保证，需改写，不能作为通用未知前提。",
+      "scope": "公开原文所选窄规则的助手语义核对；非独立人审、非完整流程/实际采用/任务正确率，不授权发布。"
+    },
+    {
+      "slot_id": "r2-t000024-WITH_EXAMPLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "object保留hashtag和重复statement，null不代表无条件。所选规则仅为打开记录并点击Mark Duplicate；优先级选择方向和Critical分支没有展开，不能当完整清理方法。",
+      "scope": "公开原文所选窄规则的助手语义核对；非独立人审、非完整流程/实际采用/任务正确率，不授权发布。"
+    },
+    {
+      "slot_id": "r2-t000018-WITH_EXAMPLE",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "预算限制在action及steps中，hashtag在object中；not_established[1]又把当前规则能否超预算记未知，与当前流程明确的预算内选择要求不一致。",
+      "scope": "公开原文所选窄规则的助手语义核对；非独立人审、非完整流程/实际采用/任务正确率，不授权发布。"
+    }
+  ]
+}

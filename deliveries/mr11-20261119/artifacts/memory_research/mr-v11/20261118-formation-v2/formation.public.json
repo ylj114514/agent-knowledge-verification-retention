@@ -1,0 +1,151 @@
+{
+  "schema_version": "workflow-rule-formation-public-v1",
+  "status": "completed",
+  "slots_planned": 4,
+  "records": [
+    {
+      "slot_id": "r1-t000024",
+      "source_id": "t000024",
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1552,
+        "completion_tokens": 592,
+        "total_tokens": 2144
+      },
+      "request_id": "r1-t000024"
+    },
+    {
+      "slot_id": "r1-t000018",
+      "source_id": "t000018",
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1758,
+        "completion_tokens": 436,
+        "total_tokens": 2194
+      },
+      "request_id": "r1-t000018"
+    },
+    {
+      "slot_id": "r2-t000024",
+      "source_id": "t000024",
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1552,
+        "completion_tokens": 636,
+        "total_tokens": 2188
+      },
+      "request_id": "r2-t000024"
+    },
+    {
+      "slot_id": "r2-t000018",
+      "source_id": "t000018",
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r2-t000018",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Expense lines tagged with project IDs (hashtags) representing investment projects",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1603,
+              "char_end": 1716,
+              "quote": "Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": {
+          "text": "When maximizing total investment return by reviewing expense lines and selecting those that maximize revenue while fitting within the allowed budget",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1810,
+              "char_end": 1969,
+              "quote": "Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "action": {
+          "text": "Identify expense lines whose short descriptions contain the given hashtag, then evaluate returns from short descriptions and costs from the \"Amount\" field against the allowed budget",
+          "evidence": [
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2390,
+              "char_end": 2466,
+              "quote": "Identify expense lines with short descriptions containing the given hashtag."
+            },
+            {
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2535,
+              "char_end": 2684,
+              "quote": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [],
+        "not_established": [
+          "Whether expense lines without the given hashtag may also be selected",
+          "Whether selection is permitted when total cost exceeds the allowed budget",
+          "Whether the listed output options are the only permissible outputs",
+          "Whether cleanup deletion is required when not requested"
+        ],
+        "method_steps": [
+          "Locate expense lines and filter those whose short descriptions contain the given hashtag.",
+          "Read each candidate's return from its short description and cost from its \"Amount\" field.",
+          "Compare cumulative cost against the allowed budget and select candidates accordingly.",
+          "Provide only the output type specified by the task requirements."
+        ],
+        "draft_id": "workflow-draft-5f6375c86bd092485e7adcab"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1758,
+        "completion_tokens": 347,
+        "total_tokens": 2105
+      },
+      "request_id": "r2-t000018"
+    }
+  ],
+  "known_tokens": 8631,
+  "actual_model_requests": 4,
+  "unknown_usage_requests": 0,
+  "estimated_known_cost_cny": 0.01165344,
+  "official_task_accuracy": null,
+  "published_cards": 0,
+  "semantic_review": []
+}
