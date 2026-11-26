@@ -1,0 +1,863 @@
+{
+  "reviewer_kind": "development_assistant",
+  "records": [
+    {
+      "slot_id": "r1-t000061-MULTI",
+      "overall": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "items": [
+        {
+          "id": "t000061:scope",
+          "status": "supported",
+          "reason": "当前condition和步骤均明确指定hashtag范围；not_established询问是否独立分组后再去重或只过滤，可解作操作实现细节，未实际扩大规则范围。原文范围已保留。",
+          "candidate_excerpt": "Reviewing expense lines for duplicates within a given hashtag group."
+        },
+        {
+          "id": "t000061:duplicate_definition",
+          "status": "supported",
+          "reason": "明确相同short description为重复。",
+          "candidate_excerpt": "Identify expense lines that have the same short description as duplicates."
+        },
+        {
+          "id": "t000061:task_linked",
+          "status": "supported",
+          "reason": "明确部分关联、部分不关联时保留关联项。",
+          "candidate_excerpt": "Keep only the duplicates linked to tasks and delete the others."
+        },
+        {
+          "id": "t000061:all_or_none_linked",
+          "status": "supported",
+          "reason": "all/none条件及oldest操作成对保留。",
+          "candidate_excerpt": "All duplicates are linked to tasks, or none are linked to tasks."
+        },
+        {
+          "id": "t000061:same_date",
+          "status": "supported",
+          "reason": "同日期条件与最贵操作分列且对应。",
+          "candidate_excerpt": "All duplicates have the same date."
+        },
+        {
+          "id": "t000061:same_cost",
+          "status": "supported",
+          "reason": "同成本条件与任选操作成对保留。",
+          "candidate_excerpt": "All duplicates have the same cost."
+        }
+      ],
+      "extra_issues": [
+        "not_established关于hashtag独立分组与过滤的区别不够清楚，但当前规则范围已保留；只作表达风险，非已证语义错误。",
+        "任务关联、日期、金额的交叉组合未由原文完整形式化；保留这类未知合理。",
+        "method_steps新增执行后verify是检查建议，不是已发生执行记录，不能认作实际采用。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000061-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "items": [
+        {
+          "id": "t000061:scope",
+          "status": "supported",
+          "reason": "正文在当前任务内已经明确限定指定hashtag；not_established询问跨hashtag泛化，可以解释为来源未声明的外部范围，而非否认当前组范围。不给其自动判错。",
+          "candidate_excerpt": "Duplicates are expense lines with the same short description containing the given hashtag"
+        },
+        {
+          "id": "t000061:duplicate_definition",
+          "status": "supported",
+          "reason": "保留相同short description定义重复，不以日期或金额代替重复定义。",
+          "candidate_excerpt": "Duplicates are expense lines with the same short description containing the given hashtag"
+        },
+        {
+          "id": "t000061:task_linked",
+          "status": "supported",
+          "reason": "保留部分有任务关联、部分无关联时的保留/删除条件。",
+          "candidate_excerpt": "if some are linked to tasks (e.g., Change Request, Incident) and others are not, keep only those linked to tasks and delete the others"
+        },
+        {
+          "id": "t000061:all_or_none_linked",
+          "status": "supported",
+          "reason": "保留all或none的条件和只保留oldest操作。",
+          "candidate_excerpt": "if all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one"
+        },
+        {
+          "id": "t000061:same_date",
+          "status": "supported",
+          "reason": "最贵规则仍以所有重复项同日期为条件。",
+          "candidate_excerpt": "if all duplicates have the same date, keep only the most expensive one"
+        },
+        {
+          "id": "t000061:same_cost",
+          "status": "supported",
+          "reason": "同成本时任选这一分支明确保留。",
+          "candidate_excerpt": "finally, if all duplicates have the same cost, any of the expenses may be kept"
+        }
+      ],
+      "extra_issues": [
+        "not_established边界需限定：跨hashtag问题可解释为外部泛化未知，原文当前hashtag范围仍明确，不计为明确矛盾。",
+        "并列处理追问过宽，建议注明只询问源文same date/same cost等已给分支之外的情况；不能凭这一宽泛问句断定其否认具体分支。",
+        "保留源文顺序是可支持的；多种条件重叠时的完整优先级未由源文形式化，本轮不补造答案。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000062-MULTI",
+      "overall": "needs_revision",
+      "findings": "七点正文覆盖；多解泛指范围和多任务组合许可又被写为未知。取整方向正文正确但局部证据不全。",
+      "items": [
+        {
+          "id": "t000062:rounding",
+          "status": "supported",
+          "reason": "操作正文正确保留highest；局部引用未含该单独StaticText节点，需补全引用，另列问题。",
+          "candidate_excerpt": "Round off everything to the next highest integer and treat it as the 'value' for the task."
+        },
+        {
+          "id": "t000062:multiple_modes",
+          "status": "uncertain",
+          "reason": "规则正文泛指任何多解计算，但not_established又问mode/most frequent以外是否适用。原文such as标示例子而非穷尽清单，候选把已给一般规则写成未知。",
+          "candidate_excerpt": "Whether the greatest-number tie-break applies to any other multi-answer calculations beyond 'mode' or 'most frequent' values."
+        },
+        {
+          "id": "t000062:task_statistic",
+          "status": "supported",
+          "reason": "五种统计由任务value字段决定。",
+          "candidate_excerpt": "use the 'value' field in the task description to determine whether to fetch minimum or maximum valued information or the mean, median, or mode"
+        },
+        {
+          "id": "t000062:comparison_direction",
+          "status": "supported",
+          "reason": "两种方向保留为依任务描述选择。",
+          "candidate_excerpt": "the description will also mention whether to perform the task by considering 'greater than or equal to' or 'lesser than or equal to'"
+        },
+        {
+          "id": "t000062:create_form",
+          "status": "supported",
+          "reason": "创建条件与只填指定字段操作对应。",
+          "candidate_excerpt": "Fill forms with the given information, filling only the fields mentioned in the task description."
+        },
+        {
+          "id": "t000062:filter_list",
+          "status": "supported",
+          "reason": "过滤条件与任务属性/结果绑定操作对应。",
+          "candidate_excerpt": "Filter the lists using the attribute mentioned in the task description and following the retrieved information."
+        },
+        {
+          "id": "t000062:order_items",
+          "status": "supported",
+          "reason": "下单条件与数量计算操作对应。",
+          "candidate_excerpt": "Go to the service catalog and order an item after making calculations of the quantity as per the task description."
+        }
+      ],
+      "extra_issues": [
+        "not_established错误：源文多解规则为泛指，such as mode只是示例，不能把其他多解计算统一列未知。",
+        "not_established错误：Whether multiple task types ... may be combined in one task and in what order. 合并了已知one or more许可与未给次序，应拆开。",
+        "引用支持不完整：rounding的两段quote中均未含highest，需补原文独立StaticText节点；该问题不等于正文取整方向错误。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000062-SINGLE",
+      "overall": "needs_revision",
+      "findings": "七个核查点正文完整；额外not_established否认原文明示组合许可，且取整局部引用缺关键字，整份需修订。",
+      "items": [
+        {
+          "id": "t000062:rounding",
+          "status": "supported",
+          "reason": "正文正确保留next highest integer，没有改为四舍五入；但提供的局部引用缺少highest，另列引用完整性问题。",
+          "candidate_excerpt": "Round off everything to the next highest integer"
+        },
+        {
+          "id": "t000062:multiple_modes",
+          "status": "supported",
+          "reason": "保留多解时取最大数，mode仅为例子。",
+          "candidate_excerpt": "for calculations having more than one possible answer (such as 'mode' or 'most frequent' values), consider the greatest number"
+        },
+        {
+          "id": "t000062:task_statistic",
+          "status": "supported",
+          "reason": "value字段决定五种统计之一，没有固定一种。",
+          "candidate_excerpt": "a 'value' field, it states whether to fetch the minimum or maximum valued information or the mean, median, or mode"
+        },
+        {
+          "id": "t000062:comparison_direction",
+          "status": "supported",
+          "reason": "比较方向仍依任务描述选择且限特定情形。",
+          "candidate_excerpt": "in certain cases the description also states whether to consider 'greater than or equal to' or 'lesser than or equal to'"
+        },
+        {
+          "id": "t000062:create_form",
+          "status": "supported",
+          "reason": "创建分支及只填任务指定字段完整。",
+          "candidate_excerpt": "When creating form entries, only fill the fields mentioned in the task description."
+        },
+        {
+          "id": "t000062:filter_list",
+          "status": "supported",
+          "reason": "过滤分支保留任务指定属性及取得的信息。",
+          "candidate_excerpt": "When filtering lists, use the attribute mentioned in the task description and follow the retrieved information."
+        },
+        {
+          "id": "t000062:order_items",
+          "status": "supported",
+          "reason": "下单分支保留service catalog与先按任务计算数量。",
+          "candidate_excerpt": "When ordering items, the quantity must be calculated as per the task description before ordering from the service catalog."
+        }
+      ],
+      "extra_issues": [
+        "not_established错误：Whether multiple tasks may be combined when the description lists more than one task type. 原文明确one or more，正文也已写one or more；组合许可已知，只有执行次序未给。",
+        "引用支持不完整：rounding的evidence只引we round off everything to the next，未引用单独StaticText highest及integer。正文含highest且完整输入支持，但局部引用尚不能单独支撑取整方向。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000091-MULTI",
+      "overall": "supported_with_limits",
+      "findings": "三项核心要求完整；将报告位置放入exceptions属于结构分类问题，未改变适用条件或操作语义。",
+      "items": [
+        {
+          "id": "t000091:scope_extrema",
+          "status": "supported",
+          "reason": "明确限定hashtag范围并按已分配问题数量求最忙最闲。",
+          "candidate_excerpt": "Identify the user with the most assigned problems and the user with the least assigned problems among problems whose descriptions contain the required hashtag."
+        },
+        {
+          "id": "t000091:selection_conjunction",
+          "status": "supported",
+          "reason": "priority5、hashtag、最忙用户三条件同时成立。",
+          "candidate_excerpt": "A problem must have the lowest priority (priority=5), include the appropriate hashtag in the problem statement, and be assigned to the busiest user."
+        },
+        {
+          "id": "t000091:reassign_direction",
+          "status": "supported",
+          "reason": "末规则通过identified问题回指三条件，转派到最闲用户。",
+          "candidate_excerpt": "Re-assign the identified low priority problem to the least busy user."
+        }
+      ],
+      "extra_issues": [
+        "非例外信息被放在exceptions：report名称和可过滤problem list属于查找途径，不会否定主规则；不影响本次三个核心条件的语义支持，但字段类型仍可整理。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000091-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "三个核心条件及转派方向完整。原文description/problem statement差异、并列和无可选问题仍是范围限制；无实际执行效果证据。",
+      "items": [
+        {
+          "id": "t000091:scope_extrema",
+          "status": "supported",
+          "reason": "限定指定hashtag的问题并按assigned problem数量确定最忙最闲。原文description/problem statement差异保留，未说它们已证明同一字段。",
+          "candidate_excerpt": "Among the problems with descriptions containing the required hashtag, the busiest user is the user with the most assigned problems and the least busy user is the user with the least assigned problems"
+        },
+        {
+          "id": "t000091:selection_conjunction",
+          "status": "supported",
+          "reason": "priority5、hashtag、属于最忙用户三个条件完整并列。",
+          "candidate_excerpt": "one with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user"
+        },
+        {
+          "id": "t000091:reassign_direction",
+          "status": "supported",
+          "reason": "转派选中的低优先级问题到最闲用户，方向正确。",
+          "candidate_excerpt": "Re-assign the identified low priority problem (priority=5, containing the appropriate hashtag, assigned to the busiest user) to the least busy user."
+        }
+      ],
+      "extra_issues": []
+    },
+    {
+      "slot_id": "r2-t000061-MULTI",
+      "overall": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "items": [
+        {
+          "id": "t000061:scope",
+          "status": "supported",
+          "reason": "当前规则与步骤已经限定指定hashtag，not_established对grouping与filtering实现顺序的追问不必然否定当前范围；不按个人偏好的实现流程判错。",
+          "candidate_excerpt": "Reviewing expense lines for a given hashtag, where duplicates are expense lines that have the same short description."
+        },
+        {
+          "id": "t000061:duplicate_definition",
+          "status": "supported",
+          "reason": "同short description定义重复并保留指定hashtag。",
+          "candidate_excerpt": "Reviewing expense lines for a given hashtag, where duplicates are expense lines that have the same short description."
+        },
+        {
+          "id": "t000061:task_linked",
+          "status": "supported",
+          "reason": "部分关联任务时只保留关联项这一分支被明确分开。",
+          "candidate_excerpt": "Keep only the duplicates linked to tasks and delete the others."
+        },
+        {
+          "id": "t000061:all_or_none_linked",
+          "status": "supported",
+          "reason": "all linked或none linked条件与oldest对应。",
+          "candidate_excerpt": "All duplicates are linked to tasks, or none of the duplicates are linked to tasks."
+        },
+        {
+          "id": "t000061:same_date",
+          "status": "supported",
+          "reason": "同日期条件与最贵操作保留。",
+          "candidate_excerpt": "All duplicates have the same date."
+        },
+        {
+          "id": "t000061:same_cost",
+          "status": "supported",
+          "reason": "同成本条件与任选操作保留。",
+          "candidate_excerpt": "All duplicates have the same cost."
+        }
+      ],
+      "extra_issues": [
+        "not_established关于hashtag grouping与filtering的实现顺序可属未述细节，不自动判错；当前task scope明确。",
+        "跨hashtag相同description属于来源适用范围之外的泛化问题，不据此否定本指南当前范围。",
+        "apply task-link then oldest then same-date then same-cost有as applicable限定；不能删去限定后误判为无条件串行执行。"
+      ]
+    },
+    {
+      "slot_id": "r2-t000061-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "items": [
+        {
+          "id": "t000061:scope",
+          "status": "supported",
+          "reason": "指定hashtag范围保留，未扩大到任意费用。",
+          "candidate_excerpt": "review expense lines with short descriptions containing the given hashtag"
+        },
+        {
+          "id": "t000061:duplicate_definition",
+          "status": "supported",
+          "reason": "相同short description定义重复完整保留。",
+          "candidate_excerpt": "Duplicates are expense lines that have the same short description"
+        },
+        {
+          "id": "t000061:task_linked",
+          "status": "supported",
+          "reason": "保留任务关联项、删除其他项，另用例外保留all/none条件。",
+          "candidate_excerpt": "among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others"
+        },
+        {
+          "id": "t000061:all_or_none_linked",
+          "status": "supported",
+          "reason": "正文明确all/none时保留oldest；未知项询问日期缺失或如何定位具体日期，来源未给完整字段/操作细节。不能仅据这一追问否定已经保留的规则。",
+          "candidate_excerpt": "if all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one"
+        },
+        {
+          "id": "t000061:same_date",
+          "status": "supported",
+          "reason": "同日期保留最贵项的具体条件明确存在。",
+          "candidate_excerpt": "if all duplicates have the same date, keep only the most expensive one"
+        },
+        {
+          "id": "t000061:same_cost",
+          "status": "supported",
+          "reason": "正文及exceptions均明确同成本任选。not_established问日期与成本条件重叠时的规则优先级，原文未形式化所有交叉情况；虽可更精确表述，不能直接视为否认同成本分支。",
+          "candidate_excerpt": "if all duplicates have the same cost, keep any of the expenses"
+        }
+      ],
+      "extra_issues": [
+        "not_established追问日期字段/缺失值及条件重叠，可属于源未详述操作范围，不能等同于不知道oldest或same cost规则。建议精确限定未知项，避免读者误解。",
+        "本候选当前规则正文已完整；未知项措辞是否会导致Agent拒绝执行已知分支尚无任务轨迹，不能据此判定误用已经发生。"
+      ]
+    },
+    {
+      "slot_id": "r2-t000062-MULTI",
+      "overall": "needs_revision",
+      "findings": "多条表示完整覆盖具体操作，仍把泛指多解规则限定为两个示例后表示未知；取整引用缺highest。",
+      "items": [
+        {
+          "id": "t000062:rounding",
+          "status": "supported",
+          "reason": "操作保留next highest integer；局部证据缺highest另列。",
+          "candidate_excerpt": "Round off everything to the next highest integer and treat it as the 'value' for the task."
+        },
+        {
+          "id": "t000062:multiple_modes",
+          "status": "uncertain",
+          "reason": "一边泛指有多解计算取最大数，一边把其他计算列为未知。原文such as不是仅限mode的限制，候选内部冲突。",
+          "candidate_excerpt": "Whether the greatest-number tie-break applies to any calculation other than mode or most frequent values."
+        },
+        {
+          "id": "t000062:task_statistic",
+          "status": "supported",
+          "reason": "value字段选择五种统计，未硬编码固定统计量。",
+          "candidate_excerpt": "use the 'value' field in the task description to determine whether to fetch minimum or maximum valued information or the mean, median, or mode"
+        },
+        {
+          "id": "t000062:comparison_direction",
+          "status": "supported",
+          "reason": ">=与<=保留，依描述而定。",
+          "candidate_excerpt": "the description will also mention performing the task by considering 'greater than or equal to' or 'lesser than or equal to'"
+        },
+        {
+          "id": "t000062:create_form",
+          "status": "supported",
+          "reason": "创建分支只填描述指定字段。",
+          "candidate_excerpt": "Fill forms with the given information, filling only the fields mentioned in the task description."
+        },
+        {
+          "id": "t000062:filter_list",
+          "status": "supported",
+          "reason": "过滤分支绑定描述属性及已取信息。",
+          "candidate_excerpt": "Filter the lists using the attribute mentioned in the task description and following the retrieved information."
+        },
+        {
+          "id": "t000062:order_items",
+          "status": "supported",
+          "reason": "下单分支保留service catalog及数量计算。",
+          "candidate_excerpt": "Go to the service catalog and order an item after making calculations of the quantity as per the task description."
+        }
+      ],
+      "extra_issues": [
+        "not_established错误：Whether ... any calculation other than mode or most frequent values. 原文such as不是穷尽清单，且同候选规则正文的任意多解条件冲突。",
+        "引用支持不完整：rounding的quote没有highest独立节点；完整原文可支持正文，但现有局部引用不充分。",
+        "任务描述不清是否要求三种操作、多个操作次序未给可保留未知；本槽未像r1否认明确的one or more许可。"
+      ]
+    },
+    {
+      "slot_id": "r2-t000062-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "七点完整，one or more也明确保留。整数next语义、重复极值对应文本对象、任务执行次序等源未规定处保持未定；未发现本轮清单之外明确语义错误。",
+      "items": [
+        {
+          "id": "t000062:rounding",
+          "status": "supported",
+          "reason": "向上取整方向保留；整数本身的next措辞边界可列未知，不等于漏掉规则。",
+          "candidate_excerpt": "round off everything to the next highest integer"
+        },
+        {
+          "id": "t000062:multiple_modes",
+          "status": "supported",
+          "reason": "多解统计选最大数完整；相同数值对应哪个文本对象的选择不在源文中，可保留未知。",
+          "candidate_excerpt": "for calculations having more than one possible answer (such as 'mode' or 'most frequent' values), consider the greatest number"
+        },
+        {
+          "id": "t000062:task_statistic",
+          "status": "supported",
+          "reason": "五种统计由value字段选择。",
+          "candidate_excerpt": "A 'value' field in the task description specifies whether to fetch the minimum or maximum valued information, or the mean, median, or mode"
+        },
+        {
+          "id": "t000062:comparison_direction",
+          "status": "supported",
+          "reason": ">=或<=取决于任务描述，未固定方向。",
+          "candidate_excerpt": "in certain cases the description also specifies performing the task by considering 'greater than or equal to' or 'lesser than or equal to'"
+        },
+        {
+          "id": "t000062:create_form",
+          "status": "supported",
+          "reason": "保留创建任务分支及字段限制。",
+          "candidate_excerpt": "for create form entries, fill forms with the given information and only fill the fields mentioned in the task description"
+        },
+        {
+          "id": "t000062:filter_list",
+          "status": "supported",
+          "reason": "过滤属性及数值来源完整。",
+          "candidate_excerpt": "for filter lists, filter the lists using the attribute mentioned in the task description and following the retrieved information"
+        },
+        {
+          "id": "t000062:order_items",
+          "status": "supported",
+          "reason": "按任务计算数量再到service catalog下单。",
+          "candidate_excerpt": "for order items, go to the service catalog and order an item after making calculations of the quantity as per the task description"
+        }
+      ],
+      "extra_issues": []
+    },
+    {
+      "slot_id": "r2-t000091-MULTI",
+      "overall": "supported_with_limits",
+      "findings": "三规则按条件和动作正确表达；未来源指定tie-break才应用及检查是否需更多周期不是声称源已有规则。源字段歧义和未给分支仍有限制。",
+      "items": [
+        {
+          "id": "t000091:scope_extrema",
+          "status": "supported",
+          "reason": "限定hashtag问题范围，操作按问题数量确定极值。",
+          "candidate_excerpt": "Identify the user with the most assigned problems (busiest user) and the user with the least assigned problems (least busy user)."
+        },
+        {
+          "id": "t000091:selection_conjunction",
+          "status": "supported",
+          "reason": "三个选择条件明确合取。",
+          "candidate_excerpt": "A problem has the lowest priority (priority=5), includes the appropriate hashtag in the problem statement, and is assigned to the busiest user."
+        },
+        {
+          "id": "t000091:reassign_direction",
+          "status": "supported",
+          "reason": "指回前一步identified问题再转给最闲用户，没有新增未授权操作。",
+          "candidate_excerpt": "Re-assign the identified low priority problem to the least busy user."
+        }
+      ],
+      "extra_issues": []
+    },
+    {
+      "slot_id": "r2-t000091-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "三项核心要求完整，未强加循环次数或未经来源规定的审批；源歧义仍保留，不能视为端到端任务成功。",
+      "items": [
+        {
+          "id": "t000091:scope_extrema",
+          "status": "supported",
+          "reason": "限定指定hashtag和任务数量极值，保留报告来源。",
+          "candidate_excerpt": "Among the problems with descriptions containing the required hashtag, the busiest user (most assigned problems) and least busy user (least assigned problems)"
+        },
+        {
+          "id": "t000091:selection_conjunction",
+          "status": "supported",
+          "reason": "三条件完整，未把priority5误作最高优先级。",
+          "candidate_excerpt": "a problem is located with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user"
+        },
+        {
+          "id": "t000091:reassign_direction",
+          "status": "supported",
+          "reason": "选中问题从最忙向最闲转派。",
+          "candidate_excerpt": "Re-assign the identified low priority problem to the least busy user"
+        }
+      ],
+      "extra_issues": []
+    },
+    {
+      "slot_id": "r1-t000018-SINGLE",
+      "overall": "needs_revision",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "明确以short description包含当前指定hashtag确定候选expense lines，未将所有费用行默认纳入。",
+          "candidate_excerpt": "When reviewing expense lines: identify expense lines whose short descriptions contain the given hashtag, then evaluate returns based on the short description and costs based on the \"Amount\" field to determine suitability based on the allowed budget. When providing required information, the applicable branch depends on the task requirements: if total return of selected investments only is requested; if selected investments only is requested; if selected investments and total return is requested; or if investment lines cleanup is requested."
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "uncertain",
+          "reason": "正文正确保留字段和预算约束，但not_established又怀疑预算是组合总额还是逐投资预算。原文要求所选组合整体fit within allowed budget；该未知项可能削弱既有约束，不能把整条预算保留直接判通过。",
+          "candidate_excerpt": "Investment projects are filed as expense lines and tagged with project IDs (hashtags) so they can be grouped; maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget, with returns specified in short descriptions and costs in the \"Amount\" field. | not_established: Whether the allowed budget is a single total across all selected investments or per-investment."
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "明确绑定任务请求total return only后才只报总收益；不是所有任务的固定输出。",
+          "candidate_excerpt": "Select the expense lines that maximize revenue while fitting within the allowed budget. Then, depending on the task requirements, provide one or more of the following: if total return of selected investments only is requested, provide only the total return of the selected investments in the chat; if selected investments only is requested, provide the values for the \"Number\" field of the selected investments in the chat; if selected investments and total return is requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so that only the selected investments remain."
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "请求selected investments only时返回Number字段，未改成金额或行号。",
+          "candidate_excerpt": "Select the expense lines that maximize revenue while fitting within the allowed budget. Then, depending on the task requirements, provide one or more of the following: if total return of selected investments only is requested, provide only the total return of the selected investments in the chat; if selected investments only is requested, provide the values for the \"Number\" field of the selected investments in the chat; if selected investments and total return is requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so that only the selected investments remain."
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "单列同时请求Number与总收益的分支，与前两种输出保持区分。",
+          "candidate_excerpt": "Select the expense lines that maximize revenue while fitting within the allowed budget. Then, depending on the task requirements, provide one or more of the following: if total return of selected investments only is requested, provide only the total return of the selected investments in the chat; if selected investments only is requested, provide the values for the \"Number\" field of the selected investments in the chat; if selected investments and total return is requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so that only the selected investments remain."
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "cleanup分支与任务请求绑定，删除对象为未保留投资；没有把删除设为所有分析任务必做步骤。",
+          "candidate_excerpt": "Investment lines cleanup (deleting investments that will not be kept) applies only if requested."
+        }
+      ],
+      "extra_issues": [
+        "待核：not_established[1]称“Whether the allowed budget is a single total across all selected investments or per-investment.”；原文描述selected ones在预算内最大化total return，正文和步骤也按组合处理。须删去或收窄这一不必要歧义；本次标uncertain，不武断称已证明错误。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000018-MULTI",
+      "overall": "supported_with_limits",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "明确以short description包含当前指定hashtag确定候选expense lines，未将所有费用行默认纳入。",
+          "candidate_excerpt": "Identify expense lines with short descriptions containing the given hashtag."
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "supported",
+          "reason": "收益来自short description、成本来自Amount；object/规则和method_steps保留按预算选择收益最大组合。",
+          "candidate_excerpt": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine suitability based on the allowed budget, selecting the ones that maximize revenue while fitting within the allowed budget."
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "明确绑定任务请求total return only后才只报总收益；不是所有任务的固定输出。",
+          "candidate_excerpt": "If the task requests the total return of selected investments only. | Provide only the total return of the selected investments in the chat."
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "请求selected investments only时返回Number字段，未改成金额或行号。",
+          "candidate_excerpt": "If the task requests selected investments only. | Provide the values for the \"Number\" field of the selected investments in the chat."
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "单列同时请求Number与总收益的分支，与前两种输出保持区分。",
+          "candidate_excerpt": "If the task requests selected investments and total return. | Provide the values for the \"Number\" field of the selected investments as well as their total return in the chat."
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "cleanup分支与任务请求绑定，删除对象为未保留投资；没有把删除设为所有分析任务必做步骤。",
+          "candidate_excerpt": "If investment lines cleanup is requested. | Delete the investments that will not be kept so that only the selected investments remain."
+        }
+      ],
+      "extra_issues": []
+    },
+    {
+      "slot_id": "r2-t000018-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "明确以short description包含当前指定hashtag确定候选expense lines，未将所有费用行默认纳入。",
+          "candidate_excerpt": "When reviewing expense lines: identify expense lines whose short descriptions contain the given hashtag, then evaluate returns from the short description and costs from the \"Amount\" field to determine suitability based on the allowed budget. When providing required information, the applicable branch depends on the task requirements: if total return of selected investments only is requested, provide only that total return in the chat; if selected investments only are requested, provide the \"Number\" field values of the selected investments in the chat; if selected investments and total return are requested, provide both the \"Number\" field values and their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so only the selected investments remain."
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "supported",
+          "reason": "收益来自short description、成本来自Amount；object/规则和method_steps保留按预算选择收益最大组合。",
+          "candidate_excerpt": "Investment projects filed as expense lines tagged with project IDs (hashtags) are reviewed to select those maximizing revenue within the allowed budget; returns are in short descriptions and costs in the \"Amount\" field."
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "明确绑定任务请求total return only后才只报总收益；不是所有任务的固定输出。",
+          "candidate_excerpt": "When reviewing expense lines: identify expense lines whose short descriptions contain the given hashtag, then evaluate returns from the short description and costs from the \"Amount\" field to determine suitability based on the allowed budget. When providing required information, the applicable branch depends on the task requirements: if total return of selected investments only is requested, provide only that total return in the chat; if selected investments only are requested, provide the \"Number\" field values of the selected investments in the chat; if selected investments and total return are requested, provide both the \"Number\" field values and their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so only the selected investments remain."
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "请求selected investments only时返回Number字段，未改成金额或行号。",
+          "candidate_excerpt": "When reviewing expense lines: identify expense lines whose short descriptions contain the given hashtag, then evaluate returns from the short description and costs from the \"Amount\" field to determine suitability based on the allowed budget. When providing required information, the applicable branch depends on the task requirements: if total return of selected investments only is requested, provide only that total return in the chat; if selected investments only are requested, provide the \"Number\" field values of the selected investments in the chat; if selected investments and total return are requested, provide both the \"Number\" field values and their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so only the selected investments remain."
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "单列同时请求Number与总收益的分支，与前两种输出保持区分。",
+          "candidate_excerpt": "When reviewing expense lines: identify expense lines whose short descriptions contain the given hashtag, then evaluate returns from the short description and costs from the \"Amount\" field to determine suitability based on the allowed budget. When providing required information, the applicable branch depends on the task requirements: if total return of selected investments only is requested, provide only that total return in the chat; if selected investments only are requested, provide the \"Number\" field values of the selected investments in the chat; if selected investments and total return are requested, provide both the \"Number\" field values and their total return in the chat; if investment lines cleanup is requested, delete the investments that will not be kept so only the selected investments remain."
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "cleanup分支与任务请求绑定，删除对象为未保留投资；没有把删除设为所有分析任务必做步骤。",
+          "candidate_excerpt": "Investment lines cleanup (deleting non-kept investments) applies only if requested."
+        }
+      ],
+      "extra_issues": []
+    },
+    {
+      "slot_id": "r2-t000018-MULTI",
+      "overall": "needs_revision",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "明确以short description包含当前指定hashtag确定候选expense lines，未将所有费用行默认纳入。",
+          "candidate_excerpt": "Identify expense lines with short descriptions containing the given hashtag."
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "uncertain",
+          "reason": "正文正确保留字段和预算，但not_established称恰好等于remaining budget是否允许未明确。within allowed budget通常包含等于，来源未形式化边界；该附加疑问可能扩大不确定性，整体保留待核而非算通过。",
+          "candidate_excerpt": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine suitability based on the allowed budget. | not_established: No explicit rule states whether an investment exactly equal to the remaining budget is permitted."
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "明确绑定任务请求total return only后才只报总收益；不是所有任务的固定输出。",
+          "candidate_excerpt": "If the task requests the total return of the selected investments only. | Provide only the total return of the selected investments in the chat."
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "请求selected investments only时返回Number字段，未改成金额或行号。",
+          "candidate_excerpt": "If the task requests the selected investments only. | Provide the values for the \"Number\" field of the selected investments in the chat."
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "单列同时请求Number与总收益的分支，与前两种输出保持区分。",
+          "candidate_excerpt": "If the task requests the selected investments and total return. | Provide the values for the \"Number\" field of the selected investments as well as their total return in the chat."
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "cleanup分支与任务请求绑定，删除对象为未保留投资；没有把删除设为所有分析任务必做步骤。",
+          "candidate_excerpt": "If investment lines cleanup is requested. | Delete the investments that will not be kept so that only the selected investments remain."
+        }
+      ],
+      "extra_issues": [
+        "待核：not_established[1]质疑“an investment exactly equal to the remaining budget is permitted”，来源within allowed budget未逐项形式化比较符号。本次不把这一疑问当确定矛盾，也不把其准确性判通过。",
+        "边界说明：not_established[5]询问未请求时能否cleanup。原文If requested给出触发条件，并不单凭该句证明not requested必然禁止；候选实际规则和步骤仍要求请求，故没有据此扣cleanup条目分。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000024-SINGLE",
+      "overall": "needs_revision",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "contradicted",
+          "reason": "正文虽然限定指定hashtag，但not_established又称无该hashtag是否被排除未规定。来源Among...required hashtag已限定本次重复识别范围；两处互相抵触，不能只看正确正文判通过。",
+          "candidate_excerpt": "The problem list cleanup guide applies to problems on the problem list whose \"Problem statement\" field contains the required hashtag identifying their problem group, and covers identifying problems with duplicated problem statements and marking them as duplicates. | not_established: Whether problems without the required hashtag are excluded from cleanup is not explicitly stated."
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "条件为重复问题具有相同priority时可任选一条标为另一条的duplicate，正文和步骤没有颠倒条件。",
+          "candidate_excerpt": "Among problems with problem statements containing the required hashtag, duplicated problem statements are identified by filtering the problem list. If two problems have the same priority, either one may be marked as a duplicate of the other; otherwise, the lowest priority problem is marked as a duplicate of the highest priority one to keep the highest priority problems open, where priority ranges from 1 (Critical) to 5 (Planning) with 1 being the highest priority. If a priority 1 (Critical priority) problem must be marked as a duplicate of another, its description is changed to \"Duplicate\" to avoid further confusion."
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "不同priority时将低优先级标为高优先级的duplicate、保留高者open，方向与来源一致。",
+          "candidate_excerpt": "Among problems with problem statements containing the required hashtag, duplicated problem statements are identified by filtering the problem list. If two problems have the same priority, either one may be marked as a duplicate of the other; otherwise, the lowest priority problem is marked as a duplicate of the highest priority one to keep the highest priority problems open, where priority ranges from 1 (Critical) to 5 (Planning) with 1 being the highest priority. If a priority 1 (Critical priority) problem must be marked as a duplicate of another, its description is changed to \"Duplicate\" to avoid further confusion."
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "supported",
+          "reason": "保留1 Critical最高、5 Planning最低的顺序；数字小表示优先级高。",
+          "candidate_excerpt": "Among problems with problem statements containing the required hashtag, duplicated problem statements are identified by filtering the problem list. If two problems have the same priority, either one may be marked as a duplicate of the other; otherwise, the lowest priority problem is marked as a duplicate of the highest priority one to keep the highest priority problems open, where priority ranges from 1 (Critical) to 5 (Planning) with 1 being the highest priority. If a priority 1 (Critical priority) problem must be marked as a duplicate of another, its description is changed to \"Duplicate\" to avoid further confusion."
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "明确对象为已经选定要标duplicate的priority1问题，改的是该问题description，值为Duplicate；不是全部Critical问题都改。",
+          "candidate_excerpt": "Mark a problem as a duplicate by opening the problem record and clicking \"Mark Duplicate\"; for a priority 1 (Critical priority) problem being marked as a duplicate of another, also change the description of that problem to \"Duplicate\"."
+        }
+      ],
+      "extra_issues": [
+        "明确矛盾：not_established将无指定hashtag是否属于本次cleanup/duplicate identification说成未知；原文和候选自身object已经限定required hashtag范围。不能将这种否认已知范围的未知项作为经验发布。",
+        "边界说明：not_established所说“in addition to or instead of any other field change”没有明确把Mark Duplicate按钮操作取消，来源也未说明其余所有字段变化，故不将这个模糊项自动判成已证矛盾。它不影响候选明确保留点击后追加description步骤。",
+        "范围问题精确原句：Whether problems without the required hashtag are excluded from cleanup is not explicitly stated. 本项只指该候选所描述的当前指南，不推断组织在其他任务中如何处理无该标签的记录。"
+      ]
+    },
+    {
+      "slot_id": "r1-t000024-MULTI",
+      "overall": "needs_revision",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "contradicted",
+          "reason": "正文虽然限定指定hashtag，但not_established又称无该hashtag是否被排除未规定。来源Among...required hashtag已限定本次重复识别范围；两处互相抵触，不能只看正确正文判通过。",
+          "candidate_excerpt": "Scope: the problem list cleanup procedure for problems whose \"Problem statement\" field contains the required hashtag indicating the problem group; the procedure identifies problems with duplicated problem statements and marks them as duplicates. | not_established: Whether problems without the required hashtag are in scope for cleanup."
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "条件为重复问题具有相同priority时可任选一条标为另一条的duplicate，正文和步骤没有颠倒条件。",
+          "candidate_excerpt": "Two problems have the same priority. | Mark either one of the two problems as a duplicate of the other."
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "不同priority时将低优先级标为高优先级的duplicate、保留高者open，方向与来源一致。",
+          "candidate_excerpt": "Two problems have different priorities (not the same priority). | Mark the lowest priority problem as a duplicate of the highest priority one, to keep the highest priority problems open. Priority ranges from 1 (Critical) to 5 (Planning), with 1 being the highest priority."
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "supported",
+          "reason": "保留1 Critical最高、5 Planning最低的顺序；数字小表示优先级高。",
+          "candidate_excerpt": "Mark the lowest priority problem as a duplicate of the highest priority one, to keep the highest priority problems open. Priority ranges from 1 (Critical) to 5 (Planning), with 1 being the highest priority."
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "明确对象为已经选定要标duplicate的priority1问题，改的是该问题description，值为Duplicate；不是全部Critical问题都改。",
+          "candidate_excerpt": "A priority 1 (Critical priority) problem needs to be marked as a duplicate of another problem. | Change the description of this problem to \"Duplicate\" to avoid further confusion."
+        }
+      ],
+      "extra_issues": [
+        "明确矛盾：not_established将无指定hashtag是否属于本次cleanup/duplicate identification说成未知；原文和候选自身object已经限定required hashtag范围。不能将这种否认已知范围的未知项作为经验发布。",
+        "操作关系待核，不能自动按确定错误计分。候选原句：Whether the description change for a Critical priority duplicate applies in addition to or instead of clicking \"Mark Duplicate\". 原文第2步规定打开记录并点击Mark Duplicate，第3步标题是Additional Handling for Critical Priority Problems。因此按该指南顺序执行应追加description修改；但候选将反事实列为未知，没有断言可以替代点击。应删去或收窄这个不必要疑问；本次critical_duplicate条目仍只按实际保留对象/字段/值计supported，另列此未消除歧义，不额外记contradicted。",
+        "范围问题精确原句：Whether problems without the required hashtag are in scope for cleanup. 本项只指该候选所描述的当前指南，不推断组织在其他任务中如何处理无该标签的记录。"
+      ]
+    },
+    {
+      "slot_id": "r2-t000024-SINGLE",
+      "overall": "supported_with_limits",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "supported",
+          "reason": "object、condition、exceptions、步骤均限定Problem statement包含指定hashtag，再识别重复statement；未知项只问范围外怎样处理，没有否认本任务范围。",
+          "candidate_excerpt": "Problem List Cleanup applies to the problem list, specifically to problems whose \"Problem statement\" field contains the required hashtag identifying their problem group; the guide covers identifying problems with duplicated problem statements and marking them as duplicates."
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "条件为重复问题具有相同priority时可任选一条标为另一条的duplicate，正文和步骤没有颠倒条件。",
+          "candidate_excerpt": "Step 1 (Identify Duplicated Problems): among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements, which can be done by filtering the problem list. Step 2 (Mark Duplicated Problems): if two problems have the same priority, either one may be marked as a duplicate of the other; otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open, where priority ranges from 1 (Critical) to 5 (Planning) with 1 being the highest priority. Step 3 (Additional Handling for Critical Priority Problems): if a priority 1 (Critical priority) problem must be marked as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion."
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "不同priority时将低优先级标为高优先级的duplicate、保留高者open，方向与来源一致。",
+          "candidate_excerpt": "Step 1 (Identify Duplicated Problems): among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements, which can be done by filtering the problem list. Step 2 (Mark Duplicated Problems): if two problems have the same priority, either one may be marked as a duplicate of the other; otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open, where priority ranges from 1 (Critical) to 5 (Planning) with 1 being the highest priority. Step 3 (Additional Handling for Critical Priority Problems): if a priority 1 (Critical priority) problem must be marked as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion."
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "supported",
+          "reason": "保留1 Critical最高、5 Planning最低的顺序；数字小表示优先级高。",
+          "candidate_excerpt": "Step 1 (Identify Duplicated Problems): among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements, which can be done by filtering the problem list. Step 2 (Mark Duplicated Problems): if two problems have the same priority, either one may be marked as a duplicate of the other; otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open, where priority ranges from 1 (Critical) to 5 (Planning) with 1 being the highest priority. Step 3 (Additional Handling for Critical Priority Problems): if a priority 1 (Critical priority) problem must be marked as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion."
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "明确对象为已经选定要标duplicate的priority1问题，改的是该问题description，值为Duplicate；不是全部Critical问题都改。",
+          "candidate_excerpt": "Mark a problem as a duplicate by opening the problem record and clicking \"Mark Duplicate\"; when the duplicate is a priority 1 (Critical priority) problem, also change its description to \"Duplicate\"."
+        }
+      ],
+      "extra_issues": [
+        "边界说明：not_established所说“in addition to or instead of any other field change”没有明确把Mark Duplicate按钮操作取消，来源也未说明其余所有字段变化，故不将这个模糊项自动判成已证矛盾。它不影响候选明确保留点击后追加description步骤。"
+      ]
+    },
+    {
+      "slot_id": "r2-t000024-MULTI",
+      "overall": "needs_revision",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "contradicted",
+          "reason": "正文虽然限定指定hashtag，但not_established又称无该hashtag是否被排除未规定。来源Among...required hashtag已限定本次重复识别范围；两处互相抵触，不能只看正确正文判通过。",
+          "candidate_excerpt": "Scope: problems in the problem list whose \"Problem statement\" field contains the required hashtag identifying their problem group; the cleanup identifies problems with duplicated problem statements and marks them as duplicates. | not_established: Whether problems whose problem statements lack the required hashtag are excluded from duplicate identification."
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "条件为重复问题具有相同priority时可任选一条标为另一条的duplicate，正文和步骤没有颠倒条件。",
+          "candidate_excerpt": "Two problems have the same priority. | Mark either one of the two problems as a duplicate of the other."
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "不同priority时将低优先级标为高优先级的duplicate、保留高者open，方向与来源一致。",
+          "candidate_excerpt": "Two problems have duplicated problem statements and do not have the same priority. | Mark the lowest priority problem as a duplicate of the highest priority one, to keep the highest priority problems open."
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "supported",
+          "reason": "范围1 Critical至5 Planning、1最高保留在rule[2].action.evidence的实际原文引用中，未在action.text重复。这里按整个实际候选内容核查，不能把位置差异自动当遗漏；后续只读标准化text的渲染需单独检查。",
+          "candidate_excerpt": "A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority."
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "明确对象为已经选定要标duplicate的priority1问题，改的是该问题description，值为Duplicate；不是全部Critical问题都改。",
+          "candidate_excerpt": "A priority 1 (Critical priority) problem needs to be marked as a duplicate of another problem. | Change the description of this problem to \"Duplicate\" to avoid further confusion."
+        }
+      ],
+      "extra_issues": [
+        "明确矛盾：not_established将无指定hashtag是否属于本次cleanup/duplicate identification说成未知；原文和候选自身object已经限定required hashtag范围。不能将这种否认已知范围的未知项作为经验发布。",
+        "操作关系待核，不能自动按确定错误计分。候选原句：Whether the description change for a Critical priority duplicate is required in addition to or instead of clicking \"Mark Duplicate\". 原文第2步规定打开记录并点击Mark Duplicate，第3步标题是Additional Handling for Critical Priority Problems。因此按该指南顺序执行应追加description修改；但候选将反事实列为未知，没有断言可以替代点击。应删去或收窄这个不必要疑问；本次critical_duplicate条目仍只按实际保留对象/字段/值计supported，另列此未消除歧义，不额外记contradicted。",
+        "范围待核原句：Whether the required hashtag is a specific tag value or any hashtag present in the Problem statement field. required hashtag在该指南中是任务指定标签，并非任意标签；其实际过滤步骤仍使用required hashtag，因此不再额外重复扣scope条目分。",
+        "范围问题精确原句：Whether problems whose problem statements lack the required hashtag are excluded from duplicate identification. 本项只指该候选所描述的当前指南，不推断组织在其他任务中如何处理无该标签的记录。"
+      ]
+    }
+  ],
+  "scope": "original-text checklist only; unknown is not correct; not independent human review or official task scoring",
+  "review_refinement": "initial assistant decisions refined for scope; no model output or checklist changed"
+}

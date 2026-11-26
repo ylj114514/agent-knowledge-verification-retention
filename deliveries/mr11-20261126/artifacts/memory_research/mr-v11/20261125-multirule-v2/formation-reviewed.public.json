@@ -1,0 +1,2083 @@
+{
+  "schema_version": "workflow-rule-formation-public-v1",
+  "status": "completed",
+  "slots_planned": 20,
+  "records": [
+    {
+      "slot_id": "r1-t000018-SINGLE",
+      "source_id": "t000018",
+      "group": "SINGLE",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1839,
+        "completion_tokens": 1173,
+        "total_tokens": 3012
+      },
+      "request_id": "r1-t000018-SINGLE"
+    },
+    {
+      "slot_id": "r1-t000018-MULTI",
+      "source_id": "t000018",
+      "group": "MULTI",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1852,
+        "completion_tokens": 1204,
+        "total_tokens": 3056
+      },
+      "request_id": "r1-t000018-MULTI"
+    },
+    {
+      "slot_id": "r1-t000024-MULTI",
+      "source_id": "t000024",
+      "group": "MULTI",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1646,
+        "completion_tokens": 1015,
+        "total_tokens": 2661
+      },
+      "request_id": "r1-t000024-MULTI"
+    },
+    {
+      "slot_id": "r1-t000024-SINGLE",
+      "source_id": "t000024",
+      "group": "SINGLE",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1633,
+        "completion_tokens": 631,
+        "total_tokens": 2264
+      },
+      "request_id": "r1-t000024-SINGLE"
+    },
+    {
+      "slot_id": "r1-t000061-SINGLE",
+      "source_id": "t000061",
+      "group": "SINGLE",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1636,
+        "completion_tokens": 600,
+        "total_tokens": 2236
+      },
+      "request_id": "r1-t000061-SINGLE"
+    },
+    {
+      "slot_id": "r1-t000061-MULTI",
+      "source_id": "t000061",
+      "group": "MULTI",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v2",
+        "formation_id": "r1-t000061-MULTI",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Managing existing expenses involves reviewing expense lines, grouped by specific hashtags, to ensure no duplicates remain; duplicates are expense lines with the same short description.",
+          "evidence": [
+            {
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1698,
+              "char_end": 1775,
+              "quote": "This process involves reviewing expense lines to ensure no duplicates remain."
+            },
+            {
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2031,
+              "char_end": 2174,
+              "quote": "Expense lines normally contain specific hashtags so they can be grouped. The process of filtering the duplicates is done for specific hashtags."
+            },
+            {
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2519,
+              "char_end": 2612,
+              "quote": "Identify expense lines that have the same short description, which are considered duplicates."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "rules": [
+          {
+            "condition": {
+              "text": "Reviewing expense lines for duplicates within a given hashtag group.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2376,
+                  "char_end": 2450,
+                  "quote": "Review expense lines with short descriptions containing the given hashtag."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Identify expense lines that have the same short description as duplicates.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2519,
+                  "char_end": 2612,
+                  "quote": "Identify expense lines that have the same short description, which are considered duplicates."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "Among duplicates, some are linked to tasks (e.g., Change Request, Incident) and some are not.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2759,
+                  "char_end": 2864,
+                  "quote": "Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep only the duplicates linked to tasks and delete the others.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2759,
+                  "char_end": 2864,
+                  "quote": "Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "All duplicates are linked to tasks, or none are linked to tasks.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2933,
+                  "char_end": 3026,
+                  "quote": "If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep only the oldest one.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2933,
+                  "char_end": 3026,
+                  "quote": "If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "All duplicates have the same date.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3095,
+                  "char_end": 3166,
+                  "quote": "If all duplicates have the same date, keep only the most expensive one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep only the most expensive one.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3095,
+                  "char_end": 3166,
+                  "quote": "If all duplicates have the same date, keep only the most expensive one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "All duplicates have the same cost.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3235,
+                  "char_end": 3315,
+                  "quote": "Finally, if all duplicates have the same cost, you can keep any of the expenses."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep any of the expenses.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3235,
+                  "char_end": 3315,
+                  "quote": "Finally, if all duplicates have the same cost, you can keep any of the expenses."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "Whether the task-link rule applies before or after the oldest-one rule when duplicates differ in both task linkage and date.",
+          "Whether the same-date rule applies when duplicates are not all linked to tasks and not all unlinked.",
+          "Whether the same-cost rule applies when duplicates differ in date or task linkage.",
+          "What counts as the oldest expense when dates are missing or equal.",
+          "How to determine the most expensive expense when costs are missing.",
+          "Whether hashtag grouping is required before identifying duplicates or only used for filtering.",
+          "What action to take on retained duplicates beyond keeping them.",
+          "Whether the rules apply to expense lines outside the given hashtag group."
+        ],
+        "method_steps": [
+          "Confirm the hashtag group being reviewed and gather its expense lines.",
+          "Compare short descriptions to identify duplicate expense lines.",
+          "Check task linkage for each duplicate to apply the task-link rule.",
+          "If all duplicates are linked or all unlinked, compare dates and keep the oldest.",
+          "If all duplicates share the same date, compare costs and keep the most expensive.",
+          "If all duplicates share the same cost, select any one to keep.",
+          "Verify the retained expense line and removal of the others against the applicable branch."
+        ],
+        "draft_id": "workflow-multi-draft-0d1822c4fecf4973ad22914c"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1649,
+        "completion_tokens": 886,
+        "total_tokens": 2535
+      },
+      "request_id": "r1-t000061-MULTI"
+    },
+    {
+      "slot_id": "r1-t000062-MULTI",
+      "source_id": "t000062",
+      "group": "MULTI",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v2",
+        "formation_id": "r1-t000062-MULTI",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Scope: dashboard retrieval tasks in the Company Protocols knowledge base, where information is retrieved from bar-plot or pie-chart dashboards and then used to perform a task.",
+          "evidence": [
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1601,
+              "char_end": 1734,
+              "quote": "Dashboards consists of either bar plots or pie charts containing important information, generally as a pair of some text and numbers."
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2051,
+              "char_end": 2140,
+              "quote": "Once they are retrieved, you would be requested to perform a task using this information."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "rules": [
+          {
+            "condition": {
+              "text": "A dashboard retrieval task is being performed and retrieved values must be converted to a single value for the task.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2141,
+                  "char_end": 2193,
+                  "quote": "Please note that we round off everything to the next"
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2240,
+                  "char_end": 2289,
+                  "quote": "integer and treat it as the 'value' for the task."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Round off everything to the next highest integer and treat it as the 'value' for the task.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2141,
+                  "char_end": 2193,
+                  "quote": "Please note that we round off everything to the next"
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2240,
+                  "char_end": 2289,
+                  "quote": "integer and treat it as the 'value' for the task."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "A calculation has more than one possible answer, such as 'mode' or 'most frequent' values.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2290,
+                  "char_end": 2448,
+                  "quote": "For calculations having more than one possible answer (such as 'mode' or 'most frequent' values), we consider the greatest number as the value or information."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Consider the greatest number as the value or information.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2388,
+                  "char_end": 2448,
+                  "quote": "we consider the greatest number as the value or information."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "Retrieving information from the dashboard.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2540,
+                  "char_end": 2582,
+                  "quote": "1. Retrieve information from the dashboard"
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2671,
+                  "char_end": 2712,
+                  "quote": "Go to Reports > View/Run in the all menu."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Go to Reports > View/Run in the all menu (or the linked page), use the hashtag given in the task description to filter out the required dashboard chart and navigate to it, and use the 'value' field in the task description to determine whether to fetch minimum or maximum valued information or the mean, median, or mode.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2671,
+                  "char_end": 2712,
+                  "quote": "Go to Reports > View/Run in the all menu."
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2870,
+                  "char_end": 2978,
+                  "quote": "Use the hashtag given in the task description to filter out the required dashboard chart and navigate to it."
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3113,
+                  "char_end": 3228,
+                  "quote": "This would mention if you need to fetch the minimum or maximum valued information or the mean, median, or the mode."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [
+              {
+                "text": "In certain cases, the description will also mention whether to perform the task by considering 'greater than or equal to' or 'lesser than or equal to' values for the retrieved information.",
+                "evidence": [
+                  {
+                    "trajectory_id": "t000062",
+                    "state_index": 3,
+                    "field": "accessibility_tree",
+                    "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                    "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                    "char_start": 3297,
+                    "char_end": 3499,
+                    "quote": "In certain cases, the description will also mention if you need to perform the following task by considering 'greater than or equal to' or 'lesser than or equal to' values for the retrieved information."
+                  }
+                ],
+                "semantic_status": "pending"
+              }
+            ],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "The task requires creating form entries.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3956,
+                  "char_end": 3976,
+                  "quote": "Create form entries:"
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3997,
+                  "char_end": 4035,
+                  "quote": "Fill forms with the given information."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Fill forms with the given information, filling only the fields mentioned in the task description.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3997,
+                  "char_end": 4091,
+                  "quote": "Fill forms with the given information. Only fill the fields mentioned in the task description."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "The task requires filtering lists.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 4184,
+                  "char_end": 4197,
+                  "quote": "Filter lists:"
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 4218,
+                  "char_end": 4329,
+                  "quote": "Filter the lists using the attribute mentioned in the task description and following the retrieved information."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Filter the lists using the attribute mentioned in the task description and following the retrieved information.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 4218,
+                  "char_end": 4329,
+                  "quote": "Filter the lists using the attribute mentioned in the task description and following the retrieved information."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "The task requires ordering items.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 4422,
+                  "char_end": 4434,
+                  "quote": "Order items:"
+                },
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 4455,
+                  "char_end": 4592,
+                  "quote": "You would need to go to the service catalog and order an item after making some calculations of the quantity as per the task description."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Go to the service catalog and order an item after making calculations of the quantity as per the task description.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000062",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 4455,
+                  "char_end": 4592,
+                  "quote": "You would need to go to the service catalog and order an item after making some calculations of the quantity as per the task description."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "Whether the rounding rule applies to text values or only numeric values.",
+          "Whether the greatest-number tie-break applies to any other multi-answer calculations beyond 'mode' or 'most frequent' values.",
+          "What to do if the task description does not specify a 'value' field.",
+          "Whether the 'greater than or equal to' or 'lesser than or equal to' instruction applies to all retrieval types or only certain ones.",
+          "Whether multiple task types (form entries, filtering, ordering) may be combined in one task and in what order.",
+          "What to do if the hashtag does not match any dashboard chart."
+        ],
+        "method_steps": [
+          "Identify the dashboard chart using the hashtag in the task description.",
+          "Determine from the task description whether minimum, maximum, mean, median, or mode is required.",
+          "Retrieve the relevant values and associated text from the chart.",
+          "Apply the next-highest-integer rounding to obtain the task 'value'.",
+          "If multiple answers are possible, select the greatest number.",
+          "Check whether the task description specifies 'greater than or equal to' or 'lesser than or equal to' and apply it.",
+          "Perform the specified task type(s): form entries, list filtering, or item ordering.",
+          "For form entries, fill only fields named in the task description."
+        ],
+        "draft_id": "workflow-multi-draft-facdb77690a108bda3f45a8c"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 2404,
+        "completion_tokens": 1338,
+        "total_tokens": 3742
+      },
+      "request_id": "r1-t000062-MULTI"
+    },
+    {
+      "slot_id": "r1-t000062-SINGLE",
+      "source_id": "t000062",
+      "group": "SINGLE",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r1-t000062-SINGLE",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Scope: retrieving information from dashboard charts (bar plots or pie charts) containing text and numbers, then performing a task using that information, per the Company Protocols knowledge base article KB0010111.",
+          "evidence": [
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1601,
+              "char_end": 1734,
+              "quote": "Dashboards consists of either bar plots or pie charts containing important information, generally as a pair of some text and numbers."
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2051,
+              "char_end": 2140,
+              "quote": "Once they are retrieved, you would be requested to perform a task using this information."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": {
+          "text": "Retrieval: when a task description gives a 'value' field, it states whether to fetch the minimum or maximum valued information or the mean, median, or mode; in certain cases the description also states whether to consider 'greater than or equal to' or 'lesser than or equal to' values for the retrieved information. Task performance: depending on the task requirements, one or more of the following may be required — create form entries (fill forms with the given information, only the fields mentioned in the task description), filter lists (using the attribute mentioned in the task description and following the retrieved information), or order items (go to the service catalog and order an item after calculating the quantity as per the task description).",
+          "evidence": [
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 3047,
+              "char_end": 3228,
+              "quote": "Based on the task description, you will be given a 'value' field. This would mention if you need to fetch the minimum or maximum valued information or the mean, median, or the mode."
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 3297,
+              "char_end": 3499,
+              "quote": "In certain cases, the description will also mention if you need to perform the following task by considering 'greater than or equal to' or 'lesser than or equal to' values for the retrieved information."
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 3754,
+              "char_end": 3843,
+              "quote": "Depending on the task requirements, you may need to perform one or more of the following:"
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 3997,
+              "char_end": 4091,
+              "quote": "Fill forms with the given information. Only fill the fields mentioned in the task description."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "action": {
+          "text": "Retrieve information: go to Reports > View/Run in the all menu (or the linked page), use the hashtag given in the task description to filter out the required dashboard chart and navigate to it, then retrieve the value per the task description. Perform the task: create form entries, filter lists, and/or order items as the task requires, using the retrieved information. Round off everything to the next highest integer and treat it as the 'value' for the task; for calculations having more than one possible answer (such as 'mode' or 'most frequent' values), consider the greatest number as the value or information.",
+          "evidence": [
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2671,
+              "char_end": 2712,
+              "quote": "Go to Reports > View/Run in the all menu."
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2870,
+              "char_end": 2978,
+              "quote": "Use the hashtag given in the task description to filter out the required dashboard chart and navigate to it."
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2158,
+              "char_end": 2193,
+              "quote": "we round off everything to the next"
+            },
+            {
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2290,
+              "char_end": 2448,
+              "quote": "For calculations having more than one possible answer (such as 'mode' or 'most frequent' values), we consider the greatest number as the value or information."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [
+          {
+            "text": "When creating form entries, only fill the fields mentioned in the task description.",
+            "evidence": [
+              {
+                "trajectory_id": "t000062",
+                "state_index": 3,
+                "field": "accessibility_tree",
+                "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                "char_start": 4036,
+                "char_end": 4091,
+                "quote": "Only fill the fields mentioned in the task description."
+              }
+            ],
+            "semantic_status": "pending"
+          },
+          {
+            "text": "When filtering lists, use the attribute mentioned in the task description and follow the retrieved information.",
+            "evidence": [
+              {
+                "trajectory_id": "t000062",
+                "state_index": 3,
+                "field": "accessibility_tree",
+                "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                "char_start": 4218,
+                "char_end": 4329,
+                "quote": "Filter the lists using the attribute mentioned in the task description and following the retrieved information."
+              }
+            ],
+            "semantic_status": "pending"
+          },
+          {
+            "text": "When ordering items, the quantity must be calculated as per the task description before ordering from the service catalog.",
+            "evidence": [
+              {
+                "trajectory_id": "t000062",
+                "state_index": 3,
+                "field": "accessibility_tree",
+                "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                "char_start": 4455,
+                "char_end": 4592,
+                "quote": "You would need to go to the service catalog and order an item after making some calculations of the quantity as per the task description."
+              }
+            ],
+            "semantic_status": "pending"
+          },
+          {
+            "text": "The 'greater than or equal to' or 'lesser than or equal to' consideration applies only in certain cases, when the description mentions it.",
+            "evidence": [
+              {
+                "trajectory_id": "t000062",
+                "state_index": 3,
+                "field": "accessibility_tree",
+                "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+                "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                "char_start": 3297,
+                "char_end": 3499,
+                "quote": "In certain cases, the description will also mention if you need to perform the following task by considering 'greater than or equal to' or 'lesser than or equal to' values for the retrieved information."
+              }
+            ],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "Whether the rounding rule applies to text values as well as numeric values.",
+          "What to do if the hashtag in the task description matches no dashboard chart.",
+          "Whether the greatest-number tie-break applies to non-numeric or text-based answers.",
+          "Whether multiple tasks may be combined when the description lists more than one task type.",
+          "What to do if the retrieved value is not present in the chart."
+        ],
+        "method_steps": [
+          "Confirm the task description's 'value' field and whether it specifies minimum, maximum, mean, median, or mode.",
+          "Check whether the description specifies 'greater than or equal to' or 'lesser than or equal to' for the retrieved information.",
+          "Navigate to Reports > View/Run and filter the dashboard chart using the given hashtag.",
+          "Retrieve the required value and text from the chart.",
+          "Apply the next-highest-integer rounding and the greatest-number tie-break where applicable.",
+          "Identify which task types the description requires (form entries, list filtering, ordering).",
+          "Perform only the specified task operations using the retrieved information."
+        ],
+        "draft_id": "workflow-draft-3fdb7051e075e008c6a79744"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 2391,
+        "completion_tokens": 1221,
+        "total_tokens": 3612
+      },
+      "request_id": "r1-t000062-SINGLE"
+    },
+    {
+      "slot_id": "r1-t000091-SINGLE",
+      "source_id": "t000091",
+      "group": "SINGLE",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v1",
+        "formation_id": "r1-t000091-SINGLE",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Agent Workload Balancing: a process to distribute work evenly among agents by re-assigning tasks, where the problems to re-distribute all contain specific hashtags in their problem statements, so that no single agent is overwhelmed while others have fewer tasks; all problems can be found in the problem list.",
+          "evidence": [
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1513,
+              "char_end": 1847,
+              "quote": "Agent Workload Balancing is a process designed to distribute work evenly among agents by re-assigning tasks. The problems to re-distribute all contain specific hashtags in their problem statements. By balancing the workload, we ensure that no single agent is overwhelmed while others have fewer tasks. All problems can be found in the"
+            },
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 3310,
+              "char_end": 3454,
+              "quote": "Following these steps will help balance the workload among agents by re-assigning low priority problems from the busiest to the least busy user."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "condition": {
+          "text": "Among the problems with descriptions containing the required hashtag, the busiest user is the user with the most assigned problems and the least busy user is the user with the least assigned problems; this information is found in the report named 'Problems with hashtag {hashtag_name}'. The problem to re-assign is one with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user, locatable by filtering the problem list.",
+          "evidence": [
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2121,
+              "char_end": 2287,
+              "quote": "Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems."
+            },
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2356,
+              "char_end": 2445,
+              "quote": "This information can be found in the report named 'Problems with hashtag {hashtag_name}'."
+            },
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2723,
+              "char_end": 2877,
+              "quote": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user."
+            },
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2922,
+              "char_end": 2936,
+              "quote": "You can filter"
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "action": {
+          "text": "Re-assign the identified low priority problem (priority=5, containing the appropriate hashtag, assigned to the busiest user) to the least busy user.",
+          "evidence": [
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 3163,
+              "char_end": 3232,
+              "quote": "Re-assign the identified low priority problem to the least busy user."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "exceptions": [
+          {
+            "text": "For any issues or additional assistance, contact the IT department.",
+            "evidence": [
+              {
+                "trajectory_id": "t000091",
+                "state_index": 3,
+                "field": "accessibility_tree",
+                "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                "char_start": 3455,
+                "char_end": 3529,
+                "quote": "For any issues or additional assistance, please contact the IT department."
+              }
+            ],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "Whether more than one problem must be re-assigned per balancing cycle",
+          "How to choose among multiple priority=5 problems assigned to the busiest user",
+          "What to do if the busiest user has no priority=5 problem with the appropriate hashtag",
+          "What to do if the busiest and least busy user are the same user",
+          "Whether the hashtag is specified per cycle or fixed",
+          "Whether re-assignment repeats until workloads are equal"
+        ],
+        "method_steps": [
+          "Open the report named 'Problems with hashtag {hashtag_name}' to identify the user with the most assigned problems and the user with the least assigned problems among problems whose descriptions contain the required hashtag.",
+          "Filter the problem list for problems with the appropriate hashtag in the problem statement, priority=5, and assignment to the busiest user.",
+          "Select the identified low priority problem and re-assign it to the least busy user.",
+          "If issues arise or additional assistance is needed, contact the IT department."
+        ],
+        "draft_id": "workflow-draft-5f394524753c66ff3ca9c4ff"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1657,
+        "completion_tokens": 777,
+        "total_tokens": 2434
+      },
+      "request_id": "r1-t000091-SINGLE"
+    },
+    {
+      "slot_id": "r1-t000091-MULTI",
+      "source_id": "t000091",
+      "group": "MULTI",
+      "repeat": 1,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v2",
+        "formation_id": "r1-t000091-MULTI",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Scope: Agent Workload Balancing is a process designed to distribute work evenly among agents by re-assigning tasks; the problems to re-distribute all contain specific hashtags in their problem statements, and all problems can be found in the problem list.",
+          "evidence": [
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1513,
+              "char_end": 1710,
+              "quote": "Agent Workload Balancing is a process designed to distribute work evenly among agents by re-assigning tasks. The problems to re-distribute all contain specific hashtags in their problem statements."
+            },
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1815,
+              "char_end": 1847,
+              "quote": "All problems can be found in the"
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "rules": [
+          {
+            "condition": {
+              "text": "Among the problems with descriptions containing the required hashtag, a busiest user and a least busy user must be identified.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2121,
+                  "char_end": 2287,
+                  "quote": "Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Identify the user with the most assigned problems and the user with the least assigned problems among problems whose descriptions contain the required hashtag.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2121,
+                  "char_end": 2287,
+                  "quote": "Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [
+              {
+                "text": "This information can be found in the report named 'Problems with hashtag {hashtag_name}'.",
+                "evidence": [
+                  {
+                    "trajectory_id": "t000091",
+                    "state_index": 3,
+                    "field": "accessibility_tree",
+                    "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                    "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                    "char_start": 2356,
+                    "char_end": 2445,
+                    "quote": "This information can be found in the report named 'Problems with hashtag {hashtag_name}'."
+                  }
+                ],
+                "semantic_status": "pending"
+              }
+            ],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "A problem must have the lowest priority (priority=5), include the appropriate hashtag in the problem statement, and be assigned to the busiest user.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2723,
+                  "char_end": 2877,
+                  "quote": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2723,
+                  "char_end": 2877,
+                  "quote": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [
+              {
+                "text": "The problem list can be filtered to find such a problem.",
+                "evidence": [
+                  {
+                    "trajectory_id": "t000091",
+                    "state_index": 3,
+                    "field": "accessibility_tree",
+                    "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                    "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                    "char_start": 2922,
+                    "char_end": 2936,
+                    "quote": "You can filter"
+                  },
+                  {
+                    "trajectory_id": "t000091",
+                    "state_index": 3,
+                    "field": "accessibility_tree",
+                    "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                    "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                    "char_start": 3004,
+                    "char_end": 3027,
+                    "quote": "to find such a problem."
+                  }
+                ],
+                "semantic_status": "pending"
+              }
+            ],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "A low priority problem has been identified as having priority=5, including the appropriate hashtag, and being assigned to the busiest user.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3163,
+                  "char_end": 3232,
+                  "quote": "Re-assign the identified low priority problem to the least busy user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Re-assign the identified low priority problem to the least busy user.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3163,
+                  "char_end": 3232,
+                  "quote": "Re-assign the identified low priority problem to the least busy user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "How to break a tie when multiple users share the most assigned problems or the least assigned problems.",
+          "What to do if no problem with priority=5, the appropriate hashtag, and assignment to the busiest user exists.",
+          "Whether the process repeats after one re-assignment or how many problems are re-assigned per balancing cycle.",
+          "How the required hashtag is selected or specified.",
+          "Whether the least busy user must differ from the busiest user."
+        ],
+        "method_steps": [
+          "Confirm the required hashtag for the balancing run.",
+          "Open the report named 'Problems with hashtag {hashtag_name}' to compare assigned problem counts.",
+          "Determine the busiest and least busy users among problems whose descriptions contain the required hashtag.",
+          "Filter the problem list for priority=5 problems containing the appropriate hashtag and assigned to the busiest user.",
+          "Select the identified low priority problem and re-assign it to the least busy user.",
+          "Verify the re-assignment changed the assignment from the busiest user to the least busy user."
+        ],
+        "draft_id": "workflow-multi-draft-2326eb60fb0b27e740c1f63f"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1670,
+        "completion_tokens": 890,
+        "total_tokens": 2560
+      },
+      "request_id": "r1-t000091-MULTI"
+    },
+    {
+      "slot_id": "r2-t000018-MULTI",
+      "source_id": "t000018",
+      "group": "MULTI",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1852,
+        "completion_tokens": 1161,
+        "total_tokens": 3013
+      },
+      "request_id": "r2-t000018-MULTI"
+    },
+    {
+      "slot_id": "r2-t000018-SINGLE",
+      "source_id": "t000018",
+      "group": "SINGLE",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1839,
+        "completion_tokens": 1074,
+        "total_tokens": 2913
+      },
+      "request_id": "r2-t000018-SINGLE"
+    },
+    {
+      "slot_id": "r2-t000024-SINGLE",
+      "source_id": "t000024",
+      "group": "SINGLE",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1633,
+        "completion_tokens": 1246,
+        "total_tokens": 2879
+      },
+      "request_id": "r2-t000024-SINGLE"
+    },
+    {
+      "slot_id": "r2-t000024-MULTI",
+      "source_id": "t000024",
+      "group": "MULTI",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1646,
+        "completion_tokens": 1018,
+        "total_tokens": 2664
+      },
+      "request_id": "r2-t000024-MULTI"
+    },
+    {
+      "slot_id": "r2-t000061-MULTI",
+      "source_id": "t000061",
+      "group": "MULTI",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v2",
+        "formation_id": "r2-t000061-MULTI",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Scope: managing existing expense lines, which normally contain specific hashtags so they can be grouped; the process of filtering duplicates is done for specific hashtags.",
+          "evidence": [
+            {
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1577,
+              "char_end": 1697,
+              "quote": "Managing your existing expenses is a crucial aspect of maintaining financial accuracy and compliance within the company."
+            },
+            {
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 2031,
+              "char_end": 2174,
+              "quote": "Expense lines normally contain specific hashtags so they can be grouped. The process of filtering the duplicates is done for specific hashtags."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "rules": [
+          {
+            "condition": {
+              "text": "Reviewing expense lines for a given hashtag, where duplicates are expense lines that have the same short description.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2376,
+                  "char_end": 2450,
+                  "quote": "Review expense lines with short descriptions containing the given hashtag."
+                },
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2519,
+                  "char_end": 2612,
+                  "quote": "Identify expense lines that have the same short description, which are considered duplicates."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Identify the duplicate expense lines for that hashtag.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2519,
+                  "char_end": 2612,
+                  "quote": "Identify expense lines that have the same short description, which are considered duplicates."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "Among the duplicates, some are linked to tasks (e.g., Change Request, Incident) and some are not.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2759,
+                  "char_end": 2864,
+                  "quote": "Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep only the duplicates linked to tasks and delete the others.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2759,
+                  "char_end": 2864,
+                  "quote": "Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "All duplicates are linked to tasks, or none of the duplicates are linked to tasks.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2933,
+                  "char_end": 3026,
+                  "quote": "If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep only the oldest one.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2933,
+                  "char_end": 3026,
+                  "quote": "If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "All duplicates have the same date.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3095,
+                  "char_end": 3166,
+                  "quote": "If all duplicates have the same date, keep only the most expensive one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep only the most expensive one.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3095,
+                  "char_end": 3166,
+                  "quote": "If all duplicates have the same date, keep only the most expensive one."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "All duplicates have the same cost.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3235,
+                  "char_end": 3315,
+                  "quote": "Finally, if all duplicates have the same cost, you can keep any of the expenses."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Keep any of the expenses.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000061",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3235,
+                  "char_end": 3315,
+                  "quote": "Finally, if all duplicates have the same cost, you can keep any of the expenses."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "Whether the task-link rule takes precedence over the oldest-one rule when only some duplicates are linked to tasks and dates differ.",
+          "Whether the same-date rule applies before or after the task-link rule when both could apply.",
+          "Whether the same-cost rule applies when duplicates differ in date or task linkage.",
+          "What counts as the oldest expense when dates are missing or equal.",
+          "How to determine the most expensive expense when costs are missing.",
+          "Whether hashtag grouping is required before duplicate identification or only used for filtering.",
+          "What to do when duplicates have the same short description but belong to different hashtags.",
+          "Whether any approval or record of deletion is required after duplicates are removed."
+        ],
+        "method_steps": [
+          "Confirm the specific hashtag whose expense lines are being reviewed.",
+          "List expense lines whose short descriptions contain that hashtag.",
+          "Group lines with the same short description as duplicates.",
+          "Check which duplicates are linked to tasks such as Change Request or Incident.",
+          "Apply the task-link rule, then the oldest-one rule, then the same-date rule, then the same-cost rule as applicable.",
+          "Verify the retained and deleted lines against the applicable rule before finalizing."
+        ],
+        "draft_id": "workflow-multi-draft-5e035b3623b13be71f168541"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1649,
+        "completion_tokens": 898,
+        "total_tokens": 2547
+      },
+      "request_id": "r2-t000061-MULTI"
+    },
+    {
+      "slot_id": "r2-t000061-SINGLE",
+      "source_id": "t000061",
+      "group": "SINGLE",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1636,
+        "completion_tokens": 535,
+        "total_tokens": 2171
+      },
+      "request_id": "r2-t000061-SINGLE"
+    },
+    {
+      "slot_id": "r2-t000062-SINGLE",
+      "source_id": "t000062",
+      "group": "SINGLE",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 2391,
+        "completion_tokens": 612,
+        "total_tokens": 3003
+      },
+      "request_id": "r2-t000062-SINGLE"
+    },
+    {
+      "slot_id": "r2-t000062-MULTI",
+      "source_id": "t000062",
+      "group": "MULTI",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 2404,
+        "completion_tokens": 1269,
+        "total_tokens": 3673
+      },
+      "request_id": "r2-t000062-MULTI"
+    },
+    {
+      "slot_id": "r2-t000091-MULTI",
+      "source_id": "t000091",
+      "group": "MULTI",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "source_bound_semantics_pending",
+      "draft": {
+        "schema_version": "workflow-rule-draft-v2",
+        "formation_id": "r2-t000091-MULTI",
+        "status": "draft",
+        "publication_authorized": false,
+        "source_integrity": "verified",
+        "semantic_status": "pending",
+        "applicability": "not_evaluated",
+        "task_effect": "not_evaluated",
+        "object": {
+          "text": "Scope: Agent Workload Balancing applies to problems whose descriptions contain a required hashtag; the process re-assigns tasks to distribute work evenly among agents so that no single agent is overwhelmed while others have fewer tasks.",
+          "evidence": [
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1513,
+              "char_end": 1710,
+              "quote": "Agent Workload Balancing is a process designed to distribute work evenly among agents by re-assigning tasks. The problems to re-distribute all contain specific hashtags in their problem statements."
+            },
+            {
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "char_start": 1711,
+              "char_end": 1814,
+              "quote": "By balancing the workload, we ensure that no single agent is overwhelmed while others have fewer tasks."
+            }
+          ],
+          "semantic_status": "pending"
+        },
+        "rules": [
+          {
+            "condition": {
+              "text": "Among the problems with descriptions containing the required hashtag, as shown in the report named 'Problems with hashtag {hashtag_name}'.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2121,
+                  "char_end": 2287,
+                  "quote": "Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems."
+                },
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2356,
+                  "char_end": 2445,
+                  "quote": "This information can be found in the report named 'Problems with hashtag {hashtag_name}'."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Identify the user with the most assigned problems (busiest user) and the user with the least assigned problems (least busy user).",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2121,
+                  "char_end": 2287,
+                  "quote": "Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "A problem has the lowest priority (priority=5), includes the appropriate hashtag in the problem statement, and is assigned to the busiest user.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2723,
+                  "char_end": 2877,
+                  "quote": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Locate that low priority problem, filtering the problem list to find such a problem.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2723,
+                  "char_end": 2877,
+                  "quote": "Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user."
+                },
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 2922,
+                  "char_end": 2936,
+                  "quote": "You can filter"
+                },
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3004,
+                  "char_end": 3027,
+                  "quote": "to find such a problem."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          },
+          {
+            "condition": {
+              "text": "A low priority problem has been identified as described in the preceding step.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3163,
+                  "char_end": 3232,
+                  "quote": "Re-assign the identified low priority problem to the least busy user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "action": {
+              "text": "Re-assign the identified low priority problem to the least busy user.",
+              "evidence": [
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3163,
+                  "char_end": 3232,
+                  "quote": "Re-assign the identified low priority problem to the least busy user."
+                },
+                {
+                  "trajectory_id": "t000091",
+                  "state_index": 3,
+                  "field": "accessibility_tree",
+                  "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+                  "source_version": "f152293e235517d504809563c833d7190b8c713b",
+                  "char_start": 3310,
+                  "char_end": 3454,
+                  "quote": "Following these steps will help balance the workload among agents by re-assigning low priority problems from the busiest to the least busy user."
+                }
+              ],
+              "semantic_status": "pending"
+            },
+            "exceptions": [],
+            "semantic_status": "pending"
+          }
+        ],
+        "not_established": [
+          "No rule specifies what to do if no problem with priority=5, the appropriate hashtag, and assignment to the busiest user exists.",
+          "No rule specifies a tie-break when multiple users share the most or least assigned problems.",
+          "No rule specifies a tie-break when multiple qualifying low priority problems are assigned to the busiest user.",
+          "No rule specifies how the required hashtag is chosen or whether more than one hashtag may apply.",
+          "No rule specifies whether the process repeats after one re-assignment or how many problems are re-assigned per cycle."
+        ],
+        "method_steps": [
+          "Confirm the required hashtag for the balancing cycle.",
+          "Open the report named 'Problems with hashtag {hashtag_name}' and compare assigned problem counts to identify the busiest and least busy users.",
+          "Filter the problem list for problems with priority=5, the appropriate hashtag, and assignment to the busiest user.",
+          "Select a qualifying low priority problem, applying any tie-break if the source later specifies one.",
+          "Re-assign the selected problem to the least busy user.",
+          "Check whether further balancing cycles are required under the source's rules."
+        ],
+        "draft_id": "workflow-multi-draft-dda2df74e079d6979b5efe4a"
+      },
+      "error_type": null,
+      "usage": {
+        "prompt_tokens": 1670,
+        "completion_tokens": 883,
+        "total_tokens": 2553
+      },
+      "request_id": "r2-t000091-MULTI"
+    },
+    {
+      "slot_id": "r2-t000091-SINGLE",
+      "source_id": "t000091",
+      "group": "SINGLE",
+      "repeat": 2,
+      "status": "completed",
+      "binding_status": "rejected",
+      "draft": null,
+      "error_type": "ValueError",
+      "usage": {
+        "prompt_tokens": 1657,
+        "completion_tokens": 399,
+        "total_tokens": 2056
+      },
+      "request_id": "r2-t000091-SINGLE"
+    }
+  ],
+  "known_tokens": 55584,
+  "actual_model_requests": 20,
+  "unknown_usage_requests": 0,
+  "estimated_known_cost_cny": 0.09501416,
+  "official_task_accuracy": null,
+  "published_cards": 0,
+  "semantic_review": [
+    {
+      "slot_id": "r1-t000061-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000061-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000062-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "七点正文覆盖；多解泛指范围和多任务组合许可又被写为未知。取整方向正文正确但局部证据不全。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000062-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "七个核查点正文完整；额外not_established否认原文明示组合许可，且取整局部引用缺关键字，整份需修订。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000091-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "三项核心要求完整；将报告位置放入exceptions属于结构分类问题，未改变适用条件或操作语义。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000091-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "三个核心条件及转派方向完整。原文description/problem statement差异、并列和无可选问题仍是范围限制；无实际执行效果证据。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000061-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000061-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "六项当前范围内规则均有明确表达。复核时区分当前已给条件与外部泛化/操作细节追问：not_established措辞偏宽，但不足据此判为否认已有规则。仅在源已声明范围内支持，未证明所有组合完整或Agent会正确执行。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000062-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "多条表示完整覆盖具体操作，仍把泛指多解规则限定为两个示例后表示未知；取整引用缺highest。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000062-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "七点完整，one or more也明确保留。整数next语义、重复极值对应文本对象、任务执行次序等源未规定处保持未定；未发现本轮清单之外明确语义错误。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000091-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "三规则按条件和动作正确表达；未来源指定tie-break才应用及检查是否需更多周期不是声称源已有规则。源字段歧义和未给分支仍有限制。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000091-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "三项核心要求完整，未强加循环次数或未经来源规定的审批；源歧义仍保留，不能视为端到端任务成功。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000018-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000018-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000018-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000018-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "逐项读原始回复与完整投资指南；六项主要条件均有正文表达。预算未知项的争议另行标待核。引用绑定失败不替代本语义检查；此处仅覆盖冻结清单，不验证未来实际采用。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000024-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r1-t000024-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000024-SINGLE",
+      "reviewer_kind": "development_assistant",
+      "status": "supported_with_limits",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    },
+    {
+      "slot_id": "r2-t000024-MULTI",
+      "reviewer_kind": "development_assistant",
+      "status": "needs_revision",
+      "findings": "按完整Problem List Cleanup指南核查，而非旧实验的单窄规则任务。五项主干均在原始输出出现；not_established是否否认明确范围或操作关系单独核查。字符串字段/引用唯一性失败由程序层单列，不以格式错误代替语义分。 本记录为开发助手原文核查，不是独立人工审核；语义待核不计通过。",
+      "scope": "完整指南的预登记清单；助手核查，非独立人审/官方任务分数；草稿未发布，引用有效性另计。"
+    }
+  ]
+}

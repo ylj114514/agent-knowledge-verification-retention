@@ -1,0 +1,224 @@
+{
+  "schema_version": "paper-source-manifest-v1",
+  "prepared_at_utc": "2026-11-26T10:20:12.352434+00:00",
+  "study_kind": "existing_method_reverification",
+  "paper": {
+    "title": "Enabling Large Language Models to Generate Text with Citations",
+    "arxiv": "2305.14627v2",
+    "version_date": "2023-10-31",
+    "sections_read": [
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "4.1",
+      "4.2",
+      "4.3"
+    ],
+    "url": "https://arxiv.org/html/2305.14627v2"
+  },
+  "official_repository": {
+    "name": "princeton-nlp/ALCE",
+    "commit": "246c476a4edfc564266b7346b6e29ef4861ae937",
+    "commit_time": "2024-10-09T11:36:02Z",
+    "commit_message": "Update README.md",
+    "commit_reverified": true,
+    "version_selection": "复用mr5已登记固定commit，不声称当前最新HEAD"
+  },
+  "prior_project_sources": [
+    "D:\\大四上实验课\\docs\\memory-research-mr5\\paper-adaptation.md",
+    "D:\\大四上实验课\\docs\\memory-research-mr5\\acceptance.md"
+  ],
+  "reviewed_code_regions": [
+    {
+      "path": "utils.py",
+      "ranges": [
+        [
+          42,
+          52
+        ],
+        [
+          82,
+          95
+        ]
+      ],
+      "purpose": "1起编号和test输入隔离"
+    },
+    {
+      "path": "run.py",
+      "ranges": [
+        [
+          277,
+          286
+        ],
+        [
+          356,
+          365
+        ]
+      ],
+      "purpose": "按编号读取原文及保留读取记录"
+    },
+    {
+      "path": "eval.py",
+      "ranges": [
+        [
+          267,
+          279
+        ],
+        [
+          303,
+          429
+        ]
+      ],
+      "purpose": "引用解析、联合NLI支持、逐引用贡献、逐回答宏平均"
+    },
+    {
+      "path": "prompts/asqa_default.json",
+      "fields": [
+        "instruction",
+        "demo_prompt",
+        "doc_prompt"
+      ],
+      "purpose": "编号材料和引用输出指令"
+    }
+  ],
+  "official_downloads": [
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\alce-2305.14627v2.html",
+      "relative_path": "official/alce-2305.14627v2.html",
+      "url": "https://arxiv.org/html/2305.14627v2",
+      "resolved_url": "https://arxiv.org/html/2305.14627v2",
+      "kind": "paper_html",
+      "downloaded_at_utc": "2026-11-26T10:17:53.732987+00:00",
+      "bytes": 513147,
+      "sha256": "a1856b81504f0c5878260da6794a347decb1ae7745dba031051772f73a0f7f06",
+      "read_only_attribute": true,
+      "executed": false
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\alce-2305.14627v2.pdf",
+      "relative_path": "official/alce-2305.14627v2.pdf",
+      "url": "https://arxiv.org/pdf/2305.14627v2",
+      "resolved_url": "https://arxiv.org/pdf/2305.14627v2",
+      "kind": "paper_pdf",
+      "downloaded_at_utc": "2026-11-26T10:18:01.338376+00:00",
+      "bytes": 611779,
+      "sha256": "ac8809fe3ca1d52a413f41ef97afd71c43924944d512c90477ec0c28f2ea3a4d",
+      "read_only_attribute": true,
+      "executed": false
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\alce-commit.json",
+      "relative_path": "official/alce-commit.json",
+      "url": "https://api.github.com/repos/princeton-nlp/ALCE/commits/246c476a4edfc564266b7346b6e29ef4861ae937",
+      "resolved_url": "https://api.github.com/repos/princeton-nlp/ALCE/commits/246c476a4edfc564266b7346b6e29ef4861ae937",
+      "kind": "commit_metadata",
+      "downloaded_at_utc": "2026-11-26T10:18:02.004337+00:00",
+      "bytes": 4648,
+      "sha256": "82e8c2e5041bfcb998566d5cade2170ae24f0b4ec3439ee9129a2f0f2c0b242f",
+      "read_only_attribute": true,
+      "executed": false
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\utils.py",
+      "relative_path": "official/utils.py",
+      "url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/utils.py",
+      "resolved_url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/utils.py",
+      "kind": "official_source",
+      "downloaded_at_utc": "2026-11-26T10:18:02.730639+00:00",
+      "bytes": 4499,
+      "sha256": "92e6900b5350f7da4dc179f3d9f498f73d976377a412e8c244db8339ad7976b9",
+      "read_only_attribute": true,
+      "executed": false,
+      "git_blob_sha1_computed": "69894d439e0ce644b2937035173c4ec5790e271a"
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\eval.py",
+      "relative_path": "official/eval.py",
+      "url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/eval.py",
+      "resolved_url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/eval.py",
+      "kind": "official_source",
+      "downloaded_at_utc": "2026-11-26T10:18:04.504734+00:00",
+      "bytes": 18961,
+      "sha256": "e0f63bf865cacc64d7390fc62669c82b2653b1628f40051de0efdf5518064091",
+      "read_only_attribute": true,
+      "executed": false,
+      "git_blob_sha1_computed": "4d62b5a7bbfdc14a14226733c768e72f73444a95"
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\run.py",
+      "relative_path": "official/run.py",
+      "url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/run.py",
+      "resolved_url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/run.py",
+      "kind": "official_source",
+      "downloaded_at_utc": "2026-11-26T10:18:05.160368+00:00",
+      "bytes": 22943,
+      "sha256": "3a3e1062a900c4af56fa52199684a97a05deb2b754bec6984e172ee678a55e71",
+      "read_only_attribute": true,
+      "executed": false,
+      "git_blob_sha1_computed": "0f9cfa45c7057214cfce92cc91903803163e7105"
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\asqa_default.json",
+      "relative_path": "official/asqa_default.json",
+      "url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/prompts/asqa_default.json",
+      "resolved_url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/prompts/asqa_default.json",
+      "kind": "official_prompt",
+      "downloaded_at_utc": "2026-11-26T10:18:06.748480+00:00",
+      "bytes": 17556,
+      "sha256": "a5d1085a4745897d34138b8b3d9781dafaa9e8b8ff00140c4521d43ba8c7b5c1",
+      "read_only_attribute": true,
+      "executed": false,
+      "git_blob_sha1_computed": "d73688c7d6060d32328da10fa3614ae408562ccb",
+      "git_blob_sha1_matches_official_directory": true
+    },
+    {
+      "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\official\\LICENSE",
+      "relative_path": "official/LICENSE",
+      "url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/princeton-nlp/ALCE/246c476a4edfc564266b7346b6e29ef4861ae937/LICENSE",
+      "kind": "license",
+      "downloaded_at_utc": "2026-11-26T10:18:07.350470+00:00",
+      "bytes": 1094,
+      "sha256": "8872dbf8660b00890b5e07ce1ea1f7a44fa7ae4e1857da56caba172b51dab3cb",
+      "read_only_attribute": true,
+      "executed": false,
+      "git_blob_sha1_computed": "3bf435ec0493e58e4c7d2da5f0303a72f6dd00e6"
+    }
+  ],
+  "used_for_current_design": [
+    "模型选择编号，程序取登记原文",
+    "位置可解析与引用语义支持分开",
+    "答案质量与引用质量分开"
+  ],
+  "project_specific_not_claimed_as_paper_algorithm": [
+    "证据ID封闭集合",
+    "hash/version/field/char_range绑定",
+    "当前任务范围与实际读取权限检查",
+    "规则形成中的精确原文回填",
+    "条件覆盖与未述情况分开审计"
+  ],
+  "not_implemented_or_run": [
+    "ALCE官方三套问答基准",
+    "TRUE/AutoAIS模型",
+    "MAUVE",
+    "官方Rerank/PostCite流程",
+    "完整作者架构复现",
+    "新的效果对照"
+  ],
+  "boundaries": {
+    "paid_model_requests": 0,
+    "downloaded_code_executed": false,
+    "official_prompt_demonstrations_used_in_project": false,
+    "benchmark_answers_used_in_model_inputs": false,
+    "D_drive_files_written": false,
+    "NLI_equals_exact_location": false,
+    "exact_location_equals_semantic_support": false,
+    "new_discovery_claim": false,
+    "full_reproduction_claim": false
+  },
+  "notes_file": {
+    "path": "C:\\Users\\52697\\Documents\\Codex\\2026-09-22\\new-chat\\memory-round-20261126\\papers\\paper-notes.md",
+    "sha256": "3ae3985343983534a163f2751d460e0ecbf79b640a70b6ecf3bfd146e876e78a"
+  }
+}
