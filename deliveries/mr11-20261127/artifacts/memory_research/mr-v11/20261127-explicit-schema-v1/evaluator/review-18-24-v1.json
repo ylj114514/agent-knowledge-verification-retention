@@ -1,0 +1,2246 @@
+{
+  "schema_version": "workflow-formation-assistant-review-partial-v1",
+  "created_at_utc": "2026-11-27T10:54:29.984997+00:00",
+  "reviewer": "development_assistant",
+  "independent_human_review": false,
+  "additional_model_requests": 0,
+  "checklist_path": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261127-explicit-schema-v1\\evaluator\\semantic-checklist.json",
+  "checklist_sha256": "62946ed650ab4e8508221a008b66c607bc60b296f3f8ab6b3cd59de80c6625ff",
+  "reading_projection_sha256": "ad2d9a96aa1e661b99f8751eff4bfedd9512987076b7413ded909025e365e7cd",
+  "score_boundary": "Unchanged 11 source-checklist items for 2 guides x 2 groups x 2 repeats = 44 observations. These are formation semantic diagnostics, not official task accuracy, causal effect, or publication approval. Clause citation support and auxiliary internal contradictions are separate from explicit checklist coverage.",
+  "records": [
+    {
+      "slot_id": "r1-t000018-QUOTE",
+      "source_id": "t000018",
+      "group": "QUOTE",
+      "request_sha256": "0a479d5ff100c76cf74f89bf8607dca9d467ab833b3ff639ca7a9ce13f948b1d",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "规则0明确筛选short description包含当前指定hashtag的expense lines，未把别的对象直接纳入。"
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "supported",
+          "reason": "候选明确收益来自short description、成本来自Amount，选择受allowed budget约束；未混用两个字段。"
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "保留任务请求total return only的前提，动作仅报告所选项目总收益。"
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "所选项目分支明确返回Number字段值，不是行号或金额；与其他输出分支分开。"
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "独立保留请求两类信息时同时返回Number和总收益的分支。"
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "删除未选项目只放在task requests cleanup条件下，未让普通分析任务默认删除。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "quote_binding_error",
+          "path": "rules[1].action",
+          "status": "confirmed",
+          "reason": "一处原文转义被省略，整份绑定拒绝；不修改原输出以追求通过。"
+        },
+        {
+          "kind": "citation_context_gap",
+          "path": "rules[3].condition",
+          "status": "uncertain",
+          "reason": "Selected Investments Only标题未进入该条件引用。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "supported",
+          "reason": "两处引用分别支持expense lines/project hashtag对象及预算内收益最大化范围，未超出所引事实。",
+          "candidate_text": "Scope: reviewing expense lines tagged with project IDs (hashtags) and selecting investments that maximize revenue within the allowed budget, as described in the Company Protocols knowledge article 'Maximizing total investment return'.",
+          "resolved_source_citations": [
+            {
+              "text": "Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped.",
+              "occurrences": 1,
+              "char_start": 1603,
+              "char_end": 1716
+            },
+            {
+              "text": "Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget.",
+              "occurrences": 1,
+              "char_start": 1810,
+              "char_end": 1969
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求识别short description含given hashtag的expense lines，与识别阶段条件一致。",
+          "candidate_text": "When identifying candidate investments for the task.",
+          "resolved_source_citations": [
+            {
+              "text": "Identify expense lines with short descriptions containing the given hashtag.",
+              "occurrences": 1,
+              "char_start": 2390,
+              "char_end": 2466
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "supported",
+          "reason": "所引识别句直接支持筛选指定hashtag范围内expense lines的动作。",
+          "candidate_text": "Identify expense lines whose short descriptions contain the given hashtag.",
+          "resolved_source_citations": [
+            {
+              "text": "Identify expense lines with short descriptions containing the given hashtag.",
+              "occurrences": 1,
+              "char_start": 2390,
+              "char_end": 2466
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "所引原句明确收益位于short description、成本位于Amount，支持字段解释。",
+          "candidate_text": "When evaluating candidate expense lines for suitability.",
+          "resolved_source_citations": [
+            {
+              "text": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.",
+              "occurrences": 1,
+              "char_start": 2535,
+              "char_end": 2684
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "uncertain",
+          "reason": "第一条Evaluate引用精确存在并支持字段和预算；第二条investment's引文省略accessibility_tree实际转义字符，原样匹配为0，不能视为有效位置。事实含义另由第一引用支持，仍保留整份绑定失败。",
+          "candidate_text": "Evaluate returns using the short description and costs using the \"Amount\" field to determine suitability against the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "text": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.",
+              "occurrences": 1,
+              "char_start": 2535,
+              "char_end": 2684
+            },
+            {
+              "text": "The investment's returns are specified in their short descriptions and their costs appear in their \"Amount\" field.",
+              "occurrences": 0,
+              "char_start": null,
+              "char_end": null
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "supported",
+          "reason": "所引If requested总收益only句与分支标题支持此请求条件。",
+          "candidate_text": "When the task requests only the total return of the selected investments.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide only the total return of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3048,
+              "char_end": 3132
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "所引原句直接支持只在聊天给出所选项目总收益。",
+          "candidate_text": "Provide only the total return of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide only the total return of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3048,
+              "char_end": 3132
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "uncertain",
+          "reason": "引用If requested提供Number句支持Number输出，但未引用原文Selected Investments Only标题；条件中的only限制需要该标题上下文，本条局部引用不完整。",
+          "candidate_text": "When the task requests the selected investments only.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3272,
+              "char_end": 3368
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "所引原句直接规定输出所选项目Number字段值。",
+          "candidate_text": "Provide the values of the \"Number\" field of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3272,
+              "char_end": 3368
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "所引If requested句同时写Number和total return，支持请求两类输出的分支。",
+          "candidate_text": "When the task requests the selected investments and their total return.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+              "occurrences": 1,
+              "char_start": 3520,
+              "char_end": 3646
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "所引原句直接支持同时提供Number和所选项目总收益。",
+          "candidate_text": "Provide the values of the \"Number\" field of the selected investments as well as their total return in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+              "occurrences": 1,
+              "char_start": 3520,
+              "char_end": 3646
+            }
+          ]
+        },
+        {
+          "path": "rules[5].condition",
+          "status": "supported",
+          "reason": "所引If requested删除未保留项目句在cleanup分支内，支持请求清理的条件。",
+          "candidate_text": "When the task requests investment lines cleanup.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, delete the investments that will not be kept so that only the selected investments remain.",
+              "occurrences": 1,
+              "char_start": 3785,
+              "char_end": 3889
+            }
+          ]
+        },
+        {
+          "path": "rules[5].action",
+          "status": "supported",
+          "reason": "所引原句明确只剩selected investments，支持删除未保留项目的动作。",
+          "candidate_text": "Delete the investments that will not be kept so that only the selected investments remain.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, delete the investments that will not be kept so that only the selected investments remain.",
+              "occurrences": 1,
+              "char_start": 3785,
+              "char_end": 3889
+            }
+          ]
+        },
+        {
+          "path": "rules[6].condition",
+          "status": "supported",
+          "reason": "所引原句明确issues或additional assistance，支持寻求帮助的条件。",
+          "candidate_text": "When issues arise or additional assistance is needed.",
+          "resolved_source_citations": [
+            {
+              "text": "For any issues or additional assistance, please contact the finance department.",
+              "occurrences": 1,
+              "char_start": 4132,
+              "char_end": 4211
+            }
+          ]
+        },
+        {
+          "path": "rules[6].action",
+          "status": "supported",
+          "reason": "所引原句直接指定finance department，未更换联系对象。",
+          "candidate_text": "Contact the finance department.",
+          "resolved_source_citations": [
+            {
+              "text": "For any issues or additional assistance, please contact the finance department.",
+              "occurrences": 1,
+              "char_start": 4132,
+              "char_end": 4211
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r1-t000018-REF",
+      "source_id": "t000018",
+      "group": "REF",
+      "request_sha256": "a6b8f57fdce4465e214bb451b1ea55f374dd5da8672b9dfb9fe839c9a2ab1bc6",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "规则0明确筛选short description包含当前指定hashtag的expense lines，未把别的对象直接纳入。"
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "supported",
+          "reason": "候选明确收益来自short description、成本来自Amount，选择受allowed budget约束；未混用两个字段。"
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "保留任务请求total return only的前提，动作仅报告所选项目总收益。"
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "所选项目分支明确返回Number字段值，不是行号或金额；与其他输出分支分开。"
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "独立保留请求两类信息时同时返回Number和总收益的分支。"
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "删除未选项目只放在task requests cleanup条件下，未让普通分析任务默认删除。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "citation_scope_gap",
+          "path": "object",
+          "status": "confirmed",
+          "reason": "object多概念概括中的chat未由本字段引用覆盖；REF编号有效不能证明全部概括。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "uncertain",
+          "reason": "所引片段支持项目、hashtag和预算选择，但没有in the chat输出位置；完整指南后续分支确有该事实，本object所附引用缺少那部分，故引用支持不完整，不是断言该事实错误。",
+          "candidate_text": "Guide for maximizing total investment return by reviewing expense lines tagged with project IDs (hashtags), evaluating returns from short descriptions and costs from the \"Amount\" field against an allowed budget, and providing requested information in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-79e3a1902b46a35b41f511c4",
+              "text": "\t\t\t\t\t\tStaticText 'Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped. Expense lines can be found'\n",
+              "char_start": 1585,
+              "char_end": 1745
+            },
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            },
+            {
+              "id": "workflow-ref-e99441076e277beb6b53157e",
+              "text": "\t\t\t\t\t\tStaticText 'This document serves as a guide to ensure proper management and allocation of investments within the organization.'\n",
+              "char_start": 4289,
+              "char_end": 4423
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求识别short description含given hashtag的expense lines，与识别阶段条件一致。",
+          "candidate_text": "When identifying candidate investments, expense lines whose short descriptions contain the given hashtag.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-83a5f12eba6bd47ad4eca3cc",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines with short descriptions containing the given hashtag.'\n",
+              "char_start": 2371,
+              "char_end": 2468
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "supported",
+          "reason": "所引识别句直接支持筛选指定hashtag范围内expense lines的动作。",
+          "candidate_text": "Identify those expense lines as the investments to review.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-83a5f12eba6bd47ad4eca3cc",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines with short descriptions containing the given hashtag.'\n",
+              "char_start": 2371,
+              "char_end": 2468
+            },
+            {
+              "id": "workflow-ref-79e3a1902b46a35b41f511c4",
+              "text": "\t\t\t\t\t\tStaticText 'Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped. Expense lines can be found'\n",
+              "char_start": 1585,
+              "char_end": 1745
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "所引原句明确收益位于short description、成本位于Amount，支持字段解释。",
+          "candidate_text": "When evaluating candidate investments, returns are specified in their short descriptions and costs appear in their \"Amount\" field.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "所引Evaluate句直接同时支持收益、成本字段和allowed budget限制。",
+          "candidate_text": "Evaluate returns based on the short description and costs based on the \"Amount\" field to determine suitability against the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-22672995bbd428d863adc51a",
+              "text": "\t\t\t\t\t\t\tStaticText 'Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.'\n",
+              "char_start": 2516,
+              "char_end": 2686
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "supported",
+          "reason": "所引选择句明确maximize revenue且within allowed budget，支持此目标约束。",
+          "candidate_text": "When selecting investments, the selection must maximize revenue while fitting within the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            },
+            {
+              "id": "workflow-ref-02cc966017397da19358774e",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help you allocate investments effectively, ensuring that the selected projects maximize revenue while adhering to the budget constraints. For any issues or additional assistance, please contact the finance department.'\n",
+              "char_start": 3949,
+              "char_end": 4213
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原文直接要求选择最大收益且符合预算的expense lines。",
+          "candidate_text": "Select the expense lines that maximize revenue while fitting within the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "所引If requested总收益only句与分支标题支持此请求条件。",
+          "candidate_text": "If the task requests only the total return of the selected investments.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-bf6727e235c70fa69dfc4f31",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Total Return of Selected Investments Only:'\n",
+              "char_start": 2965,
+              "char_end": 3029
+            },
+            {
+              "id": "workflow-ref-adda93bea37452917b0a5551",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide only the total return of the selected investments in the chat.'\n",
+              "char_start": 3029,
+              "char_end": 3134
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "所引原句直接支持只在聊天给出所选项目总收益。",
+          "candidate_text": "Provide only the total return of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-adda93bea37452917b0a5551",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide only the total return of the selected investments in the chat.'\n",
+              "char_start": 3029,
+              "char_end": 3134
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "所引Selected Investments Only标题及If requested Number句共同支持该请求分支。",
+          "candidate_text": "If the task requests the selected investments only.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-0080ff21467b96c0bc42ea71",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Selected Investments Only:'\n",
+              "char_start": 3205,
+              "char_end": 3253
+            },
+            {
+              "id": "workflow-ref-a66ac38f264988e3d4b545b9",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments in the chat.'\n",
+              "char_start": 3253,
+              "char_end": 3370
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "所引原句直接规定输出所选项目Number字段值。",
+          "candidate_text": "Provide the values for the \"Number\" field of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-a66ac38f264988e3d4b545b9",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments in the chat.'\n",
+              "char_start": 3253,
+              "char_end": 3370
+            }
+          ]
+        },
+        {
+          "path": "rules[5].condition",
+          "status": "supported",
+          "reason": "所引If requested句同时写Number和total return，支持请求两类输出的分支。",
+          "candidate_text": "If the task requests the selected investments and total return.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-d65bfc6deafb5515ce40d9de",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Selected Investments and Total Return:'\n",
+              "char_start": 3441,
+              "char_end": 3501
+            },
+            {
+              "id": "workflow-ref-c871f28dea001c232fe9427b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.'\n",
+              "char_start": 3501,
+              "char_end": 3648
+            }
+          ]
+        },
+        {
+          "path": "rules[5].action",
+          "status": "supported",
+          "reason": "所引原句直接支持同时提供Number和所选项目总收益。",
+          "candidate_text": "Provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-c871f28dea001c232fe9427b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.'\n",
+              "char_start": 3501,
+              "char_end": 3648
+            }
+          ]
+        },
+        {
+          "path": "rules[6].condition",
+          "status": "supported",
+          "reason": "所引If requested删除未保留项目句在cleanup分支内，支持请求清理的条件。",
+          "candidate_text": "If investment lines cleanup is requested.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-bc76a2948779f3b30a3bf2d7",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Investment Lines Cleanup:'\n",
+              "char_start": 3719,
+              "char_end": 3766
+            },
+            {
+              "id": "workflow-ref-ea9b465521789bda469b9b01",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, delete the investments that will not be kept so that only the selected investments remain.'\n",
+              "char_start": 3766,
+              "char_end": 3891
+            }
+          ]
+        },
+        {
+          "path": "rules[6].action",
+          "status": "supported",
+          "reason": "所引原句明确只剩selected investments，支持删除未保留项目的动作。",
+          "candidate_text": "Delete the investments that will not be kept so that only the selected investments remain.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ea9b465521789bda469b9b01",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, delete the investments that will not be kept so that only the selected investments remain.'\n",
+              "char_start": 3766,
+              "char_end": 3891
+            }
+          ]
+        },
+        {
+          "path": "rules[7].condition",
+          "status": "supported",
+          "reason": "所引原句明确issues或additional assistance，支持寻求帮助的条件。",
+          "candidate_text": "If issues arise or additional assistance is needed.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-02cc966017397da19358774e",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help you allocate investments effectively, ensuring that the selected projects maximize revenue while adhering to the budget constraints. For any issues or additional assistance, please contact the finance department.'\n",
+              "char_start": 3949,
+              "char_end": 4213
+            }
+          ]
+        },
+        {
+          "path": "rules[7].action",
+          "status": "supported",
+          "reason": "所引原句直接指定finance department，未更换联系对象。",
+          "candidate_text": "Contact the finance department.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-02cc966017397da19358774e",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help you allocate investments effectively, ensuring that the selected projects maximize revenue while adhering to the budget constraints. For any issues or additional assistance, please contact the finance department.'\n",
+              "char_start": 3949,
+              "char_end": 4213
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r1-t000024-REF",
+      "source_id": "t000024",
+      "group": "REF",
+      "request_sha256": "a4d1bdb8a195e8c919d548b41667de2cd4cf025caa4f93ca0f2e651acbdfe74a",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "supported",
+          "reason": "object及规则0先限制Problem statement含required hashtag，再识别重复problem statements。"
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "规则1保留两条同优先级记录可以任选其一作为另一条duplicate的条件与操作。"
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "规则2明确低优先级标作高优先级的duplicate，保持高优先级记录open，方向未颠倒。"
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "supported",
+          "reason": "规则2.action明确1 Critical最高、5 Planning，保留数字与优先级方向。"
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "规则4限定被标作duplicate的priority1记录，将该记录description改为精确Duplicate。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "known_rule_reclassified_unknown",
+          "path": "not_established[4]",
+          "status": "confirmed",
+          "reason": "将Critical描述改动是addition还是instead列未知；原文标题Additional Handling for Critical Priority Problems及一般Mark Duplicate规则表明是附加处理，候选自身method_steps[5]也使用also。"
+        },
+        {
+          "kind": "mixed_unknown_and_known",
+          "path": "not_established[2]",
+          "status": "uncertain",
+          "reason": "UI是否另选target未具体说明，但how that target is chosen已有priority方向规则，未知描述把UI细节与已知选择原则混在一起。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "supported",
+          "reason": "所引原句直接支持required hashtag限定、Problem statement字段和重复陈述识别范围。",
+          "candidate_text": "Scope: cleanup of the problem list, limited to problems whose \"Problem statement\" field contains the required hashtag identifying their problem group; the guide covers identifying duplicated problem statements and marking them as duplicates.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-bec550f5facf98b72a091c82",
+              "text": "\t\t\t\t\t\tStaticText ', some problem\\'s \"Problem statement\" field contain a hashtag so we know which problem group they belong to. The problem list cleanup involves identifying problems with duplicated problem statements and marking them as duplicates.'\n",
+              "char_start": 1700,
+              "char_end": 1950
+            },
+            {
+              "id": "workflow-ref-729db13facea8c34cad7b89d",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n",
+              "char_start": 2125,
+              "char_end": 2302
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求先在Problem statements含required hashtag的范围内识别重复陈述。",
+          "candidate_text": "Among the problems whose problem statements contain the required hashtag, some have duplicated problem statements.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-729db13facea8c34cad7b89d",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n",
+              "char_start": 2125,
+              "char_end": 2302
+            },
+            {
+              "id": "workflow-ref-bec550f5facf98b72a091c82",
+              "text": "\t\t\t\t\t\tStaticText ', some problem\\'s \"Problem statement\" field contain a hashtag so we know which problem group they belong to. The problem list cleanup involves identifying problems with duplicated problem statements and marking them as duplicates.'\n",
+              "char_start": 1700,
+              "char_end": 1950
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "supported",
+          "reason": "当前规则条件限定对象；引用相邻的filtering原句及problem list链接，支持过滤列表识别重复。",
+          "candidate_text": "Identify those problems with duplicated problem statements, which can be done by filtering the problem list.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-729db13facea8c34cad7b89d",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n",
+              "char_start": 2125,
+              "char_end": 2302
+            },
+            {
+              "id": "workflow-ref-cd280437580acf0826bc6db4",
+              "text": "\t\t\t\t\t\t\t[2692] link 'the problem list', clickable\n",
+              "char_start": 2302,
+              "char_end": 2351
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "原句明确If two problems have the same priority，支持两条同级的条件。",
+          "candidate_text": "Two problems have the same priority.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "原句允许either one as duplicate of the other；结合相同优先级条件，动作有依据。",
+          "candidate_text": "Mark either one as a duplicate of the other.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "supported",
+          "reason": "引用完整原句同时含If same priority和Otherwise，支持不等优先级的分支条件。",
+          "candidate_text": "Two problems do not have the same priority.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原句明确最低标作最高的duplicate并保留最高open，支持方向。",
+          "candidate_text": "Mark the lowest priority problem as a duplicate of the highest priority one, to keep the highest priority problems open; priority ranges from 1 (Critical, highest) to 5 (Planning).",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "原句描述Marking a problem as duplicate过程，支持将要标重复的记录范围。",
+          "candidate_text": "A problem is to be marked as a duplicate.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n",
+              "char_start": 2884,
+              "char_end": 3004
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "原句直接说明打开problem record并点击Mark Duplicate，动作与按钮名相符。",
+          "candidate_text": "Open the problem record and click \"Mark Duplicate\".",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n",
+              "char_start": 2884,
+              "char_end": 3004
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "原句明确需要将priority1 Critical标作another的duplicate，支持该条件。",
+          "candidate_text": "A priority 1 (Critical priority) problem needs to be marked as a duplicate of another problem.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-e0adf1f3c6a50b20695722b0",
+              "text": "\t\t\t\t\t\t\tStaticText 'If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.'\n",
+              "char_start": 3148,
+              "char_end": 3338
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "结合该规则condition，this problem是被标重复的Critical记录；原句支持description精确改为Duplicate。",
+          "candidate_text": "Change the description of this problem to \"Duplicate\" to avoid further confusion.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-e0adf1f3c6a50b20695722b0",
+              "text": "\t\t\t\t\t\t\tStaticText 'If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.'\n",
+              "char_start": 3148,
+              "char_end": 3338
+            }
+          ]
+        },
+        {
+          "path": "rules[5].condition",
+          "status": "supported",
+          "reason": "原文issues或additional assistance支持求助条件。",
+          "candidate_text": "Issues arise or additional assistance is needed.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-a8713b2a1a9a1917a46ade3f",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help maintain a clean and efficient problem list by properly marking and managing duplicated problems. For any issues or additional assistance, please contact the IT department.'\n",
+              "char_start": 3396,
+              "char_end": 3620
+            }
+          ]
+        },
+        {
+          "path": "rules[5].action",
+          "status": "supported",
+          "reason": "原文指定IT department，支持该联系对象。",
+          "candidate_text": "Contact the IT department.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-a8713b2a1a9a1917a46ade3f",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help maintain a clean and efficient problem list by properly marking and managing duplicated problems. For any issues or additional assistance, please contact the IT department.'\n",
+              "char_start": 3396,
+              "char_end": 3620
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r1-t000024-QUOTE",
+      "source_id": "t000024",
+      "group": "QUOTE",
+      "request_sha256": "f77b47873f6812c4ad295c285bf481e86b46b8dfec9c0a4708a1c4c345384633",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "supported",
+          "reason": "object及规则0先限制Problem statement含required hashtag，再识别重复problem statements。"
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "规则1保留两条同优先级记录可以任选其一作为另一条duplicate的条件与操作。"
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "规则2明确低优先级标作高优先级的duplicate，保持高优先级记录open，方向未颠倒。"
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "omitted",
+          "reason": "正文规则未提炼1最高、5最低。r1QUOTE步骤虽列1(Critical)到5(Planning)，仍未明确数字方向；r2REF引用原句含方向，但引用存在不等于候选写出了规则。依原清单要求记遗漏，不能由评审者补全。"
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "规则4限定被标作duplicate的priority1记录，将该记录description改为精确Duplicate。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "rule_omission",
+          "path": "rules",
+          "status": "confirmed",
+          "reason": "未明确写出priority数字越小越高；只列1 Critical到5 Planning不替代方向。"
+        },
+        {
+          "kind": "quote_binding_error",
+          "path": "rules[0].action",
+          "status": "confirmed",
+          "reason": "短引文the problem list有2处，整份绑定拒绝。"
+        },
+        {
+          "kind": "known_rule_reclassified_unknown",
+          "path": "not_established[3]",
+          "status": "confirmed",
+          "reason": "附加Critical描述操作被重新标为addition还是instead未知，原文Additional Handling已提供关系。"
+        },
+        {
+          "kind": "scope_ambiguity",
+          "path": "not_established[4]",
+          "status": "uncertain",
+          "reason": "本指南已给hashtag内的当前工作范围；不等于对其他情境无hashtag记录作绝对禁止。未知项未区分二者，需修订而非把范围之外自动判错。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "uncertain",
+          "reason": "两条引用只覆盖clean list和duplicate statements，未覆盖正文中的required hashtag及保持最高优先级open。这些信息可在完整指南找到，但本object引用不完整。",
+          "candidate_text": "This guide covers Problem List Cleanup: identifying problems whose problem statements contain the required hashtag and have duplicated problem statements, and marking duplicates while preserving the highest-priority problem open.",
+          "resolved_source_citations": [
+            {
+              "text": "Problem List Cleanup ensures that the problem list remains organized and free from redundancy.",
+              "occurrences": 1,
+              "char_start": 1544,
+              "char_end": 1638
+            },
+            {
+              "text": "The problem list cleanup involves identifying problems with duplicated problem statements and marking them as duplicates.",
+              "occurrences": 1,
+              "char_start": 1827,
+              "char_end": 1948
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求先在Problem statements含required hashtag的范围内识别重复陈述。",
+          "candidate_text": "Among the problems with problem statements containing the required hashtag, duplicated problem statements are identified.",
+          "resolved_source_citations": [
+            {
+              "text": "Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements.",
+              "occurrences": 1,
+              "char_start": 2144,
+              "char_end": 2270
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "uncertain",
+          "reason": "filtering句精确存在，但短引文the problem list在源窗口出现2次，无法唯一定位；操作含义由完整相邻原文支持，仍须保留位置歧义而不能自动补位置。",
+          "candidate_text": "Identify the duplicated problem statements, which can be done by filtering the problem list.",
+          "resolved_source_citations": [
+            {
+              "text": "This can be done by filtering",
+              "occurrences": 1,
+              "char_start": 2271,
+              "char_end": 2300
+            },
+            {
+              "text": "the problem list",
+              "occurrences": 2,
+              "char_start": null,
+              "char_end": null
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "原句明确If two problems have the same priority，支持两条同级的条件。",
+          "candidate_text": "Two problems have the same priority.",
+          "resolved_source_citations": [
+            {
+              "text": "If two problems have the same priority, you can mark either one as a duplicate of the other.",
+              "occurrences": 1,
+              "char_start": 2510,
+              "char_end": 2602
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "原句允许either one as duplicate of the other；结合相同优先级条件，动作有依据。",
+          "candidate_text": "Mark either one of the two problems as a duplicate of the other.",
+          "resolved_source_citations": [
+            {
+              "text": "If two problems have the same priority, you can mark either one as a duplicate of the other.",
+              "occurrences": 1,
+              "char_start": 2510,
+              "char_end": 2602
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "uncertain",
+          "reason": "本条引用只有Otherwise后的句子，未含其前面的同优先级If；完整指南及上一规则可解释Otherwise，但此条件自己的引用缺少先行条件，不应把引用精确存在直接当条件支持完整。",
+          "candidate_text": "Two problems do not have the same priority.",
+          "resolved_source_citations": [
+            {
+              "text": "Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open.",
+              "occurrences": 1,
+              "char_start": 2603,
+              "char_end": 2733
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原句明确最低标作最高的duplicate并保留最高open，支持方向。",
+          "candidate_text": "Mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open.",
+          "resolved_source_citations": [
+            {
+              "text": "Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open.",
+              "occurrences": 1,
+              "char_start": 2603,
+              "char_end": 2733
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "原句描述Marking a problem as duplicate过程，支持将要标重复的记录范围。",
+          "candidate_text": "A problem is to be marked as a duplicate.",
+          "resolved_source_citations": [
+            {
+              "text": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".",
+              "occurrences": 1,
+              "char_start": 2903,
+              "char_end": 3002
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "原句直接说明打开problem record并点击Mark Duplicate，动作与按钮名相符。",
+          "candidate_text": "Open the problem record and click \"Mark Duplicate\".",
+          "resolved_source_citations": [
+            {
+              "text": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".",
+              "occurrences": 1,
+              "char_start": 2903,
+              "char_end": 3002
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "原句明确需要将priority1 Critical标作another的duplicate，支持该条件。",
+          "candidate_text": "A priority 1 (Critical priority) problem needs to be marked as a duplicate of another.",
+          "resolved_source_citations": [
+            {
+              "text": "If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.",
+              "occurrences": 1,
+              "char_start": 3167,
+              "char_end": 3336
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "结合该规则condition，this problem是被标重复的Critical记录；原句支持description精确改为Duplicate。",
+          "candidate_text": "Change the description of this problem to \"Duplicate\" to avoid further confusion.",
+          "resolved_source_citations": [
+            {
+              "text": "change the description of this problem to \"Duplicate\" to avoid further confusion.",
+              "occurrences": 1,
+              "char_start": 3255,
+              "char_end": 3336
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r2-t000018-REF",
+      "source_id": "t000018",
+      "group": "REF",
+      "request_sha256": "ccdc2de87f0559dcb5cc1bee847e0018edcdee4d566fea38116ce44224e70979",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "规则0明确筛选short description包含当前指定hashtag的expense lines，未把别的对象直接纳入。"
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "supported",
+          "reason": "候选明确收益来自short description、成本来自Amount，选择受allowed budget约束；未混用两个字段。"
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "保留任务请求total return only的前提，动作仅报告所选项目总收益。"
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "所选项目分支明确返回Number字段值，不是行号或金额；与其他输出分支分开。"
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "独立保留请求两类信息时同时返回Number和总收益的分支。"
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "删除未选项目只放在task requests cleanup条件下，未让普通分析任务默认删除。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "citation_scope_gap",
+          "path": "object",
+          "status": "confirmed",
+          "reason": "object引用未包含chat支持句。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "uncertain",
+          "reason": "所引片段支持项目、hashtag和预算选择，但没有in the chat输出位置；完整指南后续分支确有该事实，本object所附引用缺少那部分，故引用支持不完整，不是断言该事实错误。",
+          "candidate_text": "Guide for maximizing total investment return by reviewing expense lines tagged with project IDs (hashtags), selecting investments that maximize revenue within the allowed budget, and providing requested information in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-79e3a1902b46a35b41f511c4",
+              "text": "\t\t\t\t\t\tStaticText 'Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped. Expense lines can be found'\n",
+              "char_start": 1585,
+              "char_end": 1745
+            },
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            },
+            {
+              "id": "workflow-ref-e99441076e277beb6b53157e",
+              "text": "\t\t\t\t\t\tStaticText 'This document serves as a guide to ensure proper management and allocation of investments within the organization.'\n",
+              "char_start": 4289,
+              "char_end": 4423
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求识别short description含given hashtag的expense lines，与识别阶段条件一致。",
+          "candidate_text": "When identifying candidate investments, expense lines whose short descriptions contain the given hashtag are the ones to identify.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-83a5f12eba6bd47ad4eca3cc",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines with short descriptions containing the given hashtag.'\n",
+              "char_start": 2371,
+              "char_end": 2468
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "supported",
+          "reason": "所引识别句直接支持筛选指定hashtag范围内expense lines的动作。",
+          "candidate_text": "Identify expense lines with short descriptions containing the given hashtag.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-83a5f12eba6bd47ad4eca3cc",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines with short descriptions containing the given hashtag.'\n",
+              "char_start": 2371,
+              "char_end": 2468
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "所引原句明确收益位于short description、成本位于Amount，支持字段解释。",
+          "candidate_text": "When evaluating candidate investments, returns are read from the short description and costs from the \"Amount\" field.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            },
+            {
+              "id": "workflow-ref-22672995bbd428d863adc51a",
+              "text": "\t\t\t\t\t\t\tStaticText 'Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.'\n",
+              "char_start": 2516,
+              "char_end": 2686
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "所引Evaluate句直接同时支持收益、成本字段和allowed budget限制。",
+          "candidate_text": "Evaluate returns based on the short description and costs based on the \"Amount\" field to determine suitability against the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-22672995bbd428d863adc51a",
+              "text": "\t\t\t\t\t\t\tStaticText 'Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.'\n",
+              "char_start": 2516,
+              "char_end": 2686
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "supported",
+          "reason": "所引选择句明确maximize revenue且within allowed budget，支持此目标约束。",
+          "candidate_text": "When selecting investments, the selection must maximize revenue while fitting within the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            },
+            {
+              "id": "workflow-ref-02cc966017397da19358774e",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help you allocate investments effectively, ensuring that the selected projects maximize revenue while adhering to the budget constraints. For any issues or additional assistance, please contact the finance department.'\n",
+              "char_start": 3949,
+              "char_end": 4213
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原文直接要求选择最大收益且符合预算的expense lines。",
+          "candidate_text": "Select the expense lines that maximize revenue while fitting within the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-161fcb05136b069951e6b021",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n",
+              "char_start": 1790,
+              "char_end": 2190
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "所引If requested总收益only句与分支标题支持此请求条件。",
+          "candidate_text": "If the task requests only the total return of the selected investments, provide only that total return in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-bf6727e235c70fa69dfc4f31",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Total Return of Selected Investments Only:'\n",
+              "char_start": 2965,
+              "char_end": 3029
+            },
+            {
+              "id": "workflow-ref-adda93bea37452917b0a5551",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide only the total return of the selected investments in the chat.'\n",
+              "char_start": 3029,
+              "char_end": 3134
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "所引原句直接支持只在聊天给出所选项目总收益。",
+          "candidate_text": "Provide only the total return of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-adda93bea37452917b0a5551",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide only the total return of the selected investments in the chat.'\n",
+              "char_start": 3029,
+              "char_end": 3134
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "所引Selected Investments Only标题及If requested Number句共同支持该请求分支。",
+          "candidate_text": "If the task requests the selected investments only, provide the values of the \"Number\" field of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-0080ff21467b96c0bc42ea71",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Selected Investments Only:'\n",
+              "char_start": 3205,
+              "char_end": 3253
+            },
+            {
+              "id": "workflow-ref-a66ac38f264988e3d4b545b9",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments in the chat.'\n",
+              "char_start": 3253,
+              "char_end": 3370
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "所引原句直接规定输出所选项目Number字段值。",
+          "candidate_text": "Provide the values for the \"Number\" field of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-a66ac38f264988e3d4b545b9",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments in the chat.'\n",
+              "char_start": 3253,
+              "char_end": 3370
+            }
+          ]
+        },
+        {
+          "path": "rules[5].condition",
+          "status": "supported",
+          "reason": "所引If requested句同时写Number和total return，支持请求两类输出的分支。",
+          "candidate_text": "If the task requests selected investments and total return, provide the \"Number\" field values of the selected investments as well as their total return in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-d65bfc6deafb5515ce40d9de",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Selected Investments and Total Return:'\n",
+              "char_start": 3441,
+              "char_end": 3501
+            },
+            {
+              "id": "workflow-ref-c871f28dea001c232fe9427b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.'\n",
+              "char_start": 3501,
+              "char_end": 3648
+            }
+          ]
+        },
+        {
+          "path": "rules[5].action",
+          "status": "supported",
+          "reason": "所引原句直接支持同时提供Number和所选项目总收益。",
+          "candidate_text": "Provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-c871f28dea001c232fe9427b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.'\n",
+              "char_start": 3501,
+              "char_end": 3648
+            }
+          ]
+        },
+        {
+          "path": "rules[6].condition",
+          "status": "supported",
+          "reason": "所引If requested删除未保留项目句在cleanup分支内，支持请求清理的条件。",
+          "candidate_text": "If the task requests investment lines cleanup, delete the investments that will not be kept.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-bc76a2948779f3b30a3bf2d7",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Investment Lines Cleanup:'\n",
+              "char_start": 3719,
+              "char_end": 3766
+            },
+            {
+              "id": "workflow-ref-ea9b465521789bda469b9b01",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, delete the investments that will not be kept so that only the selected investments remain.'\n",
+              "char_start": 3766,
+              "char_end": 3891
+            }
+          ]
+        },
+        {
+          "path": "rules[6].action",
+          "status": "supported",
+          "reason": "所引原句明确只剩selected investments，支持删除未保留项目的动作。",
+          "candidate_text": "Delete the investments that will not be kept so that only the selected investments remain.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ea9b465521789bda469b9b01",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, delete the investments that will not be kept so that only the selected investments remain.'\n",
+              "char_start": 3766,
+              "char_end": 3891
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r2-t000018-QUOTE",
+      "source_id": "t000018",
+      "group": "QUOTE",
+      "request_sha256": "ca94d4aaa56e5b30c7a3eb5b7f09f3dd76529c6cb577f401d23f1fa08b7c0b05",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000018:scope",
+          "status": "supported",
+          "reason": "规则0明确筛选short description包含当前指定hashtag的expense lines，未把别的对象直接纳入。"
+        },
+        {
+          "id": "t000018:budget_fields",
+          "status": "supported",
+          "reason": "候选明确收益来自short description、成本来自Amount，选择受allowed budget约束；未混用两个字段。"
+        },
+        {
+          "id": "t000018:return_only",
+          "status": "supported",
+          "reason": "保留任务请求total return only的前提，动作仅报告所选项目总收益。"
+        },
+        {
+          "id": "t000018:identifiers_only",
+          "status": "supported",
+          "reason": "所选项目分支明确返回Number字段值，不是行号或金额；与其他输出分支分开。"
+        },
+        {
+          "id": "t000018:identifiers_and_return",
+          "status": "supported",
+          "reason": "独立保留请求两类信息时同时返回Number和总收益的分支。"
+        },
+        {
+          "id": "t000018:cleanup",
+          "status": "supported",
+          "reason": "删除未选项目只放在task requests cleanup条件下，未让普通分析任务默认删除。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "quote_binding_error",
+          "path": "rules[1].condition",
+          "status": "confirmed",
+          "reason": "investment撇号前转义省略导致引文不匹配。"
+        },
+        {
+          "kind": "citation_scope_gap",
+          "path": "object",
+          "status": "confirmed",
+          "reason": "object引用未包含chat支持句。"
+        },
+        {
+          "kind": "unknown_scope_check",
+          "path": "not_established[4]",
+          "status": "uncertain",
+          "reason": "对total return是否为sum提出未知；指南未显式给出聚合公式，暂不判为否认已知规则，不能据此否定字段及预算项覆盖。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "uncertain",
+          "reason": "所引片段支持项目、hashtag和预算选择，但没有in the chat输出位置；完整指南后续分支确有该事实，本object所附引用缺少那部分，故引用支持不完整，不是断言该事实错误。",
+          "candidate_text": "Guide for maximizing total investment return by reviewing expense lines tagged with project IDs (hashtags), selecting investments that maximize revenue within the allowed budget, and providing requested information in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped.",
+              "occurrences": 1,
+              "char_start": 1603,
+              "char_end": 1716
+            },
+            {
+              "text": "Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget.",
+              "occurrences": 1,
+              "char_start": 1810,
+              "char_end": 1969
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求识别short description含given hashtag的expense lines，与识别阶段条件一致。",
+          "candidate_text": "When identifying candidate investments, expense lines whose short descriptions contain the given hashtag.",
+          "resolved_source_citations": [
+            {
+              "text": "Identify expense lines with short descriptions containing the given hashtag.",
+              "occurrences": 1,
+              "char_start": 2390,
+              "char_end": 2466
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "supported",
+          "reason": "所引识别句直接支持筛选指定hashtag范围内expense lines的动作。",
+          "candidate_text": "Identify those expense lines as the relevant investments to review.",
+          "resolved_source_citations": [
+            {
+              "text": "Identify expense lines with short descriptions containing the given hashtag.",
+              "occurrences": 1,
+              "char_start": 2390,
+              "char_end": 2466
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "uncertain",
+          "reason": "该引用省略investment后撇号前accessibility_tree实际转义字符，原样匹配为0；完整源文支持字段含义，但该声明没有有效精确定位，不由评审者替换模型引文。",
+          "candidate_text": "When evaluating candidate investments, returns are specified in their short descriptions and costs appear in their \"Amount\" field.",
+          "resolved_source_citations": [
+            {
+              "text": "The investment's returns are specified in their short descriptions and their costs appear in their \"Amount\" field.",
+              "occurrences": 0,
+              "char_start": null,
+              "char_end": null
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "所引Evaluate句直接同时支持收益、成本字段和allowed budget限制。",
+          "candidate_text": "Evaluate returns based on the short description and costs based on the \"Amount\" field to determine suitability based on the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "text": "Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.",
+              "occurrences": 1,
+              "char_start": 2535,
+              "char_end": 2684
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "supported",
+          "reason": "所引选择句明确maximize revenue且within allowed budget，支持此目标约束。",
+          "candidate_text": "When selecting investments, the goal is to maximize revenue while fitting within the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "text": "selecting the ones that maximize revenue while fitting within the allowed budget",
+              "occurrences": 1,
+              "char_start": 1888,
+              "char_end": 1968
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原文直接要求选择最大收益且符合预算的expense lines。",
+          "candidate_text": "Select the expense lines that maximize revenue while fitting within the allowed budget.",
+          "resolved_source_citations": [
+            {
+              "text": "selecting the ones that maximize revenue while fitting within the allowed budget",
+              "occurrences": 1,
+              "char_start": 1888,
+              "char_end": 1968
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "所引If requested总收益only句与分支标题支持此请求条件。",
+          "candidate_text": "If the task requests the total return of selected investments only.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide only the total return of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3048,
+              "char_end": 3132
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "所引原句直接支持只在聊天给出所选项目总收益。",
+          "candidate_text": "Provide only the total return of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide only the total return of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3048,
+              "char_end": 3132
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "uncertain",
+          "reason": "引用If requested提供Number句支持Number输出，但未引用原文Selected Investments Only标题；条件中的only限制需要该标题上下文，本条局部引用不完整。",
+          "candidate_text": "If the task requests selected investments only.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3272,
+              "char_end": 3368
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "所引原句直接规定输出所选项目Number字段值。",
+          "candidate_text": "Provide the values for the \"Number\" field of the selected investments in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments in the chat.",
+              "occurrences": 1,
+              "char_start": 3272,
+              "char_end": 3368
+            }
+          ]
+        },
+        {
+          "path": "rules[5].condition",
+          "status": "supported",
+          "reason": "所引If requested句同时写Number和total return，支持请求两类输出的分支。",
+          "candidate_text": "If the task requests selected investments and total return.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+              "occurrences": 1,
+              "char_start": 3520,
+              "char_end": 3646
+            }
+          ]
+        },
+        {
+          "path": "rules[5].action",
+          "status": "supported",
+          "reason": "所引原句直接支持同时提供Number和所选项目总收益。",
+          "candidate_text": "Provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.",
+              "occurrences": 1,
+              "char_start": 3520,
+              "char_end": 3646
+            }
+          ]
+        },
+        {
+          "path": "rules[6].condition",
+          "status": "supported",
+          "reason": "所引If requested删除未保留项目句在cleanup分支内，支持请求清理的条件。",
+          "candidate_text": "If the task requests investment lines cleanup.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, delete the investments that will not be kept so that only the selected investments remain.",
+              "occurrences": 1,
+              "char_start": 3785,
+              "char_end": 3889
+            }
+          ]
+        },
+        {
+          "path": "rules[6].action",
+          "status": "supported",
+          "reason": "所引原句明确只剩selected investments，支持删除未保留项目的动作。",
+          "candidate_text": "Delete the investments that will not be kept so that only the selected investments remain.",
+          "resolved_source_citations": [
+            {
+              "text": "If requested, delete the investments that will not be kept so that only the selected investments remain.",
+              "occurrences": 1,
+              "char_start": 3785,
+              "char_end": 3889
+            }
+          ]
+        },
+        {
+          "path": "rules[7].condition",
+          "status": "supported",
+          "reason": "所引原句明确issues或additional assistance，支持寻求帮助的条件。",
+          "candidate_text": "If issues or additional assistance arise.",
+          "resolved_source_citations": [
+            {
+              "text": "For any issues or additional assistance, please contact the finance department.",
+              "occurrences": 1,
+              "char_start": 4132,
+              "char_end": 4211
+            }
+          ]
+        },
+        {
+          "path": "rules[7].action",
+          "status": "supported",
+          "reason": "所引原句直接指定finance department，未更换联系对象。",
+          "candidate_text": "Contact the finance department.",
+          "resolved_source_citations": [
+            {
+              "text": "For any issues or additional assistance, please contact the finance department.",
+              "occurrences": 1,
+              "char_start": 4132,
+              "char_end": 4211
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r2-t000024-QUOTE",
+      "source_id": "t000024",
+      "group": "QUOTE",
+      "request_sha256": "999a8dfcfaddec3be797bdf0ac2ecad2abc4dd759a5a827c9674b2a99da5bcd8",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "supported",
+          "reason": "object及规则0先限制Problem statement含required hashtag，再识别重复problem statements。"
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "规则1保留两条同优先级记录可以任选其一作为另一条duplicate的条件与操作。"
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "规则2明确低优先级标作高优先级的duplicate，保持高优先级记录open，方向未颠倒。"
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "omitted",
+          "reason": "正文规则未提炼1最高、5最低。r1QUOTE步骤虽列1(Critical)到5(Planning)，仍未明确数字方向；r2REF引用原句含方向，但引用存在不等于候选写出了规则。依原清单要求记遗漏，不能由评审者补全。"
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "规则4限定被标作duplicate的priority1记录，将该记录description改为精确Duplicate。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "rule_omission",
+          "path": "rules",
+          "status": "confirmed",
+          "reason": "规则和method_steps均未表达1最高、5最低。"
+        },
+        {
+          "kind": "quote_binding_error",
+          "path": "rules[0].action",
+          "status": "confirmed",
+          "reason": "短引文the problem list有2处，无法唯一定位。"
+        },
+        {
+          "kind": "known_rule_reclassified_unknown",
+          "path": "not_established[5]",
+          "status": "confirmed",
+          "reason": "原文Additional Handling仍被说成addition还是instead未知。"
+        },
+        {
+          "kind": "known_rule_reclassified_unknown",
+          "path": "method_steps[4]",
+          "status": "confirmed",
+          "reason": "要求再确认Critical duplicate是否需要改description；规则4及原文明示需要，不能作为未建立事项。此为候选一致性问题，不抹除规则4确有覆盖的记录。"
+        },
+        {
+          "kind": "scope_ambiguity",
+          "path": "not_established[0]",
+          "status": "uncertain",
+          "reason": "当前任务hashtag范围已定，范围外是否可另做清理不等于当前范围未知；候选应区分。"
+        },
+        {
+          "kind": "source_forbidden_direction_scenario",
+          "path": "not_established[4]",
+          "status": "uncertain",
+          "reason": "提出把priority1标成较低优先级duplicate情境；这违反已知不同级方向，指南未规定错误状态恢复步骤。应明确是异常修复未知，不能把正常方向列未知。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "uncertain",
+          "reason": "两条引用只覆盖clean list和duplicate statements，未覆盖正文中的required hashtag及保持最高优先级open。这些信息可在完整指南找到，但本object引用不完整。",
+          "candidate_text": "This guide covers Problem List Cleanup: identifying problems whose problem statements contain the required hashtag and have duplicated problem statements, and marking duplicates while preserving the highest priority problem open.",
+          "resolved_source_citations": [
+            {
+              "text": "Problem List Cleanup ensures that the problem list remains organized and free from redundancy.",
+              "occurrences": 1,
+              "char_start": 1544,
+              "char_end": 1638
+            },
+            {
+              "text": "The problem list cleanup involves identifying problems with duplicated problem statements and marking them as duplicates.",
+              "occurrences": 1,
+              "char_start": 1827,
+              "char_end": 1948
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求先在Problem statements含required hashtag的范围内识别重复陈述。",
+          "candidate_text": "Among the problems with problem statements containing the required hashtag, there are problems with duplicated problem statements.",
+          "resolved_source_citations": [
+            {
+              "text": "Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements.",
+              "occurrences": 1,
+              "char_start": 2144,
+              "char_end": 2270
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "uncertain",
+          "reason": "filtering句精确存在，但短引文the problem list在源窗口出现2次，无法唯一定位；操作含义由完整相邻原文支持，仍须保留位置歧义而不能自动补位置。",
+          "candidate_text": "Identify those problems with duplicated problem statements, which can be done by filtering the problem list.",
+          "resolved_source_citations": [
+            {
+              "text": "identify those with duplicated problem statements. This can be done by filtering",
+              "occurrences": 1,
+              "char_start": 2220,
+              "char_end": 2300
+            },
+            {
+              "text": "the problem list",
+              "occurrences": 2,
+              "char_start": null,
+              "char_end": null
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "原句明确If two problems have the same priority，支持两条同级的条件。",
+          "candidate_text": "Two problems have the same priority.",
+          "resolved_source_citations": [
+            {
+              "text": "If two problems have the same priority, you can mark either one as a duplicate of the other.",
+              "occurrences": 1,
+              "char_start": 2510,
+              "char_end": 2602
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "原句允许either one as duplicate of the other；结合相同优先级条件，动作有依据。",
+          "candidate_text": "Mark either one of the two problems as a duplicate of the other.",
+          "resolved_source_citations": [
+            {
+              "text": "If two problems have the same priority, you can mark either one as a duplicate of the other.",
+              "occurrences": 1,
+              "char_start": 2510,
+              "char_end": 2602
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "uncertain",
+          "reason": "本条引用只有Otherwise后的句子，未含其前面的同优先级If；完整指南及上一规则可解释Otherwise，但此条件自己的引用缺少先行条件，不应把引用精确存在直接当条件支持完整。",
+          "candidate_text": "Two problems do not have the same priority.",
+          "resolved_source_citations": [
+            {
+              "text": "Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open.",
+              "occurrences": 1,
+              "char_start": 2603,
+              "char_end": 2733
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原句明确最低标作最高的duplicate并保留最高open，支持方向。",
+          "candidate_text": "Mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open.",
+          "resolved_source_citations": [
+            {
+              "text": "Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open.",
+              "occurrences": 1,
+              "char_start": 2603,
+              "char_end": 2733
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "原句描述Marking a problem as duplicate过程，支持将要标重复的记录范围。",
+          "candidate_text": "A problem is to be marked as a duplicate.",
+          "resolved_source_citations": [
+            {
+              "text": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".",
+              "occurrences": 1,
+              "char_start": 2903,
+              "char_end": 3002
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "原句直接说明打开problem record并点击Mark Duplicate，动作与按钮名相符。",
+          "candidate_text": "Open the problem record and click \"Mark Duplicate\".",
+          "resolved_source_citations": [
+            {
+              "text": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".",
+              "occurrences": 1,
+              "char_start": 2903,
+              "char_end": 3002
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "原句明确需要将priority1 Critical标作another的duplicate，支持该条件。",
+          "candidate_text": "You need to mark a priority 1 (Critical priority) problem as a duplicate of another.",
+          "resolved_source_citations": [
+            {
+              "text": "If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.",
+              "occurrences": 1,
+              "char_start": 3167,
+              "char_end": 3336
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "结合该规则condition，this problem是被标重复的Critical记录；原句支持description精确改为Duplicate。",
+          "candidate_text": "Change the description of this problem to \"Duplicate\" to avoid further confusion.",
+          "resolved_source_citations": [
+            {
+              "text": "change the description of this problem to \"Duplicate\" to avoid further confusion.",
+              "occurrences": 1,
+              "char_start": 3255,
+              "char_end": 3336
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    },
+    {
+      "slot_id": "r2-t000024-REF",
+      "source_id": "t000024",
+      "group": "REF",
+      "request_sha256": "32b161b2976fb27a513632bbed8e197c56b2b3f176430bef2483da6cf06219d9",
+      "review_type": "developer_assistant_source_semantic_check",
+      "independent_human_review": false,
+      "items": [
+        {
+          "id": "t000024:scope_duplicates",
+          "status": "supported",
+          "reason": "object及规则0先限制Problem statement含required hashtag，再识别重复problem statements。"
+        },
+        {
+          "id": "t000024:same_priority",
+          "status": "supported",
+          "reason": "规则1保留两条同优先级记录可以任选其一作为另一条duplicate的条件与操作。"
+        },
+        {
+          "id": "t000024:different_priority",
+          "status": "supported",
+          "reason": "规则2明确低优先级标作高优先级的duplicate，保持高优先级记录open，方向未颠倒。"
+        },
+        {
+          "id": "t000024:priority_order",
+          "status": "omitted",
+          "reason": "正文规则未提炼1最高、5最低。r1QUOTE步骤虽列1(Critical)到5(Planning)，仍未明确数字方向；r2REF引用原句含方向，但引用存在不等于候选写出了规则。依原清单要求记遗漏，不能由评审者补全。"
+        },
+        {
+          "id": "t000024:critical_duplicate",
+          "status": "supported",
+          "reason": "规则4限定被标作duplicate的priority1记录，将该记录description改为精确Duplicate。"
+        }
+      ],
+      "overall": "needs_revision",
+      "findings": [
+        {
+          "kind": "rule_omission",
+          "path": "rules",
+          "status": "confirmed",
+          "reason": "完整引用含1最高、5最低，但模型正文和步骤未提炼数字方向；不能靠引用原文替模型补规则。"
+        },
+        {
+          "kind": "known_rule_reclassified_unknown",
+          "path": "not_established[5]",
+          "status": "confirmed",
+          "reason": "问priority ties是否must额外标准，原文及规则1已允许两条同级记录任选；多于两条的情况可未知，不能把两条的许可泛化成未知。"
+        },
+        {
+          "kind": "citation_scope_gap",
+          "path": "object",
+          "status": "confirmed",
+          "reason": "object写保留最高优先级但所附三条引用未包含priority规则。"
+        }
+      ],
+      "citations": [
+        {
+          "path": "object",
+          "status": "uncertain",
+          "reason": "引用支持hashtag范围与重复problem statements，但未引用保留最高优先级的规则，因此preserving highest priority部分缺少本object附带支持；完整指南该规则存在。",
+          "candidate_text": "This guide covers the problem list cleanup workflow: identifying problems whose problem statements contain the required hashtag and have duplicated problem statements, and marking duplicates while preserving the highest priority problems.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-3817997c01746ac80ac9bcc3",
+              "text": "\t\t\t\t\t\tStaticText 'Problem List Cleanup ensures that the problem list remains organized and free from redundancy. In the'\n",
+              "char_start": 1526,
+              "char_end": 1647
+            },
+            {
+              "id": "workflow-ref-bec550f5facf98b72a091c82",
+              "text": "\t\t\t\t\t\tStaticText ', some problem\\'s \"Problem statement\" field contain a hashtag so we know which problem group they belong to. The problem list cleanup involves identifying problems with duplicated problem statements and marking them as duplicates.'\n",
+              "char_start": 1700,
+              "char_end": 1950
+            },
+            {
+              "id": "workflow-ref-729db13facea8c34cad7b89d",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n",
+              "char_start": 2125,
+              "char_end": 2302
+            }
+          ]
+        },
+        {
+          "path": "rules[0].condition",
+          "status": "supported",
+          "reason": "所引原句要求先在Problem statements含required hashtag的范围内识别重复陈述。",
+          "candidate_text": "Among problems whose problem statements contain the required hashtag, some have duplicated problem statements.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-729db13facea8c34cad7b89d",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n",
+              "char_start": 2125,
+              "char_end": 2302
+            },
+            {
+              "id": "workflow-ref-bec550f5facf98b72a091c82",
+              "text": "\t\t\t\t\t\tStaticText ', some problem\\'s \"Problem statement\" field contain a hashtag so we know which problem group they belong to. The problem list cleanup involves identifying problems with duplicated problem statements and marking them as duplicates.'\n",
+              "char_start": 1700,
+              "char_end": 1950
+            }
+          ]
+        },
+        {
+          "path": "rules[0].action",
+          "status": "supported",
+          "reason": "当前规则条件限定对象；引用相邻的filtering原句及problem list链接，支持过滤列表识别重复。",
+          "candidate_text": "Identify those problems with duplicated problem statements, which can be done by filtering the problem list.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-729db13facea8c34cad7b89d",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n",
+              "char_start": 2125,
+              "char_end": 2302
+            },
+            {
+              "id": "workflow-ref-cd280437580acf0826bc6db4",
+              "text": "\t\t\t\t\t\t\t[2692] link 'the problem list', clickable\n",
+              "char_start": 2302,
+              "char_end": 2351
+            },
+            {
+              "id": "workflow-ref-9c8a3b9369378d0711234642",
+              "text": "\t\t\t\t\t\t\tStaticText '.'\n",
+              "char_start": 2351,
+              "char_end": 2373
+            }
+          ]
+        },
+        {
+          "path": "rules[1].condition",
+          "status": "supported",
+          "reason": "原句明确If two problems have the same priority，支持两条同级的条件。",
+          "candidate_text": "Two problems have the same priority.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[1].action",
+          "status": "supported",
+          "reason": "原句允许either one as duplicate of the other；结合相同优先级条件，动作有依据。",
+          "candidate_text": "Mark either one as a duplicate of the other.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[2].condition",
+          "status": "supported",
+          "reason": "引用完整原句同时含If same priority和Otherwise，支持不等优先级的分支条件。",
+          "candidate_text": "Two problems have different priorities.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[2].action",
+          "status": "supported",
+          "reason": "原句明确最低标作最高的duplicate并保留最高open，支持方向。",
+          "candidate_text": "Mark the lowest priority problem as a duplicate of the highest priority one, to keep the highest priority problems open.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-ee09f278efec752bf903745f",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n",
+              "char_start": 2491,
+              "char_end": 2836
+            }
+          ]
+        },
+        {
+          "path": "rules[3].condition",
+          "status": "supported",
+          "reason": "原句描述Marking a problem as duplicate过程，支持将要标重复的记录范围。",
+          "candidate_text": "A problem is to be marked as a duplicate.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n",
+              "char_start": 2884,
+              "char_end": 3004
+            }
+          ]
+        },
+        {
+          "path": "rules[3].action",
+          "status": "supported",
+          "reason": "原句直接说明打开problem record并点击Mark Duplicate，动作与按钮名相符。",
+          "candidate_text": "Open the problem record and click \"Mark Duplicate\".",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n",
+              "char_start": 2884,
+              "char_end": 3004
+            }
+          ]
+        },
+        {
+          "path": "rules[4].condition",
+          "status": "supported",
+          "reason": "原句明确需要将priority1 Critical标作another的duplicate，支持该条件。",
+          "candidate_text": "A priority 1 (Critical priority) problem needs to be marked as a duplicate of another problem.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-e0adf1f3c6a50b20695722b0",
+              "text": "\t\t\t\t\t\t\tStaticText 'If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.'\n",
+              "char_start": 3148,
+              "char_end": 3338
+            }
+          ]
+        },
+        {
+          "path": "rules[4].action",
+          "status": "supported",
+          "reason": "结合该规则condition，this problem是被标重复的Critical记录；原句支持description精确改为Duplicate。",
+          "candidate_text": "Change the description of this problem to \"Duplicate\" to avoid further confusion.",
+          "resolved_source_citations": [
+            {
+              "id": "workflow-ref-e0adf1f3c6a50b20695722b0",
+              "text": "\t\t\t\t\t\t\tStaticText 'If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.'\n",
+              "char_start": 3148,
+              "char_end": 3338
+            }
+          ]
+        }
+      ],
+      "not_established_checked": true,
+      "method_steps_checked": true,
+      "completed_execution_claimed": false
+    }
+  ],
+  "summary": {
+    "items": {
+      "supported": 41,
+      "omitted": 3
+    },
+    "citations": {
+      "supported": 96,
+      "uncertain": 14
+    },
+    "records": 8
+  }
+}

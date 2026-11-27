@@ -1,0 +1,1 @@
+仅在原图基础上补充失败、未评分、未知用量说明；数值来自comparison.public.json，未改评分。旧comparison.png/svg保留。

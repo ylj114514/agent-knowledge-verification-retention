@@ -1,3 +1,11 @@
+# 最新交付 · 2026-11-27
+
+[统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261127/README.md) · [近期成果PPT](deliveries/mr11-20261127/presentation/README.md)
+
+QUOTE/REF整份绑定6/10与9/10；只是形成工程与原文核查，不是Agent任务正确率。未发布新知识。已有工作、真实失败和课堂材料全部保留。
+
+---
+
 # 最新交付 · 2026-11-26
 
 [统一成果入口](deliveries/LATEST.md) · [本轮失败与复现](deliveries/mr11-20261126/README.md)
