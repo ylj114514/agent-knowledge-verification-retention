@@ -1,3 +1,11 @@
+# 最新交付 · 2026-11-28
+
+[统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261128/README.md) · [PPT与讲解](deliveries/mr11-20261128/presentation/README.md)
+
+DIRECT/CRITIQUE原文清单支持42/54、41/54；仅是候选经验形成的开发回归，不是Agent任务正确率或显著提升。失败、未核、费用完整保留，新知识未发布。
+
+---
+
 # 最新交付 · 2026-11-27
 
 [统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261127/README.md) · [近期成果PPT](deliveries/mr11-20261127/presentation/README.md)

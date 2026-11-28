@@ -1,0 +1,117 @@
+{
+  "review_type": "development_assistant_read_only_conclusion_audit",
+  "independent_human_review": false,
+  "at": "2026-11-28T12:11:53.451511+00:00",
+  "status": "supported_with_documentation_correction_verified",
+  "scope": "Numeric aggregation, protocol/version integrity, figure text and visual inspection, source-bound interpretation; not independent repeat adjudication of every semantic item",
+  "files_sha256": {
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\comparison.public.json": "fb272a8f325a3ad7cb471dea44f86f0d04e0b5fc86d76dce80233693e51f6d37",
+    "D:\\大四上实验课\\docs\\memory-research-mr11\\results-20261128.md": "bf0d1a9f3d1d7ef3b46c7ce2eaccc9ea3e2f9e195b7dc22ce733c022dc4c82be",
+    "D:\\大四上实验课\\docs\\memory-research-mr11\\failure-analysis-20261128.md": "cb1e5fddbe1a130f526cb500b1c4cadfa3b057802038ea8b089757cf588097a8",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\comparison-v2.png": "c2760354f7cbb5e5359b447eadc1186dad95f7fd2461a8b9226c3d931b255a79",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\comparison-v2.svg": "359d9aa4127cdde9ecc96be8d7ef6ee2f30b7eb91f4a3de4c2f5fcc61868c6b9",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\semantic-review.public.json": "ca9ed116e32f14640156e5805117eb220822121fb6be30fe96b9e16eca95240c",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\freeze.public.json": "cdb0bd541464e22407489db166e84140ab0b8dcd082cd56370b3673c92fb9778",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\formation.public.cost.json": "aa44c552f57acc9730a699a660033f71cf21e5dc2605ed86d7afd6550963b434",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\shared-seed-cost.public.json": "b838b2fddce109062760c0b02e56e0fc812139eb22cdffc35aa1ad84caadab13",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\source-audit.public.json": "cafd9244a8b443b58a7ebe74d66063e288ffd5107bdc1c5ed248187db5cd191a",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\ledger.final.public.json": "a18adb0c64654feedd5c5cdb0d7e27701441de9d3bfa1c714e6fe8d37ea30141"
+  },
+  "recomputed_actual_requests": {
+    "CRITIQUE": {
+      "requests": 19,
+      "tokens": 139930,
+      "cache_hit": 72832,
+      "cache_miss": 44509,
+      "output": 22589,
+      "elapsed_seconds": 131.54599999962375,
+      "errors": 0,
+      "unknown_usage": 0,
+      "estimated_cny": 0.13632164000000002
+    },
+    "DIRECT": {
+      "requests": 20,
+      "tokens": 152496,
+      "cache_hit": 97536,
+      "cache_miss": 32203,
+      "output": 22757,
+      "elapsed_seconds": 108.38899999996647,
+      "errors": 0,
+      "unknown_usage": 0,
+      "estimated_cny": 0.12518172
+    }
+  },
+  "checks": [
+    {
+      "id": "fixed_denominator",
+      "status": "pass",
+      "evidence": "27 frozen source check items x 2 repeats per arm = 54 per arm; 108 total; 7 not_scored remain in CRITIQUE denominator. DIRECT supported 42/54; CRITIQUE 41/54."
+    },
+    {
+      "id": "whole_drafts",
+      "status": "pass",
+      "evidence": "20 planned slots; 19 full outputs all needs_revision; r1-t000062-CRITIQUE has no stage2 after 9 issues exceeded predeclared 8 cap; not_assessed with 7 not_scored, not network failure."
+    },
+    {
+      "id": "independent_sources",
+      "status": "pass",
+      "evidence": "5 distinct public guide source IDs, 2 repeats each; development regression, not 20 independent tasks or a held-out official benchmark."
+    },
+    {
+      "id": "cost_tokens",
+      "status": "pass",
+      "evidence": "39 actual requests, 292426 tokens, zero unknown usage, zero request errors, no retries; sum usage-based off_peak estimate 0.26150336 CNY; not account bill; historic five seed requests 27931 tokens/0.04332584 CNY separately retained and not double counted."
+    },
+    {
+      "id": "protocol_integrity",
+      "status": "pass",
+      "evidence": {
+        "frozen_file_count": 28,
+        "mismatches": [],
+        "semantic_checklist_sha256": "62946ed650ab4e8508221a008b66c607bc60b296f3f8ab6b3cd59de80c6625ff"
+      }
+    },
+    {
+      "id": "paper_adaptation",
+      "status": "pass",
+      "evidence": "Self-Refine previously studied in MR1; current equal two-request strategy comparison revises candidate experience against source, not original seven-task replication, new algorithm, pure single-component ablation, Agent accuracy or cross-session effectiveness."
+    },
+    {
+      "id": "chart_v2",
+      "status": "pass",
+      "evidence": "PNG visually inspected and SVG text audited. Values, 54 denominators, cost labels, 19 needing revision, 5 sources, gate failure, no publication and no cross-task claim agree with source JSON."
+    },
+    {
+      "id": "causal_boundary",
+      "status": "pass",
+      "evidence": "Only one repeat of t62 has three local checklist changes; all drafts still need revision and another repeat is gated. Cost +8.9% depends on measured cache mix; no claim of stable effectiveness or efficiency."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "documentation",
+      "status": "corrected_verified",
+      "path": "D:\\大四上实验课\\docs\\memory-research-mr11\\failure-analysis-20261128.md",
+      "line": 7,
+      "before": "填表、过滤、排序",
+      "after": "填表、过滤、下单；Order items指服务目录按数量下单",
+      "evidence": "Frozen semantic-checklist.json lines509/519 and original review-61-62-91-v1.json lines1525/4848/5689 already use service catalog/quantity order semantics. Scoring was not based on sorting.",
+      "score_unchanged": true
+    },
+    {
+      "id": "F2",
+      "severity": "naming_note",
+      "status": "documented_not_numeric_error",
+      "path": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261128-source-revision-v1\\formation.public.cost.json",
+      "evidence": "Legacy normalized_peak_cny field is populated using explicitly declared period=off_peak and rates .02/1/4 CNY per million. Present as recorded-rate usage estimate, not peak billing or actual account bill; report/chart wording does so."
+    }
+  ],
+  "mutations": {
+    "D_source": false,
+    "scoring_rules": false,
+    "model_requests": 0,
+    "knowledge_publication": false
+  },
+  "score_unchanged": true
+}

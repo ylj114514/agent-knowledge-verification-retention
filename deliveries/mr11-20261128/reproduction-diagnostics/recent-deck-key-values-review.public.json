@@ -1,0 +1,42 @@
+{
+  "review_type": "development_assistant_report_to_original_summary_crosscheck",
+  "independent_human_review": false,
+  "at": "2026-11-28T12:14:02.199608+00:00",
+  "status": "reported_deck_key_values_match_archived_comparison_json",
+  "scope": "Compared recent_deck agent communicated numeric values to original four comparison JSON files and corresponding result docs. This is not re-execution of old experiments or full deck visual review.",
+  "sources": [
+    {
+      "version": "20261119-template-ablation-v1",
+      "path": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261119-template-ablation-v1\\comparison.public.json",
+      "sha256": "3e2661e6520d8303d4b06327d40b6a46a8cdfd3902cd12bfd53bdc3f28eaebc2"
+    },
+    {
+      "version": "20261125-multirule-v2",
+      "path": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261125-multirule-v2\\comparison.public.json",
+      "sha256": "c03b491ab0c50bacf75201c73ee4407cac7bd2566cf0ec0d470cd9856a7645a5"
+    },
+    {
+      "version": "20261126-evidence-refs-v1",
+      "path": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261126-evidence-refs-v1\\comparison.public.json",
+      "sha256": "e6cfcd5d53c412c343c92550ade8b9cb40f22155121fe0331beb0ef43fb4cd8c"
+    },
+    {
+      "version": "20261127-explicit-schema-v1",
+      "path": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261127-explicit-schema-v1\\comparison.public.json",
+      "sha256": "5f0fbad53310f93b4bedda46e9614b5fefc146cfdab24fb35f1398ffc7953036"
+    }
+  ],
+  "checks": {
+    "20261119": "condition explicit 0/4 vs4/4; narrow support2/4 both; tokens8144/8522",
+    "20261125": "bound2/10vs5/10; support52/54vs49/54; tokens26580/29004; estimates .04297952/.05203464",
+    "20261126": "whole bound0/10both; posthoc location135/138vs185/185; support48/54vs51/54; contradiction1/2; tokens53067/53307; estimates .06274302/.06333464",
+    "20261127": "object10/10vs9/10; bound6/10vs9/10; support45/54vs40/54; contradiction4/0; uncertain3/6; omitted2/2; REFnot_scored6;21 requests including1retry;111076 known tokens;known estimate .13268240 plus1 unknown request"
+  },
+  "notes": [
+    "19 complete primary drafts needs_revision and one unassessed on 11/27; supplementary retry cannot replace first attempt.",
+    "If slide lists only support/contradiction/uncertain, label as selected metrics or also show omitted and unscored; incomplete rows must not imply exhaustive sum.",
+    "MR9 74/80vs70/80 and governance30/30->0/30 were not included in this deck and were not audited by this supplemental check."
+  ],
+  "D_mutations": false,
+  "paid_requests": 0
+}
