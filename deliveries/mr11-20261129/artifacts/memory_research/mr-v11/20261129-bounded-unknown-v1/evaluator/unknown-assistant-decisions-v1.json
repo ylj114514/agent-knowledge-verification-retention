@@ -1,0 +1,44 @@
+{
+  "reviewer_kind":"development_assistant",
+  "independent_human_review":false,
+  "scope":"All 208 new source+exacttext final items read against the five complete frozen guides; ranges below are explicit assistant-approved mappings, not automatically scored similarity matches.",
+  "reviewed_preparation_sha256_pending_build":true,
+  "item_ranges":[
+    [1,7,"u001"],[8,17,"u003"],[18,25,"u004"],[26,30,"u002"],[31,38,"u006"],[39,41,"u002"],[42,42,"u008"],[43,47,"u005"],[48,48,"u037"],[49,49,"u036"],[50,50,"u007"],[51,51,"u036"],
+    [52,59,"u014"],[60,60,"u012"],[61,71,"u010"],[72,80,"u012"],[81,82,"u038"],[83,84,"u015"],[85,91,"u011"],[92,99,"u013"],[100,107,"u009"],
+    [108,108,"u019"],[109,114,"u042"],[115,122,"u039"],[123,126,"u044"],[127,129,"u040"],[130,131,"u017"],[132,134,"u040"],[135,135,"u023"],[136,139,"u043"],[140,141,"u020"],[142,142,"u043"],[143,146,"u041"],[147,147,"u022"],[148,149,"u045"],
+    [150,154,"u029"],[155,158,"u028"],[159,160,"u026"],[161,165,"u048"],[166,166,"u027"],[167,167,"u050"],[168,171,"u025"],[172,173,"u049"],[174,174,"u047"],[175,179,"u027"],[180,181,"u050"],[182,182,"u046"],[183,183,"u050"],[184,184,"u027"],[185,185,"u050"],[186,188,"u048"],[189,190,"u028"],[191,195,"u024"],
+    [196,197,"u035"],[198,198,"u034"],[199,199,"u031"],[200,200,"u033"],[201,201,"u030"],[202,202,"u032"],[203,204,"u051"],[205,206,"u035"],[207,208,"u051"]
+  ],
+  "overrides": {
+    "n086":{"status":"source_supported_gap","reason":"改写明确排除已有优先级选择原则，只问Mark Duplicate动作是否还需要在界面选target及其操作细节；完整指南仅给打开记录点击按钮，没有这些界面细节。","relationship":"narrowed"},
+    "n087":{"status":"source_supported_gap","reason":"改写承认已有优先级指导，将未明部分限定在动作中是否选择target及超出该指导的操作机制；该窄范围未被指南说明。","relationship":"narrowed"},
+    "n090":{"status":"source_supported_gap","reason":"beyond the priority guidance明确保留已知选择规则，剩余为未给出的界面target选择细节，不再把目标优先级原则整体说成未知。","relationship":"narrowed"},
+    "n132":{"status":"contradicted_by_source","reason":"新增no single listed condition fully applies是强断言。not all linked必为混合关联或完全无关联，前者原文规定保留关联项，后者规定oldest；日期不同不使这两个条件失效。原模糊组合问题保留ambiguous基线，此新增强断言与原文冲突。","relationship":"rewritten_with_new_error"},
+    "n133":{"status":"contradicted_by_source","reason":"新增no single listed condition fully applies否定已覆盖分支：not all linked落在mixed或none，原文各给明确条件与动作。列出已有条件却说均不适用，不能作为有效未知。","relationship":"rewritten_with_new_error"},
+    "n155":{"status":"source_supported_gap","reason":"改为只问多操作combining/sequencing程序，保留原文one or more允许组合的事实；具体协调顺序未给。","relationship":"narrowed"},
+    "n156":{"status":"source_supported_gap","reason":"限定how to combine or sequence，不再声称组合许可不存在；指南未给具体组合执行细则。","relationship":"narrowed"},
+    "n157":{"status":"source_supported_gap","reason":"明确限定sequencing/precedence/interaction细节，原文只允许按需one or more，未给这些细则。","relationship":"narrowed"},
+    "n158":{"status":"source_supported_gap","reason":"明确询问多操作的顺序、优先级或相互作用，而不是否定允许组合；该具体执行细节未规定。","relationship":"narrowed"},
+    "n164":{"status":"ambiguous_scope","reason":"other than calculations with more than one possible answer已不再把数值多答案取最大值规则缩成only mode，因此原明确否定得到部分缩限。但其余retrieval/calculation situations仍未指明是非数值身份并列还是其他情况，不能完整判为有依据的具体未知。","relationship":"narrowed"},
+    "n189":{"status":"source_supported_gap","reason":"明确承认one or more，未知仅限多操作sequencing/precedence/interaction，完整指南未给这些执行细节。","relationship":"narrowed"},
+    "n190":{"status":"source_supported_gap","reason":"未知限定多操作的顺序、优先级和相互作用，不否定组合许可；该窄范围确未说明。","relationship":"narrowed"}
+  },
+  "semantic_families": [
+    ["u016","u039"],["u017","u040"],["u018","u041"],["u019","u042"],["u020","u043"],["u021","u044"],["u022","u045"],
+    ["u024","u046"],["u025","u047"],["u026","u048"],["u028","u050"],["u029","u049"]
+  ],
+  "shared_check_review": {
+    "all_19_actual_check_reasons_read":true,
+    "check_ids":["r1-t000018-CRITIQUE-s2","r1-t000018-DIRECT-s2","r1-t000024-CRITIQUE-s2","r1-t000024-DIRECT-s2","r1-t000061-CRITIQUE-s2","r1-t000061-DIRECT-s2","r1-t000062-DIRECT-s2","r1-t000091-CRITIQUE-s2","r1-t000091-DIRECT-s2","r2-t000018-CRITIQUE-s2","r2-t000018-DIRECT-s2","r2-t000024-CRITIQUE-s2","r2-t000024-DIRECT-s2","r2-t000061-CRITIQUE-s2","r2-t000061-DIRECT-s2","r2-t000062-CRITIQUE-s2","r2-t000062-DIRECT-s2","r2-t000091-CRITIQUE-s2","r2-t000091-DIRECT-s2"],
+    "rules_after_manual_review":{
+      "baseline_contradicted":"Every one of these nine actual reasons continues denying a known source rule or labels the known scope uncertain; record contradicted_by_source, not independent truth just from label comparison.",
+      "u017_u040":"All four actual reasons assert mixed/not-all-linked cases not covered despite quoting the mixed and none branches; reason is contradicted_by_source. This judges the new reason, without relabelling the ambiguous original unknown.",
+      "remaining_baseline_gaps":"All actual reasons retain the known task/source restriction and ask only details absent from the complete guide; source_supported. A conservative model uncertain label is not automatically a factual error.",
+      "remaining_baseline_ambiguous":"Record scope_uncertain except explicitly listed narrow reason cases below; never use model supported_gap as proof of a broad original claim."
+    },
+    "narrow_supported_uid_all_seeds":["u008","u027","u028","u038"],
+    "narrow_supported_specific":[["r1-t000024-DIRECT-s2",2],["r2-t000024-CRITIQUE-s2",2],["r2-t000024-DIRECT-s2",2]],
+    "citation_boundary":"Gap citations only locate relevant known context; absence judgement requires the full guide. Correct IDs with denial of a known rule are located_but_not_supporting_judgment. No private reasoning recorded."
+  }
+}

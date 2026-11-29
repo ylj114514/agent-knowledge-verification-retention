@@ -1,3 +1,11 @@
+# 最新交付 · 2026-11-29
+
+[统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261129/README.md) · [PPT与讲解](deliveries/mr11-20261129/presentation/README.md)
+
+95次真实请求；FULL/PATCH原错误明确修复均0/18，PATCH新增2条矛盾。受限字段修订费用估算下降60.8%（共享检查另列），尚未证明语义质量或Agent正确率提升。76份候选与全部失败保留，新知识未发布。
+
+---
+
 # 最新交付 · 2026-11-28
 
 [统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261128/README.md) · [PPT与讲解](deliveries/mr11-20261128/presentation/README.md)

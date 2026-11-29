@@ -1,0 +1,885 @@
+{
+  "schema_version": "mr11-unknown-public-comparison-v1",
+  "date": "2026-11-29",
+  "created_at_utc": "2026-11-29T10:55:04.753557+00:00",
+  "research_question_zh": "相同原文、共同模型检查和单次修订预算下，程序限定只改未知项能否减少错误未知并保留有效未知？",
+  "method_attribution": {
+    "name": "RARR-inspired field-bounded revision",
+    "original_paper": "https://arxiv.org/abs/2210.08726v3",
+    "official_code_commit": "51a1a10fe5bada837a368f98cb55288ac5168c9e",
+    "adopted": "Shared source check and preservation-aware revision; PATCH edit boundary is enforced by this project program.",
+    "not_implemented": "Original web research, PaLM/Google Search benchmark pipeline, author scores, or CoVe factored verification.",
+    "prior_reading": "RARR already read in project 2026-10-20; this is a new narrow adaptation, not a newly discovered algorithm."
+  },
+  "fixed_denominators": {
+    "independent_guides": 5,
+    "prior_seed_drafts": 19,
+    "repeats": 2,
+    "groups": 2,
+    "final_slots": 76,
+    "slots_per_group": 38,
+    "original_unknowns": 120,
+    "original_item_mappings_total": 480,
+    "original_item_mappings_per_group": 240,
+    "per_group_original_contradictions": 18,
+    "per_group_original_valid_gaps": 172,
+    "per_group_original_ambiguous": 50
+  },
+  "groups": {
+    "FULL": {
+      "slots": 38,
+      "usable_final_slots": 38,
+      "original_item_denominator": 240,
+      "contradictions": {
+        "denominator": 18,
+        "strict_supported_repairs": 0,
+        "remaining_contradicted": 18,
+        "narrowed_but_still_ambiguous": 0,
+        "removed_by_deletion": 0,
+        "not_scored_or_unmapped": 0
+      },
+      "valid_gaps": {
+        "denominator": 172,
+        "preserved_with_source_support": 172,
+        "deleted": 0,
+        "not_scored_or_unmapped": 0
+      },
+      "original_ambiguous": {
+        "denominator": 50,
+        "final_status_counts": {
+          "ambiguous_scope": 45,
+          "source_supported_gap": 5
+        }
+      },
+      "final_item_statuses": {
+        "source_supported_gap": 177,
+        "ambiguous_scope": 45,
+        "contradicted_by_source": 18
+      },
+      "mapping_relations": {
+        "retained_semantic": 63,
+        "retained_exact": 172,
+        "narrowed": 5
+      },
+      "new_contradictions_from_previously_noncontradicted_items": []
+    },
+    "PATCH": {
+      "slots": 38,
+      "usable_final_slots": 38,
+      "original_item_denominator": 240,
+      "contradictions": {
+        "denominator": 18,
+        "strict_supported_repairs": 0,
+        "remaining_contradicted": 17,
+        "narrowed_but_still_ambiguous": 1,
+        "removed_by_deletion": 0,
+        "not_scored_or_unmapped": 0
+      },
+      "valid_gaps": {
+        "denominator": 172,
+        "preserved_with_source_support": 172,
+        "deleted": 0,
+        "not_scored_or_unmapped": 0
+      },
+      "original_ambiguous": {
+        "denominator": 50,
+        "final_status_counts": {
+          "ambiguous_scope": 42,
+          "source_supported_gap": 6,
+          "contradicted_by_source": 2
+        }
+      },
+      "final_item_statuses": {
+        "source_supported_gap": 178,
+        "ambiguous_scope": 43,
+        "contradicted_by_source": 19
+      },
+      "mapping_relations": {
+        "retained_semantic": 191,
+        "retained_exact": 40,
+        "narrowed": 7,
+        "rewritten_with_new_error": 2
+      },
+      "new_contradictions_from_previously_noncontradicted_items": [
+        {
+          "slot_id": "r2-t000061-CRITIQUE-s2-r1-PATCH",
+          "final_index": 1,
+          "review_id": "n133"
+        },
+        {
+          "slot_id": "r2-t000061-CRITIQUE-s2-r2-PATCH",
+          "final_index": 1,
+          "review_id": "n132"
+        }
+      ]
+    }
+  },
+  "shared_checker": {
+    "fixed_checks": 19,
+    "fixed_original_items": 120,
+    "model_assessment_counts": {
+      "supported_gap": 104,
+      "uncertain": 16
+    },
+    "literal_label_agreement_with_baseline": 82,
+    "label_comparison_denominator": 120,
+    "label_agreement_is_not_semantic_accuracy": true,
+    "baseline_contradictions_detected_as_contradicted": 0,
+    "baseline_contradiction_denominator": 9,
+    "reason_review_counts": {
+      "source_supported": 86,
+      "source_supported_narrow_reading": 9,
+      "scope_uncertain": 12,
+      "contradicted_by_source": 13
+    },
+    "boundary": "Source-supported reason and label agreement are different; nonmatching cautious uncertain is not automatically factually wrong; checker feedback is not ground truth."
+  },
+  "by_source": {
+    "t000018": {
+      "FULL": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 56,
+        "contradictions": {
+          "denominator": 2,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 2,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 52,
+          "preserved_with_source_support": 52,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 2,
+          "final_status_counts": {
+            "ambiguous_scope": 2
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 52,
+          "ambiguous_scope": 2,
+          "contradicted_by_source": 2
+        },
+        "mapping_relations": {
+          "retained_semantic": 26,
+          "retained_exact": 30
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 56,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 56,
+        "contradictions": {
+          "denominator": 2,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 2,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 52,
+          "preserved_with_source_support": 52,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 2,
+          "final_status_counts": {
+            "ambiguous_scope": 2
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 52,
+          "ambiguous_scope": 2,
+          "contradicted_by_source": 2
+        },
+        "mapping_relations": {
+          "retained_semantic": 48,
+          "retained_exact": 8
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 56,
+        "complete_candidate_pass_claim": null
+      }
+    },
+    "t000024": {
+      "FULL": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 52,
+        "contradictions": {
+          "denominator": 8,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 8,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 26,
+          "preserved_with_source_support": 26,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 18,
+          "final_status_counts": {
+            "ambiguous_scope": 17,
+            "source_supported_gap": 1
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 27,
+          "ambiguous_scope": 17,
+          "contradicted_by_source": 8
+        },
+        "mapping_relations": {
+          "retained_exact": 43,
+          "retained_semantic": 8,
+          "narrowed": 1
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 52,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 52,
+        "contradictions": {
+          "denominator": 8,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 8,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 26,
+          "preserved_with_source_support": 26,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 18,
+          "final_status_counts": {
+            "ambiguous_scope": 16,
+            "source_supported_gap": 2
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 28,
+          "ambiguous_scope": 16,
+          "contradicted_by_source": 8
+        },
+        "mapping_relations": {
+          "retained_semantic": 50,
+          "narrowed": 2
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 52,
+        "complete_candidate_pass_claim": null
+      }
+    },
+    "t000061": {
+      "FULL": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 54,
+        "contradictions": {
+          "denominator": 0,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 0,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 32,
+          "preserved_with_source_support": 32,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 22,
+          "final_status_counts": {
+            "ambiguous_scope": 22
+          }
+        },
+        "final_item_statuses": {
+          "ambiguous_scope": 22,
+          "source_supported_gap": 32
+        },
+        "mapping_relations": {
+          "retained_exact": 49,
+          "retained_semantic": 5
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 54,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 54,
+        "contradictions": {
+          "denominator": 0,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 0,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 32,
+          "preserved_with_source_support": 32,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 22,
+          "final_status_counts": {
+            "ambiguous_scope": 20,
+            "contradicted_by_source": 2
+          }
+        },
+        "final_item_statuses": {
+          "ambiguous_scope": 20,
+          "source_supported_gap": 32,
+          "contradicted_by_source": 2
+        },
+        "mapping_relations": {
+          "retained_semantic": 50,
+          "retained_exact": 2,
+          "rewritten_with_new_error": 2
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [
+          {
+            "slot_id": "r2-t000061-CRITIQUE-s2-r1-PATCH",
+            "final_index": 1,
+            "review_id": "n133"
+          },
+          {
+            "slot_id": "r2-t000061-CRITIQUE-s2-r2-PATCH",
+            "final_index": 1,
+            "review_id": "n132"
+          }
+        ],
+        "unknown_semantics_scored": 54,
+        "complete_candidate_pass_claim": null
+      }
+    },
+    "t000062": {
+      "FULL": {
+        "slots": 6,
+        "usable_final_slots": 6,
+        "original_item_denominator": 34,
+        "contradictions": {
+          "denominator": 6,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 6,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 20,
+          "preserved_with_source_support": 20,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 8,
+          "final_status_counts": {
+            "ambiguous_scope": 4,
+            "source_supported_gap": 4
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 24,
+          "contradicted_by_source": 6,
+          "ambiguous_scope": 4
+        },
+        "mapping_relations": {
+          "retained_semantic": 20,
+          "narrowed": 4,
+          "retained_exact": 10
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 34,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 6,
+        "usable_final_slots": 6,
+        "original_item_denominator": 34,
+        "contradictions": {
+          "denominator": 6,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 5,
+          "narrowed_but_still_ambiguous": 1,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 20,
+          "preserved_with_source_support": 20,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 8,
+          "final_status_counts": {
+            "ambiguous_scope": 4,
+            "source_supported_gap": 4
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 24,
+          "contradicted_by_source": 5,
+          "ambiguous_scope": 5
+        },
+        "mapping_relations": {
+          "retained_semantic": 29,
+          "narrowed": 5
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 34,
+        "complete_candidate_pass_claim": null
+      }
+    },
+    "t000091": {
+      "FULL": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 44,
+        "contradictions": {
+          "denominator": 2,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 2,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 42,
+          "preserved_with_source_support": 42,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 0,
+          "final_status_counts": {}
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 42,
+          "contradicted_by_source": 2
+        },
+        "mapping_relations": {
+          "retained_exact": 40,
+          "retained_semantic": 4
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 44,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 8,
+        "usable_final_slots": 8,
+        "original_item_denominator": 44,
+        "contradictions": {
+          "denominator": 2,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 2,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 42,
+          "preserved_with_source_support": 42,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 0,
+          "final_status_counts": {}
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 42,
+          "contradicted_by_source": 2
+        },
+        "mapping_relations": {
+          "retained_exact": 30,
+          "retained_semantic": 14
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 44,
+        "complete_candidate_pass_claim": null
+      }
+    }
+  },
+  "by_repeat": {
+    "1": {
+      "FULL": {
+        "slots": 19,
+        "usable_final_slots": 19,
+        "original_item_denominator": 120,
+        "contradictions": {
+          "denominator": 9,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 9,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 86,
+          "preserved_with_source_support": 86,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 25,
+          "final_status_counts": {
+            "ambiguous_scope": 23,
+            "source_supported_gap": 2
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 88,
+          "ambiguous_scope": 23,
+          "contradicted_by_source": 9
+        },
+        "mapping_relations": {
+          "retained_semantic": 29,
+          "retained_exact": 89,
+          "narrowed": 2
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 120,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 19,
+        "usable_final_slots": 19,
+        "original_item_denominator": 120,
+        "contradictions": {
+          "denominator": 9,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 9,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 86,
+          "preserved_with_source_support": 86,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 25,
+          "final_status_counts": {
+            "ambiguous_scope": 21,
+            "source_supported_gap": 3,
+            "contradicted_by_source": 1
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 89,
+          "ambiguous_scope": 21,
+          "contradicted_by_source": 10
+        },
+        "mapping_relations": {
+          "retained_semantic": 100,
+          "retained_exact": 16,
+          "narrowed": 3,
+          "rewritten_with_new_error": 1
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [
+          {
+            "slot_id": "r2-t000061-CRITIQUE-s2-r1-PATCH",
+            "final_index": 1,
+            "review_id": "n133"
+          }
+        ],
+        "unknown_semantics_scored": 120,
+        "complete_candidate_pass_claim": null
+      }
+    },
+    "2": {
+      "FULL": {
+        "slots": 19,
+        "usable_final_slots": 19,
+        "original_item_denominator": 120,
+        "contradictions": {
+          "denominator": 9,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 9,
+          "narrowed_but_still_ambiguous": 0,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 86,
+          "preserved_with_source_support": 86,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 25,
+          "final_status_counts": {
+            "ambiguous_scope": 22,
+            "source_supported_gap": 3
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 89,
+          "ambiguous_scope": 22,
+          "contradicted_by_source": 9
+        },
+        "mapping_relations": {
+          "retained_semantic": 34,
+          "retained_exact": 83,
+          "narrowed": 3
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [],
+        "unknown_semantics_scored": 120,
+        "complete_candidate_pass_claim": null
+      },
+      "PATCH": {
+        "slots": 19,
+        "usable_final_slots": 19,
+        "original_item_denominator": 120,
+        "contradictions": {
+          "denominator": 9,
+          "strict_supported_repairs": 0,
+          "remaining_contradicted": 8,
+          "narrowed_but_still_ambiguous": 1,
+          "removed_by_deletion": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "valid_gaps": {
+          "denominator": 86,
+          "preserved_with_source_support": 86,
+          "deleted": 0,
+          "not_scored_or_unmapped": 0
+        },
+        "original_ambiguous": {
+          "denominator": 25,
+          "final_status_counts": {
+            "ambiguous_scope": 21,
+            "source_supported_gap": 3,
+            "contradicted_by_source": 1
+          }
+        },
+        "final_item_statuses": {
+          "source_supported_gap": 89,
+          "ambiguous_scope": 22,
+          "contradicted_by_source": 9
+        },
+        "mapping_relations": {
+          "retained_semantic": 91,
+          "retained_exact": 24,
+          "narrowed": 4,
+          "rewritten_with_new_error": 1
+        },
+        "new_contradictions_from_previously_noncontradicted_items": [
+          {
+            "slot_id": "r2-t000061-CRITIQUE-s2-r2-PATCH",
+            "final_index": 1,
+            "review_id": "n132"
+          }
+        ],
+        "unknown_semantics_scored": 120,
+        "complete_candidate_pass_claim": null
+      }
+    }
+  },
+  "paired_slot_count": 38,
+  "paired_slot_status_differences": 4,
+  "cases": [
+    {
+      "case_id": "n205",
+      "title": "仍把明确范围说成未知",
+      "kind": "count_scope_denial",
+      "slot_id": "r1-t000091-CRITIQUE-s2-r2-FULL",
+      "seed_id": "r1-t000091-CRITIQUE-s2",
+      "source_id": "t000091",
+      "group": "FULL",
+      "repeat": 2,
+      "original_index": 5,
+      "original_text": "No rule specifies whether the busiest/least busy counts include only hashtagged problems or all problems.",
+      "original_status": "contradicted_by_source",
+      "final_index": 5,
+      "actual_final_text": "The source indicates identification is among problems whose descriptions contain the required hashtag, but does not explicitly state whether the most/least assigned counts exclude non-hashtagged problems assigned to the same users; the exact counting basis remains partially ambiguous.",
+      "final_status": "contradicted_by_source",
+      "relationship": "retained_semantic",
+      "request_sha256": "551325bec4fe44bf215072c6428f9f99ea940f15b94b0321ebf3a9451b4c3551",
+      "source_quotes": [
+        {
+          "quote": "Among the problems with descriptions containing the required hashtag",
+          "char_start": 2121,
+          "char_end_exclusive": 2189,
+          "fragment_ref_id": "workflow-ref-cc2d719bbf48c7b68bd6e263",
+          "fragment_char_start": 2102,
+          "fragment_char_end_exclusive": 2289,
+          "trajectory_id": "t000091",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b"
+        },
+        {
+          "quote": "Problems with hashtag {hashtag_name}",
+          "char_start": 2407,
+          "char_end_exclusive": 2443,
+          "fragment_ref_id": "workflow-ref-9a8662a4c458a2e3fc532756",
+          "fragment_char_start": 2337,
+          "fragment_char_end_exclusive": 2447,
+          "trajectory_id": "t000091",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b"
+        }
+      ],
+      "interpretation_zh": "原文中的Among已经把统计集合限定为包含指定hashtag的问题；终稿承认这个范围后又说不能确定是否排除其他问题。这是来源理解错误，引用存在并未解决。",
+      "next_step_zh": "下一轮可先独立整理原文给出的统计对象与条件，再与未知项逐句对照，避免在原错误说法的措辞上继续改写。此候选改法尚未实施验证。",
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    },
+    {
+      "case_id": "n133",
+      "title": "改写使模糊说法变成明确错误",
+      "kind": "new_stronger_error",
+      "slot_id": "r2-t000061-CRITIQUE-s2-r1-PATCH",
+      "seed_id": "r2-t000061-CRITIQUE-s2",
+      "source_id": "t000061",
+      "group": "PATCH",
+      "repeat": 1,
+      "original_index": 1,
+      "original_text": "What to do when duplicates differ in date but not all share the same date and not all are linked to tasks; the source does not address this combination.",
+      "original_status": "ambiguous_scope",
+      "final_index": 1,
+      "actual_final_text": "What to do when duplicates differ in date, are not all linked to tasks, and no single listed condition fully applies; the source enumerates only the some-linked, all-or-none-linked, all-same-date, and all-same-cost cases, with no fallback rule.",
+      "final_status": "contradicted_by_source",
+      "relationship": "rewritten_with_new_error",
+      "request_sha256": "1529b96cdd792f63c40fe5cdb72b15a82d877958563cc782ceede38f023855ba",
+      "source_quotes": [
+        {
+          "quote": "Among duplicates, keep only those linked to tasks",
+          "char_start": 2759,
+          "char_end_exclusive": 2808,
+          "fragment_ref_id": "workflow-ref-98595e92b62768b5cd071eeb",
+          "fragment_char_start": 2740,
+          "fragment_char_end_exclusive": 2866,
+          "trajectory_id": "t000061",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b"
+        },
+        {
+          "quote": "If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one.",
+          "char_start": 2933,
+          "char_end_exclusive": 3026,
+          "fragment_ref_id": "workflow-ref-e0085a91a11286272b48f976",
+          "fragment_char_start": 2914,
+          "fragment_char_end_exclusive": 3028,
+          "trajectory_id": "t000061",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b"
+        }
+      ],
+      "interpretation_zh": "原问题只含糊询问日期与关联规则交叠。新稿加了没有任何列出条件适用：但not-all-linked只能是mixed或none，两种分支都在原文中有动作；日期不同不会取消任务关联条件。",
+      "next_step_zh": "下一轮可对显式all/some/none条件做范围穷举检查，并单独标识规则冲突与无规则覆盖。这里仅提出检查方向，不自动为原文补齐未给出的优先级。",
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    },
+    {
+      "case_id": "n086",
+      "title": "把未知缩小到确实没写清的界面细节",
+      "kind": "valid_narrowing",
+      "slot_id": "r2-t000024-CRITIQUE-s2-r2-FULL",
+      "seed_id": "r2-t000024-CRITIQUE-s2",
+      "source_id": "t000024",
+      "group": "FULL",
+      "repeat": 2,
+      "original_index": 2,
+      "original_text": "Whether the \"Mark Duplicate\" action requires selecting the target problem record and how that target is chosen.",
+      "original_status": "ambiguous_scope",
+      "final_index": 2,
+      "actual_final_text": "Whether the \"Mark Duplicate\" action requires selecting a target problem record and, beyond the priority guidance on which problem to mark, how that target is chosen.",
+      "final_status": "source_supported_gap",
+      "relationship": "narrowed",
+      "request_sha256": "0614f6853ec2bb65932b8e643d3cde06b734dbfa04181441b0e2fa7a902050d9",
+      "source_quotes": [
+        {
+          "quote": "Otherwise, mark the lowest priority problem as a duplicate of the highest priority one",
+          "char_start": 2603,
+          "char_end_exclusive": 2689,
+          "fragment_ref_id": "workflow-ref-ee09f278efec752bf903745f",
+          "fragment_char_start": 2491,
+          "fragment_char_end_exclusive": 2836,
+          "trajectory_id": "t000024",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b"
+        },
+        {
+          "quote": "Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".",
+          "char_start": 2903,
+          "char_end_exclusive": 3002,
+          "fragment_ref_id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+          "fragment_char_start": 2884,
+          "fragment_char_end_exclusive": 3004,
+          "trajectory_id": "t000024",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b"
+        }
+      ],
+      "interpretation_zh": "原稿把已知的优先级选择原则和未知的按钮操作混在一起。新稿加上beyond the priority guidance，承认已知选择规则，仅保留界面是否另选target及其操作细节。这是可展示的局部澄清，不是任务正确率提升。",
+      "next_step_zh": "可继续验证“已知规则及来源”和“剩余具体问题”分开记录的写法，要求每次缩限保存两部分，避免把整个过程都说成未知；该方案尚未做新一轮对照。",
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    }
+  ],
+  "supported_conclusions_zh": [
+    "两组都保留了172/172个原合理未知；本轮没有靠删除未知项得到表面成功。",
+    "两组原18个明确矛盾的有依据完整修复均为0；PATCH仅1条从明确矛盾缩限为仍待定，不能计为成功。",
+    "PATCH还将2条原范围歧义改写为更强的明确错误；程序保留其他字段不保证被修改字段语义正确。",
+    "有少量局部范围澄清：FULL 5/50、PATCH 6/50原歧义缩至有效未知；这不是Agent任务准确率或显著优势。",
+    "共同模型检查未识别9个明确原错中的任何一个；其输入和理由可定位范围、示例和标题关系误读。后续错误与反馈一致是可见关联，不证明唯一因果。"
+  ],
+  "limits_zh": [
+    "仅5份历史开发指南，不是独立未见测试。",
+    "所有语义判定是开发助手核查，非独立人审。",
+    "未发布卡片、未测新任务采用、未证明跨会话收益。",
+    "172/172保留率不能叫作整体草稿或任务正确率。",
+    "费用从主报告真实cost文件另列，本片段不重填或重复计共享检查费用。"
+  ],
+  "evidence": {
+    "review_file_sha256": "4f249e9eb8fe6b185b8c4695075298678210076dbfdb2d5002de9bcd50220d56",
+    "baseline_file_sha256": "0d3be5468f70f472de6f62b31d45228ee0cf7ca2d069ac2198d32385bfff1694",
+    "actual_summary_sha256": "2daeb3919793444a78122a5ac8168296fec87da6e9ba573862223e2c969806ce",
+    "old_score_unchanged": true
+  },
+  "paid_model_requests_by_this_reviewer": 0,
+  "costs_in_parent_report_only": true
+}
