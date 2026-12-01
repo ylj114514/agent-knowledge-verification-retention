@@ -1,3 +1,11 @@
+# 最新交付 · 2026-12-01
+
+[统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261201/README.md)
+
+165次真实请求；DRAFT与BLIND明确修复分别0/6、1/6。两次首请求网络失败仍保留；仅5份历史来源，不是Agent任务准确率。全部候选待核且未发布，费用未知部分单列。
+
+---
+
 # 最新交付 · 2026-11-29
 
 [统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261129/README.md) · [PPT与讲解](deliveries/mr11-20261129/presentation/README.md)

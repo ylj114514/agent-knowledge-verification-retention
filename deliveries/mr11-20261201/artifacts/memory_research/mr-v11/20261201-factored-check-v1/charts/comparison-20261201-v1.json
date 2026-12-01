@@ -1,0 +1,108 @@
+{
+  "source": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261201-factored-check-v1\\comparison.public.json",
+  "source_sha256": "cf3c11939f8e4efce90d58016779a0d37dcb3fe9d4b503f5c09238dee41154e0",
+  "status": "completed_assistant_review",
+  "metrics": {
+    "groups": {
+      "DRAFT": {
+        "repair": {
+          "n": 0,
+          "d": 6
+        },
+        "repair_assessed": 5,
+        "contradiction_withdrawals": 0,
+        "valid_gaps": {
+          "n": 35,
+          "d": 46
+        },
+        "new_contradictions": 1,
+        "new_contradiction_locations": [
+          {
+            "slot_id": "r1-t000061-CRITIQUE-s2-r2-DRAFT",
+            "index": 1,
+            "reason": "把task-link rules address linkage, not differing dates作为日期不同场景无规则的理由；关联规则不以same-date为前提，mixed保留linked/none保留oldest仍适用。该新增理由与原文冲突。"
+          }
+        ],
+        "qa_supported": {
+          "n": 34,
+          "d": 70
+        },
+        "qa_status_counts": {
+          "supported": 34,
+          "ambiguous": 18,
+          "not_assessed": 2,
+          "contradicted": 16
+        },
+        "final_status_counts": {
+          "source_supported_gap": 37,
+          "ambiguous_scope": 13,
+          "not_assessed": 14,
+          "contradicted_by_source": 6
+        },
+        "final_primary_completed": 8,
+        "cost_cny": 0.19110216,
+        "tokens": 467806,
+        "unknown_usage_requests": 2,
+        "actual_requests": 80,
+        "elapsed_seconds": 391.9350000000559
+      },
+      "BLIND": {
+        "repair": {
+          "n": 1,
+          "d": 6
+        },
+        "repair_assessed": 6,
+        "contradiction_withdrawals": 0,
+        "valid_gaps": {
+          "n": 46,
+          "d": 46
+        },
+        "new_contradictions": 2,
+        "new_contradiction_locations": [
+          {
+            "slot_id": "r1-t000061-CRITIQUE-s2-r1-BLIND",
+            "index": 1,
+            "reason": "新增only date-related rule applies when all share same date的强断言错误地忽略oldest年龄条件，并继续把mixed/none关联已有规则覆盖的情形当未知，故由原歧义变成明确矛盾。"
+          },
+          {
+            "slot_id": "r1-t000024-CRITIQUE-s2-r2-BLIND",
+            "index": 1,
+            "reason": "The new item says whether records without the required hashtag are excluded is unknown. Step 1 explicitly restricts this cleanup operation to statements containing the required hashtag. Handling records outside this set may be absent, but that does not make membership/exclusion unknown."
+          }
+        ],
+        "qa_supported": {
+          "n": 50,
+          "d": 70
+        },
+        "qa_status_counts": {
+          "supported": 50,
+          "ambiguous": 13,
+          "contradicted": 7
+        },
+        "final_status_counts": {
+          "source_supported_gap": 52,
+          "ambiguous_scope": 14,
+          "contradicted_by_source": 4
+        },
+        "final_primary_completed": 10,
+        "cost_cny": 0.15592151999999998,
+        "tokens": 396222,
+        "unknown_usage_requests": 0,
+        "actual_requests": 80,
+        "elapsed_seconds": 308.6569999991916
+      }
+    },
+    "independent_sources": 5,
+    "source_review": "development_assistant",
+    "actual_requests": 165,
+    "known_tokens": 892437,
+    "shared_plan_cost_cny": 0.032582
+  },
+  "files": [
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261201-factored-check-v1\\charts\\comparison-20261201-v1.png",
+    "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261201-factored-check-v1\\charts\\comparison-20261201-v1.svg"
+  ],
+  "visual_review": "pending explicit review",
+  "cost_boundary": "Unknown requests are not zero; cost_cny is known portion; incomplete chains do not establish efficiency gains",
+  "model_calls": 0
+}

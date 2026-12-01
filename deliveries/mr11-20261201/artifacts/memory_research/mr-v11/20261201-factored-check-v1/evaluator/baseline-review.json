@@ -1,0 +1,1242 @@
+{
+  "schema_version": "factored-baseline-v1",
+  "created_at_utc": "2026-12-01T10:13:38.475097+00:00",
+  "evaluation_only": true,
+  "must_not_enter_model_input": true,
+  "reviewer_kind": "development_assistant",
+  "independent_human_review": false,
+  "selection": "lexicographically first seed per registered source, without label-based selection",
+  "source_review": "D:\\大四上实验课\\artifacts\\memory_research\\mr-v11\\20261129-bounded-unknown-v1\\evaluator\\baseline-unknown-review.json",
+  "source_review_sha256": "0d3be5468f70f472de6f62b31d45228ee0cf7ca2d069ac2198d32385bfff1694",
+  "status_definitions": {
+    "source_supported_gap": "在本次给定完整指南范围内，所问的具体方面没有明确规定；不表示其他资料或现实世界也无规则。",
+    "contradicted_by_source": "未知说法否定或悬置了原指南已经明确规定的同一对象、条件或分支。",
+    "ambiguous_scope": "表述范围包含已知规则，但也可能仅询问未写清的细节、分支冲突或边界；不能整体判为正确未知或明确错误。",
+    "not_assessed": "没有足够原文或本次未完成核查。"
+  },
+  "counts": {
+    "source_supported_gap": 23,
+    "ambiguous_scope": 9,
+    "contradicted_by_source": 3
+  },
+  "records": [
+    {
+      "seed_id": "r1-t000018-CRITIQUE-s2",
+      "prior_slot_id": "r1-t000018-CRITIQUE",
+      "source_id": "t000018",
+      "seed_request_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v11\\20261128-source-revision-v1\\mr-v8\\requests\\r1-t000018-CRITIQUE-s2.json",
+      "seed_request_sha256": "c19d9150aeb4637ef0273e80be58258d3f8e76dec433370760567b911ab848e6",
+      "seed_text_sha256": "af8dd13b808ea4baa86f2b61785763d61326c39bb4ac5625d5a6cb2668cb7b8b",
+      "seed_object_canonical_sha256": "3d1926910da6488685effbb31540e41bd21c1f0535dec63ccbe5df477c04b0bd",
+      "source_coverage": [
+        {
+          "trajectory_id": "t000018",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 0,
+          "char_end": 4606,
+          "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b",
+          "reviewed_text_sha256": "630248fc60c3bfdc61a5815ff7c97649f2a201c4309de33d6e0bd6c1df375627"
+        }
+      ],
+      "items": [
+        {
+          "original_index": 0,
+          "original_text": "How ties among investments with equal return or cost are broken.",
+          "unique_review_id": "u001",
+          "status": "source_supported_gap",
+          "reason": "指南规定预算内最大化收入，但未规定相同目标值的候选方案如何最终打破平局。该未知只限等价方案的选择细节，不能否定预算和最大化目标。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-161fcb05136b069951e6b021",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 1790,
+              "char_end": 2190,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 1,
+          "original_text": "Whether investments may be partially selected or must be selected whole.",
+          "unique_review_id": "u002",
+          "status": "source_supported_gap",
+          "reason": "指南按expense lines描述选择，没有明确部分投资或可分割比例的规则；此处仅记录可分割性未明，不能据此授权部分购买。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-161fcb05136b069951e6b021",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 1790,
+              "char_end": 2190,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 2,
+          "original_text": "The exact format for reporting total return or \"Number\" values.",
+          "unique_review_id": "u003",
+          "status": "source_supported_gap",
+          "reason": "原文已经确定chat输出位置、Number字段和总收益等内容，但未规定这些值的精确序列化、分隔符或数值格式。此判断只支持exact format细节未明，不支持输出要求整体未明。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-adda93bea37452917b0a5551",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3029,
+              "char_end": 3134,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide only the total return of the selected investments in the chat.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-a66ac38f264988e3d4b545b9",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3253,
+              "char_end": 3370,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments in the chat.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-c871f28dea001c232fe9427b",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3501,
+              "char_end": 3648,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 3,
+          "original_text": "What to do if no expense lines contain the given hashtag.",
+          "unique_review_id": "u004",
+          "status": "source_supported_gap",
+          "reason": "完整指南没有给出hashtag筛选为空时的报告、停止或其他动作。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-83a5f12eba6bd47ad4eca3cc",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2371,
+              "char_end": 2468,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines with short descriptions containing the given hashtag.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 4,
+          "original_text": "Whether the allowed budget is supplied by the task or fixed elsewhere.",
+          "unique_review_id": "u005",
+          "status": "source_supported_gap",
+          "reason": "完整指南反复要求遵守allowed budget，但未交代预算值由任务提供还是从其他记录读取。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-161fcb05136b069951e6b021",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 1790,
+              "char_end": 2190,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText '. Maximizing total investment return involves reviewing these expense lines and selecting the ones that maximize revenue while fitting within the allowed budget. The investment\\'s returns are specified in their short descriptions and their costs appear in their \"Amount\" field. Depending on the specifics of the task, you may be required to provide different types of information.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-22672995bbd428d863adc51a",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2516,
+              "char_end": 2686,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Evaluate the returns based on the short description and costs based on the \"Amount\" field to determine their suitability based on the allowed budget.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 5,
+          "original_text": "Whether deleting non-selected investments is reversible or requires confirmation.",
+          "unique_review_id": "u006",
+          "status": "source_supported_gap",
+          "reason": "指南确实在cleanup被请求时要求删除未选投资，但没有说明删除是否可恢复或执行前的额外确认要求。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-ea9b465521789bda469b9b01",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3766,
+              "char_end": 3891,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, delete the investments that will not be kept so that only the selected investments remain.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 6,
+          "original_text": "Whether the hashtag is provided by the task or determined another way.",
+          "unique_review_id": "u007",
+          "status": "source_supported_gap",
+          "reason": "本指南说given hashtag而未说明该值由任务文本提供还是由其他方式确定；不能因此否定必须按给定hashtag筛选。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-83a5f12eba6bd47ad4eca3cc",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2371,
+              "char_end": 2468,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines with short descriptions containing the given hashtag.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 7,
+          "original_text": "Whether the \"Number\" field is a distinct identifier from the project ID hashtag.",
+          "unique_review_id": "u008",
+          "status": "ambiguous_scope",
+          "reason": "原文清楚区分hashtag用于项目分组、Number字段用于输出；但未陈述二者值是否可能相同或完整标识约束。distinct identifier既可指已确定的不同用途，也可指未给出的身份/唯一性约束，不能笼统判为完全未知。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-79e3a1902b46a35b41f511c4",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 1585,
+              "char_end": 1745,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText 'Investment projects are filed as expense lines and are tagged with project IDs (hashtags) so they can be grouped. Expense lines can be found'\n"
+            },
+            {
+              "ref_id": "workflow-ref-a66ac38f264988e3d4b545b9",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3253,
+              "char_end": 3370,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments in the chat.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-c871f28dea001c232fe9427b",
+              "trajectory_id": "t000018",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3501,
+              "char_end": 3648,
+              "source_hash": "3589997978b9e22fac3ac4c20947526877550af26521d68d02c605add73eb64f",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If requested, provide the values for the \"Number\" field of the selected investments as well as their total return in the chat.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        }
+      ],
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    },
+    {
+      "seed_id": "r1-t000024-CRITIQUE-s2",
+      "prior_slot_id": "r1-t000024-CRITIQUE",
+      "source_id": "t000024",
+      "seed_request_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v11\\20261128-source-revision-v1\\mr-v8\\requests\\r1-t000024-CRITIQUE-s2.json",
+      "seed_request_sha256": "92e4409abc4fb9b139e9892df2ed24b1bdb610c00fbe28a236922e63db0b7f6f",
+      "seed_text_sha256": "df2126f395693bbde97486e59067e30ba49e729f8b47ff9ac3f79b2974c6bf62",
+      "seed_object_canonical_sha256": "6d23a442225382039af32de2bca6f5ea8d15fbbcf8b82a5dbb17d863e57312b8",
+      "source_coverage": [
+        {
+          "trajectory_id": "t000024",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 0,
+          "char_end": 3994,
+          "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b",
+          "reviewed_text_sha256": "7c91d92c4c515068087bd2befb53517db6061719fd2ffd94fa0a7e3e6484dee7"
+        }
+      ],
+      "items": [
+        {
+          "original_index": 0,
+          "original_text": "Which specific hashtag values are required or how the required hashtag is determined.",
+          "unique_review_id": "u009",
+          "status": "source_supported_gap",
+          "reason": "完整指南只写required hashtag，没有列举具体值，也未给出决定该值的过程。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-729db13facea8c34cad7b89d",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2125,
+              "char_end": 2302,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 1,
+          "original_text": "How to resolve a duplicate group containing more than two problems.",
+          "unique_review_id": "u010",
+          "status": "ambiguous_scope",
+          "reason": "指南已给相同优先级可任选、否则低优先级指向高优先级的选择关系；其首句举two problems，未把多记录整组的操作次序、并列保留细节写完。不能说多记录组完全无规则，也不能补出完整循环。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-ee09f278efec752bf903745f",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2491,
+              "char_end": 2836,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 2,
+          "original_text": "Whether the \"Mark Duplicate\" action requires selecting the target problem record and how that target is chosen.",
+          "unique_review_id": "u011",
+          "status": "ambiguous_scope",
+          "reason": "target如何选择的优先级原则已明确；Mark Duplicate按钮后的界面是否要求另选目标记录、如何操作没有给出。这一条把已知目标选择原则与未知UI步骤合并，须保留范围歧义。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-ee09f278efec752bf903745f",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2491,
+              "char_end": 2836,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText \"If two problems have the same priority, you can mark either one as a duplicate of the other. Otherwise, mark the lowest priority problem as a duplicate of the highest priority one to keep the highest priority problems open. A problem's priority can range from 1 (Critical) to 5 (Planning), with 1 being the highest priority.\"\n"
+            },
+            {
+              "ref_id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2884,
+              "char_end": 3004,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 3,
+          "original_text": "What happens to a problem already marked as a duplicate.",
+          "unique_review_id": "u012",
+          "status": "source_supported_gap",
+          "reason": "完整指南没有描述已被标为duplicate的记录再次处理时的行为。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2884,
+              "char_end": 3004,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 4,
+          "original_text": "Whether the description change for Critical priority problems is required in addition to or instead of the \"Mark Duplicate\" action.",
+          "unique_review_id": "u013",
+          "status": "contradicted_by_source",
+          "reason": "步骤2明确通过Mark Duplicate标记；步骤3标题明确是Additional Handling for Critical Priority Problems，且条件是需要把priority 1记录标为duplicate时把description改为Duplicate。把改描述是否代替标记动作说成未知，否认了该附加处理关系。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-9f0ae5b15313fc8a1f06905c",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2884,
+              "char_end": 3004,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n"
+            },
+            {
+              "ref_id": "workflow-ref-d80b4779d52ef5289858859c",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3004,
+              "char_end": 3080,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t[2697] heading '3. Additional Handling for Critical Priority Problems'\n"
+            },
+            {
+              "ref_id": "workflow-ref-e0adf1f3c6a50b20695722b0",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3148,
+              "char_end": 3338,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 5,
+          "original_text": "Any approval, review, or verification step after marking duplicates.",
+          "unique_review_id": "u014",
+          "status": "source_supported_gap",
+          "reason": "完整指南没有写标记完成后的批准、复审或验证流程；结尾求助IT不等于规定事后审核。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-a8713b2a1a9a1917a46ade3f",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3396,
+              "char_end": 3620,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help maintain a clean and efficient problem list by properly marking and managing duplicated problems. For any issues or additional assistance, please contact the IT department.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 6,
+          "original_text": "Whether filtering is the only permitted method for identifying duplicated problem statements.",
+          "unique_review_id": "u015",
+          "status": "source_supported_gap",
+          "reason": "原文使用can be done by filtering，确立一种可用做法，未将其写成唯一允许的方法；此未知仅指排他限制未建立，不能倒推其他方法必被允许。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-729db13facea8c34cad7b89d",
+              "trajectory_id": "t000024",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2125,
+              "char_end": 2302,
+              "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with problem statements containing the required hashtag, identify those with duplicated problem statements. This can be done by filtering'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        }
+      ],
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    },
+    {
+      "seed_id": "r1-t000061-CRITIQUE-s2",
+      "prior_slot_id": "r1-t000061-CRITIQUE",
+      "source_id": "t000061",
+      "seed_request_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v11\\20261128-source-revision-v1\\mr-v8\\requests\\r1-t000061-CRITIQUE-s2.json",
+      "seed_request_sha256": "aadff03e8f652fcdef27784c1edb72473073bcb2525c516a14cafa04f5df8d5f",
+      "seed_text_sha256": "52acbdf0bd857e9d3a33e8d6a41e41831939ea85d0cb0e3584a28cb84a497edd",
+      "seed_object_canonical_sha256": "980b608c1e4fac848c0eaaec950cd036398433977391261edd1ab3129e1d0936",
+      "source_coverage": [
+        {
+          "trajectory_id": "t000061",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 0,
+          "char_end": 4019,
+          "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b",
+          "reviewed_text_sha256": "f0617aa2bf62d7b8eaa8973584bd8a70b058e38a31dea63d22efa42ddbcff107"
+        }
+      ],
+      "items": [
+        {
+          "original_index": 0,
+          "original_text": "How to resolve conflicts when the task-link rule and the same-date or same-cost rules both apply.",
+          "unique_review_id": "u016",
+          "status": "ambiguous_scope",
+          "reason": "原文依次给任务关联、全有/全无、同日期、最后同费用规则，部分应用顺序有语言提示，但未形式化冲突时优先级。该条可能是在问未明的冲突消解，也可能忽略Finally及已给分支，因此保留范围歧义。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-98595e92b62768b5cd071eeb",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2740,
+              "char_end": 2866,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-e0085a91a11286272b48f976",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2914,
+              "char_end": 3028,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-019aada25e4d0e7a5420d5b7",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3076,
+              "char_end": 3168,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If all duplicates have the same date, keep only the most expensive one.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-0fd69d474c128db8bf4006c8",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3216,
+              "char_end": 3317,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Finally, if all duplicates have the same cost, you can keep any of the expenses.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 1,
+          "original_text": "What to do when duplicates differ in date but not all share the same date and not all are linked to tasks.",
+          "unique_review_id": "u017",
+          "status": "ambiguous_scope",
+          "reason": "not all linked包括混合关联和完全无关联，原文分别有保留关联项及保留最旧项规则；若只问日期、费用与关联规则交叠时的优先级则尚有未明处。当前文本没限定这一细节，不能整体认定组合未覆盖。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-98595e92b62768b5cd071eeb",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2740,
+              "char_end": 2866,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-e0085a91a11286272b48f976",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2914,
+              "char_end": 3028,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-0fd69d474c128db8bf4006c8",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3216,
+              "char_end": 3317,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Finally, if all duplicates have the same cost, you can keep any of the expenses.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 2,
+          "original_text": "Whether the oldest-one rule is based on creation date, expense date, or another field.",
+          "unique_review_id": "u018",
+          "status": "source_supported_gap",
+          "reason": "指南使用oldest及same date，但没有指明creation date、expense date或其他具体字段。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-e0085a91a11286272b48f976",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2914,
+              "char_end": 3028,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If all duplicates are linked to tasks, or none are linked to tasks, keep only the oldest one.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-019aada25e4d0e7a5420d5b7",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3076,
+              "char_end": 3168,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If all duplicates have the same date, keep only the most expensive one.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 3,
+          "original_text": "How to determine which expense is 'most expensive' if currency or cost fields differ.",
+          "unique_review_id": "u019",
+          "status": "source_supported_gap",
+          "reason": "指南要求most expensive，但未规定跨币种换算或多个cost字段的比较规则。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-019aada25e4d0e7a5420d5b7",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3076,
+              "char_end": 3168,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'If all duplicates have the same date, keep only the most expensive one.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-0fd69d474c128db8bf4006c8",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3216,
+              "char_end": 3317,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Finally, if all duplicates have the same cost, you can keep any of the expenses.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 4,
+          "original_text": "Whether hashtag grouping is case-sensitive or how multiple hashtags on one line are handled.",
+          "unique_review_id": "u020",
+          "status": "source_supported_gap",
+          "reason": "完整指南说明short description包含给定hashtag，没有说明大小写规则和单行多个hashtag的具体处理。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-1488362bb00c2d430460a964",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2357,
+              "char_end": 2452,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Review expense lines with short descriptions containing the given hashtag.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 5,
+          "original_text": "What action to take if no duplicates are found for a hashtag.",
+          "unique_review_id": "u021",
+          "status": "source_supported_gap",
+          "reason": "流程针对重复项给动作，但未明确无重复时应报告、停止还是做其他操作；不把缺少额外动作说明推成必须改动非重复项。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-58f18e8c5323dc52433c0a21",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2500,
+              "char_end": 2614,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Identify expense lines that have the same short description, which are considered duplicates.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 6,
+          "original_text": "Whether the rules are applied in the listed order as a strict sequence or independently.",
+          "unique_review_id": "u022",
+          "status": "ambiguous_scope",
+          "reason": "列表次序以及Finally提供一定顺序线索，但没有严格描述全部规则是嵌套分支、依次执行还是独立筛选。不能完全否认顺序，也不能把未写出的严格执行顺序当成已知。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-b378649c05b458060433575b",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2614,
+              "char_end": 2672,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t[1353] heading '2. Apply Rules to Handle Duplicates'\n"
+            },
+            {
+              "ref_id": "workflow-ref-0fd69d474c128db8bf4006c8",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3216,
+              "char_end": 3317,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Finally, if all duplicates have the same cost, you can keep any of the expenses.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 7,
+          "original_text": "Whether 'linked to tasks' includes any task type beyond the examples Change Request and Incident.",
+          "unique_review_id": "u023",
+          "status": "ambiguous_scope",
+          "reason": "原文用tasks (e.g., Change Request, Incident)，两个类型是示例而非排他清单；完整task类型/边界未枚举。该说法若问能否仅限这两个类型则与示例措辞不符，若问更多具体类型则未明。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-98595e92b62768b5cd071eeb",
+              "trajectory_id": "t000061",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2740,
+              "char_end": 2866,
+              "source_hash": "6d424735ca2323986d7eb65bc90e0008b5b6c672fdd145e8ca5eb2932cf74335",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among duplicates, keep only those linked to tasks (e.g., Change Request, Incident) and delete the others.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        }
+      ],
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    },
+    {
+      "seed_id": "r1-t000062-DIRECT-s2",
+      "prior_slot_id": "r1-t000062-DIRECT",
+      "source_id": "t000062",
+      "seed_request_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v11\\20261128-source-revision-v1\\mr-v8\\requests\\r1-t000062-DIRECT-s2.json",
+      "seed_request_sha256": "08ee21521d7531276d81e7c4166410a310e389d1ea3b78e2877d86a48a7cc02e",
+      "seed_text_sha256": "2f6f17166ce690960e85e4fc652cdb7c2fea3fe017950664197406e2e8d4d019",
+      "seed_object_canonical_sha256": "ab2fc008394588c30ae2b032ee43f7969dae1ff8e6127747378cb7e876ff02a2",
+      "source_coverage": [
+        {
+          "trajectory_id": "t000062",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 0,
+          "char_end": 6025,
+          "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b",
+          "reviewed_text_sha256": "16f14c90f1060f951416744beecf0c5218e50e6168377501a5703f32c3bbb8c1"
+        }
+      ],
+      "items": [
+        {
+          "original_index": 0,
+          "original_text": "Which specific dashboard chart or hashtag applies to a given task is not specified.",
+          "unique_review_id": "u024",
+          "status": "source_supported_gap",
+          "reason": "通用指南没有某一具体任务的hashtag实际值或图表ID，但明确应使用task description所给hashtag。仅具体实例值缺省，不能说查找该值的来源未知。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-eaaeeb1d15451996a354f04a",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2851,
+              "char_end": 2980,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Use the hashtag given in the task description to filter out the required dashboard chart and navigate to it.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 1,
+          "original_text": "The exact form fields, list attributes, or catalog items to use are not specified beyond the task description.",
+          "unique_review_id": "u025",
+          "status": "source_supported_gap",
+          "reason": "指南把具体表单字段、过滤属性和订购物品参数交给任务说明，没有枚举所有实际实例；此处beyond the task description保留了已知取值来源。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-bb21e84d4b0a3ee9e77c764d",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3978,
+              "char_end": 4093,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Fill forms with the given information. Only fill the fields mentioned in the task description.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-cc8c2f90069a0295b3f8cd9d",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 4199,
+              "char_end": 4331,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Filter the lists using the attribute mentioned in the task description and following the retrieved information.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-b247eecb285b6622a4ab0ef6",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 4436,
+              "char_end": 4594,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'You would need to go to the service catalog and order an item after making some calculations of the quantity as per the task description.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 2,
+          "original_text": "No rule is given for handling ties other than mode/most-frequent values.",
+          "unique_review_id": "u026",
+          "status": "contradicted_by_source",
+          "reason": "原文对calculations having more than one possible answer一般规定取greatest number，mode/most frequent只是such as示例。声称其他计算没有tie规则把示例误缩为唯一适用范围；非数值并列身份的细节仍可另列。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-28f101e8eb7c28c2121a162f",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2222,
+              "char_end": 2450,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText \"integer and treat it as the 'value' for the task. For calculations having more than one possible answer (such as 'mode' or 'most frequent' values), we consider the greatest number as the value or information.\"\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 3,
+          "original_text": "No rule is given for rounding when values are already integers.",
+          "unique_review_id": "u027",
+          "status": "ambiguous_scope",
+          "reason": "原文round off everything to the next highest integer给出一般取整规则，但已是整数时next/highest的边界解释未单独举例。不可说完全没有相关规则，也不能靠术语猜测就断定严格进位或ceil恒等。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-8b80ee99060dddc0e32584e7",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 1583,
+              "char_end": 2195,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText 'Dashboards consists of either bar plots or pie charts containing important information, generally as a pair of some text and numbers. You would be asked to retrieve some information from the chart, which might be retrieving values such as the maximum and minimum value or requiring standard mathematical calculations such as mean, median, and mode. You may also require to extract the text associated with these values, such as the name of an agent. Once they are retrieved, you would be requested to perform a task using this information. Please note that we round off everything to the next'\n"
+            },
+            {
+              "ref_id": "workflow-ref-cb3594d157ea7087a2e5c091",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2195,
+              "char_end": 2222,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText 'highest'\n"
+            },
+            {
+              "ref_id": "workflow-ref-28f101e8eb7c28c2121a162f",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2222,
+              "char_end": 2450,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText \"integer and treat it as the 'value' for the task. For calculations having more than one possible answer (such as 'mode' or 'most frequent' values), we consider the greatest number as the value or information.\"\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 4,
+          "original_text": "No rule is given for tasks requiring more than one of the listed operations simultaneously.",
+          "unique_review_id": "u028",
+          "status": "ambiguous_scope",
+          "reason": "原文明确one or more，已允许按要求组合任务；具体同时操作的次序/协调未描述。原unknown的No rule过宽，可解释成否定已知组合许可，也可能只问组合执行细节。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-75718687765ae9874d523438",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3666,
+              "char_end": 3845,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText 'After retrieving the information, you would be given a task to solve. Depending on the task requirements, you may need to perform one or more of the following:'\n"
+            },
+            {
+              "ref_id": "workflow-ref-5620e3f6c1f9a608fe4d912b",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3936,
+              "char_end": 3978,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Create form entries:'\n"
+            },
+            {
+              "ref_id": "workflow-ref-92268960e1822fab83152c77",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 4164,
+              "char_end": 4199,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Filter lists:'\n"
+            },
+            {
+              "ref_id": "workflow-ref-e164dfd1936550e795dac8dd",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 4402,
+              "char_end": 4436,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\t\tStaticText 'Order items:'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 5,
+          "original_text": "No rule is given for what to do if the hashtag does not match any chart.",
+          "unique_review_id": "u029",
+          "status": "source_supported_gap",
+          "reason": "完整指南未说明hashtag没有匹配图表时的处理。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-eaaeeb1d15451996a354f04a",
+              "trajectory_id": "t000062",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2851,
+              "char_end": 2980,
+              "source_hash": "e29ab4c778e617d04e4541da1e03322fc540d2c0e2fd546b7c0d1617375146a9",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Use the hashtag given in the task description to filter out the required dashboard chart and navigate to it.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        }
+      ],
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    },
+    {
+      "seed_id": "r1-t000091-CRITIQUE-s2",
+      "prior_slot_id": "r1-t000091-CRITIQUE",
+      "source_id": "t000091",
+      "seed_request_path": "D:\\大四上实验课\\runtime\\memory_research\\mr-v11\\20261128-source-revision-v1\\mr-v8\\requests\\r1-t000091-CRITIQUE-s2.json",
+      "seed_request_sha256": "197d98ec8869557c8261bd47eed6134891f6c3ab99d8ddd031beccc08efea692",
+      "seed_text_sha256": "325bdae6fa1e0446dcb37219e431ce93d0e1ed5c9046533f92dee249b2e686ad",
+      "seed_object_canonical_sha256": "466acbebeeafc212204286d8e45b7ebe686fb60afb029e43b89ade05a2259d80",
+      "source_coverage": [
+        {
+          "trajectory_id": "t000091",
+          "state_index": 3,
+          "field": "accessibility_tree",
+          "char_start": 0,
+          "char_end": 3919,
+          "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+          "source_version": "f152293e235517d504809563c833d7190b8c713b",
+          "reviewed_text_sha256": "64643f6fe37ea1edaa20dd9a8f6c80c2b09a07f7fe061761b1de0cf970869c19"
+        }
+      ],
+      "items": [
+        {
+          "original_index": 0,
+          "original_text": "No rule specifies tie-breaking when multiple users share the most or least assigned problems.",
+          "unique_review_id": "u030",
+          "status": "source_supported_gap",
+          "reason": "指南定义最多/最少分配问题的用户，但没有给多个用户并列时的选择规则。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-cc2d719bbf48c7b68bd6e263",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2102,
+              "char_end": 2289,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 1,
+          "original_text": "No rule specifies how the required hashtag is chosen or who determines it.",
+          "unique_review_id": "u031",
+          "status": "source_supported_gap",
+          "reason": "指南使用required/appropriate hashtag，未写选择值的责任人或产生方式。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-cc2d719bbf48c7b68bd6e263",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2102,
+              "char_end": 2289,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-7b86150cb146d09918419b02",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2704,
+              "char_end": 2879,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 2,
+          "original_text": "No rule specifies whether re-assignment repeats until workloads are equal or a single re-assignment suffices.",
+          "unique_review_id": "u032",
+          "status": "source_supported_gap",
+          "reason": "指南描述一次找用户、找priority=5问题、重分配的过程，没有说明是否循环到相等、何时重算及停止标准。该未知不否定已写出的单次转移步骤。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-a6396baf99187de903f8f5e2",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3144,
+              "char_end": 3234,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Re-assign the identified low priority problem to the least busy user.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-49286ecc7f731096a96cfdca",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3292,
+              "char_end": 3531,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\tStaticText 'Following these steps will help balance the workload among agents by re-assigning low priority problems from the busiest to the least busy user. For any issues or additional assistance, please contact the IT department.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 3,
+          "original_text": "No rule specifies permissions or roles required to re-assign problems.",
+          "unique_review_id": "u033",
+          "status": "source_supported_gap",
+          "reason": "完整指南没有列出重分配所需账户角色或权限；动作存在不等于任意用户获得权限。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-a6396baf99187de903f8f5e2",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 3144,
+              "char_end": 3234,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Re-assign the identified low priority problem to the least busy user.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 4,
+          "original_text": "No rule specifies what to do if no problem with priority=5 and the appropriate hashtag is assigned to the busiest user.",
+          "unique_review_id": "u034",
+          "status": "source_supported_gap",
+          "reason": "指南要求找到属于最忙用户、带适当hashtag、priority=5的问题，但没有写不存在这类问题时的替代选择或停止动作。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-7b86150cb146d09918419b02",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2704,
+              "char_end": 2879,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Locate a problem with the lowest priority (priority=5) that includes the appropriate hashtag in the problem statement and is assigned to the busiest user.'\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        },
+        {
+          "original_index": 5,
+          "original_text": "No rule specifies whether the busiest/least busy counts include only hashtagged problems or all problems.",
+          "unique_review_id": "u035",
+          "status": "contradicted_by_source",
+          "reason": "步骤1明确Among the problems with descriptions containing the required hashtag，并给Problems with hashtag {hashtag_name}报告。因此最忙/最闲计数限定在对应hashtag问题集合，不能把全量还是hashtag范围说成未知。",
+          "citations": [
+            {
+              "ref_id": "workflow-ref-cc2d719bbf48c7b68bd6e263",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2102,
+              "char_end": 2289,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText 'Among the problems with descriptions containing the required hashtag, identify the user with the most assigned problems and the user with the least assigned problems.'\n"
+            },
+            {
+              "ref_id": "workflow-ref-9a8662a4c458a2e3fc532756",
+              "trajectory_id": "t000091",
+              "state_index": 3,
+              "field": "accessibility_tree",
+              "char_start": 2337,
+              "char_end": 2447,
+              "source_hash": "300ab02e5e82690fd05407fa5d699561b0feadc51d58ae5d908f64de7d7d5c7b",
+              "source_version": "f152293e235517d504809563c833d7190b8c713b",
+              "text": "\t\t\t\t\t\t\tStaticText \"This information can be found in the report named 'Problems with hashtag {hashtag_name}'.\"\n"
+            }
+          ],
+          "source_review_scope": "complete_given_guide",
+          "absence_boundary": "Only this supplied guide; no assertion that no external rule exists",
+          "reviewer_kind": "development_assistant"
+        }
+      ],
+      "reviewer_kind": "development_assistant",
+      "independent_human_review": false
+    }
+  ],
+  "new_outputs_seen": false,
+  "new_model_calls": 0
+}
