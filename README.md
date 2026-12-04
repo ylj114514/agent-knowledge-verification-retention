@@ -1,3 +1,9 @@
+# 2026-12-04 · 知识沉淀机制与课堂展示
+
+[本轮真实配对、逐日论文核查及展示资料](deliveries/mr11-20261204/README.md)
+
+---
+
 # 最新交付 · 2026-12-03
 
 [统一成果入口](deliveries/LATEST.md) · [本轮结果](deliveries/mr11-20261203/README.md)

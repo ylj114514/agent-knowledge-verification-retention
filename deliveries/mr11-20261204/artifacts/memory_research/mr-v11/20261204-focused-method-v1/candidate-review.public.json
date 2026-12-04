@@ -1,0 +1,102 @@
+{
+  "knowledge_id": "knowledge_517f3e6a389348f5b0199a4ce351e2a5",
+  "version": 1,
+  "status": "draft",
+  "method": {
+    "kind": "method",
+    "title": "核对流程草稿时保留条件并局部修订",
+    "body": "核对已保存的流程草稿时，先只看本次完整来源，记下对象、触发条件、操作和例外。再对照草稿，把原文明确支持的内容和确实没有说明的细节分开。只改存在具体问题的部分，保留有依据的内容及合理未知。",
+    "conditions": {
+      "task_types": [
+        "workflow_draft_revision"
+      ]
+    },
+    "steps": [
+      "独立读当前来源并记录对象、条件、动作、例外及位置，再查看旧稿。",
+      "逐项对照旧稿，明确是说法冲突、条件遗漏，还是原文未说明。",
+      "只修订有来源依据的问题项，检查其余条件和合理未知是否保留。"
+    ],
+    "exceptions": [
+      "缺原文、字段有歧义或无法定位时，保留不足并说明，暂停相应修改。",
+      "旧稿包含不同来源、需要整份重建、执行实际业务操作或批准知识时，本方法不适用。"
+    ],
+    "why_save": "同一流程草稿曾把缺失的操作细节扩大成整条规则未知。此卡由开发助手设计，供按条件执行的实验。",
+    "verification_plan": "核查盲读发生在旧稿读取之前、修订绑定问题项、其余内容保留，并在分离来源上比较完整任务。",
+    "reader_ids": [
+      "local_student",
+      "local_reviewer"
+    ],
+    "is_synthetic": false
+  },
+  "origin": {
+    "formation_kind": "assistant_designed",
+    "reason": "历史开发轨迹暴露了核查范围与局部修订问题",
+    "evidence_files": {
+      "comparison.public.json": "dee2f65d682209832df2d0c3b0ab87fdcb80727edba59d31acd8304c86074bec",
+      "semantic-review.public.json": "3d8b602d24676a64990c31bd7fd149a4dd6ab359e93ae695a5191528ac6341d3"
+    },
+    "scope": "形成依据与工程检查；改善尚待新任务验证"
+  },
+  "source_checks": [
+    {
+      "quote": "\t\t\t\t\t[2697] heading '3. Additional Handling for Critical Priority Problems'\n",
+      "evidence_id": "workflow-evidence:7ddd5b3097a1ac7c2c3069afd2527369c2275ca542710f992dc0f45b07958767",
+      "original_position": {
+        "trajectory_id": "t000024",
+        "state_index": 3,
+        "field": "accessibility_tree",
+        "char_start": 3004,
+        "char_end": 3080,
+        "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+        "source_version": "f152293e235517d504809563c833d7190b8c713b"
+      }
+    },
+    {
+      "quote": "\t\t\t\t\t\t\tStaticText 'Marking a problem as duplicate is done by opening the problem record and Clicking \"Mark Duplicate\".'\n",
+      "evidence_id": "workflow-evidence:f6a7d6b280b1a98afe64156a0c6167b0e9ca1cebf3d71e606fdafc598d80996d",
+      "original_position": {
+        "trajectory_id": "t000024",
+        "state_index": 3,
+        "field": "accessibility_tree",
+        "char_start": 2884,
+        "char_end": 3004,
+        "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+        "source_version": "f152293e235517d504809563c833d7190b8c713b"
+      }
+    },
+    {
+      "quote": "\t\t\t\t\t\t\tStaticText 'If you need to mark a priority 1 (Critical priority) problem as a duplicate of another, change the description of this problem to \"Duplicate\" to avoid further confusion.'\n",
+      "evidence_id": "workflow-evidence:6b08a7788b3a0493b5397dd78cc58fd86f30a6af6049ac745bd87bc469b85493",
+      "original_position": {
+        "trajectory_id": "t000024",
+        "state_index": 3,
+        "field": "accessibility_tree",
+        "char_start": 3148,
+        "char_end": 3338,
+        "source_hash": "01fa02d6b1f7589dd9d2b32e2558eda3b317443ac6fa5c6f1a8789a06d43ca72",
+        "source_version": "f152293e235517d504809563c833d7190b8c713b"
+      }
+    }
+  ],
+  "formal_search_eligibility": {
+    "applicable": false,
+    "reasons": [
+      "status_draft"
+    ],
+    "context": {
+      "companies": [],
+      "report_periods": [],
+      "task_types": [
+        "workflow_draft_revision"
+      ],
+      "metrics": [],
+      "doc_ids": [
+        "workflow:t000024"
+      ],
+      "available_on": null
+    },
+    "disclose_card": true
+  },
+  "content_sha256": "d458ed74591176b5c928ea250c6805e534140fed8327b37f4a83d996689f4af3",
+  "published_by_this_action": false
+}
